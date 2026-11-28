@@ -166,7 +166,7 @@ async function interact(payload, { badSignature = false } = {}) {
 const member = (userId, name) => ({ member: { user: { id: userId, username: name, global_name: name } } });
 const button = (userId, custom_id) => interact({ type: 3, data: { custom_id }, ...member(userId, 'tester') });
 // The email form also carries an introduction; tests give each person their own, so where it lands can be checked.
-const introOf = userId => `Hi, I am tester ${userId} and I study things.`;
+const introOf = userId => `Hi, I am tester ${userId}. I study things at my university, and I want to help get the people there involved in this letter.`;
 const form = (userId, custom_id, field, value, name = 'tester', intro = introOf(userId)) =>
 	interact({ type: 5, data: { custom_id, components: [{ type: 1, components: [{ type: 4, custom_id: field, value }] },
 		...(custom_id === 'email' ? [{ type: 1, components: [{ type: 4, custom_id: 'intro', value: intro }] }] : [])] }, ...member(userId, name) });
@@ -214,6 +214,8 @@ try {
 	check('a non-university email is turned away', /could not match/.test(gmail.json?.data?.content ?? ''), JSON.stringify(gmail.json));
 	const short = await emailForm(A, signed, 'tester', 'hi');
 	check('a too-short introduction is turned away', /a little more/.test(short.json?.data?.content ?? ''), JSON.stringify(short.json));
+	const shortLead = await emailForm(A, signed, 'tester', 'Hi, I am an organizer at my university.');
+	check('an organizer needs at least 100 characters', /at least 100 characters/.test(shortLead.json?.data?.content ?? ''), JSON.stringify(shortLead.json));
 	const start1 = await emailForm(A, signed);
 	check('the email form is answered at once, then filled in', start1.first?.type === 5 && start1.first.data.flags === 64, JSON.stringify(start1.first));
 	// No mail key on a local database, so the code is not sent; with one it says "We emailed a 6-digit code".

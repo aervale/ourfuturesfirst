@@ -60,7 +60,8 @@
     "busy": "The core team has a lot of requests right now. Try again in an hour.",
     "full": "You are confirmed for **{uni}**, but the server has run out of room for new campus channels. The core team will add yours by hand.",
     "other": "Something went wrong on our side. Try again in a minute, or write to contact@ourfuturesfirst.org.",
-    "short_intro": "Write a little more in your introduction: a sentence or two about who you are and why you want to help."
+    "short_intro": "Write a little more in your introduction: a sentence or two about who you are and why you want to help.",
+    "short_organizer_intro": "You offered to organize at your university, so tell everyone a bit more: at least 100 characters on who you are and what you would like to do. Press **Find my campus** to try again."
   },
   "introLabel": "Introduce yourself",
   "introPlaceholder": "Who you are, what you study, why you want to help. Everyone in the server will see this.",

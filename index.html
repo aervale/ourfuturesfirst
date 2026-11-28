@@ -123,7 +123,7 @@ a{color:inherit}
 .opts{display:grid;gap:6px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;font:inherit;text-align:left;color:var(--ink);background:var(--inset);border:1px solid transparent;border-radius:var(--r);padding:9px 12px;cursor:pointer;transition:background .2s,border-color .6s ease}
 .opt.just{border-color:var(--accent);transition:background .2s,border-color .1s}
-#pkShow,#pkInfo,#pkShow:hover,#pkInfo:hover,#pkShow[aria-pressed="true"],#pkInfo[aria-pressed="true"]{border:0;background:none;padding:2px 0;font-size:.8125rem;color:var(--mute);gap:10px}
+#pkShow,#pkInfo,#pkInvName,#pkShow:hover,#pkInfo:hover,#pkInvName:hover,#pkShow[aria-pressed="true"],#pkInfo[aria-pressed="true"],#pkInvName[aria-pressed="true"]{border:0;background:none;padding:2px 0;font-size:.8125rem;color:var(--mute);gap:10px}
 #pkInfo{margin-top:6px}
 #pkShow .key,#pkInfo .key{width:18px;height:18px}
 .opt:hover{background:var(--hover)}
@@ -512,6 +512,8 @@ body.withcount .dcount{display:block}
 .tabs a.navd{color:var(--mute);border-bottom-color:transparent}
 .tabs a.navd:hover{color:#5865F2}
 .navd .dico{width:18px;height:18px}
+.unsubnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;margin:0;max-width:calc(100% - 32px);padding:12px 16px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.4);color:var(--ink);font-size:.9375rem;transition:opacity .4s}
+.unsubnote.gone{opacity:0;pointer-events:none}
 
 @media (max-width:920px){
   #usMap{max-width:560px;margin-left:auto;margin-right:auto;margin-bottom:40px}
@@ -710,8 +712,9 @@ body.withcount .dcount{display:block}
           <div class="pop" id="sharePop"><div><div class="leadbox">
             <label class="lab" for="inInvites">Your friends' email addresses</label>
             <div class="linkrow"><input type="text" id="inInvites" autocomplete="off" placeholder="friend@university.edu, another@university.edu"><button class="btn ghost" type="button" id="btnInvite">Send</button></div>
+            <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Put my first name in the email</span></button>
             <p class="hint" id="inviteMsg" role="status"></p>
-            <p class="hint">We send each of them one email with your first name and your link, and nothing after that.</p>
+            <p class="hint" id="inviteNote">We send each of them one email with your first name and your link, and nothing after that. Anyone already invited or signed up is skipped.</p>
           </div></div></div>
           <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Discord is our main way of talking with everyone who signs up. Join to meet the others from your university.</span></p>
           <div class="mylink">
@@ -1493,6 +1496,14 @@ try{var om=/[?&]r=([a-z0-9]{8})\b/.exec(location.search),sm=/[?&]s=([a-z])\b/.ex
 var REF="";try{var rm=/[?&]r=([a-z0-9]{8})\b/.exec(location.search);if(rm)localStorage.setItem("off_ref",rm[1]);REF=localStorage.getItem("off_ref")||"";}catch(x){}
 /* named links (?l=), made on the admin page and handed out by the team: the open is counted once per visit,
    and the link is remembered so the sign-up can be credited to it */
+/* "Don't email me again" links in invitations: record it, say so, and tidy the address bar */
+(function(){var m=/[?&]unsub=([0-9a-f-]{36})\b/i.exec(location.search);if(!m)return;
+  var note=document.createElement("p");note.className="unsubnote";note.setAttribute("role","status");note.textContent="One moment";document.body.appendChild(note);
+  function done(t){note.textContent=t;setTimeout(function(){note.classList.add("gone");},6000);}
+  if(!S.live){done("Preview mode: nothing is saved.");return;}
+  sb.rpc("unsubscribe",{p_key:m[1]}).then(function(r){done(r.error||!r.data||!r.data.ok?"That link didn't work. Write to contact@ourfuturesfirst.org and we'll take you off.":"Done. We won't email you again.");},
+    function(){done("That didn't go through. Try the link again in a minute.");});
+  try{history.replaceState(null,"",location.pathname+location.hash);}catch(x){}})();
 var LINK="";try{var lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(location.search);if(lm){localStorage.setItem("off_link",lm[1]);
   if(S.live&&sessionStorage.getItem("off_lopen")!==lm[1]){sessionStorage.setItem("off_lopen",lm[1]);sb.rpc("open_link",{p_slug:lm[1]}).then(function(){},function(){});}}
   LINK=localStorage.getItem("off_link")||"";}catch(x){}
@@ -1541,9 +1552,14 @@ $("btnInvite").addEventListener("click",function(){var m=$("inviteMsg"),box=$("i
   if(!S.verified){m.textContent="Confirm your own email first, then you can invite friends.";return;}
   if(!S.live){m.textContent="Preview mode: nothing is sent.";return;}
   m.textContent="Sending";
-  sb.rpc("send_invites",{p_token:S.token,p_emails:list}).then(function(r){
+  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED}).then(function(r){
     if(r.error){m.textContent=/slow_down/.test(r.error.message)?"Too many invitations for now. Please try again in an hour.":FAIL.save;return;}var d=r.data;box.value="";
-    m.textContent=d.added?"We'll email "+(d.added===1?"them":d.added===2?"both":"all "+d.added)+" an invitation with your link. "+(d.limit-d.total)+" more left.":d.total>=d.limit?"You've reached the limit of "+d.limit+" invitations.":"Those are already invited.";});});
+    var sk=d.skipped?" "+(d.skipped===1?"One address was":d.skipped+" addresses were")+" skipped: already invited, already signed up, or asked not to be emailed.":"";
+    m.textContent=(d.added?"We'll email "+(d.added===1?"them":d.added===2?"both":"all "+d.added)+" an invitation"+(INVNAMED?" with your first name":"")+". "+(d.limit-d.total)+" more left.":d.total>=d.limit?"You've reached the limit of "+d.limit+" invitations.":"Nobody new to invite.")+sk;});});
+/* invitations go out with the sender's first name, or without it */
+var INVNAMED=true;
+$("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAttribute("aria-pressed",String(INVNAMED));
+  $("inviteNote").textContent="We send each of them one email with "+(INVNAMED?"your first name":"your link but not your name")+(INVNAMED?" and your link":"")+", and nothing after that. Anyone already invited or signed up is skipped.";});
 /* Instagram: once confirmed, a story image with their signer number (assets/story.js). It is made ahead, as soon
    as they are confirmed. A window shows it with the steps; its Share button opens the phone's share sheet
    (Instagram, then Story), and Save image works everywhere. Before confirming, the link is copied as before. */
