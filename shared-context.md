@@ -108,6 +108,11 @@ that makes it true.
   university's own scanning (Microsoft Defender at MIT), not us.
 - **Page switch for Discord:** with the `discord` switch off, every element with class `dsc` is hidden
   (`body.nodiscord .dsc`). Give any new Discord link or button that class.
+- **Every email we send must skip addresses in `email_optout`** (filled by the "Don't email me again" link,
+  `?unsub=<key>`), and should carry that link (`unsub_key()`) and a List-Unsubscribe header. Invitations do
+  (2026-11-28). mail-tester.com scored an invitation 9.5/10; the only deduction was the domain being new.
+- **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
+  `short_organizer_intro`); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
 - **Writing style:** say "university", not "school"; U.S. only; no middle dot (U+00B7) anywhere on the site or admin page.
 
