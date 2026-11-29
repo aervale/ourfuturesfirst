@@ -93,6 +93,12 @@ that makes it true.
 - **The bot test needs the server picture** (`our-futures-first-profile.png`, kept outside the repo). Without it,
   "server renamed and given a picture" fails; everything else should pass.
 - **Supabase CLI:** version 2.62 cannot read `supabase/config.toml` (`[local_smtp]`); use 3.x.
+- **Fake data for the admin page:** `supabase/fake.sql` adds Discord members and requests, invitations, email
+  delivery events, removals and opt-outs on top of the seed. Load it after `supabase db reset --local` (command at the
+  top of the file). It is kept out of `seed.sql` because `discord/test.mjs` needs the Discord tables empty. (2026-11-28, April's session)
+- **Two migration files must never share a version.** `supabase db reset` stops at the second one. Two pairs did
+  (`20261127000500`, `20261127000600`); the second of each is now `…000550_mail_timing` and `…000650_review_fixes`.
+  Live matches by name, so nothing there changes. (2026-11-28, April's session)
 - **Local admin page** uses `dev_admin_*` functions that exist only in `supabase/seed.sql`, never on live.
   `discord/test.mjs` expects the Discord tables empty, so seed data must not add rows there.
 - **Never add, drop or reorder columns of `public.signups`.** `sweep_unconfirmed()` copies its rows by position;
