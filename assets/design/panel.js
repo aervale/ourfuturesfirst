@@ -7,13 +7,13 @@ if(window.__ofpDesign)return;window.__ofpDesign=1;
 
 /* ---------- presets ---------- */
 var BASE_PRESETS=[
-  ["Current site","0C0C0E-111113-ECEAE0-9B2C47-ECEAE0",1],
+  ["Current site","0C0C0E-111113-ECEAE0-660033-ECEAE0",1],
   ["Original red","0C0C0E-111113-ECEAE0-A22C29-ECEAE0",1],
   ["Burgundy on paper","FBFAF6-F2F0E8-17171A-7A1F35-FFFFFF",1],
   ["Navy","152F69-1B3A7C-EEF1F7-D9422F-FFFFFF",1],
   ["Deep navy","0E1A36-152447-E9ECF2-D9422F-FFFFFF",1],
-  ["Paper","FBFAF6-F2F0E8-17171A-9B2C47-FFFFFF",1],
-  ["White","FFFFFF-F4F4F2-141416-9B2C47-FFFFFF",1],
+  ["Paper","FBFAF6-F2F0E8-17171A-660033-FFFFFF",1],
+  ["White","FFFFFF-F4F4F2-141416-660033-FFFFFF",1],
   ["Dark teal","0B3839-0F4445-ECEAE0-E05A3C-FFFFFF",1],
   ["Forest","10231A-163023-ECEAE0-C8432F-FFFFFF",1],
   ["Plum","1C1220-25182B-EEE8EE-E0604A-FFFFFF",1]
@@ -79,8 +79,8 @@ var KEY="ofp-design-v3";
 /* The default look while working locally: navy with a gold accent in dark mode, paper with the same gold in light mode.
    The switch in the bottom left flips between them; Reset in the panel goes back to whichever one is on. */
 var THEMES={
-  dark:{bg:"#0C0C0E",card:"#111113",ink:"#ECEAE0",accent:"#9B2C47",onAccent:"#ECEAE0",star:"#D3993C"},
-  light:{bg:"#FFFFFF",card:"#F4F4F2",ink:"#141416",accent:"#9B2C47",onAccent:"#FFFFFF",star:"#C68A26"}
+  dark:{bg:"#0C0C0E",card:"#111113",ink:"#ECEAE0",accent:"#660033",onAccent:"#ECEAE0",star:"#D3993C"},
+  light:{bg:"#FFFFFF",card:"#F4F4F2",ink:"#141416",accent:"#660033",onAccent:"#FFFFFF",star:"#C68A26"}
 };
 var THEME_NAMES={dark:"Navy and gold (dark)",light:"Paper and gold (light)"};
 var DEF_BODY=SITE.body;
