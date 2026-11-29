@@ -85,13 +85,13 @@ that makes it true.
   a private thread with the sender and the core team (not anonymous), pings the core team and links it in #mod-log.
   Core team members are added by the role mention and by `discord_team_ids()` (core team list emails that joined).
 - 2026-11-29 April: the accent is the original red `#A22C29` again (burgundy was tried and dropped); the design
-  panel keeps "Burgundy" as a preset. Results charts keep their own burgundy-and-gold palette.
+  panel keeps "Burgundy" as a preset.
 - 2026-11-29 April: once a sign-up is confirmed, the big "Add your voice" button gives way to "Help it reach your
   campus" on the page itself (the `#afterHelp` block is moved out of the popup into `#helpSlot`); a link under it
   opens the popup to edit or remove the sign-up.
 - 2026-11-29 April: dark only for now. The light-mode switch is removed from the site and admin page; the light
-  colours stay in the CSS, unused. Results charts use their own palette (`--c1`..`--c9`): burgundy, gold, cream,
-  rose, slate blue, sage, plum, ochre, steel.
+  colours stay in the CSS, unused. Results charts use a palette built on the red and gold (`--c1`..`--c9`): red,
+  gold, cream, salmon, oxblood, sand, warm grey, rust, dark brown.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 ## Pitfalls
