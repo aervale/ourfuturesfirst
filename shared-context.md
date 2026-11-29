@@ -44,8 +44,9 @@ that makes it true.
 
 ## Decisions
 
-- 2026-11-28 David: still a gated, limited preview. The password gate (`functions/_middleware.js`) and
-  Cloudflare Access stay on. Page switches on live are all off except Discord.
+- 2026-11-29 April: the password gate is off (`GATED = false` in `functions/_middleware.js`); the middleware still
+  serves only the site's own files. Cloudflare Access, if on, is set in the Cloudflare dashboard, not here.
+  Page switches on live are all off except Discord.
 - 2026-11-28 David: Discord is the main way we talk with everyone who signs up, and where the core team
   coordinates (#team-chat, core team only).
 - 2026-11-29 David: the Discord is for organizers and non-organizers alike, and people say which when they join:
@@ -83,8 +84,8 @@ that makes it true.
   under it (core team can post). #help is replaced by #tickets: nobody posts there; its "Open a ticket" button makes
   a private thread with the sender and the core team (not anonymous), pings the core team and links it in #mod-log.
   Core team members are added by the role mention and by `discord_team_ids()` (core team list emails that joined).
-- 2026-11-29 April: the accent is burgundy `#660033` (was red `#A22C29`) on the site, admin page, password page and
-  confirmation email. The design panel keeps "Original red" as a preset.
+- 2026-11-29 April: the accent is the original red `#A22C29` again (burgundy was tried and dropped); the design
+  panel keeps "Burgundy" as a preset. Results charts keep their own burgundy-and-gold palette.
 - 2026-11-29 April: once a sign-up is confirmed, the big "Add your voice" button gives way to "Help it reach your
   campus" on the page itself (the `#afterHelp` block is moved out of the popup into `#helpSlot`); a link under it
   opens the popup to edit or remove the sign-up.
