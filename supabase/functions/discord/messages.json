@@ -18,8 +18,10 @@
   "site": "https://ourfuturesfirst.org",
   "start": {
     "title": "Welcome to Our Futures First",
-    "body": "Our Futures First is a student-run open letter on how AI is developed, written by people at U.S. universities. This server is where we talk with everyone who has signed up: news lands here first, each university has its own chat, and campus organizers work together here before launch day.\n\n**To get in:** press **Find my campus**, type your university email and a few lines about yourself. We email you a 6-digit code (look in Junk too), you press **Enter my code** and type it in, and you land in a private chat with everyone else from your university. Your introduction is posted in #introductions and in your campus chat.\n\nYour email is only used to work out your university. It is never shown in the server. The organizing team sees it only if you ask them to add you by hand.",
-    "join": "Find my campus",
+    "body": "Our Futures First is a student-run open letter on how AI is developed, written by people at U.S. universities. This server is where we talk with everyone who has signed up: news lands here first, each university has its own chat, and campus organizers work together here before launch day.\n\nGet started below. Press **Join as an organizer** if you want to help spread the word at your university, or **Join as a member** to follow along and talk with the others. Either way you type your university email and a few lines about yourself, and you land in your university's private chat. Your introduction will be posted in #introductions and in your campus chat.",
+    "joinLead": "Join as an organizer",
+    "joinMember": "Join as a member",
+    "which": "Are you organizing at your university? Organizers help spread the word there and plan with the core team; members follow along and talk with the others.",
     "guide": "What do organizers do?"
   },
   "guide": "**What organizers do**\n\n1. **Meet your campus.** Your university has its own private chat here, and your introduction is posted there when you join.\n2. **Bring people in.** Your personal link is on {site}. Send it to people at your university: friends, classmates, clubs, professors.\n3. **Shape the letter.** The draft changes as answers come in. Tell us in the server what should change.\n4. **Be ready for launch day.** Everyone is contacted at once to sign and share. Watch {announcements} for the date.",
@@ -52,19 +54,20 @@
     "not_university": "We could not match that address to a U.S. university. Use your university (.edu) email, or write to contact@ourfuturesfirst.org.",
     "slow_down": "Too many codes were asked for just now. Wait an hour and try again, or write to contact@ourfuturesfirst.org.",
     "mail_off": "We cannot send codes right now. Press **Ask the team** and someone from the core team will add you by hand. They will see the email address you typed.",
-    "no_code": "There is no code waiting for you. Press **Find my campus** to get one.",
-    "expired": "That code has expired. Press **Find my campus** to get a new one.",
-    "too_many_tries": "Too many wrong tries. Press **Find my campus** to get a new code.",
+    "no_code": "There is no code waiting for you. Press **Start again** to get one.",
+    "expired": "That code has expired. Press **Start again** to get a new one.",
+    "too_many_tries": "Too many wrong tries. Press **Start again** to get a new code.",
     "wrong_code": "That code is not right. Check the email and try again.",
     "declined": "The core team looked at your request and could not confirm that address. If that is a mistake, write to contact@ourfuturesfirst.org.",
     "busy": "The core team has a lot of requests right now. Try again in an hour.",
     "full": "You are confirmed for **{uni}**, but the server has run out of room for new campus channels. The core team will add yours by hand.",
     "other": "Something went wrong on our side. Try again in a minute, or write to contact@ourfuturesfirst.org.",
     "short_intro": "Write a little more in your introduction: a sentence or two about who you are and why you want to help.",
-    "short_organizer_intro": "You offered to organize at your university, so tell everyone a bit more: at least 100 characters on who you are and what you would like to do. Press **Find my campus** to try again."
+    "short_organizer_intro": "You're joining as an organizer, so tell everyone a bit more: at least 100 characters on who you are and what you would like to do. Press **Start again** to try again."
   },
   "introLabel": "Introduce yourself",
   "introPlaceholder": "Who you are, what you study, why you want to help. Everyone in the server will see this.",
+  "introPlaceholderLead": "Who you are, what you study, what you'd like to do as an organizer. At least 100 characters.",
   "introPost": "{user} from **{uni}**\n{intro}",
   "requestIntro": "Their introduction:",
   "resourcesPin": "**Everything in one place**\n\n- **The site:** {site}. Sign up there, and find your personal link to share.\n- **The letter:** {site}/#letter. The draft as it stands. Say what should change in {general}.\n- **Bringing people in:** send your personal link from the site, or this server's link: {invite}\n- **Stuck, or need the core team?** Open a ticket in {tickets}.\n\nThe core team adds flyers, talking points and how-tos here as they are ready. Reply to any of them in a thread.",
@@ -79,5 +82,6 @@
     "post": "{team} New ticket from {user}:\n{text}\n\nOnly {user} and the core team can see this thread. Answer here.",
     "opened": "Your ticket is open: {thread}. Only you and the core team can see it, and answers come there.",
     "log": "{user} opened a ticket: {thread}"
-  }
+  },
+  "startAgain": "Start again"
 }

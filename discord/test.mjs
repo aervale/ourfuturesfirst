@@ -134,7 +134,7 @@ check('@everyone lost view-channels', (BigInt(state.roles[0].permissions) & (1n 
 check('categories', names(4) === 'Campuses,Community,Team', names(4));
 check('channels', names(0) === 'announcements,general,introductions,mod-log,resources,start-here,team-chat,tickets', names(0));
 const start = state.channels.find(c => c.name === 'start-here');
-check('start message with its three buttons', state.messages[start.id]?.length === 1 && state.messages[start.id][0].components[0].components.map(b => b.custom_id).join() === 'join,code,guide');
+check('start message with its four buttons', state.messages[start.id]?.length === 1 && state.messages[start.id][0].components[0].components.map(b => b.custom_id).join() === 'join:lead,join:member,code,guide');
 check('owner is on the core team', state.memberRoles[OWNER]?.size === 3);
 const chan = (name) => state.channels.find(c => c.name === name && c.type === 0);
 check('nobody but admins can ping everyone', (BigInt(state.roles[0].permissions) & (1n << 17n)) === 0n);
@@ -179,11 +179,11 @@ const button = (userId, custom_id) => interact({ type: 3, data: { custom_id }, .
 const introOf = userId => `Hi, I am tester ${userId}. I study things at my university, and I want to help get the people there involved in this letter.`;
 const form = (userId, custom_id, field, value, name = 'tester', intro = introOf(userId)) =>
 	interact({ type: 5, data: { custom_id, components: [{ type: 1, components: [{ type: 4, custom_id: field, value }] },
-		...(custom_id === 'email' ? [{ type: 1, components: [{ type: 4, custom_id: 'intro', value: intro }] }] : [])] }, ...member(userId, name) });
+		...(custom_id.startsWith('email') ? [{ type: 1, components: [{ type: 4, custom_id: 'intro', value: intro }] }] : [])] }, ...member(userId, name) });
 // The email form answers at once ("thinking") and fills the message in afterwards: this waits for that message.
 // `first` is the immediate answer; `json.data` is the filled-in message, shaped like a direct reply's.
-async function emailForm(userId, email, name, intro) {
-	const r = await form(userId, 'email', 'email', email, name, intro);
+async function emailForm(userId, email, name, intro, custom_id = 'email') {
+	const r = await form(userId, custom_id, 'email', email, name, intro);
 	return { first: r.json, json: { data: await followup(r.token) } };
 }
 async function followup(token) {
@@ -195,8 +195,8 @@ async function followup(token) {
 	return null;
 }
 
-const A = '900000000000000001', B = '900000000000000002', C = '900000000000000003', D = '900000000000000004', E = '900000000000000005', TEAM = '900000000000000009';
-const everyone = `'${A}','${B}','${C}','${D}','${E}'`;
+const A = '900000000000000001', B = '900000000000000002', C = '900000000000000003', D = '900000000000000004', E = '900000000000000005', F = '900000000000000006', TEAM = '900000000000000009';
+const everyone = `'${A}','${B}','${C}','${D}','${E}','${F}'`;
 // a confirmed MIT sign-up that offered to organize, so it should get the Organizer role
 const signed = sql("select email from public.signups where verified_at is not null and dom = 'mit.edu' and 'lead' = any(spread) order by created_at limit 1");
 const clean = () => sql(`delete from public.discord_members where discord_id in (${everyone}); delete from public.discord_codes where discord_id in (${everyone}); delete from public.discord_asks where discord_id in (${everyone}); delete from public.discord_requests where discord_id in (${everyone}); delete from public.discord_team where email = '${signed}'; delete from public.discord_unis where dom = 'mit.edu';`);
@@ -214,8 +214,12 @@ try {
 	if (!ready) throw new Error('function did not start');
 
 	check('refuses a request Discord did not sign', (await interact({ type: 1 }, { badSignature: true })).status === 401);
-	const joinModal = await button(A, 'join');
-	check('"Find my campus" opens the email form', joinModal.json?.type === 9 && joinModal.json.data.custom_id === 'email');
+	const which = await button(A, 'join');
+	check('starting over asks: organizer or member', which.json?.type === 4 && which.json.data.components[0].components.map(b => b.custom_id).join() === 'join:lead,join:member', JSON.stringify(which.json));
+	const joinModal = await button(A, 'join:lead');
+	check('"Join as an organizer" opens the email form, asking for 100 characters', joinModal.json?.type === 9 && joinModal.json.data.custom_id === 'email:lead' && joinModal.json.data.title === 'Join as an organizer' && joinModal.json.data.components[1].components[0].min_length === 100, JSON.stringify(joinModal.json));
+	const memberModal = await button(A, 'join:member');
+	check('"Join as a member" opens the email form', memberModal.json?.data?.custom_id === 'email:member' && memberModal.json.data.components[1].components[0].min_length === 20, JSON.stringify(memberModal.json));
 	check('the form asks for an introduction too', joinModal.json?.data?.components?.[1]?.components?.[0]?.custom_id === 'intro' && joinModal.json.data.components[1].components[0].style === 2, JSON.stringify(joinModal.json));
 	const guide = await button(A, 'guide');
 	check('"What do organizers do?" answers privately', guide.json?.type === 4 && guide.json.data.flags === 64 && /Bring people in/.test(guide.json.data.content));
@@ -231,7 +235,7 @@ try {
 	// No mail key on a local database, so the code is not sent; with one it says "We emailed a 6-digit code".
 	check('a university email reaches the code step (or says mail is off locally)', /emailed a 6-digit code|cannot send codes/.test(start1.json?.data?.content ?? ''), JSON.stringify(start1.json));
 
-	const again = await button(A, 'join');
+	const again = await button(A, 'join:lead');
 	check('the form opens filled in the second time', again.json?.data?.components?.[0]?.components?.[0]?.value === signed && again.json.data.components[1].components[0].value === introOf(A), JSON.stringify(again.json));
 	plant(A, signed, '123456');
 	const wrong = await form(A, 'verify', 'code', '000000');
@@ -266,6 +270,18 @@ try {
 	check('someone who is not an organizer gets Member and MIT, not Organizer', state.memberRoles[B]?.has(memberRole.id) && !state.memberRoles[B]?.has(organizer.id));
 	check('someone who has not signed is pointed at the site', /could not find a confirmed sign-up/.test(second?.content ?? ''));
 	check('#mit announces the second arrival', /That makes 2 of you/.test(state.messages[mitChannel.id]?.[1]?.content ?? ''));
+
+	// ---------- Organizer or member, chosen in Discord ----------
+	const fayShort = await emailForm(F, 'fay@mit.edu', 'Fay', 'I would like to help out at MIT.', 'email:lead');
+	check('joining as an organizer needs 100 characters, signed up or not', /joining as an organizer/.test(fayShort.json?.data?.content ?? ''), JSON.stringify(fayShort.json));
+	await emailForm(F, 'fay@mit.edu', 'Fay', introOf(F), 'email:lead');
+	check('the choice is kept with the code', sql(`select lead from public.discord_codes where discord_id = '${F}'`) === 't');
+	plant(F, 'fay@mit.edu', '333333');
+	await followup((await form(F, 'verify', 'code', '333333')).token);
+	check('someone who joins as an organizer gets Organizer, without a sign-up', state.memberRoles[F]?.has(organizer.id) && state.memberRoles[F]?.has(mitRole.id));
+	const asMember = await emailForm(C, signed, 'tester', 'Hi there, I study at MIT.', 'email:member');
+	check('joining as a member needs no 100 characters, even after offering to organize on the site', /emailed a 6-digit code|cannot send codes/.test(asMember.json?.data?.content ?? ''), JSON.stringify(asMember.json));
+	check('a member choice is kept as such', sql(`select lead from public.discord_codes where discord_id = '${C}'`) === 'f');
 
 	plant(C, signed, '111111');
 	await followup((await form(C, 'verify', 'code', '111111')).token);

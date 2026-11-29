@@ -1,10 +1,10 @@
 // The Our Futures First Discord bot. Discord calls this function whenever someone presses one of the
 // bot's buttons or submits one of its forms (an "interactions endpoint"), so nothing has to stay running.
 //
-// What it does: a newcomer presses "Find my campus" in #start-here and types their university email and a short
-// introduction of themselves.
+// What it does: a newcomer presses "Join as an organizer" or "Join as a member" in #start-here and types their
+// university email and a short introduction of themselves.
 // The database emails that address a 6-digit code (discord_start). When the code comes back
-// (discord_finish) the bot gives them the Member role (Organizer too if their sign-up offered to organize) and their university's role, creating the
+// (discord_finish) the bot gives them the Member role (Organizer too if they joined as an organizer) and their university's role, creating the
 // university's private channel the first time someone from it arrives, posts their introduction in
 // #introductions and in their campus channel, and tells them what to do next.
 //
@@ -88,11 +88,16 @@ const buttons = (...list: [id: string, label: string, style?: number][]) => [
 ];
 const modal = (custom_id: string, title: string, ...inputs: Json[]) =>
 	Response.json({ type: 9, data: { custom_id, title, components: inputs.map(input => ({ type: 1, components: [{ type: 4, style: 1, required: true, ...input }] })) } });
+/** Whether someone is joining as an organizer, from a button's or form's id: true, false, or null (not asked). */
+const leadOf = (id: string): boolean | null => (id.endsWith(':lead') ? true : id.endsWith(':member') ? false : null);
+const tagOf = (lead: boolean | null) => (lead === true ? ':lead' : lead === false ? ':member' : '');
+/** The two ways in, as buttons: also offered again whenever someone has to start over. */
+const joinButtons = () => buttons(['join:lead', M.start.joinLead, 1], ['join:member', M.start.joinMember, 1]);
 /** The email and the introduction, on one form. Opens filled in with what this account typed last time. */
-const emailModal = (draft: Json = {}) =>
-	modal('email', 'Find your campus',
+const emailModal = (lead: boolean, draft: Json = {}) =>
+	modal('email' + tagOf(lead), lead ? M.start.joinLead : M.start.joinMember,
 		{ custom_id: 'email', label: 'Your university email', placeholder: 'you@university.edu', min_length: 6, max_length: 160, ...(draft.email ? { value: String(draft.email) } : {}) },
-		{ custom_id: 'intro', style: 2, label: M.introLabel, placeholder: M.introPlaceholder, min_length: 20, max_length: 1000, ...(draft.intro ? { value: String(draft.intro) } : {}) });
+		{ custom_id: 'intro', style: 2, label: M.introLabel, placeholder: lead ? M.introPlaceholderLead : M.introPlaceholder, min_length: lead ? 100 : 20, max_length: 1000, ...(draft.intro ? { value: String(draft.intro) } : {}) });
 const ticketModal = () =>
 	modal('ticket', M.tickets.title, { custom_id: 'text', style: 2, label: M.tickets.label, placeholder: M.tickets.placeholder, min_length: 10, max_length: 1500 });
 const codeModal = () =>modal('verify', 'Enter your code', { custom_id: 'code', label: 'The 6-digit code we emailed you', placeholder: '123456', min_length: 6, max_length: 12 });
@@ -185,6 +190,7 @@ async function settle(guild: string, bot: string, userId: string, result: Json, 
 	const take = (member: string, role: string) => discord('DELETE', `/guilds/${guild}/members/${member}/roles/${role}`).catch(() => null);
 	if (member) await give(member.id);
 	if (organizer && result.lead) await give(organizer.id);
+	if (organizer && !result.lead) await take(userId, organizer.id); // joined again, this time as a member
 	// Only ever after an emailed code: this address is on the core team list (discord_team).
 	const teamRole = team ? roles.find((r: Json) => r.name === NAMES.team) : null;
 	if (teamRole) await give(teamRole.id);
@@ -234,7 +240,7 @@ async function place(interaction: Json): Promise<Json> {
 	const user = interaction.member?.user ?? interaction.user;
 	const result = await rpc('discord_finish', { p_discord_id: user.id, p_code: typed(interaction, 'code'), p_discord_name: nameOf(interaction) });
 	if (result.error) {
-		const again = result.error === 'wrong_code' ? buttons(['code', M.enterCode, 1], ['join', M.otherEmail], ['nocode', M.noCode]) : buttons(['join', M.start.join, 1]);
+		const again = result.error === 'wrong_code' ? buttons(['code', M.enterCode, 1], ['join', M.otherEmail], ['nocode', M.noCode]) : buttons(['join', M.startAgain, 1]);
 		return { content: problem(result.error), components: again };
 	}
 	const done = await settle(interaction.guild_id, interaction.application_id, user.id, result, !!result.team);
@@ -250,7 +256,7 @@ async function askTeam(interaction: Json): Promise<Json> {
 	const user = interaction.member?.user ?? interaction.user;
 	const shown = nameOf(interaction);
 	const asked = await rpc('discord_request', { p_discord_id: user.id, p_discord_name: shown });
-	if (asked.error) return { content: problem(asked.error), components: asked.error === 'no_code' ? buttons(['join', M.start.join, 1]) : [] };
+	if (asked.error) return { content: problem(asked.error), components: asked.error === 'no_code' ? buttons(['join', M.startAgain, 1]) : [] };
 	if (asked.post) {
 		const [roles, channels] = await Promise.all([discord('GET', `/guilds/${guild}/roles`), discord('GET', `/guilds/${guild}/channels`)]);
 		const log = channels.find((c: Json) => c.type === 0 && c.name === NAMES.log);
@@ -365,7 +371,9 @@ async function answer(request: Request): Promise<Response> {
 		if (interaction.type === 3) {
 			// A button.
 			// A form has to be the first answer, so it cannot wait long for last time's answers: after a second it opens empty.
-			if (id === 'join') return emailModal(await within(1000, rpc('discord_draft', { p_discord_id: user.id }), {}));
+			// "Join as an organizer" / "Join as a member" open the form; a plain "join" (starting over) asks which first.
+			if (id === 'join') return reply({ content: M.start.which, components: joinButtons() });
+			if (id === 'join:lead' || id === 'join:member') return emailModal(id === 'join:lead', await within(1000, rpc('discord_draft', { p_discord_id: user.id }), {}));
 			if (id === 'code') return codeModal();
 			if (id === 'guide') return reply({ content: fill(M.guide, { site: M.site, announcements: `#${NAMES.announcements}` }) });
 			if (id === 'nocode') return reply({ content: M.noCodeHelp, components: buttons(['request', M.askTeam, 1], ['code', M.enterCode]) });
@@ -374,16 +382,18 @@ async function answer(request: Request): Promise<Response> {
 			const verdict = id.match(/^(approve|decline):(\d+)$/);
 			if (verdict) return later(interaction, () => decide(interaction, verdict[2], verdict[1] === 'approve'), true);
 		}
-		if (interaction.type === 5 && id === 'email') {
+		if (interaction.type === 5 && (id === 'email' || id.startsWith('email:'))) {
+			const lead = leadOf(id);
 			// The email form: send the code.
 			// Answered at once ("thinking"), and filled in once the database has recorded the address and queued the email.
 			const email = typed(interaction, 'email').trim();
 			return later(interaction, async () => {
-				const sent = await rpc('discord_start', { p_discord_id: user.id, p_email: email, p_intro: typed(interaction, 'intro') });
+				const sent = await rpc('discord_start', { p_discord_id: user.id, p_email: email, p_intro: typed(interaction, 'intro'), ...(lead === null ? {} : { p_lead: lead }) });
 				// Mail is off: the address is on record all the same, so the organizers can be asked straight away.
 				if (sent.error === 'mail_off') return { content: problem(sent.error), components: buttons(['request', M.askTeam, 1]) };
-				if (sent.error) return { content: problem(sent.error), components: buttons(['join', M.start.join, 1]) };
-				return { content: fill(M.codeSent, { email, uni: sent.uni }), components: buttons(['code', M.enterCode, 1], ['join', M.otherEmail], ['nocode', M.noCode]) };
+				const over = 'join' + tagOf(lead);
+				if (sent.error) return { content: problem(sent.error), components: buttons([over, M.startAgain, 1]) };
+				return { content: fill(M.codeSent, { email, uni: sent.uni }), components: buttons(['code', M.enterCode, 1], [over, M.otherEmail], ['nocode', M.noCode]) };
 			});
 		}
 		// The code form: answer at once ("thinking"), then do the placing and fill the answer in.

@@ -48,8 +48,12 @@ that makes it true.
   Cloudflare Access stay on. Page switches on live are all off except Discord.
 - 2026-11-28 David: Discord is the main way we talk with everyone who signs up, and where the core team
   coordinates (#team-chat, core team only).
-- 2026-11-28 David, April: Discord roles follow the sign-up. Everyone who confirms a university email gets
-  **Member**; only people whose confirmed sign-up offered to organize also get **Organizer**.
+- 2026-11-29 David: the Discord is for organizers and non-organizers alike, and people say which when they join:
+  #start-here has "Join as an organizer" and "Join as a member" (they replace "Find my campus"). Everyone who
+  confirms a university email gets **Member**; those who joined as an organizer also get **Organizer**. The choice
+  (`lead` on `discord_codes`, `discord_requests`, `discord_members`) wins over the site sign-up; only an old "join"
+  with no choice falls back to the sign-up's offer to organize. Discord's own Onboarding was not used: it cannot
+  check a university email or open a private campus channel, and it needs channels everyone can see.
 - 2026-11-28 David: named links (`?l=`) are made only by the core team on the admin page and handed out.
 - 2026-11-28 David: no per-university "in charge" or coordinator on the admin page.
 - 2026-11-28 David: blocking unsuitable names uses the word list only; no outside screening service.
@@ -131,7 +135,7 @@ that makes it true.
   `?unsub=<key>`), and should carry that link (`unsub_key()`) and a List-Unsubscribe header. Invitations do
   (2026-11-28). mail-tester.com scored an invitation 9.5/10; the only deduction was the domain being new.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
-  `short_organizer_intro`); everyone else 20 (2026-11-28, David).
+  `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
 - **Writing style:** say "university", not "school"; U.S. only; no middle dot (U+00B7) anywhere on the site or admin page.
 

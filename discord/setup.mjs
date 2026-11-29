@@ -1,5 +1,5 @@
 // Sets up the Our Futures First Discord server for the bot: name and picture, roles, channels,
-// who can see what, and the "Find my campus" message in #start-here. Safe to run again: it finds
+// who can see what, and the welcome message with its join buttons in #start-here. Safe to run again: it finds
 // what already exists by name and only adds or corrects.
 //
 //   node --env-file=supabase/functions/.env discord/setup.mjs            set the server up
@@ -73,7 +73,8 @@ async function startMessage(startId) {
 	await buttonMessage(startId, N.start, {
 		embeds: [{ title: M.start.title, description: M.start.body, color: 0xd3993c }],
 		components: [{ type: 1, components: [
-			{ type: 2, style: 1, custom_id: 'join', label: M.start.join },
+			{ type: 2, style: 1, custom_id: 'join:lead', label: M.start.joinLead },
+			{ type: 2, style: 1, custom_id: 'join:member', label: M.start.joinMember },
 			{ type: 2, style: 2, custom_id: 'code', label: M.enterCode },
 			{ type: 2, style: 2, custom_id: 'guide', label: M.start.guide }
 		] }]
@@ -173,7 +174,7 @@ async function channel(name, type, wanted = {}) {
 
 // #start-here: the one place everyone can see. Nobody but the bot writes in it.
 const start = await channel(N.start, 0, {
-	topic: 'Start here: find your campus.', position: 0,
+	topic: 'Start here: join as an organizer or as a member.', position: 0,
 	permission_overwrites: [{ id: guildId, type: 0, allow: String(P.VIEW | P.HISTORY), deny: String(TALK) }, botHere]
 });
 
