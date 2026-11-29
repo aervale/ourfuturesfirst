@@ -174,7 +174,7 @@ async function channel(name, type, wanted = {}) {
 
 // #start-here: the one place everyone can see. Nobody but the bot writes in it.
 const start = await channel(N.start, 0, {
-	topic: 'Start here: join as an organizer or as a member.', position: 0,
+	topic: 'Start here! Join as an organizer or as a member.', position: 0,
 	permission_overwrites: [{ id: guildId, type: 0, allow: String(P.VIEW | P.HISTORY), deny: String(TALK) }, botHere]
 });
 
@@ -183,20 +183,20 @@ const stock = channels.find(c => c.type === 4 && c.name === 'Text Channels');
 if (stock && !channels.some(c => c.type === 4 && c.name === N.community)) Object.assign(stock, await discord('PATCH', `/channels/${stock.id}`, { name: N.community }));
 const community = await channel(N.community, 4);
 await channel(N.announcements, 0, {
-	parent_id: community.id, topic: 'News from the core team. Launch day details land here.',
+	parent_id: community.id, topic: 'News from the core team (updates, launch day details, etc.)',
 	permission_overwrites: [deny(guildId, TALK), allow(team.id, TALK), botHere]
 });
 // Slowmode (seconds between one person's messages) keeps busy rooms readable; threads stay open a week, not a day.
 const WEEK = 10080;
 // #introductions: the bot posts each newcomer's introduction; everyone else answers in a thread under it.
 const introductions = await channel(N.introductions, 0, {
-	parent_id: community.id, topic: 'Everyone\'s introduction, posted when they join. Say hi in a thread under it.', rate_limit_per_user: 60, default_auto_archive_duration: WEEK,
+	parent_id: community.id, topic: 'Introductions, posted by the bot when people join. Say hi in a thread.', rate_limit_per_user: 60, default_auto_archive_duration: WEEK,
 	permission_overwrites: [deny(guildId, P.SEND), allow(team.id, P.SEND), botHere]
 });
 const general = await channel(N.general, 0, { parent_id: community.id, rate_limit_per_user: 5, default_auto_archive_duration: WEEK });
 // #resources: the core team posts; everyone else reads and replies in threads.
 const resources = await channel(N.resources, 0, {
-	parent_id: community.id, topic: 'Flyers, talking points, the draft letter, how-tos.', default_auto_archive_duration: WEEK,
+	parent_id: community.id, topic: 'Flyers, talking points, the draft letter, how-tos, etc.', default_auto_archive_duration: WEEK,
 	permission_overwrites: [deny(guildId, P.SEND), allow(team.id, P.SEND), botHere]
 });
 // #tickets (was #help): nobody posts in it. Its button opens a private thread between one person and the core team
@@ -204,7 +204,7 @@ const resources = await channel(N.resources, 0, {
 const oldHelp = channels.find(c => c.type === 0 && c.name === 'help');
 if (oldHelp && !channels.some(c => c.type === 0 && c.name === N.tickets)) Object.assign(oldHelp, await discord('PATCH', `/channels/${oldHelp.id}`, { name: N.tickets }));
 const tickets = await channel(N.tickets, 0, {
-	parent_id: community.id, topic: 'Need the core team? Open a ticket: a private thread only you and they can see.', rate_limit_per_user: 0, default_auto_archive_duration: WEEK,
+	parent_id: community.id, topic: 'Need the core team? Open a ticket to start a private thread only you and they can see.', rate_limit_per_user: 0, default_auto_archive_duration: WEEK,
 	permission_overwrites: [deny(guildId, P.SEND | P.PUBLIC_THREADS | P.PRIVATE_THREADS), { ...botHere, allow: String(BigInt(BOT_HERE) | P.PRIVATE_THREADS | P.THREAD_SEND) }]
 });
 
@@ -216,11 +216,11 @@ await channel(N.campuses, 4, { permission_overwrites: [deny(guildId, P.VIEW), bo
 const teamCategory = await channel(N.teamCategory, 4, { permission_overwrites: [deny(guildId, P.VIEW), allow(team.id, P.VIEW), botHere] });
 // #team-chat: where the core team plans and decides, out of sight of everyone else.
 const teamChat = await channel(N.teamChat, 0, {
-	parent_id: teamCategory.id, topic: 'Core team only: plans, decisions, who is taking which university.',
+	parent_id: teamCategory.id, topic: 'Core team only: plans, decisions, who\'s taking which university.',
 	permission_overwrites: [deny(guildId, P.VIEW), allow(team.id, P.VIEW), botHere]
 });
 const log = await channel(N.log, 0, {
-	parent_id: teamCategory.id, topic: 'Things the bot could not do by itself.',
+	parent_id: teamCategory.id, topic: 'Things the bot couldn\'t do by itself.',
 	permission_overwrites: [deny(guildId, P.VIEW), allow(team.id, P.VIEW), botHere]
 });
 

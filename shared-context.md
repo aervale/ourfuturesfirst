@@ -139,6 +139,7 @@ that makes it true.
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
 - **Writing style:** say "university", not "school"; U.S. only; no middle dot (U+00B7) anywhere on the site or admin page.
+- **Bot voice** (2026-11-29, David): friendly and casual, with contractions ("couldn't", "you're"), sentences joined with "since" or "so" rather than chopped short, "we" for the core team. No stiff "could not" or "There is nothing more to do".
 
 ## Open
 

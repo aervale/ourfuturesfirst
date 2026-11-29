@@ -198,7 +198,7 @@ async function settle(guild: string, bot: string, userId: string, result: Json, 
 	const spot = await campus(guild, bot, result.dom, result.uni, roles, channels);
 	const log = channels.find((c: Json) => c.type === 0 && c.name === NAMES.log);
 	if (!spot) {
-		if (log) await discord('POST', `/channels/${log.id}/messages`, { content: `<@${userId}> confirmed a **${result.uni}** email (${result.dom}) but no campus channel could be made. Add one by hand.`, allowed_mentions: { parse: [] } }).catch(() => null);
+		if (log) await discord('POST', `/channels/${log.id}/messages`, { content: `<@${userId}> confirmed a **${result.uni}** email (${result.dom}) but the bot couldn't make a campus channel. Please add one by hand.`, allowed_mentions: { parse: [] } }).catch(() => null);
 		return { ok: false, text: problem('full', { uni: result.uni }) };
 	}
 	await give(spot.role);
@@ -229,7 +229,7 @@ async function settle(guild: string, bot: string, userId: string, result: Json, 
 
 	const values = {
 		name: result.first_name ? `, ${result.first_name}` : '', uni: result.uni, campus: `<#${spot.channel}>`, site: M.site,
-		people: result.count === 1 ? 'you are the first one here' : `${result.count} people`,
+		people: result.count === 1 ? "you're the first one so far" : `there are ${result.count} of you so far`,
 		introductions: mention(channels, NAMES.introductions), announcements: mention(channels, NAMES.announcements)
 	};
 	return { ok: true, text: fill(M.placed, values) + (result.signed ? '' : fill(M.notSigned, values)), channel: spot.channel };
@@ -365,7 +365,7 @@ async function answer(request: Request): Promise<Response> {
 	if (interaction.type === 1) return Response.json({ type: 1 }); // Discord checking the address works
 	const id: string = interaction.data?.custom_id ?? '';
 	const user = interaction.member?.user ?? interaction.user;
-	if (!interaction.guild_id || !user?.id) return reply({ content: 'Use this inside the Our Futures First server.' });
+	if (!interaction.guild_id || !user?.id) return reply({ content: 'This only works inside the Our Futures First server.' });
 
 	try {
 		if (interaction.type === 3) {
