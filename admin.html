@@ -13,7 +13,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Nunito+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=gold">
-<script>try{if(localStorage.getItem("off-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <style>
 :root{
   --bg:#0C0C0E; --card:#111113; --inset:rgba(236,234,224,.035); --ink:#ECEAE0; --mute:rgba(236,234,224,.62); --faint:rgba(236,234,224,.36);
@@ -899,7 +898,5 @@ if(C.dev){start({user:{email:"Local test mode"}});$("btnOut").hidden=true;}
 else sb.auth.getSession().then(function(r){if(r.data&&r.data.session)start(r.data.session);else $("signin").hidden=false;});
 })();
 </script>
-<button type="button" class="themebtn" id="themeBtn"></button>
-<script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';function paint(){var l=r.getAttribute("data-theme")==="light";b.innerHTML=l?MOON:SUN;b.title=l?"Switch to dark mode":"Switch to light mode";b.setAttribute("aria-label",b.title)}b.addEventListener("click",function(){var l=r.getAttribute("data-theme")!=="light";if(l)r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");try{localStorage.setItem("off-theme",l?"light":"dark")}catch(e){}paint()});paint()})();</script>
 </body>
 </html>

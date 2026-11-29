@@ -80,6 +80,9 @@ that makes it true.
 - 2026-11-29 April: once a sign-up is confirmed, the big "Add your voice" button gives way to "Help it reach your
   campus" on the page itself (the `#afterHelp` block is moved out of the popup into `#helpSlot`); a link under it
   opens the popup to edit or remove the sign-up.
+- 2026-11-29 April: dark only for now. The light-mode switch is removed from the site and admin page; the light
+  colours stay in the CSS, unused. Results charts use their own palette (`--c1`..`--c9`): burgundy, gold, cream,
+  rose, slate blue, sage, plum, ochre, steel.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 ## Pitfalls

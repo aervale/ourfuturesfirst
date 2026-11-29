@@ -112,8 +112,8 @@ function tokens(p){
     "--line":rgba(p.ink,.08),"--line2":rgba(p.ink,.16),"--hover":rgba(p.ink,light?.06:.07),
     "--tint":rgba(p.accent,light?.14:.24),"--star":p.star||GOLD[light?"light":"dark"],"color-scheme":light?"light":"dark","--icon-filter":light?"none":"invert(1)"};
 }
-/* Nine colors for the poll results and pies. A Coolors palette lends its own colors; otherwise they are
-   shades of the accent and the text color, the way the site's original chart colors were built. */
+/* Nine colors for the poll results and pies. A Coolors palette lends its own colors; otherwise the site's own
+   --c1 to --c9 are left alone. */
 function chartColors(p,src){
   var cs=[];
   if(src&&src.length>=3){
@@ -123,7 +123,7 @@ function chartColors(p,src){
     cs=pool.slice(0,9);
     var k=0;while(cs.length<9){var c=pool[k%pool.length];cs.push(mix(c,k%2?p.ink:p.bg,.45));k++}
   }else{
-    cs=[mix(p.ink,p.bg,.04),p.accent,mix(p.ink,p.bg,.48),mix(p.accent,p.bg,.45),mix(p.ink,p.bg,.24),mix(p.accent,p.ink,.3),mix(p.ink,p.bg,.62),mix(p.accent,p.ink,.62),mix(p.ink,p.bg,.8)];
+    return {}; /* no Coolors palette: keep the site's own results colors (burgundy, gold, cream, rose, ...) */
   }
   var t={};cs.forEach(function(c,i){t["--c"+(i+1)]=c;if(i<4)t["--con"+(i+1)]=contrast("#FFFFFF",c)>=contrast("#141416",c)?"#FFFFFF":"#141416"});
   t["--c-other"]=mix(p.ink,p.bg,.86);
