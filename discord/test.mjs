@@ -34,7 +34,7 @@ const state = {
 	guild: { id: GUILD, name: "April's server", owner_id: OWNER, icon: null },
 	roles: [{ id: GUILD, name: '@everyone', permissions: String((1n << 10n) | (1n << 11n) | (1n << 16n)) }, { id: '600000000000000002', name: 'bot', permissions: '0' }],
 	channels: [{ id: id(), name: 'Text Channels', type: 4 }, { id: id(), name: 'general', type: 0 }],
-	messages: {}, pins: {}, automod: [], memberRoles: {}, followups: [], whispers: [], dms: {}, calls: []
+	messages: {}, pins: {}, automod: [], threads: [], threadMembers: {}, memberRoles: {}, followups: [], whispers: [], dms: {}, calls: []
 };
 const mock = createServer((request, response) => {
 	let raw = '';
@@ -79,6 +79,12 @@ const mock = createServer((request, response) => {
 			return send(message);
 		}
 		if (path.match(/^\/channels\/\d+\/invites$/)) return send({ code: 'testinvite' });
+		if ((m = path.match(/^\/channels\/(\d+)\/threads$/))) {
+			const thread = { id: id(), parent_id: m[1], ...body };
+			state.threads.push(thread);
+			return send(thread);
+		}
+		if ((m = path.match(/^\/channels\/(\d+)\/thread-members\/(\d+)$/))) { (state.threadMembers[m[1]] ??= new Set()).add(m[2]); return send(null); }
 		if ((m = path.match(/^\/channels\/(\d+)\/messages\/(\d+)$/))) return send(Object.assign(state.messages[m[1]].find(x => x.id === m[2]), body));
 		if ((m = path.match(/^\/guilds\/\d+\/members\/(\d+)\/roles\/(\d+)$/))) {
 			const held = (state.memberRoles[m[1]] ??= new Set());
@@ -119,21 +125,25 @@ const names = (type) => state.channels.filter(c => c.type === type).map(c => c.n
 // Discord drops a form that breaks its limits and shows "didn't respond": labels 45 characters, placeholders 100, titles 45.
 {
 	const W = JSON.parse(readFileSync(new URL('../supabase/functions/discord/messages.json', import.meta.url), 'utf8'));
-	check('form text within Discord limits', W.introLabel.length <= 45 && W.introPlaceholder.length <= 100,
+	check('form text within Discord limits', W.introLabel.length <= 45 && W.introPlaceholder.length <= 100 && W.tickets.title.length <= 45 && W.tickets.label.length <= 45 && W.tickets.placeholder.length <= 100,
 		`label ${W.introLabel.length}/45, placeholder ${W.introPlaceholder.length}/100`);
 }
 check('server renamed and given a picture', state.guild.name === 'Our Futures First' && state.guild.icon === 'set');
 check('roles made', ['Core team', 'Member', 'Organizer'].every(n => state.roles.some(r => r.name === n)));
 check('@everyone lost view-channels', (BigInt(state.roles[0].permissions) & (1n << 10n)) === 0n);
 check('categories', names(4) === 'Campuses,Community,Team', names(4));
-check('channels', names(0) === 'announcements,general,help,introductions,mod-log,resources,start-here,team-chat', names(0));
+check('channels', names(0) === 'announcements,general,introductions,mod-log,resources,start-here,team-chat,tickets', names(0));
 const start = state.channels.find(c => c.name === 'start-here');
 check('start message with its three buttons', state.messages[start.id]?.length === 1 && state.messages[start.id][0].components[0].components.map(b => b.custom_id).join() === 'join,code,guide');
 check('owner is on the core team', state.memberRoles[OWNER]?.size === 3);
 const chan = (name) => state.channels.find(c => c.name === name && c.type === 0);
 check('nobody but admins can ping everyone', (BigInt(state.roles[0].permissions) & (1n << 17n)) === 0n);
 check('verification and image filter on', state.guild.verification_level === 2 && state.guild.explicit_content_filter === 2);
-check('slowmode', chan('general').rate_limit_per_user === 5 && chan('help').rate_limit_per_user === 10 && chan('introductions').rate_limit_per_user === 60);
+check('slowmode', chan('general').rate_limit_per_user === 5 &&  chan('introductions').rate_limit_per_user === 60);
+check('#introductions: only threads for everyone but the core team', chan('introductions').permission_overwrites.some(o => o.id === GUILD && BigInt(o.deny ?? 0) & (1n << 11n)) && !chan('introductions').permission_overwrites.some(o => o.id === GUILD && BigInt(o.deny ?? 0) & (1n << 35n)));
+check('#tickets: nobody posts or makes threads, the bot can make private ones', chan('tickets').permission_overwrites.some(o => o.id === GUILD && (BigInt(o.deny ?? 0) & ((1n << 11n) | (1n << 35n) | (1n << 36n))) === ((1n << 11n) | (1n << 35n) | (1n << 36n)))
+	&& chan('tickets').permission_overwrites.some(o => o.id === BOT && BigInt(o.allow) & (1n << 36n)));
+check('#tickets has its button', state.messages[chan('tickets').id]?.length === 1 && state.messages[chan('tickets').id][0].components[0].components[0].custom_id === 'ticket');
 check('#resources: only the core team posts', chan('resources').permission_overwrites.some(o => o.id === GUILD && BigInt(o.deny ?? 0) & (1n << 11n)));
 const pinnedText = (name) => (state.pins[chan(name).id] ?? []).map(pid => state.messages[chan(name).id].find(x => x.id === pid).content);
 check('guides pinned, links filled in', pinnedText('resources').length === 1 && pinnedText('team-chat').length === 1 && !/\{\w+\}/.test(pinnedText('resources')[0] + pinnedText('team-chat')[0]));
@@ -307,6 +317,18 @@ try {
 	plant(A, signed, '222222');
 	await followup((await form(A, 'verify', 'code', '222222')).token);
 	check('an address on the core team list gets the Core team role with its code', state.memberRoles[A]?.has(teamRole.id) && state.memberRoles[A]?.has(mitRole.id));
+
+	// ---------- Tickets ----------
+	const ticketModal = await button(B, 'ticket');
+	check('"Open a ticket" opens a form', ticketModal.json?.type === 9 && ticketModal.json.data.custom_id === 'ticket', JSON.stringify(ticketModal.json));
+	const opened = await followup((await form(B, 'ticket', 'text', 'How do I get flyers printed for my campus?', 'Bea')).token);
+	const thread = state.threads[0];
+	check('a ticket is a private thread in #tickets', thread?.type === 12 && thread.invitable === false && thread.parent_id === chan('tickets').id, JSON.stringify(thread));
+	check('the sender and the core team are in it', state.threadMembers[thread?.id]?.has(B) && state.threadMembers[thread.id].has(A), JSON.stringify([...(state.threadMembers[thread?.id] ?? [])]));
+	const first = state.messages[thread?.id]?.[0];
+	check('its first message quotes the ticket and pings the core team', first?.content.includes('> How do I get flyers printed') && JSON.stringify(first.allowed_mentions) === JSON.stringify({ users: [B], roles: [teamRole.id] }), JSON.stringify(first));
+	check('the sender is pointed to the thread', (opened?.content ?? '').includes(`<#${thread?.id}>`), opened?.content);
+	check('#mod-log gets a link', state.messages[chan('mod-log').id].some(x => x.content?.includes(`<#${thread?.id}>`)));
 
 	check('new sign-ups on the site still work', sql('select public.sweep_unconfirmed()') === '');
 	check('nothing was sent as a public reply', state.followups.every(f => f.allowed_mentions?.parse?.length === 0));

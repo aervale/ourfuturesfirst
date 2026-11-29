@@ -12,6 +12,8 @@
 // request goes to #mod-log with Approve and Decline buttons, and a core team member's Approve places
 // them the same way (discord_request, discord_decide).
 //
+// "Open a ticket" in #tickets opens a private thread between that person and the core team (openTicket).
+//
 // Secrets (supabase secrets set): DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN.
 // The words the bot says, and the names of the channels and roles it looks for, are in messages.json.
 // The server's channels and roles, and the message in #start-here, are made by discord/setup.mjs.
@@ -91,7 +93,9 @@ const emailModal = (draft: Json = {}) =>
 	modal('email', 'Find your campus',
 		{ custom_id: 'email', label: 'Your university email', placeholder: 'you@university.edu', min_length: 6, max_length: 160, ...(draft.email ? { value: String(draft.email) } : {}) },
 		{ custom_id: 'intro', style: 2, label: M.introLabel, placeholder: M.introPlaceholder, min_length: 20, max_length: 1000, ...(draft.intro ? { value: String(draft.intro) } : {}) });
-const codeModal = () => modal('verify', 'Enter your code', { custom_id: 'code', label: 'The 6-digit code we emailed you', placeholder: '123456', min_length: 6, max_length: 12 });
+const ticketModal = () =>
+	modal('ticket', M.tickets.title, { custom_id: 'text', style: 2, label: M.tickets.label, placeholder: M.tickets.placeholder, min_length: 10, max_length: 1500 });
+const codeModal = () =>modal('verify', 'Enter your code', { custom_id: 'code', label: 'The 6-digit code we emailed you', placeholder: '123456', min_length: 6, max_length: 12 });
 const typed = (interaction: Json, id: string): string =>
 	(interaction.data?.components ?? []).flatMap((row: Json) => row.components ?? []).find((input: Json) => input.custom_id === id)?.value ?? '';
 const nameOf = (interaction: Json): string => {
@@ -304,6 +308,34 @@ async function decide(interaction: Json, requestId: string, approve: boolean): P
 	}
 }
 
+// ---------- Tickets ----------
+/**
+ * "Open a ticket" in #tickets: a private thread that only the sender and the core team can see. The sender is added by
+ * the bot; the core team is added by the role mention in the first message, and pinged. #mod-log gets a link too.
+ */
+async function openTicket(interaction: Json): Promise<Json> {
+	const guild: string = interaction.guild_id;
+	const user = interaction.member?.user ?? interaction.user;
+	const [roles, channels] = await Promise.all([discord('GET', `/guilds/${guild}/roles`), discord('GET', `/guilds/${guild}/channels`)]);
+	const home = channels.find((c: Json) => c.type === 0 && c.name === NAMES.tickets);
+	if (!home) throw new Error(`no #${NAMES.tickets} channel`);
+	const team = roles.find((r: Json) => r.name === NAMES.team);
+	const thread = await discord('POST', `/channels/${home.id}/threads`, {
+		name: `Ticket: ${plain(nameOf(interaction)) || 'someone'}`.slice(0, 100), type: 12, invitable: false, auto_archive_duration: 10080
+	});
+	await discord('PUT', `/channels/${thread.id}/thread-members/${user.id}`);
+	// The core team by name too, in case the role mention alone does not let them in.
+	const teamIds: string[] = await rpc('discord_team_ids', {}).catch(() => []);
+	await Promise.all(teamIds.filter(t => t !== user.id).map(t => discord('PUT', `/channels/${thread.id}/thread-members/${t}`).catch(() => null)));
+	await discord('POST', `/channels/${thread.id}/messages`, {
+		content: fill(M.tickets.post, { team: team ? `<@&${team.id}>` : '', user: `<@${user.id}>`, text: quote(typed(interaction, 'text')) }).slice(0, 2000),
+		allowed_mentions: { users: [user.id], roles: team ? [team.id] : [] }
+	});
+	const log = channels.find((c: Json) => c.type === 0 && c.name === NAMES.log);
+	if (log) await discord('POST', `/channels/${log.id}/messages`, { content: fill(M.tickets.log, { user: `<@${user.id}>`, thread: `<#${thread.id}>` }), allowed_mentions: { parse: [] } }).catch(() => null);
+	return { content: fill(M.tickets.opened, { thread: `<#${thread.id}>` }), components: [] };
+}
+
 /** A promise's value, or `fallback` if it takes longer than `ms` or fails. */
 const within = <T>(ms: number, promise: Promise<T>, fallback: T): Promise<T> =>
 	Promise.race([promise.catch(() => fallback), new Promise<T>(done => setTimeout(() => done(fallback), ms))]);
@@ -338,6 +370,7 @@ async function answer(request: Request): Promise<Response> {
 			if (id === 'guide') return reply({ content: fill(M.guide, { site: M.site, announcements: `#${NAMES.announcements}` }) });
 			if (id === 'nocode') return reply({ content: M.noCodeHelp, components: buttons(['request', M.askTeam, 1], ['code', M.enterCode]) });
 			if (id === 'request') return later(interaction, () => askTeam(interaction));
+			if (id === 'ticket') return ticketModal();
 			const verdict = id.match(/^(approve|decline):(\d+)$/);
 			if (verdict) return later(interaction, () => decide(interaction, verdict[2], verdict[1] === 'approve'), true);
 		}
@@ -355,6 +388,7 @@ async function answer(request: Request): Promise<Response> {
 		}
 		// The code form: answer at once ("thinking"), then do the placing and fill the answer in.
 		if (interaction.type === 5 && id === 'verify') return later(interaction, () => place(interaction));
+		if (interaction.type === 5 && id === 'ticket') return later(interaction, () => openTicket(interaction));
 	} catch (error) {
 		console.error(error);
 		return reply({ content: problem('other') });

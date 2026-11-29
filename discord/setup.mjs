@@ -70,18 +70,21 @@ const guild = await discord('GET', `/guilds/${guildId}`);
  * restarts Discord, and the code in their email works for an hour.
  */
 async function startMessage(startId) {
-	const message = {
+	await buttonMessage(startId, N.start, {
 		embeds: [{ title: M.start.title, description: M.start.body, color: 0xd3993c }],
 		components: [{ type: 1, components: [
 			{ type: 2, style: 1, custom_id: 'join', label: M.start.join },
 			{ type: 2, style: 2, custom_id: 'code', label: M.enterCode },
 			{ type: 2, style: 2, custom_id: 'guide', label: M.start.guide }
 		] }]
-	};
-	const posted = (await discord('GET', `/channels/${startId}/messages?limit=50`)).find(m => m.author?.id === me.id && m.components?.length);
-	if (posted) await discord('PATCH', `/channels/${startId}/messages/${posted.id}`, message);
-	else await discord('POST', `/channels/${startId}/messages`, message);
-	note(posted ? 'Start message updated' : 'Start message posted in #' + N.start);
+	});
+}
+/** The bot's one message with buttons in a channel: posted once, then edited in place. */
+async function buttonMessage(channelId, name, message) {
+	const posted = (await discord('GET', `/channels/${channelId}/messages?limit=50`)).find(m => m.author?.id === me.id && m.components?.length);
+	if (posted) await discord('PATCH', `/channels/${channelId}/messages/${posted.id}`, message);
+	else await discord('POST', `/channels/${channelId}/messages`, message);
+	note(`${posted ? 'Button message updated' : 'Button message posted'} in #${name}`);
 }
 // The bot's own picture: the same star as the server's (DISCORD_ICON for a different one).
 if (process.argv[2] === 'avatar') {
@@ -184,14 +187,25 @@ await channel(N.announcements, 0, {
 });
 // Slowmode (seconds between one person's messages) keeps busy rooms readable; threads stay open a week, not a day.
 const WEEK = 10080;
-const introductions = await channel(N.introductions, 0, { parent_id: community.id, topic: 'Who you are, where you study, why you are here.', rate_limit_per_user: 60, default_auto_archive_duration: WEEK });
+// #introductions: the bot posts each newcomer's introduction; everyone else answers in a thread under it.
+const introductions = await channel(N.introductions, 0, {
+	parent_id: community.id, topic: 'Everyone\'s introduction, posted when they join. Say hi in a thread under it.', rate_limit_per_user: 60, default_auto_archive_duration: WEEK,
+	permission_overwrites: [deny(guildId, P.SEND), allow(team.id, P.SEND), botHere]
+});
 const general = await channel(N.general, 0, { parent_id: community.id, rate_limit_per_user: 5, default_auto_archive_duration: WEEK });
 // #resources: the core team posts; everyone else reads and replies in threads.
 const resources = await channel(N.resources, 0, {
 	parent_id: community.id, topic: 'Flyers, talking points, the draft letter, how-tos.', default_auto_archive_duration: WEEK,
 	permission_overwrites: [deny(guildId, P.SEND), allow(team.id, P.SEND), botHere]
 });
-const help = await channel(N.help, 0, { parent_id: community.id, topic: 'Stuck, or your campus is missing? Ask here.', rate_limit_per_user: 10, default_auto_archive_duration: WEEK });
+// #tickets (was #help): nobody posts in it. Its button opens a private thread between one person and the core team
+// (the bot makes it, so people cannot make threads here themselves). The bot is let in to make and post in those threads.
+const oldHelp = channels.find(c => c.type === 0 && c.name === 'help');
+if (oldHelp && !channels.some(c => c.type === 0 && c.name === N.tickets)) Object.assign(oldHelp, await discord('PATCH', `/channels/${oldHelp.id}`, { name: N.tickets }));
+const tickets = await channel(N.tickets, 0, {
+	parent_id: community.id, topic: 'Need the core team? Open a ticket: a private thread only you and they can see.', rate_limit_per_user: 0, default_auto_archive_duration: WEEK,
+	permission_overwrites: [deny(guildId, P.SEND | P.PUBLIC_THREADS | P.PRIVATE_THREADS), { ...botHere, allow: String(BigInt(BOT_HERE) | P.PRIVATE_THREADS | P.THREAD_SEND) }]
+});
 
 // Campuses: one private channel per university, made by the bot as people arrive.
 // The bot is let in by name: hiding a channel from @everyone hides it from the bot too, and it could then never add to it.
@@ -211,6 +225,10 @@ const log = await channel(N.log, 0, {
 
 // ---------- The message in #start-here ----------
 await startMessage(start.id);
+await buttonMessage(tickets.id, N.tickets, {
+	content: M.tickets.intro,
+	components: [{ type: 1, components: [{ type: 2, style: 1, custom_id: 'ticket', label: M.tickets.button }] }]
+});
 
 // ---------- One link to hand out: it never expires and lands people in #start-here ----------
 const invite = await discord('POST', `/channels/${start.id}/invites`, { max_age: 0, max_uses: 0, unique: false }).catch(error => (note(`No invite link made: ${error.message}`), null));
@@ -233,7 +251,7 @@ async function pinned(channelId, content) {
 		.catch(() => note(`Guide posted in #${name} but not pinned: give the bot's role "Pin Messages" (Server Settings > Roles), then run this again`));
 }
 const at = (c) => `<#${c.id}>`;
-const words = { site: M.site, invite: invite?.code ? `https://discord.gg/${invite.code}` : M.site, general: at(general), help: at(help), log: at(log), introductions: at(introductions) };
+const words = { site: M.site, invite: invite?.code ? `https://discord.gg/${invite.code}` : M.site, general: at(general), tickets: at(tickets), log: at(log), introductions: at(introductions) };
 const fill = (text) => text.replace(/\{(\w+)\}/g, (all, k) => words[k] ?? all);
 await pinned(resources.id, fill(M.resourcesPin));
 await pinned(teamChat.id, fill(M.teamPin));

@@ -71,10 +71,14 @@ that makes it true.
   index.html, so re-render it after the headline style changes (how is at the top of that file).
 
 - 2026-11-28 David: Discord moderation, all set by `discord/setup.mjs`: medium verification (account at least
-  5 minutes old), image filter for everyone, only admins can ping @everyone, slowmode (#general 5 s, #help 10 s,
+  5 minutes old), image filter for everyone, only admins can ping @everyone, slowmode (#general 5 s,
   #introductions 60 s), #resources posted to by the core team only, and four AutoMod rules (other servers' invites,
   mass mentions, spam, slurs and sexual content) that block and report in #mod-log, core team exempt. Pinned guides
   in #resources and #team-chat come from `resourcesPin` and `teamPin` in messages.json.
+- 2026-11-29 David: #introductions is threads only: the bot posts each introduction, members answer in a thread
+  under it (core team can post). #help is replaced by #tickets: nobody posts there; its "Open a ticket" button makes
+  a private thread with the sender and the core team (not anonymous), pings the core team and links it in #mod-log.
+  Core team members are added by the role mention and by `discord_team_ids()` (core team list emails that joined).
 - 2026-11-29 April: the accent is burgundy `#660033` (was red `#A22C29`) on the site, admin page, password page and
   confirmation email. The design panel keeps "Original red" as a preset.
 - 2026-11-29 April: once a sign-up is confirmed, the big "Add your voice" button gives way to "Help it reach your
