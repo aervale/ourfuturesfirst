@@ -100,7 +100,7 @@ const emailModal = (lead: boolean, draft: Json = {}) =>
 		{ custom_id: 'intro', style: 2, label: M.introLabel, placeholder: lead ? M.introPlaceholderLead : M.introPlaceholder, min_length: lead ? 100 : 20, max_length: 1000, ...(draft.intro ? { value: String(draft.intro) } : {}) });
 const ticketModal = () =>
 	modal('ticket', M.tickets.title, { custom_id: 'text', style: 2, label: M.tickets.label, placeholder: M.tickets.placeholder, min_length: 10, max_length: 1500 });
-const codeModal = () =>modal('verify', 'Enter your code', { custom_id: 'code', label: 'The 6-digit code we emailed you', placeholder: '123456', min_length: 6, max_length: 12 });
+const codeModal = () => modal('verify', 'Enter your code', { custom_id: 'code', label: 'The 6-digit code we emailed you', placeholder: '123456', min_length: 6, max_length: 12 });
 const typed = (interaction: Json, id: string): string =>
 	(interaction.data?.components ?? []).flatMap((row: Json) => row.components ?? []).find((input: Json) => input.custom_id === id)?.value ?? '';
 const nameOf = (interaction: Json): string => {
@@ -183,7 +183,7 @@ async function campus(guild: string, bot: string, dom: string, uni: string, role
  */
 async function settle(guild: string, bot: string, userId: string, result: Json, team = false): Promise<{ ok: boolean; text: string; channel?: string }> {
 	const [roles, channels] = await Promise.all([discord('GET', `/guilds/${guild}/roles`), discord('GET', `/guilds/${guild}/channels`)]);
-	// Member lets everyone confirmed see the server; Organizer marks campus organizers (their sign-up offered to organize).
+	// Member lets everyone confirmed see the server; Organizer marks campus organizers (they joined as one).
 	const member = roles.find((r: Json) => r.name === NAMES.member);
 	const organizer = roles.find((r: Json) => r.name === NAMES.organizer);
 	const give = (role: string) => discord('PUT', `/guilds/${guild}/members/${userId}/roles/${role}`);

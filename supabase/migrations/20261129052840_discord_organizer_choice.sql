@@ -1,5 +1,5 @@
 -- Joining the Discord server now asks whether you are organizing at your university: two buttons in #start-here,
--- "Join as an organizer" and "Join without organizing". The choice (`lead`) travels with the code, or with a join
+-- "Join as an organizer" and "Join as a member". The choice (`lead`) travels with the code, or with a join
 -- request, and decides the Organizer role and the 100-character introduction. No choice (null, the old button) falls
 -- back to the sign-up on the site, as before.
 
