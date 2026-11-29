@@ -501,8 +501,9 @@ body.withcount .dcount{display:block}
 @media (prefers-reduced-motion:reduce){#dscAfter .dbtn{animation:none}.spark{display:none}}
 /* "organize" in the organizer option links straight to About; on hover a small label says so. While About is off,
    the label is the explanation itself, and a click or tap shows it in place. */
-.orgword{cursor:pointer;padding-bottom:3px;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 1.5px no-repeat;transition:color .15s,background-size .15s}
-.orgword:hover{color:color-mix(in srgb,var(--accent) 55%,var(--ink));background-size:100% 2px}
+/* the underline is inset by the side bearings of "o" and "e", so it starts and ends exactly under the letters */
+.orgword{cursor:pointer;padding-bottom:3px;background:linear-gradient(var(--accent),var(--accent)) .046em 100%/calc(100% - .087em) 1.5px no-repeat;transition:color .15s,background-size .15s}
+.orgword:hover{color:color-mix(in srgb,var(--accent) 55%,var(--ink));background-size:calc(100% - .087em) 2px}
 .orgword::after{content:attr(data-tip);position:absolute;left:12px;top:calc(100% + 8px);z-index:6;width:max-content;max-width:min(340px,calc(100% - 24px));padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:.8125rem;line-height:1.45;white-space:pre-line;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .15s}
 @media (hover:hover){.orgword:hover::after{opacity:1}}
 .orgword.open::after{opacity:1}
@@ -511,7 +512,7 @@ body.withcount .dcount{display:block}
 /* the Discord icon at the top right */
 .tabs a.navd{color:var(--mute);border-bottom-color:transparent}
 .tabs a.navd:hover{color:#5865F2}
-.navd .dico{width:18px;height:18px}
+.navd .dico{width:18px;height:18px;transform:translateY(-.5px)} /* the logo's ink sits half a pixel below the capitals' centre */
 .unsubnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;margin:0;max-width:calc(100% - 32px);padding:12px 16px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.4);color:var(--ink);font-size:.9375rem;transition:opacity .4s}
 .unsubnote.gone{opacity:0;pointer-events:none}
 
@@ -792,7 +793,7 @@ body.withcount .dcount{display:block}
     <p>If you have general feedback or suggestions, feel free to contact us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
     <h2 id="organizers">What is a campus organizer?</h2>
     <p>A campus organizer is anyone who has offered to help spread the word at their university. A university can have several organizers.</p>
-    <p>If you volunteer, we'll connect you with the other organizers at your university, and your name is marked as an organizer on <a href="#interest">the list</a>. Together we'll work out how to reach people there: mailing lists, student groups, faculty and staff.</p>
+    <p>If you volunteer, we'll connect you with other organizers at your university. Organizers are marked publicly on <a href="#interest">the list</a>. We'll coordinate with organizers about spreading the word through university mailing lists, campus outreach, and engagements with faculty and staff.</p>
     <h2 class="dsc" id="join">Join us on Discord</h2>
     <p class="dsc">Our Discord is where everyone who signs up talks. News reaches it first, every university has its own chat, and organizers plan there together. To get in, confirm your university email and write a line or two about yourself.</p>
     <p class="dcall dsc"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a></p>
@@ -999,9 +1000,11 @@ function buildForm(){
     b.appendChild(mk("span","key"));
     if(s.id==="lead"){var tx=mk("span"),w=mk("span","orgword","organize");w.id="orgWord";
       tx.appendChild(document.createTextNode("I can help "));tx.appendChild(w);tx.appendChild(document.createTextNode(" this at my university"));b.appendChild(tx);
-      /* a click on the word explains it (About, or the note in place when About is off) instead of ticking the box */
+      /* a click on the word explains it instead of ticking the box: the note shows on hover, and a click opens About.
+         Without hover (phones) the first tap shows the note and the second opens About. */
       w.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();
-        if(document.body.classList.contains("noabout"))w.classList.toggle("open");else location.hash="#organizers";});
+        var hover=matchMedia("(hover:hover)").matches;
+        if(document.body.classList.contains("noabout")||(!hover&&!w.classList.contains("open")))w.classList.toggle("open");else location.hash="#organizers";});
       b.addEventListener("mouseleave",function(){w.classList.remove("open");});}
     else b.appendChild(mk("span",null,s.t));b.appendChild(mk("span","saved","Saved"));
     function set(v){S.spread[s.id]=v;b.setAttribute("aria-pressed",String(v));}
@@ -1038,9 +1041,9 @@ function loadRoom(){var d=S.mine&&S.mine.dom;if(!S.live||!d||!S.token)return;
 function leadFull(){if(S.spread.lead||!S.mine||ROOM.dom!==S.mine.dom)return "";return ROOM.closed?"closed":ROOM.count>=ROOM.cap?"full":"";}
 /* the note on "organize" says Discord only while its switch is on, and "click" only while About is */
 function orgWordTip(){var a=$("orgWord");if(!a)return;var b=document.body.classList;
-  if(!b.contains("noabout")){a.setAttribute("data-tip","Click to see what campus organizers do");return;}
-  a.setAttribute("data-tip","Campus organizers spread the word at their university"+(b.contains("nodiscord")?".":" and work with organizers at other universities on our Discord.")
-    +" Their names are marked on the public list.");}
+  var t="Campus organizers help spread the word at their university. We connect you with the other organizers there"
+    +(b.contains("nodiscord")?"":" and on our Discord")+", and we plan together how to reach people: mailing lists, student groups, faculty and staff. Organizers are marked on the public list.";
+  a.setAttribute("data-tip",b.contains("noabout")?t:t+"\nClick for more.");}
 /* a few gold stars twinkle around the Discord button, once, when someone volunteers as an organizer */
 function twinkle(){var box=$("dscAfter"),btn=box&&box.querySelector(".dbtn");if(!btn||!btn.offsetParent)return;
   var b=btn.getBoundingClientRect(),o=box.getBoundingClientRect(),cx=b.left-o.left+b.width/2,cy=b.top-o.top+b.height/2;
