@@ -75,6 +75,7 @@ that makes it true.
   #introductions 60 s), #resources posted to by the core team only, and four AutoMod rules (other servers' invites,
   mass mentions, spam, slurs and sexual content) that block and report in #mod-log, core team exempt. Pinned guides
   in #resources and #team-chat come from `resourcesPin` and `teamPin` in messages.json.
+- 2026-11-28 April: Discord buttons stay in the site's ink colour (`.btn.dbtn`: ink background, page-colour text), not Discord purple; the nav icon hovers to ink and the button's glow is gold. Keep it when restyling.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
