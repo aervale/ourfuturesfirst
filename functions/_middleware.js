@@ -67,8 +67,8 @@ main{width:min(360px,100% - 32px)}
 h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:10px 0 8px}
 p{margin:0 0 20px;color:rgba(236,234,224,.62);line-height:1.5}
 input{box-sizing:border-box;width:100%;padding:12px 14px;border-radius:6px;border:1px solid rgba(236,234,224,.16);background:#151517;color:inherit;font:inherit;font-size:16px}
-input:focus{outline:0;border-color:#A22C29}
-button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:6px;background:#A22C29;color:#ECEAE0;font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer}
+input:focus{outline:0;border-color:#9B2C47}
+button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:6px;background:#9B2C47;color:#ECEAE0;font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer}
 .err{color:#E0645C;font-size:14px;margin:10px 0 0}
 </style></head><body><main>
 <div class="eye">Our Futures First</div>

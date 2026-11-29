@@ -75,6 +75,11 @@ that makes it true.
   #introductions 60 s), #resources posted to by the core team only, and four AutoMod rules (other servers' invites,
   mass mentions, spam, slurs and sexual content) that block and report in #mod-log, core team exempt. Pinned guides
   in #resources and #team-chat come from `resourcesPin` and `teamPin` in messages.json.
+- 2026-11-29 April: the accent is burgundy `#9B2C47` (was red `#A22C29`) on the site, admin page, password page and
+  confirmation email. The design panel keeps "Original red" as a preset.
+- 2026-11-29 April: once a sign-up is confirmed, the big "Add your voice" button gives way to "Help it reach your
+  campus" on the page itself (the `#afterHelp` block is moved out of the popup into `#helpSlot`); a link under it
+  opens the popup to edit or remove the sign-up.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 ## Pitfalls
