@@ -671,8 +671,8 @@ body.withcount .dcount{display:block}
 /* the Discord button never sits still: a slow glow, which quickens once someone offers to organize */
 #dscAfter .dbtn{animation:dglow 4.2s ease-in-out infinite}
 #afterHelp.leading #dscAfter .dbtn{animation:dglowup 2s ease-in-out infinite}
-@keyframes dglowup{0%,100%{box-shadow:0 0 8px 0 rgba(88,101,242,.35)}50%{box-shadow:0 0 34px 6px rgba(88,101,242,.65),0 0 60px 10px rgba(211,153,60,.18)}}
-@keyframes dglow{0%,100%{box-shadow:0 0 0 0 rgba(88,101,242,0)}50%{box-shadow:0 0 24px 2px rgba(88,101,242,.45)}}
+@keyframes dglowup{0%,100%{box-shadow:0 0 4px 0 rgba(88,101,242,.2)}50%{box-shadow:0 0 16px 1px rgba(88,101,242,.38)}}
+@keyframes dglow{0%,100%{box-shadow:0 0 0 0 rgba(88,101,242,0)}50%{box-shadow:0 0 12px 0 rgba(88,101,242,.24)}}
 @media (prefers-reduced-motion:reduce){#dscAfter .dbtn,#afterHelp.leading #dscAfter .dbtn{animation:none}}
 /* "organize" in the organizer option links straight to About; on hover a small label says so. While About is off,
    the label is the explanation itself, and a click or tap shows it in place. */
@@ -1311,8 +1311,8 @@ function loadRoom(){var d=S.mine&&S.mine.dom;if(!S.live||!d||!S.token)return;
 function leadFull(){if(S.spread.lead||!S.mine||ROOM.dom!==S.mine.dom)return "";return ROOM.closed?"closed":ROOM.count>=ROOM.cap?"full":"";}
 /* the note on "organize" says Discord only while its switch is on, and "click" only while About is */
 function orgWordTip(){var a=$("orgWord");if(!a)return;var b=document.body.classList;
-  var t="You'd help get the word out at your university. We'll connect you with the other organizers there"
-    +(b.contains("nodiscord")?"":" and on our Discord")+", and you'll figure out together how to reach people. Your name gets an organizer mark on the public list.";
+  var t="Organizers spread the word at their own university. We'll put you in touch with the others there"
+    +(b.contains("nodiscord")?"":" and on our Discord")+" to plan how to reach people, and mark your name as an organizer on the public list.";
   a.setAttribute("data-tip",t);}
 function renderLead(){
   paintShow();orgWordTip();
