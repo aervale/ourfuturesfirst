@@ -116,9 +116,9 @@ that makes it true.
 - 2026-11-30 David: a countdown to the letter's release (Saturday 2026-12-05, 4 PM ET = 21:00 UTC) sits centered
   above the big button, behind the page switch `countdown` (starts off). It hides itself once the time has passed. The date
   is `RELEASE` in index.html; the label shows it in the visitor's time zone ("1 PM PT"), Eastern if the browser can't say.
-- 2026-11-30 April: the banner picture is `assets/banner-sky.jpg`, cut off above its horizon so no screen width shows
-  that line; on phones it is zoomed on the star and fades out on a diagonal just above the headline. The About page
-  opens under `assets/about-star.jpg`. Story backgrounds: hourglass, ribbons, paper (arcs dropped).
+- 2026-11-30 April: wider screens use the full banner (`assets/banner-dark.jpg`, its horizon inside the fade); phones
+  use `assets/banner-sky.jpg` (cut off above the horizon), zoomed on the star, fading out on a diagonal just above
+  the headline. The About page has no banner for now (`assets/about-star.jpg` is kept for later). Story backgrounds: hourglass, ribbons, paper (arcs dropped).
 - 2026-11-30 April: the design panel loads only with `?design` in the address, so localhost looks like the live site.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
