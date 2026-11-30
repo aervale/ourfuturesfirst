@@ -132,6 +132,8 @@ that makes it true.
   `<question>_other` in the answers, shown on the admin page and CSV, and never public (`board()` skips those keys,
   migration `other_answers_private`). Headline "Show your interest / in our student-written / open letter on pacing AI",
   button "I'm interested"; Prata for page titles, Tenor Sans for headings, accent #9E1A1A.
+- 2026-11-30 April: the poll questions are optional (no star; Next skips one; "Count me in" works at any time). Name,
+  university email and role are still required.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 - 2026-11-30 David: new work goes on the `next` branch, not `main`; `main` stays what is deployed. `next` is merged
