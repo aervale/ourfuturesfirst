@@ -210,6 +210,10 @@ that makes it true.
 
 ## Open
 
+- 2026-11-30 David: paste `supabase/templates/signin.html` into the Supabase dashboard (Authentication > Emails >
+  Magic Link), subject "Your sign-in link for Our Futures First". Until then, signing in from another browser (and
+  admin sign-in) sends the old confirmation wording.
+
 - Should joining Discord need a confirmed sign-up on the site? Today any U.S. university email gets in, and
   people who have not signed are pointed to the site.
 - Core team list (`discord_team`) has one address. Add the others so their codes give them the Core team role.
