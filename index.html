@@ -75,19 +75,18 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px} /* und
 /* the night-sky banner across the top of the home page, above the headline and map (it never sits behind them).
    The light theme has its own version: the same picture as gold ink on paper. It runs edge to edge and fades
    only along the bottom, where the headline begins. */
-.hero-art{height:clamp(140px,19vw,290px);background:url(assets/banner-sky.jpg) 70% 45%/cover no-repeat; /* the picture is cut off above its horizon, so no width of screen shows that line */
+.hero-art{height:clamp(140px,19vw,290px);background:url(assets/banner-dark.jpg) 70% 45%/cover no-repeat; /* on wider screens the full picture; its horizon falls in the fade */
   -webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 92%);mask-image:linear-gradient(to bottom,#000 48%,transparent 92%)}
-.hero-art+.banner{margin-top:clamp(-180px,-11vw,-70px)} /* the headline rises well into the picture */
-@media (min-width:561px){.hero-art{margin-top:-26px}} /* on wider screens the picture starts a little higher, under the see-through top bar */
+.hero-art+.banner{margin-top:clamp(-150px,-9vw,-60px)} /* the headline rises well into the picture */
 /* the headline and map always sit above the banner; the map's land is solid, so the banner never shows through it */
 .hero-art+.banner .wrap{z-index:1}
 :root[data-theme="light"] .hero-art{background-image:url(assets/banner-light.jpg)}
 /* phones: a taller strip with the headline sliding well up into it; the picture is cut off on a diagonal, from
    upper right down to lower left, fading out just before it reaches the words */
 @media (max-width:560px){
-  .hero-art{height:250px;background-size:auto 200%;background-position:75% 100%;
-    -webkit-mask-image:linear-gradient(200deg,#000 34%,transparent 44%);mask-image:linear-gradient(200deg,#000 34%,transparent 44%)}
-  .hero-art+.banner{margin-top:-168px}
+  .hero-art{height:220px;background-image:url(assets/banner-sky.jpg);background-size:auto 170%;background-position:74% 100%; /* phones: the picture cut off above its horizon */
+    -webkit-mask-image:linear-gradient(200deg,#000 36%,transparent 46%);mask-image:linear-gradient(200deg,#000 36%,transparent 46%)}
+  .hero-art+.banner{margin-top:-133px}
 }
 .banner .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:32px;padding-bottom:28px}
 /* on computers the headline and subtitle sit together in the left column, starting at the top so the headline's
@@ -573,10 +572,6 @@ textarea{display:block;min-height:150px;resize:none}
 .ask{font-size:clamp(1.35rem,2.1vw,1.7rem);margin:28px 0 8px}
 
 .about{max-width:calc(66ch + 56px);padding:56px 28px 80px}
-/* the About page opens under threads of light gathering into one star; the heading rises into its lower edge */
-.about-art{height:clamp(200px,30vw,380px);background:url(assets/about-star.jpg) 50% 42%/cover no-repeat;
-  -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 95%);mask-image:linear-gradient(to bottom,#000 45%,transparent 95%)}
-.about-art+.about{position:relative;margin-top:clamp(-170px,-11vw,-70px)}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
 .about p+p{margin-top:12px}
@@ -933,7 +928,6 @@ body.withcount .dcount{display:block}
 </div>
 
 <div id="viewAbout" hidden>
-  <div class="about-art" aria-hidden="true"></div>
   <div class="wrap about">
     <h1>About</h1>
     <h2>What is this?</h2>

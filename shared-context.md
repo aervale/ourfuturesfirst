@@ -113,9 +113,9 @@ that makes it true.
   window has no "Your story is ready" heading.
 - 2026-11-30 April: admins' own browsers are not counted in share, copy and link-open stats. Signing in to the admin
   page sets `off_notrack` in that browser; visiting the site once with `?notrack` does the same (`?track` undoes it).
-- 2026-11-30 April: the banner picture is `assets/banner-sky.jpg`, cut off above its horizon so no screen width shows
-  that line; on phones it is zoomed on the star and fades out on a diagonal just above the headline. The About page
-  opens under `assets/about-star.jpg`. Story backgrounds: hourglass, ribbons, paper (arcs dropped).
+- 2026-11-30 April: wider screens use the full banner (`assets/banner-dark.jpg`, its horizon inside the fade); phones
+  use `assets/banner-sky.jpg` (cut off above the horizon), zoomed on the star, fading out on a diagonal just above
+  the headline. The About page has no banner for now (`assets/about-star.jpg` is kept for later). Story backgrounds: hourglass, ribbons, paper (arcs dropped).
 - 2026-11-30 April: the design panel loads only with `?design` in the address, so localhost looks like the live site.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
