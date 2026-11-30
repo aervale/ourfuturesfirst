@@ -101,7 +101,8 @@ that makes it true.
   placeholder or "isn't shown" line).
 - 2026-11-30 April: "Thank you!" shows only right after confirming from the emailed link; then it fades, "You're
   counted for <university>." flies up to sit above the People and Universities counts (where it stays on later
-  visits), and the help section rises (`thankYou()`). It is a small red line at the top of the counts column.
+  visits), and the help section rises (`thankYou()`). It is a small grey line above the counts (side by side
+  under the map; stacked beside it only on phones). The map's viewBox is cropped to the land so it lines up with them.
 - 2026-11-30 April: the headline is always three lines: "Add your voice / to our student-written / open letter on
   pacing AI". On computers it sits beside the map, level with the counts, and the subtitle runs full width below.
 - 2026-11-30 April: "Help it reach your campus" lists, in order, "I can help organize", "Email an invitation to my
