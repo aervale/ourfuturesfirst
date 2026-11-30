@@ -119,6 +119,7 @@ a{color:inherit}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 44px;align-items:start;padding-top:32px;padding-bottom:48px}
 /* "Add your voice": one large button centered under the scrolling universities */
 .voice{display:flex;flex-direction:column;align-items:center;padding-top:64px;padding-bottom:52px}
+.confirming .voice{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
 @media (min-width:921px){
   .helphere #afterHelp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}
@@ -1866,15 +1867,15 @@ else{
       /* mail scanners (Microsoft's especially) open every link in an email before the person does; if opening the page
          were enough, the scanner would use up the one-time link. So the visitor presses a button first. */
       verified=th?new Promise(function(done){
-        var box=$("confirmBox"),b=$("btnConfirm");box.hidden=false;setTimeout(function(){box.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});},400);
+        var box=$("confirmBox"),b=$("btnConfirm");box.hidden=false;document.body.classList.add("confirming");setTimeout(function(){box.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});},400);
         b.addEventListener("click",function(){b.disabled=true;b.textContent="Confirming";
           sb.auth.verifyOtp({token_hash:th,type:ty}).then(function(r){
-            box.hidden=true;
+            box.hidden=true;document.body.classList.remove("confirming");
             if(r.error){$("err").textContent="That link has expired or was already used. Enter your email below and we'll send a new one.";openVoice();}
             /* an admin who asked for this link from the admin page goes back there */
             else try{if(localStorage.getItem("off_admin")){localStorage.removeItem("off_admin");location.href="admin.html";return;}}catch(x){}
             done();
-          },function(){box.hidden=true;done();});
+          },function(){box.hidden=true;document.body.classList.remove("confirming");done();});
         },{once:true});
       }):Promise.resolve(null);
   if(th){qs.delete("token_hash");qs.delete("type");try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
