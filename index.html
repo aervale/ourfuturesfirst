@@ -91,6 +91,7 @@ a{color:inherit}
 .banner .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:32px;padding-bottom:28px}
 .banner h1{font-size:clamp(2.3rem,4.4vw,3.8rem);font-weight:var(--hx);text-transform:var(--hc);letter-spacing:0;line-height:1.02}
 .banner h1 em{font-style:normal;color:inherit}
+.banner h1 .h1a{display:block} /* "Add your voice" always on a line of its own */
 .banner .sub{margin-top:14px;max-width:64ch;font-size:1rem;color:var(--mute)}
 .banner .sub b{color:var(--ink);font-weight:600}
 .tally{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -128,7 +129,15 @@ a{color:inherit}
   .helphere #afterHelp>.mylink{grid-column:2;grid-row:2/span 2;margin-top:0}
 }
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
-.helphere>.muted{margin:0 0 28px}
+.helphere .helptop>.muted{margin:0 0 28px}
+/* "You're counted for <university>": a small heading above the People and Universities counts, once confirmed */
+.counted{margin:0 0 14px;font-family:var(--head);font-weight:var(--hw);font-size:1.375rem;line-height:1.2;color:var(--ink)}
+/* right after confirming, "Thank you!" shows for a moment, then fades while its line flies up to the counts
+   and the help below rises into the space (thankYou() in the script) */
+.helptop{overflow:hidden}
+.helptop.going{transition:height .8s var(--ease),opacity .8s ease}
+#helpHead.fade{opacity:0;transition:opacity 1.4s ease}
+.flyer{position:fixed;z-index:30;margin:0;pointer-events:none;transform-origin:0 0;white-space:nowrap}
 .helphere #afterHelp{padding-top:22px}
 .helphere .rise{opacity:1;transform:none;filter:none}
 .helphere .helpmine{margin-top:22px}
@@ -150,6 +159,13 @@ a{color:inherit}
   .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
   .hero #usMap{max-width:520px;width:100%;margin:0}
   .hero .tally{grid-template-columns:auto;gap:14px}
+  .hero .counted{grid-column:1/-1;grid-row:1;margin-bottom:4px} /* its own row above, so the map and counts share the next */
+}
+@media (max-width:560px){
+  /* three lines on any phone: "Add your voice", then two lines that just fit the screen's width */
+  .banner .wrap h1{font-size:min(32px,calc((100vw - 32px) / 11))}
+  .hero .tally{gap:2px}
+  .hero .stat .lab{margin-top:6px}
 }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 @media (prefers-reduced-motion:reduce){.voicearrow{animation:none}}
@@ -707,12 +723,13 @@ body.withcount .dcount{display:block}
   <section class="banner">
     <div class="wrap">
       <div>
-        <h1>Add your voice to our student-written open letter on AI development</h1>
+        <h1><span class="h1a">Add your voice</span> to our student-written open letter on AI development</h1>
         <p class="sub">Together, we are calling for frontier labs to <b>pace AI development</b> and put our futures first. This is an interest form for anyone who resonates, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback if you feel the same, and we'll notify you when the letter is ready to sign.</p>
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="0 0 975 610" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><g id="mapLand"></g><g id="mapDots"></g></svg>
         <div id="mapTip" hidden></div>
+        <p class="counted" id="countedTop" hidden></p>
         <div class="tally">
           <div class="stat"><b id="cPeople">0</b><span class="lab">People</span></div>
           <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span></div>
@@ -725,7 +742,7 @@ body.withcount .dcount{display:block}
   <div class="wrap voice"><svg class="voicearrow" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 2v32M3 24l10 10 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
-      <h2 id="helpHead">Thank you!</h2><p class="muted" id="helpSub"></p>
+      <div class="helptop" id="helpTop" hidden><h2 id="helpHead">Thank you!</h2><p class="muted" id="helpSub"></p></div>
       <div id="helpSlot"></div>
       <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your sign-up</button></p>
     </section></div>
@@ -1576,7 +1593,36 @@ function paintVoice(){var on=signed(),inline=on&&!!S.verified;
   var h=$("afterHelp");
   if(inline&&h.parentNode!==$("helpSlot"))$("helpSlot").appendChild(h);
   else if(!inline&&h.parentNode!==helpHome)helpHome.insertBefore(h,helpNext);
-  if(inline)$("helpSub").textContent="You're counted"+(S.mine?" for "+S.mine.name:"")+".";}
+  var said="You're counted"+(S.mine?" for "+S.mine.name:"")+".";
+  $("helpSub").textContent=said;$("countedTop").textContent=said;
+  $("helpTop").hidden=!(inline&&S.thanking);
+  $("countedTop").hidden=!inline;$("countedTop").style.visibility=S.thanking?"hidden":"";}
+/* just confirmed from the emailed link: "Thank you!" and "You're counted for X." show for a moment; then the thanks
+   fades, the counted line flies up above the People and Universities counts, and the help rises into the space */
+function thankYou(){
+  var top=$("helpTop"),head=$("helpHead"),sub=$("helpSub"),dest=$("countedTop");
+  S.thanking=true;paintVoice();
+  var y=dest.getBoundingClientRect().top+scrollY-90;
+  window.scrollTo({top:Math.max(0,y),behavior:CALM?"auto":"smooth"});
+  function finish(){[].forEach.call(document.querySelectorAll(".flyer"),function(x){x.remove();});if(!S.thanking)return;S.thanking=false;top.classList.remove("going");top.style.height=top.style.opacity="";head.classList.remove("fade");sub.style.visibility="";paintVoice();}
+  setTimeout(function(){
+    if(CALM||!document.body.animate){finish();return;}
+    var a=sub.getBoundingClientRect(),b=dest.getBoundingClientRect(),
+        k=parseFloat(getComputedStyle(dest).fontSize)/parseFloat(getComputedStyle(sub).fontSize),
+        f=sub.cloneNode(true);f.removeAttribute("id");f.className="flyer";
+    var cs=getComputedStyle(sub);["fontFamily","fontSize","fontWeight","lineHeight","color"].forEach(function(p){f.style[p]=cs[p];});
+    f.style.left=a.left+"px";f.style.top=a.top+"px";document.body.appendChild(f);sub.style.visibility="hidden";
+    var ink=getComputedStyle(dest).color;
+    /* the flying copy is in the sub-line's font; near the end it fades into the heading, which fades in beneath it */
+    f.animate([{transform:"none",color:cs.color,opacity:1},{opacity:1,offset:.7},{transform:"translate("+(b.left-a.left)+"px,"+(b.top-a.top)+"px) scale("+k+")",color:ink,opacity:0}],
+      {duration:1300,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});
+    setTimeout(function(){dest.style.visibility="";dest.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});},850);
+    head.classList.add("fade");
+    setTimeout(function(){top.style.height=top.offsetHeight+"px";top.offsetHeight;top.classList.add("going");top.style.height="0px";top.style.opacity="0";
+      setTimeout(finish,850);},700);
+    setTimeout(finish,1700); /* after the flight: everything in its final place, the flying copy gone */
+  },2200);
+}
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
 $("signX").addEventListener("click",closeVoice);
@@ -1879,7 +1925,7 @@ else{
     if(r.data&&r.data.session)return sb.rpc("confirm_signup").then(function(m){return m.data;});
     var t=null;try{t=localStorage.getItem("off_token");}catch(x){}
     return t?sb.rpc("get_interest",{p_token:t}).then(function(m){return m.data;}):null;
-  }).then(function(c){if(c){applyEntry(c);loadBoard();if(th)setTimeout(function(){$("helpHere").scrollIntoView({block:"start",behavior:CALM?"auto":"smooth"});},300);}});
+  }).then(function(c){if(c){applyEntry(c);loadBoard();if(th&&S.verified)setTimeout(thankYou,300);}});
 }
 })();
 </script>

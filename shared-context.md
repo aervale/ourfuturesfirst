@@ -99,6 +99,9 @@ that makes it true.
   cannot use up the link. The confirmation email is Georgia throughout, label and button included.
 - 2026-11-30 April: with the `list` switch off, the names and universities panel is left out entirely (no
   placeholder or "isn't shown" line).
+- 2026-11-30 April: "Thank you!" shows only right after confirming from the emailed link; then it fades, "You're
+  counted for <university>." flies up to sit above the People and Universities counts (where it stays on later
+  visits), and the help section rises (`thankYou()`). The headline puts "Add your voice" on its own line.
 - 2026-11-30 April: "Help it reach your campus" lists, in order, "I can help organize", "Email an invitation to my
   friends", then the Discord button. "Send it again" waits two minutes.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
