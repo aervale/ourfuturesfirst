@@ -98,6 +98,13 @@ a{color:inherit}
 .stat{padding:4px 0}
 .stat b{display:block;font-family:var(--head);font-weight:var(--hx);font-stretch:var(--hs);font-size:clamp(2.2rem,3.6vw,3.1rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat .lab{display:block;margin-top:10px}
+/* "+12 in the last 24 hours" under a big number: how fast it is growing */
+.stat .recent{display:flex;align-items:center;gap:6px;margin-top:7px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--star);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .recent strong{font-weight:700;letter-spacing:.04em;color:var(--star)}
+.stat .recent svg{width:9px;height:9px;flex:none}
+/* under the Discord button: how many are already there */
+.dproof{flex-basis:100%;color:var(--ink);font-size:.875rem}
+.dproof b{font-weight:600}
 /* countdown to the letter's release, centered above the big button (switch "countdown") */
 .countdown{margin:0 0 44px;text-align:center}
 .countdown>.lab{margin:0 0 16px;color:var(--star);letter-spacing:.16em}
@@ -131,17 +138,15 @@ a{color:inherit}
 .confirming .voice{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
 @media (min-width:921px){
-  .helphere #afterHelp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}
-  .helphere #afterHelp>.wait{grid-column:1/-1}
-  .helphere #afterHelp>.campus{grid-column:1;grid-row:2}
-  .helphere #afterHelp>#spread{grid-column:1;grid-row:3}
-  .helphere #afterHelp>.mylink{grid-column:2;grid-row:2/span 2;margin-top:0}
+  .helphere #spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start}
+  .helphere #spread>*{grid-column:1}
+  .helphere #spread>#dscAfter{grid-column:2;grid-row:1/span 6;margin-top:0}
 }
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
 .helphere .helptop>.muted{margin:0 0 28px}
 /* "You're counted for <university>": a small heading above the People and Universities counts, once confirmed */
 .counted{margin:0 0 14px;font-family:var(--head);font-weight:var(--hw);font-size:1.375rem;line-height:1.2;color:var(--ink)}
-/* right after confirming, "Thank you!" shows for a moment, then fades while its line flies up to the counts
+/* right after confirming, "You're in" shows for a moment, then fades while its line flies up to the counts
    and the help below rises into the space (thankYou() in the script) */
 .helptop{overflow:hidden}
 .helptop.going{transition:height .8s var(--ease),opacity .8s ease}
@@ -470,7 +475,7 @@ textarea{display:block;min-height:150px;resize:none}
 .nolist .cols{padding:0}
 /* a page that is switched off loses its tab and the links that lead to it; with both off there are no tabs at all */
 .noletter #tabDraft,.noletter a[href="#draft"],.noabout #tabAbout,.noabout .hint a[href="#organizers"],.noabout #viewDraft a[href="#why-wait"],.noletter.noabout .tabs{display:none}
-.nosharing #reach,.nosharing .mylink,.nosharing .sharebit{display:none}
+.nosharing #reach,.nosharing .mylink,.nosharing .sharebit,.nosharing .spreadcard{display:none}
 
 .hero{position:relative}
 #usMap{display:block;width:100%;height:auto;overflow:visible;margin-bottom:34px}
@@ -502,10 +507,28 @@ textarea{display:block;min-height:150px;resize:none}
 /* your reach: you are the star in the middle; people who join from your link light up around you, and the people
    they bring in light up further out */
 .cardtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
-.reach{position:relative;margin-top:2px}
-.skybtn{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transition:transform .35s var(--ease)}
-.skybtn:hover,.skybtn[aria-expanded="true"]{transform:scale(1.05)}
-.skybtn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.reach{position:relative}
+/* the spread card: your link and share buttons, with your reach beside them. A faint gold glow sits behind the stars. */
+.spreadcard{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px 44px;align-items:center;margin:16px 0 30px;padding:26px 30px;
+  border:1px solid var(--line2);border-radius:14px;
+  background:radial-gradient(circle at calc(100% - 145px) 50%,color-mix(in srgb,var(--star) 11%,transparent),transparent 210px),var(--inset)}
+.spreadcard .mylink{margin:0}
+.reachside{display:flex;flex-direction:column;align-items:center;text-align:center}
+.spreadcard #sky{width:150px;height:150px}
+#sky .st.ghost{fill:none;stroke:var(--star);stroke-width:.8;animation:ghost 3.6s ease-in-out infinite}
+@keyframes ghost{0%,100%{opacity:.16}50%{opacity:.55}}
+.reachside .skynone{margin:14px 0 0;max-width:30ch;font-size:.875rem;line-height:1.45}
+.reachside .skyrings{margin-top:14px;display:flex;gap:22px;justify-content:center}
+.reachside .skyrings li{grid-template-columns:16px auto;row-gap:2px;text-align:left}
+.reachside .skyrings li span{grid-column:1/-1;font-size:.8125rem}
+.reachside #skyMore{margin-top:12px}
+.reachside .reachunis{width:100%;text-align:left}
+@media (max-width:640px){
+  .spreadcard{grid-template-columns:minmax(0,1fr);padding:22px 18px 24px;gap:26px;
+    background:radial-gradient(circle at 50% calc(100% - 120px),color-mix(in srgb,var(--star) 11%,transparent),transparent 190px),var(--inset)}
+  .spreadcard #sky{width:136px;height:136px}
+}
+@media (prefers-reduced-motion:reduce){#sky .st.ghost{animation:none;opacity:.35}}
 #sky{display:block;width:96px;height:96px;overflow:visible}
 #sky .orbit{fill:none;stroke:var(--line2);stroke-width:.6;stroke-dasharray:1.5 4}
 #sky .orbit.out{opacity:.55}
@@ -515,8 +538,6 @@ textarea{display:block;min-height:150px;resize:none}
 #sky .st.born{animation:born 1.1s var(--ease) both,twinkle 4.5s ease-in-out 1.1s infinite}
 @keyframes twinkle{0%,100%{opacity:var(--o,1)}50%{opacity:calc(var(--o,1)*.5)}}
 @keyframes born{0%{transform:scale(0) rotate(-90deg);opacity:0}60%{transform:scale(1.9) rotate(10deg);opacity:1}100%{transform:none;opacity:var(--o,1)}}
-.skybtn:hover .orbit,.skybtn[aria-expanded="true"] .orbit{stroke:var(--mute)}
-.skypop{position:absolute;right:0;top:calc(100% + 10px);z-index:8;width:min(290px,calc(100vw - 72px));padding:14px 16px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);animation:fade .18s var(--ease) both}
 .skynone{margin-top:8px;color:var(--mute);font-size:.9375rem}
 .skyrings{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .skyrings li{display:grid;grid-template-columns:20px auto minmax(0,1fr);gap:10px;align-items:center;color:var(--mute);font-size:.9375rem}
@@ -740,8 +761,8 @@ body.withcount .dcount{display:block}
         <div id="mapTip" hidden></div>
         <p class="counted" id="countedTop" hidden></p>
         <div class="tally">
-          <div class="stat"><b id="cPeople">0</b><span class="lab">People</span></div>
-          <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span></div>
+          <div class="stat"><b id="cPeople">0</b><span class="lab">People</span><span class="recent" id="rPeople" hidden></span></div>
+          <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span><span class="recent" id="rUnis" hidden></span></div>
         </div>
       </div>
     </div>
@@ -756,7 +777,7 @@ body.withcount .dcount{display:block}
     <svg class="voicearrow" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 2v32M3 24l10 10 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
-      <div class="helptop" id="helpTop" hidden><h2 id="helpHead">Thank you!</h2><p class="muted" id="helpSub"></p></div>
+      <div class="helptop" id="helpTop" hidden><h2 id="helpHead">You're in</h2><p class="muted" id="helpSub"></p></div>
       <div id="helpSlot"></div>
       <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your sign-up</button></p>
     </section></div>
@@ -808,20 +829,6 @@ body.withcount .dcount{display:block}
             <h2 id="afterHead"></h2>
             <p class="muted" id="afterSub"></p>
           </div>
-          <!-- your reach: you are the star in the middle; pointing at it (or tapping it) shows the numbers -->
-          <div class="reach" id="reach" hidden>
-            <button type="button" class="skybtn" id="skyBtn" aria-expanded="false" aria-controls="skyPop"><svg id="sky" viewBox="0 0 160 160" aria-hidden="true"></svg></button>
-            <div class="skypop" id="skyPop" hidden>
-              <p class="lab">Your reach</p>
-              <p class="skynone" id="skyNone">Nobody has joined from your link yet. The first person to join lights the first star.</p>
-              <ul class="skyrings" id="skyRings">
-                <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5"/></svg><b id="rDirect">0</b><span id="rDirectLab"></span></li>
-                <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/></svg><b id="rFar">0</b><span id="rFarLab"></span></li>
-              </ul>
-              <button type="button" class="link" id="skyMore" aria-expanded="false" aria-controls="reachUnis"></button>
-              <ul class="reachunis" id="reachUnis" hidden></ul>
-            </div>
-          </div>
         </div>
         <div id="resendRow" hidden>
           <p class="resend"><button type="button" class="link" id="btnResend">Send it again</button><button type="button" class="link" id="btnWrong">Wrong address?</button></p>
@@ -833,7 +840,33 @@ body.withcount .dcount{display:block}
             <i class="waitbar" aria-hidden="true"></i>
           </div>
           <div class="campus">
-            <p class="campushead">Help it reach your campus</p>
+            <p class="campushead">Help us spread the word</p>
+          </div>
+          <!-- the spread card: your link first, your reach beside it. You are the star in the middle; each person who joins through
+               your link lights a star on the inner ring, and everyone they bring in lights one further out. -->
+          <div class="spreadcard" id="spreadCard">
+            <div class="mylink">
+              <p class="lab">Your personal link</p>
+              <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button></div>
+              <div class="share" id="shareRow">
+                <button class="btn ghost" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button>
+                <a class="btn ghost" id="shSms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Text</span></a>
+                <a class="btn ghost" id="shWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
+                <a class="btn ghost" id="shThreads" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a>
+                <button class="btn ghost" type="button" id="shInsta"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></button>
+              </div>
+              <p class="hint" id="copyMsg" role="status"></p>
+            </div>
+            <div class="reachside">
+              <div class="reach" id="reach" hidden><svg id="sky" viewBox="0 0 160 160" role="img" aria-label="Your reach"></svg></div>
+              <p class="skynone" id="skyNone">No one has joined through your link yet. Send it to a few friends and watch your first star light up.</p>
+              <ul class="skyrings" id="skyRings">
+                <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5"/></svg><b id="rDirect">0</b><span id="rDirectLab"></span></li>
+                <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/></svg><b id="rFar">0</b><span id="rFarLab"></span></li>
+              </ul>
+              <button type="button" class="link" id="skyMore" aria-expanded="false" aria-controls="reachUnis"></button>
+              <ul class="reachunis" id="reachUnis" hidden></ul>
+            </div>
           </div>
           <div class="opts" id="spread"></div>
           <div class="pop" id="leadPop"><div><div class="leadtext">
@@ -847,19 +880,7 @@ body.withcount .dcount{display:block}
             <p class="hint" id="inviteMsg" role="status"></p>
             <p class="hint" id="inviteNote">We send each of them one email with your first name and your link, and nothing after that. Anyone already invited or signed up is skipped.</p>
           </div></div></div>
-          <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Discord is our main way of talking with everyone who signs up. Join to meet the others from your university.</span></p>
-          <div class="mylink">
-            <p class="lab">Your personal link</p>
-            <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button></div>
-          <div class="share" id="shareRow">
-            <button class="btn ghost" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button>
-            <a class="btn ghost" id="shSms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Text</span></a>
-            <a class="btn ghost" id="shWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
-            <a class="btn ghost" id="shThreads" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a>
-            <button class="btn ghost" type="button" id="shInsta"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></button>
-          </div>
-            <p class="hint" id="copyMsg" role="status"></p>
-          </div>
+          <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Please join our Discord to talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
         </div>
         <p class="signed" id="afterMine"><span id="mineText"></span><span class="acts"><button type="button" class="link" id="btnEdit">Edit my answers</button><button type="button" class="link" id="btnRemove">Remove me</button></span></p>
         <p class="signed" id="removeRow" hidden><span>Remove your sign-up? This deletes your answers and can't be undone.</span><span class="acts"><button type="button" class="link" id="btnRemoveYes">Yes, remove me</button><button type="button" class="link" id="btnRemoveNo">Keep it</button></span></p>
@@ -1355,9 +1376,18 @@ function renderTicker(B){
   var tn=$("tickerNote");if(tn)tn.hidden=!(S.show3.ticker&&few&&B.unis.length&&(PREVIEW||PLIVE));
   for(var k=0;k<2;k++)B.unis.slice(0,24).forEach(function(x){var s=mk("span",null,x.name);s.appendChild(mk("b",null,num(x.n)));lights(s,x.name);row.appendChild(s);});
 }
+/* how many joined lately, under the two big numbers. Live: recent_signups() (the last 24 hours, or since the first sign-up
+   while the site is younger). Sample data: the board's own 24-hour counts. Nothing shows while it is zero. */
+var RECENT=null;
+function loadRecent(){if(!S.live)return;sb.rpc("recent_signups").then(function(r){if(!r.error&&r.data){RECENT=r.data;paintRecent(board());}},function(){});}
+function paintRecent(B){var r=RECENT||{hours:24,people:B.unis.reduce(function(n,u){return n+(u.day||0);},0),unis:B.unis.filter(function(u){return u.day&&u.day>=u.n;}).length};
+  if(!S.live&&!r.people)r={hours:24,people:38,unis:2}; /* the sample data has none: show made-up ones so the line can be seen */
+  var up='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5 9 7.5H1z" fill="currentColor"/></svg>';
+  [["rPeople",r.people],["rUnis",r.unis]].forEach(function(x){var el=$(x[0]),n=+x[1]||0;el.hidden=!(n>0&&r.hours);if(el.hidden)return;
+    el.innerHTML=up+"<span><strong>+"+num(n)+"</strong> in the last "+(r.hours===1?"hour":num(r.hours)+" hours")+"</span>";});}
 function renderWidget(){
   var B=board();
-  tween($("cPeople"),B.total);renderTicker(B);
+  tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);
   var people=S.panel==="people";
   $("segPeople").setAttribute("aria-selected",String(people));$("segUnis").setAttribute("aria-selected",String(!people));
   /* both lists show side by side (the People/Universities switch is no longer used) */
@@ -1506,13 +1536,13 @@ function renderAfter(){
   $("afterMine").hidden=!S.token;$("mineText").textContent="Signed up as "+S.email;
   var u=S.mine;
   $("afterLab").textContent=S.verified?"Confirmed":"One step left";
-  $("afterHead").textContent=S.verified?"Thank you!":"Check your email.";
+  $("afterHead").textContent=S.verified?"You're in":"Check your email.";
   $("afterSub").textContent=S.verified?"You're counted"+(u?" for "+u.name:"")+"."
     :S.live?"We sent a link to "+S.email+". Open it within 24 hours and you're counted.":"Preview mode: no email is sent.";
   if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token;$("resendRow").hidden=S.verified||!S.live;$("waitNote").hidden=S.verified||!S.live;paintResend();
   var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students are writing an open letter on regulating AI development and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
   $("myLink").value=url.replace(/^https?:\/\//,"");
-  paintReach();
+  paintReach();paintDproof();
   $("shMore").hidden=!navigator.share;
   $("removeRow").hidden=true;
   $("shSms").href="sms:?&body="+via("t");
@@ -1554,29 +1584,37 @@ function paintReach(){
     st=el("path","st"+(i>=was?" born":""),{d:starPath(+x.toFixed(1),+y.toFixed(1),6.5)});st.style.animationDelay=(i>=was?(i-was)*120:-(i*700%4500))+"ms";}
   for(i=0;i<nf;i++){a=i*2.39996+.6;var rr=58+(i*7%3)*8;x=80+rr*Math.cos(a);y=80+rr*Math.sin(a);
     st=el("path","st far"+(i>=wasF?" born":""),{d:starPath(+x.toFixed(1),+y.toFixed(1),3.4)});st.style.animationDelay=(i>=wasF?(i-wasF)*90:-(i*530%4500))+"ms";st.style.setProperty("--o",[.7,.5,.34][i*7%3]);}
+  /* nobody yet: faint outlines show where the first stars will light up */
+  if(!t){for(i=0;i<6;i++){a=-Math.PI/2+i*Math.PI/3;st=el("path","st ghost",{d:starPath(+(80+38*Math.cos(a)).toFixed(1),+(80+38*Math.sin(a)).toFixed(1),6.5)});st.style.animationDelay=(i*600)+"ms";}
+    for(i=0;i<10;i++){a=i*2.39996+.6;var gr=58+(i*7%3)*8;st=el("path","st ghost far",{d:starPath(+(80+gr*Math.cos(a)).toFixed(1),+(80+gr*Math.sin(a)).toFixed(1),3.4)});st.style.animationDelay=(i*430)+"ms";}}
   el("path","me",{d:starPath(80,80,11)});
   /* the numbers live in the pop-up: who joined from the link, the entire chain, then every university the chain has reached */
   var ul=$("reachUnis"),more=$("skyMore"),nm={},doms=Object.keys(S.chain||{}).sort(function(p,q){return S.chain[q]-S.chain[p]||(p<q?-1:1);});
-  $("skyBtn").setAttribute("aria-label","Your reach: "+num(d)+(d===1?" person":" people")+" joined from your link, "+num(t)+" in your entire chain. Show the details.");
+  sky.setAttribute("aria-label",t?"Your reach: "+num(d)+(d===1?" person":" people")+" joined from your link, "+num(t)+" in your entire chain.":"Your reach: nobody has joined from your link yet.");
   $("skyNone").hidden=t>0;$("skyRings").hidden=!t;more.hidden=!doms.length;
   $("rDirect").textContent=num(d);$("rDirectLab").textContent="joined from your link";
   $("rFar").textContent=num(t);$("rFarLab").textContent="in your entire chain";
   more.firstChild?more.firstChild.textContent=uniLabel(doms.length):more.appendChild(document.createTextNode(uniLabel(doms.length)));
   clear(ul);board().unis.forEach(function(u){nm[u.key]=u.name;});
   doms.forEach(function(k){var li=mk("li",null,nm[k]||k);li.appendChild(mk("b",null,num(S.chain[k])));ul.appendChild(li);});
-  if(grew)sparkle($("skyBtn"));
+  if(grew)sparkle($("reach"));
   REACH.d=d;REACH.t=t;REACH.n=known;
 }
+/* under "Join our Discord" once signed up: how many from your university are there (from 5) and how many in all (from 20).
+   The database withholds smaller numbers. Sample data shows made-up ones. */
+var DPROOF={dom:null,uni:0,total:0};
+function paintDproof(){var u=S.mine,el=$("dProof");if(!el)return;
+  if(u&&u.dom&&DPROOF.dom!==u.dom){DPROOF.dom=u.dom;
+    if(S.live)sb.rpc("discord_counts",{p_dom:u.dom}).then(function(r){if(!r.error&&r.data){DPROOF.uni=+r.data.uni||0;DPROOF.total=+r.data.total||0;paintDproof();}},function(){});
+    else{DPROOF.uni=7;DPROOF.total=46;}}
+  var n=DPROOF.uni>=5?DPROOF.uni:0,t=DPROOF.total>=20?DPROOF.total:0,name=(u&&u.name)||"your university";
+  el.hidden=!(n||t);if(el.hidden)return;clear(el);
+  function b(x){el.appendChild(mk("b",null,x));}function tx(x){el.appendChild(document.createTextNode(x));}
+  if(n){b(num(n)+" people from "+name);tx(" are already there"+(t?", and ":"."));}
+  if(t){if(n){b(num(t));tx(" in all.");}else{b(num(t)+" people");tx(" are already there.");}}}
 function uniLabel(n){return n===1?"At 1 university":"Across "+num(n)+" universities";}
-/* pointing at the sky opens the pop-up; a tap or click keeps it open until it is dismissed */
-(function(){var box=$("reach"),btn=$("skyBtn"),pop=$("skyPop"),more=$("skyMore"),pinned=false,canHover=window.matchMedia&&window.matchMedia("(hover:hover)").matches;
-  function show(on){pop.hidden=!on;btn.setAttribute("aria-expanded",String(on));if(!on){pinned=false;more.setAttribute("aria-expanded","false");$("reachUnis").hidden=true;}}
-  if(canHover){box.addEventListener("mouseenter",function(){show(true);});box.addEventListener("mouseleave",function(){if(!pinned)show(false);});}
-  btn.addEventListener("click",function(){if(canHover&&!pinned){pinned=true;show(true);return;}pinned=pop.hidden;show(pop.hidden);});
-  more.addEventListener("click",function(){var on=more.getAttribute("aria-expanded")!=="true";pinned=true;more.setAttribute("aria-expanded",String(on));$("reachUnis").hidden=!on;});
-  document.addEventListener("click",function(e){if(!box.contains(e.target))show(false);});
-  box.addEventListener("keydown",function(e){if(e.key==="Escape"){show(false);btn.focus();}});
-})();
+/* the universities the chain has reached open and close under the numbers */
+$("skyMore").addEventListener("click",function(){var more=this,on=more.getAttribute("aria-expanded")!=="true";more.setAttribute("aria-expanded",String(on));$("reachUnis").hidden=!on;});
 /* the numbers refresh on their own while the page is open, so a new star can appear as you watch */
 function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)return;
   sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
@@ -1611,7 +1649,7 @@ function paintVoice(){var on=signed(),inline=on&&!!S.verified;
   $("helpSub").textContent=said;$("countedTop").textContent=said;
   $("helpTop").hidden=!(inline&&S.thanking);
   $("countedTop").hidden=!inline;$("countedTop").style.visibility=S.thanking?"hidden":"";}
-/* just confirmed from the emailed link: "Thank you!" and "You're counted for X." show for a moment; then the thanks
+/* just confirmed from the emailed link: "You're in" and "You're counted for X." show for a moment; then the thanks
    fades, the counted line flies up above the People and Universities counts, and the help rises into the space */
 function thankYou(){
   var top=$("helpTop"),head=$("helpHead"),sub=$("helpSub"),dest=$("countedTop");
@@ -1888,7 +1926,7 @@ function paintDcount(){var on=!!S.show3.discord_count&&S.show3.discord!==false;
   if(on&&DCOUNT===null){DCOUNT=0;fetch("https://discord.com/api/v10/invites/NqcenEuMFR?with_counts=true").then(function(r){return r.json();})
     .then(function(j){DCOUNT=+j.approximate_member_count||0;paintDcount();},function(){});}
   document.body.classList.toggle("withcount",on&&DCOUNT>0);if(!(DCOUNT>0))return;
-  document.querySelectorAll("a.dbtn").forEach(function(a){var c=a.nextElementSibling;
+  document.querySelectorAll("a.dbtn").forEach(function(a){if(a.closest("#dscAfter"))return;var c=a.nextElementSibling;
     if(!c||!c.classList.contains("dcount")){c=mk("span","dcount");a.parentNode.insertBefore(c,a.nextSibling);}
     c.textContent=DCOUNT===1?"1 person is already there":num(DCOUNT)+" people are already there";});}
 function loadSwitches(){if(!S.live||PLIVE)return;sb.rpc("page_switches").then(function(r){if(r.error||!r.data)return;S.show3=r.data;renderAll();},function(){});}
@@ -1915,7 +1953,7 @@ if(PREVIEW){
 }
 else if(!S.live){S.rows=sample();renderAll();}
 else{
-  renderAll();loadBoard();loadSwitches();setInterval(function(){loadBoard();refreshReach();loadSwitches();loadRoom();},30000);
+  renderAll();loadBoard();loadSwitches();loadRecent();setInterval(function(){loadBoard();refreshReach();loadSwitches();loadRoom();loadRecent();},30000);
   sb.rpc("majors_for",{p_dom:""}).then(function(r){if(!r.error&&r.data&&r.data.length)MAJ.all=r.data;});
   /* arriving from the emailed link signs the visitor in and confirms them; otherwise a saved edit token brings their entry back */
   /* the emailed link points at this site (?token_hash=...&type=email) rather than at Supabase, so mail filters see one domain;

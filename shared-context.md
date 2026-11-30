@@ -109,6 +109,15 @@ that makes it true.
   is `RELEASE` in index.html and the label text next to it: change both if the date moves.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
+- 2026-11-30 David: new work goes on the `next` branch, not `main`; `main` stays what is deployed. `next` is merged
+  into `main` when David says deploy. Tag `wording-2026-11-30` keeps the site's wording from before the changes on `next`.
+- 2026-11-30 David (on `next`): once confirmed, the page says "You're in", then "Help us spread the word" with a card at
+  the top: personal link and share buttons beside the reach stars, always shown (no hover pop-up), with faint outlines
+  where the first stars will appear while nobody has joined. Discord sits to the right of the two offers on computers,
+  with "N people from <university> are already there, and M in all" (`discord_counts`: a university from 5, the total
+  from 20; smaller numbers are withheld). The big numbers show "+X in the last N hours" (`recent_signups`: 24 hours,
+  or since the first sign-up while the site is younger). Sample preview shows made-up values for both.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
