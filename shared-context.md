@@ -147,6 +147,12 @@ that makes it true.
   never Supabase's own email. On live, fill `test_inboxes` by hand (two rows; the addresses are private, not in git).
   Joining Discord with one makes a "Test University" campus channel and posts the intro in #introductions.
 
+- 2026-11-30 David (on `next`): an invitation goes to an inbox once, ever. `invite_sent` keeps a SHA-256 of each invited
+  address in a cleaned-up form (`email_key`: lower case, no "+tag", no dots for Gmail) and is never deleted, so a
+  removed sign-up (which deletes its invites) can't reopen an address. The email matches the confirmation email
+  ("<Full name> (<University>) thought you might want to hear about this.", an "Add your voice" button, no
+  unsubscribe link in the text; the List-Unsubscribe header stays). Migration `invite_once_and_style`.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
@@ -189,7 +195,8 @@ that makes it true.
 - **Page switch for Discord:** with the `discord` switch off, every element with class `dsc` is hidden
   (`body.nodiscord .dsc`). Give any new Discord link or button that class.
 - **Every email we send must skip addresses in `email_optout`** (filled by the "Don't email me again" link,
-  `?unsub=<key>`), and should carry that link (`unsub_key()`) and a List-Unsubscribe header. Invitations do
+  `?unsub=<key>`), and should carry a List-Unsubscribe header (`unsub_key()`). Invitations no longer show the link
+  in their text, since nobody gets a second one. Invitations do
   (2026-11-28). mail-tester.com scored an invitation 9.5/10; the only deduction was the domain being new.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
