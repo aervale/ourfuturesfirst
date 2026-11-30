@@ -350,6 +350,10 @@ verify_jwt = false
 [functions.test-link]
 verify_jwt = false
 
+# The confirmation code. The page calls it with a Cloudflare bot-check answer, checked in the function.
+[functions.send-code]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54427
