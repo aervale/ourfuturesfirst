@@ -93,7 +93,12 @@ that makes it true.
   colours stay in the CSS, unused. Results charts use a palette built on the red and gold (`--c1`..`--c9`): red,
   gold, cream, salmon, oxblood, sand, warm grey, rust, dark brown.
 - 2026-11-30 April: suggestions on the Letter page are always anonymous; the "send it with my name" choice is gone
-  (`submit_suggestion` still accepts a token, the page just never sends one). The letter sits in a lightly tinted box.
+  (`submit_suggestion` still accepts a token, the page just never sends one). No letter text is bold and there is no box around it.
+- 2026-11-30 April: the emailed link confirms on its own when it opens in the browser that signed up (it holds
+  `off_token`); any other browser still shows "Confirm my email" to press, so mail scanners (always a fresh browser)
+  cannot use up the link. The confirmation email is Georgia throughout, label and button included.
+- 2026-11-30 April: with the `list` switch off, the names and universities panel is left out entirely (no
+  placeholder or "isn't shown" line).
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 ## Pitfalls

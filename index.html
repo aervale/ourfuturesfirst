@@ -127,7 +127,7 @@ a{color:inherit}
   .helphere #afterHelp>#spread{grid-column:1;grid-row:3}
   .helphere #afterHelp>.mylink{grid-column:2;grid-row:2/span 2;margin-top:0}
 }
-.helphere h2{margin:4px 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
+.helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
 .helphere>.muted{margin:0 0 28px}
 .helphere #afterHelp{padding-top:22px;border-top:1px solid var(--line)}
 .helphere .rise{opacity:1;transform:none;filter:none}
@@ -137,14 +137,17 @@ a{color:inherit}
 .bigvoice:hover{transform:translateY(-2px);box-shadow:0 20px 48px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
 .bigvoice:active{transform:none}
 @media (max-width:560px){.bigvoice{width:100%;padding:22px 20px;font-size:14px}}
-/* phones: a small red arrow just above the big button, bobbing gently, so it is easy to find after the map; the map itself is smaller there */
+/* phones: a small red arrow just above the big button, bobbing gently, so it is easy to find after the map; there the map is smaller, with the counts beside it */
 .voicearrow{display:none}
 @media (max-width:560px){
   .voice{padding-top:40px}
   .voicearrow{display:block;width:26px;height:38px;margin:0 auto 12px;color:var(--accent);animation:bob 1.6s var(--ease) infinite}
   .voice:has(#btnVoice[hidden]) .voicearrow{display:none}
-  .banner .sub{margin-top:22px}
-  .hero #usMap{max-width:78%}
+  .banner .sub{margin-top:32px}
+  /* the map, smaller, with the two counts stacked beside it */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+  .hero #usMap{max-width:none;margin:0}
+  .hero .tally{grid-template-columns:auto;gap:14px}
 }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 @media (prefers-reduced-motion:reduce){.voicearrow{animation:none}}
@@ -357,7 +360,6 @@ textarea{display:block;min-height:150px;resize:none}
 #widget{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:start}
 #widget.card{border-left:0;padding-left:0} /* no accent bar beside the people and universities lists */
 #widget>.seg{display:none}
-#widget>.listoff{grid-column:1/-1}
 .colh{font-size:1.6rem;margin:0 0 14px}
 @media (max-width:760px){#widget{grid-template-columns:minmax(0,1fr);gap:36px}}
 .noresview #tabResults{display:none}
@@ -436,14 +438,9 @@ textarea{display:block;min-height:150px;resize:none}
 .noresults .slide.answered .opt::before{width:0}
 .noresults .opct{display:none}
 /* with sharing switched off, the card has no personal link, share buttons, reach sky or invitation option */
-/* the names and universities panel, switched off: grey placeholder rows and one line saying so */
-.listoff{display:none;position:relative}
-.nolist #widget>.seg,.nolist #pPeople,.nolist #pUnis{display:none}
-.nolist .listoff{display:block}
-.nolist #widget,.nolist #widget:hover{border-left-color:var(--line)}
-div.ghost{display:grid;gap:16px;opacity:.55}
-div.ghost i{display:block;height:14px;border-radius:4px;background:var(--inset)}
-.listoff p{position:absolute;left:0;right:0;top:112px;margin:0 auto;max-width:300px;padding:0 12px;text-align:center;color:var(--mute);font-size:.9375rem}
+/* the names and universities panel, switched off: left out entirely, with no space kept for it */
+.nolist #widget{display:none}
+.nolist .cols{padding:0}
 /* a page that is switched off loses its tab and the links that lead to it; with both off there are no tabs at all */
 .noletter #tabDraft,.noletter a[href="#draft"],.noabout #tabAbout,.noabout .hint a[href="#organizers"],.noabout #viewDraft a[href="#why-wait"],.noletter.noabout .tabs{display:none}
 .nosharing #reach,.nosharing .mylink,.nosharing .sharebit{display:none}
@@ -538,10 +535,6 @@ div.ghost i{display:block;height:14px;border-radius:4px;background:var(--inset)}
 /* the letter sits between large quotation marks: the opening one on its own line above the text, the closing one below
    on the right, so neither ever covers a word. More space between lines than the rest of the page. */
 .draft{quotes:"\201C" "\201D";border-left:0;padding:0 0 0 36px;line-height:1.6;margin-bottom:36px}
-/* the letter sits in a softly lit box in the accent colour, so it stands apart from the notes around it */
-.draft{padding:28px 32px 30px 68px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:var(--r);background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
-@media (max-width:520px){.draft{padding:22px 18px 24px 46px}.draft::before{margin-left:calc(-28px - .04em)}}
-.draft .last{font-weight:600}
 .draft::before,.draft::after{display:block;font-family:var(--head);font-size:4.2em;line-height:1;height:.5em;color:var(--accent);pointer-events:none}
 .draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)}
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
@@ -552,7 +545,7 @@ div.ghost i{display:block;height:14px;border-radius:4px;background:var(--inset)}
 .suggest h2{margin:0 0 8px}
 #viewDraft .about .suggest p.hint{font-size:.875rem;margin-top:0}
 .suggest .lab{display:block;margin:18px 0 6px}
-.suggest textarea{min-height:120px}
+.suggest textarea{min-height:120px;margin-top:14px}
 .sugrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px!important}
 .sugrow .btn{padding:11px 18px}
 #viewDraft .about .sugrow .hint{margin:0}
@@ -730,7 +723,7 @@ body.withcount .dcount{display:block}
   <div class="wrap voice"><svg class="voicearrow" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 2v32M3 24l10 10 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
-      <p class="lab">Confirmed</p><h2 id="helpHead">Thank you!</h2><p class="muted" id="helpSub"></p>
+      <h2 id="helpHead">Thank you!</h2><p class="muted" id="helpSub"></p>
       <div id="helpSlot"></div>
       <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your sign-up</button></p>
     </section></div>
@@ -855,11 +848,6 @@ body.withcount .dcount{display:block}
         <p class="hint" id="anonNote"></p>
       </div>
       <div id="pUnis"><h3 class="colh">Universities</h3><ol class="bars" id="uniList"></ol></div>
-      <!-- shown in place of the lists while an admin has them switched off -->
-      <div class="listoff" id="listOff" aria-live="polite">
-        <div class="ghost" aria-hidden="true"><i style="width:100%;height:38px"></i><i style="width:62%"></i><i style="width:78%"></i><i style="width:54%"></i><i style="width:70%"></i><i style="width:46%"></i><i style="width:66%"></i><i style="width:58%"></i></div>
-        <p>The list of names and universities isn't shown at the moment.</p>
-      </div>
     </aside>
   </div>
 
@@ -960,14 +948,13 @@ body.withcount .dcount{display:block}
   <div class="wrap about">
     <h1>Help us edit our message</h1>
     <p style="margin-bottom:28px">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
-    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before AI companies race further, or the human future itself is at risk. <strong class="last">We ask the US government and AI companies to put our futures first: to lead negotiations on international rules that pace the development of superintelligence.</strong></blockquote>
+    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before AI companies race further, or the human future itself is at risk. <span class="last">We ask the US government and AI companies to put our futures first: to lead negotiations on international rules that pace the development of superintelligence.</span></blockquote>
     <p class="lab" style="margin:-12px 0 20px;font-size:10px">Last updated November 25, 2026.</p>
     <!-- suggestions on the wording: always anonymous -->
     <div class="card suggest" id="suggest">
       <h2>Suggest a change</h2>
       <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
-      <label class="lab" for="inSuggest">Your suggestion</label>
-      <textarea id="inSuggest" maxlength="2000" placeholder="What would you change and why?"></textarea>
+      <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
       <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
     </div>
     <p><a href="#why-wait">Why can't I sign the letter now?</a></p>
@@ -1868,10 +1855,13 @@ else{
   var qs=new URLSearchParams(location.search),th=qs.get("token_hash"),
       ty=qs.get("type")||"email",
       /* mail scanners (Microsoft's especially) open every link in an email before the person does; if opening the page
-         were enough, the scanner would use up the one-time link. So the visitor presses a button first. */
-      verified=th?new Promise(function(done){
-        var box=$("confirmBox"),b=$("btnConfirm");box.hidden=false;document.body.classList.add("confirming");setTimeout(function(){box.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});},400);
-        b.addEventListener("click",function(){b.disabled=true;b.textContent="Confirming";
+         were enough, the scanner would use up the one-time link. A scanner's browser is always a fresh one, though, so
+         a browser that already holds a sign-up (the off_token saved when the form was sent) confirms straight away;
+         any other browser shows a button to press first. */
+      sameBrowser=false;try{sameBrowser=!!localStorage.getItem("off_token");}catch(x){}
+  var verified=th?new Promise(function(done){
+        var box=$("confirmBox"),b=$("btnConfirm");box.hidden=false;document.body.classList.add("confirming");
+        function go(){b.disabled=true;b.textContent="Confirming";
           sb.auth.verifyOtp({token_hash:th,type:ty}).then(function(r){
             box.hidden=true;document.body.classList.remove("confirming");
             if(r.error){$("err").textContent="That link has expired or was already used. Enter your email below and we'll send a new one.";openVoice();}
@@ -1879,7 +1869,9 @@ else{
             else try{if(localStorage.getItem("off_admin")){localStorage.removeItem("off_admin");location.href="admin.html";return;}}catch(x){}
             done();
           },function(){box.hidden=true;document.body.classList.remove("confirming");done();});
-        },{once:true});
+        }
+        if(sameBrowser)go();
+        else{setTimeout(function(){box.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});},400);b.addEventListener("click",go,{once:true});}
       }):Promise.resolve(null);
   if(th){qs.delete("token_hash");qs.delete("type");try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
   verified.then(function(){return sb.auth.getSession();}).then(function(r){
