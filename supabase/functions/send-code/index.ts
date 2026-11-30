@@ -33,7 +33,13 @@ Deno.serve(async request => {
 	if (ip) form.append('remoteip', ip);
 	const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form })
 		.then(r => r.json()).catch(() => null);
-	if (!check?.success) return answer(403, { error: 'captcha' });
+	// Cloudflare's reason goes back with the refusal and into the function's logs: "invalid-input-secret" means
+	// TURNSTILE_SECRET is wrong; "invalid-input-response" or "timeout-or-duplicate" mean the page's answer was bad or reused
+	if (!check?.success) {
+		const codes = check?.['error-codes'] ?? ['no-answer-from-cloudflare'];
+		console.log('turnstile refused', JSON.stringify(codes));
+		return answer(403, { error: 'captcha', codes });
+	}
 
 	const sent = await fetch(`${SUPABASE_URL}/rest/v1/rpc/send_confirm_code`, {
 		method: 'POST',
