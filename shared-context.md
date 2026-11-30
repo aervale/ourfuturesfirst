@@ -104,6 +104,9 @@ that makes it true.
   visits), and the help section rises (`thankYou()`). The headline puts "Add your voice" on its own line.
 - 2026-11-30 April: "Help it reach your campus" lists, in order, "I can help organize", "Email an invitation to my
   friends", then the Discord button. "Send it again" waits two minutes.
+- 2026-11-30 David: a countdown to the letter's release (Saturday 2026-12-05, 4 PM ET = 21:00 UTC) sits centered
+  above the big button, behind the page switch `countdown` (starts off). It hides itself once the time has passed. The date
+  is `RELEASE` in index.html and the label text next to it: change both if the date moves.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 ## Pitfalls

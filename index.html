@@ -98,6 +98,15 @@ a{color:inherit}
 .stat{padding:4px 0}
 .stat b{display:block;font-family:var(--head);font-weight:var(--hx);font-stretch:var(--hs);font-size:clamp(2.2rem,3.6vw,3.1rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat .lab{display:block;margin-top:10px}
+/* countdown to the letter's release, centered above the big button (switch "countdown") */
+.countdown{margin:0 0 44px;text-align:center}
+.countdown>.lab{margin:0 0 16px;color:var(--star);letter-spacing:.16em}
+.countdown>.lab span{margin-left:10px;color:var(--mute)}
+.cdrow{display:flex;justify-content:center;gap:clamp(28px,5vw,56px)}
+.cdrow>div{min-width:3.2ch}
+.cdrow b{display:block;font-family:var(--head);font-weight:var(--hx);font-stretch:var(--hs);font-size:clamp(2.2rem,3.6vw,3.1rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cdrow .lab{display:block;margin-top:10px}
+@media (max-width:560px){.countdown{margin-bottom:28px}.countdown>.lab span{display:block;margin:6px 0 0}}
 .ticker{position:relative;overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker div{display:inline-block;animation:tick 60s linear infinite}
 .ticker:hover div{animation-play-state:paused}
@@ -739,7 +748,12 @@ body.withcount .dcount{display:block}
     <button type="button" class="signcue" id="signCue">Sign below<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
-  <div class="wrap voice"><svg class="voicearrow" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 2v32M3 24l10 10 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
+  <div class="wrap voice">
+    <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
+      <p class="lab">Letter release <span>Saturday, Dec 5, 4 PM ET</span></p>
+      <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><div><b id="cdH">00</b><span class="lab">Hours</span></div><div><b id="cdM">00</b><span class="lab">Min</span></div><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
+    </div>
+    <svg class="voicearrow" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 2v32M3 24l10 10 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">Thank you!</h2><p class="muted" id="helpSub"></p></div>
@@ -1062,7 +1076,7 @@ var sb=!PREVIEW&&CFG.url&&window.supabase?window.supabase.createClient(CFG.url,C
 var EMPTY={total:0,named:0,unis:[],people:[],answers:{}};
 /* show3: the parts an admin switches on or off. Without a backend everything shows; in the admin preview the page follows the
    switches as they stand on the admin page in this browser, including changes that have not been saved yet. */
-function draftSwitches(){var d=null;try{if(PREVIEW||PLIVE)d=JSON.parse(localStorage.getItem("off_draft"));}catch(x){}return d||{ticker:true,results:true,who:true,sharing:true,letter:true,about:true,list:true,discord:true};}
+function draftSwitches(){var d=null;try{if(PREVIEW||PLIVE)d=JSON.parse(localStorage.getItem("off_draft"));}catch(x){}return d||{ticker:true,results:true,who:true,sharing:true,letter:true,about:true,list:true,discord:true,countdown:true};}
 var S={show3:sb&&!PLIVE?{}:draftSwitches(),live:!!sb,rows:[],remote:EMPTY,answers:{},spread:{},show:true,info:true,mine:null,panel:"people",slide:0,email:"",verified:false,submitted:false,editing:false,token:null,chain:{},saving:false,role:"",year:""};
 
 /* sample rows so the page can be reviewed without a backend; never used when connected */
@@ -1860,7 +1874,14 @@ window.addEventListener("hashchange",function(){route();var t=(ANCH[location.has
 function paintSwitches(){var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
-  document.body.classList.toggle("nodiscord",f.discord===false);orgWordTip();paintDcount();route();}
+  document.body.classList.toggle("nodiscord",f.discord===false);orgWordTip();paintDcount();paintCountdown();route();}
+/* the countdown to the letter's release: Saturday December 5, 2026, 4 PM Eastern (EST, UTC-5). Gone once it has passed. */
+var RELEASE=Date.UTC(2026,11,5,21,0,0),cdTimer=null;
+function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0;$("countdown").hidden=!on;
+  if(!on){clearInterval(cdTimer);cdTimer=null;return;}
+  var t=Math.floor(left/1000),two=function(n){return(n<10?"0":"")+n;};
+  $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=two(Math.floor(t/3600)%24);$("cdM").textContent=two(Math.floor(t/60)%60);$("cdS").textContent=two(t%60);
+  if(!cdTimer)cdTimer=setInterval(paintCountdown,1000);}
 /* how many people are in our Discord: read from its public invite, once per visit, only while the switch is on */
 var DCOUNT=null;
 function paintDcount(){var on=!!S.show3.discord_count&&S.show3.discord!==false;
