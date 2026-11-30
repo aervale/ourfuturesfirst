@@ -127,6 +127,11 @@ that makes it true.
   from 20; smaller numbers are withheld). The big numbers show "+X in the last N hours" (`recent_signups`: 24 hours,
   or since the first sign-up while the site is younger). Sample preview shows made-up values for both.
 
+- 2026-11-30 David (on `next`): inviting friends shows "N of 20 left" before sending and confirms after: who it went to,
+  and which addresses were skipped as "already invited or signed up" (opt-outs too, never told apart). Skips and
+  addresses past 20 don't count. `send_invites` returns `sent`, `skipped_emails`, `over` (migration
+  `invites_report`); the page needs it, so apply it together with `next`.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once

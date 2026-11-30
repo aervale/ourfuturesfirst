@@ -624,6 +624,10 @@ textarea{display:block;min-height:150px;resize:none}
 .sugrow .btn{padding:11px 18px}
 #viewDraft .about .sugrow .hint{margin:0}
 #sugMsg.ok{color:var(--ink)}
+/* inviting friends: how many are left sits on the label's line; a sent batch is confirmed in full white */
+.invhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.invleft{color:var(--faint)}
+#inviteMsg.ok{color:var(--ink)}
 footer{padding:22px 0 36px}
 /* the Discord link, in four places; an admin can switch it off (admin page, "Public page") */
 .nodiscord .dsc{display:none!important}
@@ -878,11 +882,11 @@ body.withcount .dcount{display:block}
             <p class="hint dsc"><b>Next step: join our Discord server.</b> You'll be introduced to campus organizers at other universities and be able to meet people from your own.</p>
           </div></div></div>
           <div class="pop" id="sharePop"><div><div class="leadbox">
-            <label class="lab" for="inInvites">Your friends' email addresses</label>
-            <div class="linkrow"><input type="text" id="inInvites" autocomplete="off" placeholder="friend@university.edu, another@university.edu"><button class="btn ghost" type="button" id="btnInvite">Send</button></div>
+            <p class="invhead"><label class="lab" for="inInvites">Your friends' email addresses</label><span class="lab invleft" id="invLeft">Up to 20 people</span></p>
+            <div class="linkrow"><input type="text" id="inInvites" autocomplete="off" placeholder="friend@university.edu, another@university.edu"><button class="btn" type="button" id="btnInvite">Send</button></div>
             <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Put my first name in the email</span></button>
             <p class="hint" id="inviteMsg" role="status"></p>
-            <p class="hint" id="inviteNote">We send each of them one email with your first name and your link, and nothing after that. Anyone already invited or signed up is skipped.</p>
+            <p class="hint" id="inviteNote">We'll send each of them one email with your first name and your link. If someone is already invited or signed up, we'll skip them and let you know.</p>
           </div></div></div>
           <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Please join our Discord to talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
           <div class="mylink">
@@ -1118,7 +1122,7 @@ var Q=[
 ];
 /* stu: asked of undergraduates and graduate students only. Postdocs, faculty and staff skip these. */
 var SPREAD=[
- {id:"lead",t:"I can help organize this at my university",pop:"leadPop"},
+ {id:"lead",t:"I'd like to help organize this at my university",pop:"leadPop"},
  {id:"email",t:"Email an invitation to my friends",pop:"sharePop"}
 ];
 var TEXTQ=[{id:"inConcern",q:"What concerns you most about AI?"}];
@@ -1204,7 +1208,7 @@ function buildForm(){
   SPREAD.forEach(function(s){var b=mk("button","opt pick");b.type="button";b.setAttribute("aria-pressed","false");
     b.appendChild(mk("span","key"));
     if(s.id==="lead"){var tx=mk("span"),w=mk("span","orgword","organize");w.id="orgWord";
-      tx.appendChild(document.createTextNode("I can help "));tx.appendChild(w);tx.appendChild(document.createTextNode(" this at my university"));b.appendChild(tx);
+      tx.appendChild(document.createTextNode("I'd like to help "));tx.appendChild(w);tx.appendChild(document.createTextNode(" this at my university"));b.appendChild(tx);
       /* the word explains itself on hover; a click anywhere on the row, the word included, ticks or unticks the box
          (the word used to open About instead, which made the box hard to untick) */}
     else b.appendChild(mk("span",null,s.t));b.appendChild(mk("span","saved","Saved"));
@@ -1602,7 +1606,7 @@ function renderAfter(){
     var og=function(p){var m=document.querySelector('meta[property="og:'+p+'"]');return m?m.content:"";},im=mk("img");
     im.src="og.png?v=7";im.alt="";card.appendChild(im);var tx=mk("div","lt");tx.appendChild(mk("b",null,og("title")));tx.appendChild(mk("span",null,"ourfuturesfirst.org"));card.appendChild(tx);}
   paintFan();
-  paintReach();paintDproof();
+  paintReach();paintDproof();paintInvLeft();
   $("shMore").hidden=!navigator.share;
   $("removeRow").hidden=true;
   $("shSms").href="sms:?&body="+via("t");
@@ -1682,7 +1686,7 @@ function uniLabel(n){return n===1?"At 1 university":"Across "+num(n)+" universit
   box.addEventListener("keydown",function(e){if(e.key==="Escape"){show(false);more.focus();}});})();
 /* the numbers refresh on their own while the page is open, so a new star can appear as you watch */
 function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)return;
-  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
+  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
 /* the form folds away once submitted; Edit my answers brings it back */
 function fold(el,open){
   if(el.classList.contains("open")===open)return;
@@ -1868,20 +1872,30 @@ $("shMore").addEventListener("click",function(){track("share",S.ref);
   try{navigator.share({title:"Our Futures First",text:"Students are writing an open letter on regulating AI development and asking what should be in it. It takes two minutes.",url:shareUrl("n")}).then(function(){},function(){});}catch(x){}});
 $("myLink").addEventListener("focus",function(){this.select();});
 /* friends' addresses go to us, and the invitations are sent from the project's own address */
+/* "a", "a and b", "a, b and c" */
+function andList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
+var INVMAX=20;
+function paintInvLeft(){var n=Math.max(0,INVMAX-(S.invitesSent||0));$("invLeft").textContent=!S.invitesSent?"Up to "+INVMAX+" people":n?n+" of "+INVMAX+" left":"All "+INVMAX+" used";}
 $("btnInvite").addEventListener("click",function(){var m=$("inviteMsg"),box=$("inInvites"),list=box.value.split(/[\s,;]+/).filter(Boolean),bad=list.filter(function(x){return !MAIL.test(x);});
+  m.classList.remove("ok");
   if(!list.length){m.textContent="Type one or more email addresses.";box.focus();return;}
   if(bad.length){m.textContent="This doesn't look like an email address: "+bad[0];box.focus();return;}
   if(!S.verified){m.textContent="Confirm your own email first, then you can invite friends.";return;}
   if(!S.live){m.textContent="Preview mode: nothing is sent.";return;}
   m.textContent="Sending";
   sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED}).then(function(r){
-    if(r.error){m.textContent=/slow_down/.test(r.error.message)?"Too many invitations for now. Please try again in an hour.":FAIL.save;return;}var d=r.data;box.value="";
-    var sk=d.skipped?" "+(d.skipped===1?"One address was":d.skipped+" addresses were")+" skipped: already invited, already signed up, or asked not to be emailed.":"";
-    m.textContent=(d.added?"We'll email "+(d.added===1?"them":d.added===2?"both":"all "+d.added)+" an invitation"+(INVNAMED?" with your first name":"")+". "+(d.limit-d.total)+" more left.":d.total>=d.limit?"You've reached the limit of "+d.limit+" invitations.":"Nobody new to invite.")+sk;});});
+    if(r.error){m.textContent=/slow_down/.test(r.error.message)?"Too many invitations for now. Please try again in an hour.":FAIL.save;return;}
+    var d=r.data,sent=d.sent||[],skip=d.skipped_emails||[],over=d.over||[],out=[];box.value="";
+    S.invitesSent=d.total;paintInvLeft();
+    if(sent.length)out.push("Sent! Invitations are on their way to "+andList(sent)+".");
+    if(skip.length)out.push(andList(skip)+(skip.length===1?" is":" are")+" already invited or signed up, so we skipped them. Skips don't count toward your "+INVMAX+".");
+    if(over.length)out.push("You've used all "+INVMAX+" invitations, so "+andList(over)+(over.length===1?" wasn't":" weren't")+" sent.");
+    if(!out.length)out.push("Nobody new to invite.");
+    m.textContent=out.join(" ");m.classList.toggle("ok",sent.length>0);});});
 /* invitations go out with the sender's first name, or without it */
 var INVNAMED=true;
 $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAttribute("aria-pressed",String(INVNAMED));
-  $("inviteNote").textContent="We send each of them one email with "+(INVNAMED?"your first name":"your link but not your name")+(INVNAMED?" and your link":"")+", and nothing after that. Anyone already invited or signed up is skipped.";});
+  $("inviteNote").textContent="We'll send each of them one email with "+(INVNAMED?"your first name and your link":"your link, without your name")+". If someone is already invited or signed up, we'll skip them and let you know.";});
 /* Instagram: once confirmed, a story image with their signer number (assets/story.js). It is made ahead, as soon
    as they are confirmed. A window shows it with the steps; its Share button opens the phone's share sheet
    (Instagram, then Story), and Save image works everywhere. Before confirming, the link is copied as before. */
