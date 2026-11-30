@@ -60,7 +60,7 @@ that makes it true.
 - 2026-11-28 David: blocking unsuitable names uses the word list only; no outside screening service.
 - 2026-11-28 David, April: every live change goes through a migration file in the repo.
 - 2026-11-28 April: the Instagram button, once confirmed, makes a story image (`assets/story.js`, preview
-  `tools/story.html?n=412&k=0`) on one of three backgrounds (`assets/story-bg-*.jpg`, a random one first, picked from tiles in the window) with the signer number from `signer_number()`: place among confirmed sign-ups by
+  `tools/story.html?n=412&k=0`) on one of three backgrounds (`assets/story-bg-*.jpg`: hourglass, ribbons, paper, a random one first, picked from tiles in the window) with the signer number from `signer_number()`: place among confirmed sign-ups by
   confirmation time. A window shows it with steps; its Share button opens the
   phone's share sheet (Instagram, then Story). Opening the share sheet straight from the tap only offered to save a PNG
   on April's phone, so the tap always opens the window first.
@@ -113,6 +113,10 @@ that makes it true.
   window has no "Your story is ready" heading.
 - 2026-11-30 April: admins' own browsers are not counted in share, copy and link-open stats. Signing in to the admin
   page sets `off_notrack` in that browser; visiting the site once with `?notrack` does the same (`?track` undoes it).
+- 2026-11-30 April: the banner picture is `assets/banner-sky.jpg`, cut off above its horizon so no screen width shows
+  that line; on phones it is zoomed on the star and fades out on a diagonal just above the headline. The About page
+  opens under `assets/about-star.jpg`. Story backgrounds: hourglass, ribbons, paper (arcs dropped).
+- 2026-11-30 April: the design panel loads only with `?design` in the address, so localhost looks like the live site.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 ## Pitfalls
