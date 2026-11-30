@@ -366,10 +366,11 @@ s3_access_key = "env(S3_ACCESS_KEY)"
 # Configures AWS_SECRET_ACCESS_KEY for S3 bucket
 s3_secret_key = "env(S3_SECRET_KEY)"
 
-# Verification email sent when a student submits the interest form.
+# Sent to an address that already has an account: someone signing in from another browser (and admins signing in).
+# The first email, when a student submits the interest form, is the confirmation template below.
 [auth.email.template.magic_link]
-subject = "Your answers for the student open letter on AI"
-content_path = "./supabase/templates/confirm.html"
+subject = "Your sign-in link for Our Futures First"
+content_path = "./supabase/templates/signin.html"
 
 [auth.email.template.confirmation]
 subject = "Your answers for the student open letter on AI"

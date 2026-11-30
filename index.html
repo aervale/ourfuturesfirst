@@ -196,6 +196,16 @@ a{color:inherit}
 .signtop .muted{margin:0;color:var(--mute);font-size:15px}
 .signdlg .dx{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--inset);color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
 .signdlg .dx:hover{color:var(--ink);background:var(--hover)}
+/* the sign-in box: the same look as the sign-up popup, narrower */
+.signdlg.mini{width:min(480px,calc(100vw - 32px))}
+.signdlg.mini .signtop{margin-bottom:22px}
+.signdlg.mini #inSend{width:100%;justify-content:center;margin-top:14px}
+.signdlg.mini #inMsg{margin-top:12px;text-align:center}
+.signdlg.mini #inMsg:empty{display:none}
+.signinline,.signinalt{margin:16px 0 0;color:var(--mute);font-size:.9375rem;text-align:center}
+.signinline .link,.signinalt .link{margin-left:6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
+.signinline .link:hover,.signinalt .link:hover{text-decoration-color:var(--ink)}
+.signinnote{margin:14px 0 0;max-width:46ch;color:var(--mute);font-size:.9375rem;text-align:center}
 .signdlg .card{border-left:0;padding-left:0}
 .signdlg .card+.card{border-top:1px solid var(--line);padding-top:26px}
 @media (max-width:560px){.signdlg{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;border:0;padding:30px 18px 24px}}
@@ -778,6 +788,8 @@ body.withcount .dcount{display:block}
       <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><div><b id="cdH">00</b><span class="lab">Hours</span></div><div><b id="cdM">00</b><span class="lab">Min</span></div><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
     </div>
     <svg class="voicearrow" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 2v32M3 24l10 10 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
+    <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
+    <p class="signinnote" id="signinNote" role="status" hidden></p>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">You're in</h2><p class="muted" id="helpSub"></p></div>
@@ -792,7 +804,8 @@ body.withcount .dcount{display:block}
     <dialog class="signdlg" id="signDlg" aria-labelledby="signHead">
       <button type="button" class="dx" id="signX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="signHead">Add your voice</h2>
-        <p class="muted">Tell us who you are and answer a few short questions. We'll send a link to your university email to confirm it's you.</p></header>
+        <p class="muted">Tell us who you are and answer a few short questions. We'll send a link to your university email to confirm it's you.</p>
+        <p class="signinalt">Already signed up? <button type="button" class="link" id="btnSignin2">Sign in</button></p></header>
     <div class="signin">
       <div class="pop open settled" id="formPop"><div><form id="form" class="stack" novalidate>
         <div class="card">
@@ -893,6 +906,18 @@ body.withcount .dcount{display:block}
     </div>
     </dialog>
 
+    <!-- signing in from another browser: we email a link that brings the sign-up back here -->
+    <dialog class="signdlg mini" id="inDlg" aria-labelledby="inHead">
+      <button type="button" class="dx" id="inX" aria-label="Close">&times;</button>
+      <header class="signtop"><p class="lab">Our Futures First</p><h2 id="inHead">Sign in</h2>
+        <p class="muted" id="inSub">Type the university email you signed up with. We'll send a link that opens your sign-up here, so you can see who joined through you and change your answers.</p></header>
+      <form id="inForm" class="stack" novalidate>
+        <div class="field"><label class="lab" for="inAddr">University email</label><input type="email" id="inAddr" autocomplete="email" maxlength="160" placeholder="you@university.edu" required></div>
+        <button type="submit" class="btn" id="inSend">Email me a link</button>
+        <p class="hint" id="inMsg" role="status"></p>
+      </form>
+    </dialog>
+
     <aside class="card who" id="widget">
       <div class="seg" role="tablist">
         <button type="button" role="tab" id="segPeople" aria-selected="true">People</button>
@@ -988,7 +1013,7 @@ body.withcount .dcount{display:block}
     <h2>How long we keep it</h2>
     <p>Until the letter project ends, or until you remove yourself or ask us to delete it. An entry whose email is never confirmed is not counted or shown, and is taken off the main list after 7 days.</p>
     <h2>Your choices</h2>
-    <p>You can change your entry or remove yourself with “Edit my answers” and “Remove me” on the form, from the browser you signed up in. Removing yourself deletes your sign-up; we keep only a count of removals (the date, your university and whether you had confirmed), with nothing that identifies you. To see, correct or delete what we hold about you from anywhere else, email <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
+    <p>You can change your entry or remove yourself with “Edit my answers” and “Remove me” on the form. From another browser, sign in with your university email first. Removing yourself deletes your sign-up; we keep only a count of removals (the date, your university and whether you had confirmed), with nothing that identifies you. To see, correct or delete what we hold about you from anywhere else, email <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
     <h2 id="cookies">Analytics and advertising cookies</h2>
     <p>We use no cookies for analytics or advertising, and no pixels that follow you to other websites. We do not build profiles of visitors, and we do not sell or share information for advertising.</p>
     <p>We do count two things about sharing, so we can see how the letter spreads. When someone opens a personal share link, we record that the link was opened and, if the link says so, whether it was sent by text, WhatsApp, Threads or email. When you press Copy or one of the share buttons on your own confirmation page, we record which button. Each record is tied to the share link, not to the person who opened it: we keep no cookie, no IP address and no device details with it.</p>
@@ -1650,7 +1675,7 @@ function paintVoice(){var on=signed(),inline=on&&!!S.verified;
   $("voiceText").textContent=!on?"Add your voice":"Confirm your email";
   document.querySelector(".signtop").hidden=on;
   /* confirmed: the big button gives way to "Help it reach your campus" on the page itself */
-  $("btnVoice").hidden=inline;$("helpHere").hidden=!inline;
+  $("btnVoice").hidden=inline;$("helpHere").hidden=!inline;$("signinLine").hidden=on;
   var h=$("afterHelp");
   if(inline&&h.parentNode!==$("helpSlot"))$("helpSlot").appendChild(h);
   else if(!inline&&h.parentNode!==helpHome)helpHome.insertBefore(h,helpNext);
@@ -1684,6 +1709,35 @@ function thankYou(){
     setTimeout(finish,1700); /* after the flight: everything in its final place, the flying copy gone */
   },2200);
 }
+/* ---------- signing in from another browser ----------
+   The link goes to the address only if it has a sign-up (no account is ever made here), but the answer on screen is the
+   same either way, so the box can't be used to find out who has signed. The browser that asked remembers it for an hour,
+   so the link signs in straight away there; anywhere else (a mail scanner included) there's a button to press first. */
+var IN={busy:false};
+function openSignin(){var d=$("inDlg");closeVoice();$("inMsg").textContent="";$("inSend").disabled=false;
+  if(!$("inAddr").value)$("inAddr").value=$("inEmail").value.trim();
+  if(d.showModal)d.showModal();else d.setAttribute("open","");setTimeout(function(){$("inAddr").focus();},80);}
+function closeSignin(){var d=$("inDlg");if(d.open){if(d.close)d.close();else d.removeAttribute("open");}}
+$("btnSignin").addEventListener("click",openSignin);
+$("btnSignin2").addEventListener("click",openSignin);
+$("inX").addEventListener("click",closeSignin);
+$("inDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=this.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSignin();});
+$("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("inMsg"),email=$("inAddr").value.trim().toLowerCase();
+  if(IN.busy)return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="That doesn't look like an email address.";$("inAddr").focus();return;}
+  if(!S.live){m.textContent="Preview mode: no email is sent.";return;}
+  IN.busy=true;$("inSend").disabled=true;m.textContent="Sending";
+  captcha().then(function(t){return sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false,emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});})
+    .then(function(r){IN.busy=false;var err=r&&r.error;
+      if(err&&(err.status===429||/rate|seconds/i.test(err.message||""))){$("inSend").disabled=false;m.textContent="You just asked for a link. Wait a minute and try again.";return;}
+      /* no sign-up for this address shows the same message as a sent link */
+      if(err&&!/signup|not found|not allowed/i.test(err.message||"")){$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";return;}
+      try{localStorage.setItem("off_asked",String(Date.now()));}catch(x){}
+      $("inHead").textContent="Check your email";
+      $("inSub").textContent="If "+email+" has a sign-up, a link is on its way from contact@ourfuturesfirst.org. Open it in this browser. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
+      $("inForm").hidden=true;},
+      function(){IN.busy=false;$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";});});
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
 $("signX").addEventListener("click",closeVoice);
@@ -1973,7 +2027,9 @@ else{
          were enough, the scanner would use up the one-time link. A scanner's browser is always a fresh one, though, so
          a browser that already holds a sign-up (the off_token saved when the form was sent) confirms straight away;
          any other browser shows a button to press first. */
-      sameBrowser=false;try{sameBrowser=!!localStorage.getItem("off_token");}catch(x){}
+      signingIn=qs.get("signin")==="1",
+      sameBrowser=false;try{sameBrowser=!!localStorage.getItem("off_token")||Date.now()-(+localStorage.getItem("off_asked")||0)<3600000;}catch(x){}
+  if(th&&signingIn){$("confirmBox").querySelector("p").textContent="Press the button to sign in and open your sign-up.";$("btnConfirm").textContent="Sign in";}
   var verified=th?new Promise(function(done){
         var box=$("confirmBox"),b=$("btnConfirm");box.hidden=false;document.body.classList.add("confirming");
         function go(){b.disabled=true;b.textContent="Confirming";
@@ -1988,12 +2044,15 @@ else{
         if(sameBrowser)go();
         else{setTimeout(function(){box.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});},400);b.addEventListener("click",go,{once:true});}
       }):Promise.resolve(null);
-  if(th){qs.delete("token_hash");qs.delete("type");try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
+  if(th){qs.delete("token_hash");qs.delete("type");qs.delete("signin");try{localStorage.removeItem("off_asked");}catch(x){}try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
   verified.then(function(){return sb.auth.getSession();}).then(function(r){
     if(r.data&&r.data.session)return sb.rpc("confirm_signup").then(function(m){return m.data;});
     var t=null;try{t=localStorage.getItem("off_token");}catch(x){}
     return t?sb.rpc("get_interest",{p_token:t}).then(function(m){return m.data;}):null;
-  }).then(function(c){if(c){applyEntry(c);loadBoard();if(th&&S.verified)setTimeout(thankYou,300);}});
+  }).then(function(c){if(c){applyEntry(c);loadBoard();if(th&&S.verified&&!signingIn)setTimeout(thankYou,300);
+      else if(th&&signingIn)setTimeout(function(){$("helpHere").scrollIntoView({block:"start",behavior:CALM?"auto":"smooth"});},300);}
+    /* signed in, but that address has no sign-up (it was removed, say) */
+    else if(th&&signingIn){var n=$("signinNote");n.textContent="You're signed in, but we couldn't find a sign-up for that email. Add your voice above to make one.";n.hidden=false;}});
 }
 })();
 </script>

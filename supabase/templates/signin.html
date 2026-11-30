@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your sign-in link</title>
+</head>
+<body style="margin:0;padding:0;background:#F4F3EE;">
+<!-- preview line shown in the inbox list -->
+<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">Your link to open your sign-up for the student open letter on AI.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;">
+  <tr>
+    <td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#FFFFFF;border-radius:10px;">
+        <tr>
+          <td style="padding:28px 36px 0 36px;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;">
+            <p style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;">Our Futures First</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:14px 36px 0 36px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:500;line-height:34px;color:#17171A;">
+            <h1 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;">Here's your sign-in link</h1>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:16px 36px 0 36px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:27px;color:#33333A;">
+            <p style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;">Press the button to open your sign-up. You can see who joined through your link and change your answers there.</p>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:30px 36px 0 36px;">
+            <!-- a centred button, wider than its words; the table keeps it centred in mail apps that ignore CSS -->
+            <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+              <tr>
+                <td bgcolor="#A22C29" align="center" style="border-radius:10px;">
+                  <a href="{{ .SiteURL }}/?token_hash={{ .TokenHash }}&amp;type=email&amp;signin=1" style="display:inline-block;min-width:220px;padding:18px 44px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:10px;text-align:center;">Open my sign-up</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:24px 36px 32px 36px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:23px;color:#55555C;">
+            <p style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;">The button works for 24 hours. If you didn't ask for this, you can safely ignore this email.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
