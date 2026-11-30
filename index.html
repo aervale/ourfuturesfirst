@@ -214,10 +214,13 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px} /* und
 }
 /* phones and tablets (one column): the map, smaller, with the two counts stacked beside it on the same level */
 @media (max-width:920px){
-  .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+  .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:center}
   .hero #usMap{max-width:520px;width:calc(100% - 6px);margin:0 0 0 6px} /* a touch in from the edge */
   .hero .tally{grid-template-columns:auto;gap:14px}
   .hero .tally *{white-space:normal} /* "+N in the last 24 hours" wraps instead of pushing past the page edge */
+}
+@media (min-width:561px) and (max-width:920px){
+  .hero{column-gap:72px} /* tablets: plenty of room, so the counts stand well clear of the map */
 }
 @media (max-width:560px){
   /* three lines on any phone: "Add your voice", then two lines that just fit the screen's width */
