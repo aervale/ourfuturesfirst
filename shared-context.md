@@ -139,7 +139,7 @@ that makes it true.
 
 - 2026-11-30 David (on `next`): the invite box is always shown, not in a callout, with its explanation behind a "?"
   (hover or tap). Phones: under the personal link, above the share previews; computers: top of the right column. The Discord button always glows slowly; with "I'd like to
-  help organize" ticked it glows faster and gold sparkles keep coming, and its text stays. On phones an Instagram pill
+  help organize" ticked it glows faster (no sparkles), and its text stays. On phones an Instagram pill
   (April's pill style) takes you down to the story sharing while it is off screen.
 
 - 2026-11-30 David (on `next`): test addresses `0@david.test` to `999@april.test` sign up like anyone (university "Test
