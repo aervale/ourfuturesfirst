@@ -109,6 +109,19 @@ begin
   return r;
 end $$;
 grant execute on function public.dev_confirm(uuid) to anon, authenticated;
+
+-- Local test mode: confirmation codes are not emailed (there is no Resend key here). The code is kept in dev_mail
+-- instead, and the page shows it under the code box (dev_last_code). Replaces the live deliver_confirm_code. Never on live.
+create table if not exists public.dev_mail (at timestamptz not null default now(), to_addr text, code text);
+create or replace function public.deliver_confirm_code(p_to text, p_code text, p_uni text) returns boolean
+language sql security definer set search_path = public as $$
+  insert into dev_mail (to_addr, code) values (p_to, p_code) returning true;
+$$;
+create or replace function public.dev_last_code(p_token uuid) returns text language sql stable security definer set search_path = public as $$
+  select d.code from dev_mail d, signups s where s.edit_token = p_token and d.to_addr is not distinct from mail_to(s.email::text)
+  order by d.at desc limit 1;
+$$;
+grant execute on function public.dev_last_code(uuid) to anon, authenticated;
 insert into suggestions (at, body, signup_id, done) values
   (now() - interval '3 days',  'Say "advanced AI" instead of "superintelligence" in the first mention. Half my lab would stop reading at that word.', (select id from signups where verified_at is not null order by created_at limit 1), true),
   (now() - interval '2 days',  'The last sentence asks two different groups for one thing. Split it: one ask of the government, one of the companies.', null, false),

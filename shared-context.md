@@ -120,6 +120,18 @@ that makes it true.
   use `assets/banner-sky.jpg` (cut off above the horizon), zoomed on the star, fading out on a diagonal just above
   the headline. The About page has no banner for now (`assets/about-star.jpg` is kept for later). Story backgrounds: hourglass, ribbons, paper (arcs dropped).
 - 2026-11-30 April: the design panel loads only with `?design` in the address, so localhost looks like the live site.
+- 2026-11-30 April: sign-ups are confirmed with a six-digit code typed on the site, not a link. The database makes
+  it and sends it straight to Resend like the Discord code (`send_confirm_code`, `confirm_code`, migration
+  `confirm_code`), so Supabase's own sign-up email is no longer used for new sign-ups (old links still work; signing in
+  from another browser still uses Supabase's link email). The page asks through the `send-code` function, which checks
+  a Cloudflare Turnstile answer first; only that function may call `send_confirm_code`. Backstop limits: 30 s per
+  sign-up, 10 a day, 8 an hour per address (test addresses exempt), 600 an hour in all; 5 wrong tries spend a code.
+  Live needs the function deployed (verify JWT off) with the secret `TURNSTILE_SECRET` (the Turnstile secret key);
+  locally `supabase/functions/.env` holds Cloudflare's always-pass test secret.
+- 2026-11-30 April: every poll question has "Other", with a box to say what. The words are saved as
+  `<question>_other` in the answers, shown on the admin page and CSV, and never public (`board()` skips those keys,
+  migration `other_answers_private`). Headline "Show your interest / in our student-written / open letter on pacing AI",
+  button "I'm interested"; Prata for page titles, Tenor Sans for headings, accent #9E1A1A.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 - 2026-11-30 David: new work goes on the `next` branch, not `main`; `main` stays what is deployed. `next` is merged
@@ -183,6 +195,10 @@ that makes it true.
 - **Local sign-ups confirm themselves** (2026-11-30, April's session): with `dev` in config.js, a new sign-up calls
   `dev_confirm()` (only in `supabase/seed.sql`, never on live) and plays the thank-you, so sharing can be tried
   without the email. After a fresh `supabase db reset` it is there; on an older local database, run that part of seed.sql.
+- **Local confirmation codes are not emailed** (2026-11-30, April's session): `supabase/seed.sql` replaces
+  `deliver_confirm_code` with one that keeps the code in `dev_mail`, and the page shows it under the code box
+  (`dev_last_code`). Quick sign-up still confirms at once; a normal local sign-up goes through the code. `?design=reset`
+  clears the design panel's saved choices.
 - **Local admin page** uses `dev_admin_*` functions that exist only in `supabase/seed.sql`, never on live.
   `discord/test.mjs` expects the Discord tables empty, so seed data must not add rows there.
 - **Never add, drop or reorder columns of `public.signups`.** `sweep_unconfirmed()` copies its rows by position;

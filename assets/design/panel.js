@@ -7,7 +7,7 @@ if(window.__ofpDesign)return;window.__ofpDesign=1;
 
 /* ---------- presets ---------- */
 var BASE_PRESETS=[
-  ["Current site","0C0C0E-111113-ECEAE0-A22C29-ECEAE0",1],
+  ["Current site","0C0C0E-111113-ECEAE0-9E1A1A-ECEAE0",1],
   ["Burgundy","0C0C0E-111113-ECEAE0-660033-ECEAE0",1],
   ["Burgundy on paper","FBFAF6-F2F0E8-17171A-7A1F35-FFFFFF",1],
   ["Navy","152F69-1B3A7C-EEF1F7-D9422F-FFFFFF",1],
@@ -21,10 +21,15 @@ var BASE_PRESETS=[
 var FIELDS=[["bg","Background"],["card","Card"],["ink","Text"],["accent","Accent"],["onAccent","On accent"],["star","Gold (star, highlights)"]];
 var GOLD={dark:"#D3993C",light:"#C68A26"};
 
-var HEAD_FONTS=["EB Garamond","Cormorant Garamond","Newsreader","Source Serif 4","Fraunces","Playfair Display","Libre Baskerville","Lora","Crimson Pro","Spectral","Merriweather","Bodoni Moda","IBM Plex Serif","Instrument Serif","DM Serif Display","Libre Caslon Text","Literata","Noto Serif","Inter","Space Grotesk","Archivo","Sora","Syne","Bricolage Grotesque"];
+/* heading fonts (April, 2026-11-30): no traditional book serifs. EB Garamond stays first only because it is the
+   site's current font. Then bold display faces in the spirit of Abril Fatface, then clean and geometric sans. */
+var HEAD_FONTS=["EB Garamond",
+  "Abril Fatface","Ultra","Rozha One","Yeseva One","Chonburi","Vidaloka","Gravitas One","Bigshot One","Playfair Display","Bodoni Moda","Libre Bodoni","DM Serif Display","Gloock","Prata","Italiana","Instrument Serif",
+  "League Spartan","Questrial","Tenor Sans","Raleway","Familjen Grotesk","Instrument Sans","Hanken Grotesk","Josefin Sans","Jost","Montserrat","Poppins","Outfit","Urbanist","Lexend","Red Hat Display","Albert Sans","Schibsted Grotesk","Manrope","DM Sans","Plus Jakarta Sans","Figtree","Onest","Geologica","Golos Text","Inter","Space Grotesk","Archivo","Sora","Syne","Bricolage Grotesque","Unbounded","Epilogue",
+  "Big Shoulders Display","Fjalla One","Oswald","Anton","Bebas Neue"];
 var BODY_FONTS=["Noto Sans","Inter","Source Sans 3","IBM Plex Sans","Public Sans","Work Sans","DM Sans","Instrument Sans","Manrope","Figtree","Lato","Open Sans","Nunito Sans","Atkinson Hyperlegible","Outfit","Plus Jakarta Sans","Rubik","Karla","Libre Franklin","Space Grotesk"];
 var LABEL_FONTS=["(same as body)","IBM Plex Mono","JetBrains Mono","DM Mono","Space Mono","Roboto Mono","Fira Code","Inter","Archivo","Space Grotesk"];
-var SITE={head:"EB Garamond",body:"Nunito Sans",label:"(same as body)",hw:500,title:"(same as headings)"};
+var SITE={head:"Tenor Sans",body:"Nunito Sans",label:"(same as body)",hw:500,title:"Prata"};
 /* the big headline at the top of the page can have its own font */
 var TITLE_FONTS=["(same as headings)"].concat(HEAD_FONTS);
 
@@ -79,7 +84,7 @@ var KEY="ofp-design-v3";
 /* The default look while working locally: navy with a gold accent in dark mode, paper with the same gold in light mode.
    The switch in the bottom left flips between them; Reset in the panel goes back to whichever one is on. */
 var THEMES={
-  dark:{bg:"#0C0C0E",card:"#111113",ink:"#ECEAE0",accent:"#A22C29",onAccent:"#ECEAE0",star:"#D3993C"},
+  dark:{bg:"#0C0C0E",card:"#111113",ink:"#ECEAE0",accent:"#9E1A1A",onAccent:"#ECEAE0",star:"#D3993C"},
   light:{bg:"#FFFFFF",card:"#F4F4F2",ink:"#141416",accent:"#A22C29",onAccent:"#FFFFFF",star:"#C68A26"}
 };
 var THEME_NAMES={dark:"Navy and gold (dark)",light:"Paper and gold (light)"};
@@ -164,6 +169,10 @@ function apply(){
     root.style.setProperty("--mono",f.label.charAt(0)==="("?fontStack(f.body,"system-ui,sans-serif"):fontStack(f.label,"ui-monospace,monospace"));
     root.style.setProperty("--hw",String(f.hw));
   }else ["--head","--sans","--mono","--hw"].forEach(function(k){root.style.removeProperty(k)});
+  /* sizes: the title and the other headings scaled from the site's own sizes (100% = as on the site) */
+  var ts2=+f.ts||100,hs=+f.hs||100,zs=document.getElementById("ofp-design-size");
+  if(ts2!==100||hs!==100){if(!zs){zs=document.createElement("style");zs.id="ofp-design-size";document.head.appendChild(zs)}
+    zs.textContent=(ts2!==100?".banner h1{zoom:"+ts2/100+"}":"")+(hs!==100?"h2,h3,.campushead,.about h1,.ask{zoom:"+hs/100+"}":"");}else if(zs)zs.remove();
   var sc=styleCss(state.style,current().ink),ss=document.getElementById("ofp-design-style");
   if(sc){if(!ss){ss=document.createElement("style");ss.id="ofp-design-style";document.head.appendChild(ss)}ss.textContent=sc}else if(ss)ss.remove();
   var s=document.getElementById("ofp-design-fixed");
@@ -227,6 +236,8 @@ sh.innerHTML='<style>'+
 '   <label class="l">Title (the headline at the top)</label><select id="ft"></select>'+
 '   <label class="l">Headings</label><select id="fh"></select>'+
 '   <label class="l">Heading weight <span id="hwv"></span></label><input type="range" id="fw" min="300" max="700" step="100">'+
+'   <label class="l">Title size <span id="tsv"></span></label><input type="range" id="fts" min="70" max="140" step="5">'+
+'   <label class="l">Heading size <span id="hsv"></span></label><input type="range" id="fhs" min="70" max="140" step="5">'+
 '   <label class="l">Body text and numbers</label><select id="fb"></select>'+
 '   <label class="l">Labels, tabs and buttons</label><select id="fl"></select>'+
 '   <div class="row" style="margin-top:10px"><button class="btn" data-act="fontrand">Random pairing</button><button class="btn" data-act="fontreset">Reset fonts</button></div>'+
@@ -297,7 +308,7 @@ function render(){
   FIELDS.forEach(function(f){var ci=$("#c_"+f[0]),ti=$("#t_"+f[0]);if(ci&&ci.value.toUpperCase()!==c[f[0]])ci.value=c[f[0]];if(ti&&sh.activeElement!==ti)ti.value=c[f[0]]});
   var rows=[["Text on background",c.ink,c.bg,4.5],["Accent on background",c.accent,c.bg,3],["Button text on accent",c.onAccent,c.accent,4.5],["Text on card",c.ink,c.card,4.5],["Gold on background",c.star,c.bg,3]];
   $("#checks").innerHTML=rows.map(function(r){var v=contrast(r[1],r[2]),cls=v>=r[3]?"ok":v>=r[3]*.75?"warn":"bad";return '<div class="chk"><span>'+r[0]+'</span><b class="'+cls+'">'+v.toFixed(1)+':1</b></div>'}).join("");
-  var f=state.fonts;$("#ft").value=f.title||SITE.title;$("#fh").value=f.head;$("#fb").value=f.body;$("#fl").value=f.label;$("#fw").value=f.hw;$("#hwv").textContent=f.hw;
+  var f=state.fonts;$("#ft").value=f.title||SITE.title;$("#fh").value=f.head;$("#fb").value=f.body;$("#fl").value=f.label;$("#fw").value=f.hw;$("#hwv").textContent=f.hw;$("#fts").value=f.ts||100;$("#tsv").textContent=(f.ts||100)+"%";$("#fhs").value=f.hs||100;$("#hsv").textContent=(f.hs||100)+"%";
   var t=Object.assign(tokens(c),chartColors(c,state.chart)),css=":root{\n"+Object.keys(t).map(function(k){return "  "+k+":"+t[k]+";"}).join("\n")+
     '\n  --head:"'+f.head+'",Georgia,serif; --hw:'+f.hw+';\n  --sans:"'+f.body+'",system-ui,sans-serif;\n  --mono:"'+(f.label.charAt(0)==="("?f.body:f.label)+'",system-ui,sans-serif;\n}'+(f.title&&f.title.charAt(0)!=="("?'\n.banner h1{font-family:"'+f.title+'",Georgia,serif}':"");
   var st=state.style;css+=(styleCss(st,c.ink)?"\n/* Style tab */\n"+styleCss(st,c.ink):"");
@@ -322,6 +333,8 @@ $("#fh").onchange=function(){state.fonts.head=this.value;apply();render()};
 $("#fb").onchange=function(){state.fonts.body=this.value;apply();render()};
 $("#fl").onchange=function(){state.fonts.label=this.value;apply();render()};
 $("#fw").oninput=function(){state.fonts.hw=+this.value;apply();render()};
+$("#fts").oninput=function(){state.fonts.ts=+this.value;apply();render()};
+$("#fhs").oninput=function(){state.fonts.hs=+this.value;apply();render()};
 /* other controls */
 $("#q").addEventListener("input",renderList);
 $("#imp").addEventListener("input",function(){var h=hexes(this.value);if(h.length>=3)setColors(fromColors(h,state.mode),"Pasted palette",h)});
@@ -344,7 +357,7 @@ var acts={
   flip:function(){var c=Object.assign({},current()),h=toHsl(c.accent);c.accent=hsl((h[0]+180)%360,h[1],h[2]);c.onAccent=contrast("#FFFFFF",c.accent)>=contrast("#141416",c.accent)?"#FFFFFF":"#141416";setColors(c,"Flipped accent")},
   reset:function(){state.colors=null;state.chart=null;state.source="";apply();render()},
   fontrand:function(){state.fonts.head=HEAD_FONTS[Math.floor(Math.random()*HEAD_FONTS.length)];state.fonts.body=BODY_FONTS[Math.floor(Math.random()*BODY_FONTS.length)];apply();render()},
-  fontreset:function(){state.fonts={head:SITE.head,body:DEF_BODY,label:SITE.label,hw:SITE.hw,title:SITE.title};apply();render()},
+  fontreset:function(){state.fonts={head:SITE.head,body:DEF_BODY,label:SITE.label,hw:SITE.hw,title:SITE.title,ts:100,hs:100};apply();render()},
   copy:function(){var t=$("#css");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand("copy")});var b=sh.querySelector('[data-act=copy]');b.textContent="Copied";setTimeout(function(){b.textContent="Copy CSS"},1200)}
 };
 sh.addEventListener("click",function(e){var a=e.target.closest("[data-act]");if(a&&acts[a.dataset.act]){e.preventDefault();acts[a.dataset.act]()}});
