@@ -98,6 +98,17 @@ create function public.dev_admin_set_suggestion_done(p_id bigint, p_done boolean
   update suggestions set done = p_done where id = p_id;
 $$;
 grant execute on function public.dev_admin_suggestions(), public.dev_admin_set_suggestion_done(bigint, boolean) to anon, authenticated;
+
+-- Local test mode: a new sign-up confirms itself at once, so the confirmed page (sharing, story) can be tried
+-- without opening the email. index.html calls it only when config.js says dev. Never on live.
+create function public.dev_confirm(p_token uuid) returns jsonb language plpgsql security definer set search_path = public as $$
+declare r jsonb;
+begin
+  update signups set verified_at = now() where edit_token = p_token and verified_at is null;
+  select entry_json(s) into r from signups s where edit_token = p_token;
+  return r;
+end $$;
+grant execute on function public.dev_confirm(uuid) to anon, authenticated;
 insert into suggestions (at, body, signup_id, done) values
   (now() - interval '3 days',  'Say "advanced AI" instead of "superintelligence" in the first mention. Half my lab would stop reading at that word.', (select id from signups where verified_at is not null order by created_at limit 1), true),
   (now() - interval '2 days',  'The last sentence asks two different groups for one thing. Split it: one ask of the government, one of the companies.', null, false),
