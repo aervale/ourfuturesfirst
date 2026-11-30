@@ -126,13 +126,15 @@ that makes it true.
   previews are the right column and everything else the left (grid areas in `.helphere #afterHelp`). Discord shows
   "N people from <university> are already there, and M in all" (`discord_counts`: a university from 5, the total
   from 20). The big numbers show "+X in the last N hours" (`recent_signups`).
-- 2026-11-30 David (on `next`): inviting friends shows "N of 20 left" before sending and confirms after: who it went to,
+- 2026-11-30 David (on `next`): invitations carry the sender's full name or no name, never a first name alone
+  (migration `invite_full_name`; "Put my name in the email"). Personal addresses can be invited.
+- 2026-11-30 David (on `next`): inviting friends shows "0/20 people" (counts up) and confirms after sending: who it went to,
   and which addresses were skipped as "already invited or signed up" (opt-outs too, never told apart). Skips and
   addresses past 20 don't count. `send_invites` returns `sent`, `skipped_emails`, `over` (migration
   `invites_report`); the page needs it, so apply it together with `next`.
 
-- 2026-11-30 David (on `next`): the invite box is always shown, under the personal link and above the share previews
-  (no "Email an invitation" checkbox). The Discord button always glows slowly; with "I'd like to
+- 2026-11-30 David (on `next`): the invite box is always shown, not in a callout, with its explanation behind a "?"
+  (hover or tap). Phones: under the personal link, above the share previews; computers: top of the right column. The Discord button always glows slowly; with "I'd like to
   help organize" ticked it glows faster and gold sparkles keep coming, and its text stays. On phones an Instagram pill
   (April's pill style) takes you down to the story sharing while it is off screen.
 

@@ -142,19 +142,19 @@ a{color:inherit}
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
 /* once confirmed, on phones everything reads top to bottom in the order people act: link, invite friends, the two
    share previews, organizing, Discord, then your reach. On computers the same pieces sit on a grid: the link, the
-   invite, the offers and the reach on the left; the share previews on the right. */
+   offers and the reach on the left; inviting friends and the share previews on the right. */
 @media (min-width:921px){
   .helphere #afterHelp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start;
-    grid-template-areas:"wait wait" "head share" "link share" "inv share" "org share" "lead share" "full share" "dsc share" "reach share" ". share";
-    grid-template-rows:auto auto auto auto auto auto auto auto auto 1fr}
+    grid-template-areas:"wait wait" "head side" "link side" "org side" "lead side" "full side" "dsc side" "reach side" ". side";
+    grid-template-rows:auto auto auto auto auto auto auto auto 1fr}
   .helphere .mylink,.helphere #spread{display:contents}
   .helphere #afterHelp>.wait{grid-area:wait}
   .helphere #afterHelp>.campus{grid-area:head}
   .helphere .reachside{grid-area:reach;margin:30px 0 0}
   .helphere .linkpart{grid-area:link}
-  .helphere .invbox{grid-area:inv}
-  .helphere #shareRow{grid-area:share;margin-top:30px}
-  .helphere #spread>.opt{grid-area:org}
+  .helphere .sidecol{grid-area:side;margin-top:4px}
+  .helphere .sidecol .invbox{margin-top:0}
+  .helphere #spread>.opt{grid-area:org;margin-top:22px}
   .helphere #leadPop{grid-area:lead}
   .helphere #leadFull{grid-area:full}
   .helphere #dscAfter{grid-area:dsc;margin-top:18px}
@@ -423,7 +423,15 @@ textarea{display:block;min-height:150px;resize:none}
 .leadbox{display:grid;gap:8px;padding:4px 0 4px 14px;border-left:2px solid var(--line2)}
 .leadbox .hint{margin:0}
 .leadbox a{color:var(--ink)}
-.invbox{margin:18px 0 22px}
+.invbox{position:relative;display:grid;gap:8px;margin:22px 0 22px}
+.invlab{display:flex;align-items:center;gap:8px;height:18px}
+.mylink .invlab .lab,.mylink .invhead .invleft{display:block;margin:0}
+.invsub{margin:-2px 0 2px;color:var(--mute);font-size:.875rem}
+/* the "?" beside "Email your friends": hover (computers) or tap shows how inviting works */
+.qwrap{display:inline-flex;align-items:center}
+.qmark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0 0 1px;border:1px solid var(--line2);border-radius:50%;background:none;color:var(--mute);font-family:var(--mono);font-size:10px;font-weight:600;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
+.qmark:hover,.qmark[aria-expanded="true"]{color:var(--ink);border-color:var(--mute)}
+.qtip{position:absolute;left:0;top:26px;z-index:8;width:max-content;max-width:min(320px,100%);padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);font-family:var(--sans);font-size:.875rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.45;color:var(--ink);animation:fade .15s var(--ease) both}
 .leadbox textarea{min-height:120px}
 .err{color:var(--accent);margin:12px 0 0;min-height:1.5em;font-size:.9375rem}
 
@@ -639,7 +647,8 @@ textarea{display:block;min-height:150px;resize:none}
 #viewDraft .about .sugrow .hint{margin:0}
 #sugMsg.ok{color:var(--ink)}
 /* inviting friends: how many are left sits on the label's line; a sent batch is confirmed in full white */
-.invhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.invhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;line-height:1}
+.invhead .lab{line-height:1}
 .invleft{color:var(--faint)}
 #inviteMsg.ok{color:var(--ink)}
 footer{padding:22px 0 36px}
@@ -909,13 +918,15 @@ body.withcount .dcount{display:block}
               <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button></div>
               <p class="hint" id="copyMsg" role="status"></p>
             </div>
-            <!-- email friends an invitation: always shown, under the link -->
-            <div class="leadbox invbox sharebit" id="sharePop">
-              <p class="invhead"><label class="lab" for="inInvites">Your friends' email addresses</label><span class="lab invleft" id="invLeft">Up to 20 people</span></p>
-              <div class="linkrow"><input type="text" id="inInvites" autocomplete="off" placeholder="friend@university.edu, another@university.edu"><button class="btn" type="button" id="btnInvite">Send</button></div>
-              <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Put my first name in the email</span></button>
+            <!-- the right column on computers: inviting friends, then the two share previews -->
+          <div class="sidecol">
+          <!-- email friends an invitation: always shown, under the link -->
+            <div class="invbox sharebit" id="sharePop">
+              <p class="invhead"><span class="invlab"><label class="lab" for="inInvites">Email your friends</label><span class="qwrap" id="invQ"><button type="button" class="qmark" aria-label="How inviting works" aria-expanded="false" aria-controls="inviteNote">?</button><span class="qtip" id="inviteNote" role="tooltip" hidden>We'll send each of them one email with your name and your link. If someone is already invited or signed up, we'll skip them and let you know.</span></span></span><span class="lab invleft" id="invLeft">0/20 people</span></p>
+              <p class="invsub">Any address works, personal ones like Gmail too.</p>
+              <div class="linkrow"><input type="text" id="inInvites" autocomplete="off" placeholder="friend@gmail.com, classmate@university.edu"><button class="btn" type="button" id="btnInvite">Send</button></div>
+              <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Put my name in the email</span></button>
               <p class="hint" id="inviteMsg" role="status"></p>
-              <p class="hint" id="inviteNote">We'll send each of them one email with your first name and your link. If someone is already invited or signed up, we'll skip them and let you know.</p>
             </div>
           <!-- two previews: the message friends get (sent by text, WhatsApp or Threads) and the Instagram story, its three
                backgrounds fanned out; the one in front is the one shared -->
@@ -933,6 +944,7 @@ body.withcount .dcount{display:block}
               <div class="fan" id="storyFan" role="group" aria-label="Story backgrounds"></div>
               <button class="btn igbtn" type="button" id="shInsta"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Share to Instagram</span></button>
             </div>
+          </div>
           </div>
           </div>
           <div class="opts" id="spread"></div>
@@ -1911,7 +1923,7 @@ $("myLink").addEventListener("focus",function(){this.select();});
 /* "a", "a and b", "a, b and c" */
 function andList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
 var INVMAX=20;
-function paintInvLeft(){var n=Math.max(0,INVMAX-(S.invitesSent||0));$("invLeft").textContent=!S.invitesSent?"Up to "+INVMAX+" people":n?n+" of "+INVMAX+" left":"All "+INVMAX+" used";}
+function paintInvLeft(){$("invLeft").textContent=num(Math.min(S.invitesSent||0,INVMAX))+"/"+INVMAX+" people";}
 $("btnInvite").addEventListener("click",function(){var m=$("inviteMsg"),box=$("inInvites"),list=box.value.split(/[\s,;]+/).filter(Boolean),bad=list.filter(function(x){return !MAIL.test(x);});
   m.classList.remove("ok");
   if(!list.length){m.textContent="Type one or more email addresses.";box.focus();return;}
@@ -1928,10 +1940,17 @@ $("btnInvite").addEventListener("click",function(){var m=$("inviteMsg"),box=$("i
     if(over.length)out.push("You've used all "+INVMAX+" invitations, so "+andList(over)+(over.length===1?" wasn't":" weren't")+" sent.");
     if(!out.length)out.push("Nobody new to invite.");
     m.textContent=out.join(" ");m.classList.toggle("ok",sent.length>0);});});
-/* invitations go out with the sender's first name, or without it */
+/* the "?" beside "Email your friends": hover on computers, a tap anywhere else; a tap outside or Escape closes it */
+(function(){var box=$("invQ"),q=box.querySelector(".qmark"),tip=$("inviteNote");
+  function show(on){tip.hidden=!on;q.setAttribute("aria-expanded",String(on));}
+  if(window.matchMedia&&window.matchMedia("(hover:hover)").matches){box.addEventListener("mouseenter",function(){show(true);});box.addEventListener("mouseleave",function(){show(false);});}
+  q.addEventListener("click",function(){show(tip.hidden);});
+  document.addEventListener("click",function(e){if(!box.contains(e.target))show(false);});
+  box.addEventListener("keydown",function(e){if(e.key==="Escape"){show(false);q.focus();}});})();
+/* invitations go out with the sender's full name, or without it */
 var INVNAMED=true;
 $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAttribute("aria-pressed",String(INVNAMED));
-  $("inviteNote").textContent="We'll send each of them one email with "+(INVNAMED?"your first name and your link":"your link, without your name")+". If someone is already invited or signed up, we'll skip them and let you know.";});
+  $("inviteNote").textContent="We'll send each of them one email with "+(INVNAMED?"your name and your link":"your link, without your name")+". If someone is already invited or signed up, we'll skip them and let you know.";});
 /* Instagram: once confirmed, a story image with their signer number (assets/story.js). It is made ahead, as soon
    as they are confirmed. A window shows it with the steps; its Share button opens the phone's share sheet
    (Instagram, then Story), and Save image works everywhere. Before confirming, the link is copied as before. */
