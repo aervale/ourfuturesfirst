@@ -520,14 +520,12 @@ textarea{display:block;min-height:150px;resize:none}
 .reachside .skyrings{margin-top:14px;display:flex;gap:22px;justify-content:center}
 .reachside .skyrings li{grid-template-columns:16px auto;row-gap:2px;text-align:left}
 .reachside .skyrings li span{grid-column:1/-1;font-size:.8125rem}
-.reachside #skyMore{margin-top:12px}
-/* "Across N universities" waits until the card is pointed at (computers); it stays while the list is open. Phones have no
-   hover, so it always shows there. */
-@media (hover:hover){
-  .reachside #skyMore{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
-  .spreadcard:hover #skyMore,.reachside #skyMore:focus-visible,.reachside #skyMore[aria-expanded="true"]{opacity:1;visibility:visible}
-}
-.reachside .reachunis{width:100%;text-align:left}
+.reachside .unipop{position:relative;margin-top:12px}
+/* the universities the chain reached: a small floating list over the label, on hover (computers) or tap (phones) */
+.reachside #skyMore::after{display:none}
+.reachside .unipop{display:inline-block}
+.reachside .reachunis{position:absolute;right:0;bottom:calc(100% + 8px);z-index:8;width:240px;max-height:240px;margin:0;padding:12px 14px;
+  text-align:left;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);animation:fade .15s var(--ease) both}
 @media (max-width:640px){
   .spreadcard{grid-template-columns:minmax(0,1fr);padding:22px 18px 24px;gap:26px;
     background:radial-gradient(circle at 50% calc(100% - 120px),color-mix(in srgb,var(--star) 11%,transparent),transparent 190px),var(--inset)}
@@ -869,8 +867,10 @@ body.withcount .dcount{display:block}
                 <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5"/></svg><b id="rDirect">0</b><span id="rDirectLab"></span></li>
                 <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/></svg><b id="rFar">0</b><span id="rFarLab"></span></li>
               </ul>
-              <button type="button" class="link" id="skyMore" aria-expanded="false" aria-controls="reachUnis"></button>
-              <ul class="reachunis" id="reachUnis" hidden></ul>
+              <div class="unipop" id="uniPop">
+                <button type="button" class="link" id="skyMore" aria-expanded="false" aria-controls="reachUnis"></button>
+                <ul class="reachunis" id="reachUnis" hidden></ul>
+              </div>
             </div>
           </div>
           <div class="opts" id="spread"></div>
@@ -1618,7 +1618,12 @@ function paintDproof(){var u=S.mine,el=$("dProof");if(!el)return;
   if(t){if(n){b(num(t));tx(" in all.");}else{b(num(t)+" people");tx(" are already there.");}}}
 function uniLabel(n){return n===1?"At 1 university":"Across "+num(n)+" universities";}
 /* the universities the chain has reached open and close under the numbers */
-$("skyMore").addEventListener("click",function(){var more=this,on=more.getAttribute("aria-expanded")!=="true";more.setAttribute("aria-expanded",String(on));$("reachUnis").hidden=!on;});
+(function(){var box=$("uniPop"),more=$("skyMore"),list=$("reachUnis");
+  function show(on){more.setAttribute("aria-expanded",String(on));list.hidden=!on;}
+  if(window.matchMedia&&window.matchMedia("(hover:hover)").matches){box.addEventListener("mouseenter",function(){show(true);});box.addEventListener("mouseleave",function(){show(false);});}
+  more.addEventListener("click",function(){show(list.hidden);});
+  document.addEventListener("click",function(e){if(!box.contains(e.target))show(false);});
+  box.addEventListener("keydown",function(e){if(e.key==="Escape"){show(false);more.focus();}});})();
 /* the numbers refresh on their own while the page is open, so a new star can appear as you watch */
 function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)return;
   sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
