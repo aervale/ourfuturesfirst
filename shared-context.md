@@ -132,6 +132,11 @@ that makes it true.
   addresses past 20 don't count. `send_invites` returns `sent`, `skipped_emails`, `over` (migration
   `invites_report`); the page needs it, so apply it together with `next`.
 
+- 2026-11-30 David (on `next`): the invite box is always shown, under the personal link and above the share previews
+  (no "Email an invitation" checkbox). The Discord button always moves (slow glow, a light sweep); with "I'd like to
+  help organize" ticked it glows faster and gold sparkles keep coming, and its text stays. On phones an Instagram pill
+  (April's pill style) takes you down to the story sharing while it is off screen.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
