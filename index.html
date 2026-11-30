@@ -129,7 +129,7 @@ a{color:inherit}
 }
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
 .helphere>.muted{margin:0 0 28px}
-.helphere #afterHelp{padding-top:22px;border-top:1px solid var(--line)}
+.helphere #afterHelp{padding-top:22px}
 .helphere .rise{opacity:1;transform:none;filter:none}
 .helphere .helpmine{margin-top:22px}
 .bigvoice{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:var(--r);
@@ -144,9 +144,11 @@ a{color:inherit}
   .voicearrow{display:block;width:26px;height:38px;margin:0 auto 12px;color:var(--accent);animation:bob 1.6s var(--ease) infinite}
   .voice:has(#btnVoice[hidden]) .voicearrow{display:none}
   .banner .sub{margin-top:32px}
-  /* the map, smaller, with the two counts stacked beside it */
+}
+/* phones and tablets (one column): the map, smaller, with the two counts stacked beside it on the same level */
+@media (max-width:920px){
   .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
-  .hero #usMap{max-width:none;margin:0}
+  .hero #usMap{max-width:520px;width:100%;margin:0}
   .hero .tally{grid-template-columns:auto;gap:14px}
 }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
@@ -567,7 +569,7 @@ body.withcount .dcount{display:block}
 .after-dsc[hidden]{display:none}
 /* the card's Discord button: centred, with a slow, soft gold glow. Volunteering as an organizer makes a
    few small gold stars (the site's star) twinkle around it once, and the line meant for everyone else steps aside. */
-#dscAfter{position:relative;justify-content:center;text-align:center}
+#dscAfter{position:relative;justify-content:center;text-align:center;margin-top:34px;margin-bottom:12px}
 #dscAfter .dgen,#dscAfter .dcount{flex-basis:100%}
 #dscAfter .dgen{overflow:hidden;max-height:5em;transition:max-height .45s var(--ease),opacity .3s ease}
 #afterHelp.leading #dscAfter .dgen{max-height:0;opacity:0}
@@ -801,7 +803,6 @@ body.withcount .dcount{display:block}
           </div>
           <div class="campus">
             <p class="campushead">Help it reach your campus</p>
-            <p class="hint">Share it with friends, classes, clubs and mailing lists at your university.</p>
           </div>
           <div class="opts" id="spread"></div>
           <div class="pop" id="leadPop"><div><div class="leadtext">
@@ -1110,9 +1111,9 @@ function buildForm(){
     if(s.id==="email"){b.classList.add("sharebit");$(s.pop).classList.add("sharebit");}
     sp.appendChild(b);
     sp.appendChild($(s.pop));spreadBtns[s.id]=b;
-    if(s.id==="lead"){var full=mk("p","hint");full.id="leadFull";full.hidden=true;sp.appendChild(full);
-      /* the Discord button sits between the two offers and stays put; volunteering only adds text above it */
-      sp.appendChild($("dscAfter"));}});
+    if(s.id==="lead"){var full=mk("p","hint");full.id="leadFull";full.hidden=true;sp.appendChild(full);}});
+  /* the Discord button comes last, after both offers: organize, invite friends, then join Discord */
+  sp.appendChild($("dscAfter"));
   renderNav();
 }
 function renderNav(){
@@ -1584,8 +1585,8 @@ $("signDlg").addEventListener("click",function(e){if(e.target!==this)return;var 
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeVoice();});
 $("btnEdit").addEventListener("click",function(){S.editing=true;$("err").textContent="";renderAfter();toTop();});
 $("btnCancel").addEventListener("click",function(){S.editing=false;renderAfter();toTop();});
-/* the confirmation email again: not until a minute after the last one, and it says plainly what happened */
-var COOL=60,resendT=null,REMOVE_ASK="Remove your sign-up? This deletes your answers and can't be undone.";
+/* the confirmation email again: not until two minutes after the last one, and it says plainly what happened */
+var COOL=120,resendT=null,REMOVE_ASK="Remove your sign-up? This deletes your answers and can't be undone.";
 function paintResend(){
   var b=$("btnResend"),m=$("resendMsg"),left=S.sentAt?Math.ceil(COOL-(Date.now()-S.sentAt)/1000):0;clearTimeout(resendT);
   if(S.sending){b.disabled=true;b.textContent="Sending";return;}
