@@ -120,20 +120,19 @@ that makes it true.
 
 - 2026-11-30 David: new work goes on the `next` branch, not `main`; `main` stays what is deployed. `next` is merged
   into `main` when David says deploy. Tag `wording-2026-11-30` keeps the site's wording from before the changes on `next`.
-- 2026-11-30 David (on `next`): once confirmed, the page says "You're in", then "Help us spread the word" with a card at
-  the top: personal link and share buttons beside the reach stars, always shown (no hover pop-up), with faint outlines
-  where the first stars will appear while nobody has joined. Discord sits to the right of the two offers on computers,
-  with "N people from <university> are already there, and M in all" (`discord_counts`: a university from 5, the total
-  from 20; smaller numbers are withheld). The big numbers show "+X in the last N hours" (`recent_signups`: 24 hours,
-  or since the first sign-up while the site is younger). Sample preview shows made-up values for both.
-
+- 2026-11-30 David (on `next`): once confirmed, "Help us spread the word" lays out as: personal link, invite box, the
+  two share previews (April's), "I'd like to help organize", Discord, then your reach (stars always shown, faint
+  outlines while nobody has joined; "Across N universities" opens a floating list on hover or tap). On computers the
+  previews are the right column and everything else the left (grid areas in `.helphere #afterHelp`). Discord shows
+  "N people from <university> are already there, and M in all" (`discord_counts`: a university from 5, the total
+  from 20). The big numbers show "+X in the last N hours" (`recent_signups`).
 - 2026-11-30 David (on `next`): inviting friends shows "N of 20 left" before sending and confirms after: who it went to,
   and which addresses were skipped as "already invited or signed up" (opt-outs too, never told apart). Skips and
   addresses past 20 don't count. `send_invites` returns `sent`, `skipped_emails`, `over` (migration
   `invites_report`); the page needs it, so apply it together with `next`.
 
 - 2026-11-30 David (on `next`): the invite box is always shown, under the personal link and above the share previews
-  (no "Email an invitation" checkbox). The Discord button always moves (slow glow, a light sweep); with "I'd like to
+  (no "Email an invitation" checkbox). The Discord button always glows slowly; with "I'd like to
   help organize" ticked it glows faster and gold sparkles keep coming, and its text stays. On phones an Instagram pill
   (April's pill style) takes you down to the story sharing while it is off screen.
 
