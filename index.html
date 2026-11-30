@@ -101,7 +101,6 @@ a{color:inherit}
 /* "+12 in the last 24 hours" under a big number: how fast it is growing */
 .stat .recent{display:flex;align-items:center;gap:6px;margin-top:7px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--star);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat .recent strong{font-weight:700;letter-spacing:.04em;color:var(--star)}
-.stat .recent svg{width:9px;height:9px;flex:none}
 /* under the Discord button: how many are already there */
 .dproof{flex-basis:100%;color:var(--ink);font-size:.875rem}
 .dproof b{font-weight:600}
@@ -1388,9 +1387,8 @@ var RECENT=null;
 function loadRecent(){if(!S.live)return;sb.rpc("recent_signups").then(function(r){if(!r.error&&r.data){RECENT=r.data;paintRecent(board());}},function(){});}
 function paintRecent(B){var r=RECENT||{hours:24,people:B.unis.reduce(function(n,u){return n+(u.day||0);},0),unis:B.unis.filter(function(u){return u.day&&u.day>=u.n;}).length};
   if(!S.live&&!r.people)r={hours:24,people:38,unis:2}; /* the sample data has none: show made-up ones so the line can be seen */
-  var up='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5 9 7.5H1z" fill="currentColor"/></svg>';
   [["rPeople",r.people],["rUnis",r.unis]].forEach(function(x){var el=$(x[0]),n=+x[1]||0;el.hidden=!(n>0&&r.hours);if(el.hidden)return;
-    el.innerHTML=up+"<span><strong>+"+num(n)+"</strong> in the last "+(r.hours===1?"hour":num(r.hours)+" hours")+"</span>";});}
+    el.innerHTML="<span><strong>+"+num(n)+"</strong> in the last "+(r.hours===1?"hour":num(r.hours)+" hours")+"</span>";});}
 function renderWidget(){
   var B=board();
   tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);
