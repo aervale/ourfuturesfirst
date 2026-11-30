@@ -101,10 +101,11 @@ that makes it true.
   placeholder or "isn't shown" line).
 - 2026-11-30 April: "Thank you!" shows only right after confirming from the emailed link; then it fades, "You're
   counted for <university>." flies up to sit above the People and Universities counts (where it stays on later
-  visits), and the help section rises (`thankYou()`). It is a small grey line above the counts (side by side
-  under the map; stacked beside it only on phones). The map's viewBox is cropped to the land so it lines up with them.
+  visits), and the help section rises (`thankYou()`). It is a small grey line above the counts. The map's viewBox is cropped to the land so it lines up with them.
 - 2026-11-30 April: the headline is always three lines: "Add your voice / to our student-written / open letter on
-  pacing AI". On computers it sits beside the map, level with the counts, and the subtitle runs full width below.
+  pacing AI", its first line over the banner picture. On computers the subtitle stays under it in the left column.
+  Up to tablet width the counts stack beside a smaller map. Phones have no arrow to the big button; a small pill
+  shows while it is off screen and scrolls it to the middle.
 - 2026-11-30 April: "Help it reach your campus" lists, in order, "I can help organize", "Email an invitation to my
   friends", then the Discord button. "Send it again" waits two minutes.
 - 2026-11-30 April: sharing shows two previews: the link's preview card as messages show it (Text, WhatsApp, Threads under it) and

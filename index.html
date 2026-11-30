@@ -77,7 +77,7 @@ a{color:inherit}
    only along the bottom, where the headline begins. */
 .hero-art{height:clamp(140px,19vw,290px);background:url(assets/banner-dark.jpg) 70% 45%/cover no-repeat;
   -webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 92%);mask-image:linear-gradient(to bottom,#000 48%,transparent 92%)}
-.hero-art+.banner{margin-top:clamp(-150px,-9vw,-60px)}
+.hero-art+.banner{margin-top:clamp(-230px,-14vw,-90px)} /* the headline rises well into the picture */
 /* the headline and map always sit above the banner; the map's land is solid, so the banner never shows through it */
 .hero-art+.banner .wrap{z-index:1}
 :root[data-theme="light"] .hero-art{background-image:url(assets/banner-light.jpg)}
@@ -89,15 +89,9 @@ a{color:inherit}
   .hero-art+.banner{margin-top:-218px}
 }
 .banner .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:32px;padding-bottom:28px}
-/* the headline, the subtitle and the map are all items of one grid: on computers the headline sits beside the map,
-   level with its bottom, and the subtitle runs the full width below both; in one column they simply stack */
-.banner .bhead{display:contents}
-@media (min-width:921px){
-  .banner .wrap{row-gap:0}
-  .banner .wrap h1{grid-column:1;grid-row:1;align-self:end}
-  .banner .hero{grid-column:2;grid-row:1}
-  .banner .wrap .sub{grid-column:1/-1;grid-row:2;max-width:none}
-}
+/* on computers the headline and subtitle sit together in the left column, starting at the top so the headline's
+   first line lies over the banner picture; the map and counts fill the right column */
+@media (min-width:921px){.banner .bhead{align-self:start}}
 .banner h1{font-size:clamp(2.3rem,4.4vw,3.8rem);font-weight:var(--hx);text-transform:var(--hc);letter-spacing:0;line-height:1.02}
 .banner h1 em{font-style:normal;color:inherit}
 .banner h1 .hl{display:block} /* always three lines: "Add your voice" / "to our student-written" / "open letter on pacing AI" */
@@ -159,17 +153,13 @@ a{color:inherit}
 .bigvoice:hover{transform:translateY(-2px);box-shadow:0 20px 48px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
 .bigvoice:active{transform:none}
 @media (max-width:560px){.bigvoice{width:100%;padding:22px 20px;font-size:14px}}
-/* phones: a small red arrow just above the big button, bobbing gently, so it is easy to find after the map; there the map is smaller, with the counts beside it */
-.voicearrow{display:none}
+/* phones: a little less space above the big button */
 @media (max-width:560px){
   .voice{padding-top:40px}
-  .voicearrow{display:block;width:26px;height:38px;margin:0 auto 12px;color:var(--accent);animation:bob 1.6s var(--ease) infinite}
-  .voice:has(#btnVoice[hidden]) .voicearrow{display:none}
   .banner .sub{margin-top:32px}
 }
-/* phones: the map, smaller, with the two counts stacked beside it on the same level; wider screens keep the counts
-   side by side under the map */
-@media (max-width:560px){
+/* phones and tablets (one column): the map, smaller, with the two counts stacked beside it on the same level */
+@media (max-width:920px){
   .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center}
   .hero #usMap{max-width:520px;width:100%;margin:0}
   .hero .tally{grid-template-columns:auto;gap:14px}
@@ -180,9 +170,6 @@ a{color:inherit}
   .hero .tally{gap:2px}
   .hero .stat .lab{margin-top:6px}
 }
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-@media (prefers-reduced-motion:reduce){.voicearrow{animation:none}}
-.signcue{display:none!important}
 /* the sign-up popup: a calm card on a blurred page; on phones it fills the screen */
 .signdlg{width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:38px 44px 30px;border:1px solid var(--line2);border-radius:16px;background:var(--bg);color:var(--ink);
   overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px -20px rgba(0,0,0,.7),0 0 0 1px color-mix(in srgb,var(--star) 14%,transparent)}
@@ -644,8 +631,7 @@ body.withcount .dcount{display:block}
 @media (max-width:920px){
   #usMap{max-width:560px;margin-left:auto;margin-right:auto;margin-bottom:40px}
   /* one column that can shrink to the screen: a bare 1fr lets long content push it wider than the phone */
-  .banner .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-top:36px;padding-bottom:28px}
-  .banner .hero{margin-top:28px} /* the space the grid gap used to give, now only above the map */
+  .banner .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:28px}
   .cols{grid-template-columns:minmax(0,1fr)}
   .who{position:static}
   .list{max-height:320px}
@@ -664,8 +650,7 @@ body.withcount .dcount{display:block}
   .navd .dico{width:16px;height:16px}
   .brand{font-size:.75rem;gap:4px;letter-spacing:.04em}
   .brand .star{width:24px;height:24px}
-  .banner .wrap{padding-top:28px;padding-bottom:22px}
-  .banner .hero{margin-top:22px}
+  .banner .wrap{gap:22px;padding-top:28px;padding-bottom:22px}
   .banner .sub{font-size:.9375rem}
   .stat{padding:2px 0}
   .stat b{font-size:2rem}
@@ -723,11 +708,12 @@ body.withcount .dcount{display:block}
 @media (max-width:560px){#btnConfirm{width:100%}}
 .themebtn{position:fixed;left:16px;bottom:16px;z-index:20;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:border-color .2s}
 .themebtn:hover{border-color:var(--accent)}.themebtn svg{width:17px;height:17px}
-/* phones: a small pill that takes people straight to the form, gone once the form is on screen */
+/* phones: while the big button is off screen, a small pill brings it to the middle of the screen */
 .signcue{display:none}
-@media (max-width:520px){
+@media (max-width:560px){
   .signcue{display:flex;align-items:center;gap:7px;position:fixed;left:50%;bottom:16px;z-index:19;transform:translate(-50%,0);padding:8px 16px 9px;border:0;border-radius:999px;background:var(--accent);color:#FFFFFF;font-family:var(--head);font-size:1.0625rem;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease);animation:cuein .5s var(--ease) 1.2s backwards}
-  .signcue svg{width:11px;height:11px;animation:nudge 1.6s ease-in-out 2s infinite}
+  .signcue svg{width:11px;height:11px;transition:transform .3s var(--ease)}
+  .signcue.up svg{transform:rotate(180deg)} /* the button is above: the arrow points up */
   .signcue.gone{opacity:0;transform:translate(-50%,14px);pointer-events:none}
 }
 @keyframes cuein{from{opacity:0;transform:translate(-50%,14px)}}
@@ -767,10 +753,10 @@ body.withcount .dcount{display:block}
         </div>
       </div>
     </div>
-    <button type="button" class="signcue" id="signCue">Sign below<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="signcue" id="signCue"><span id="signCueText">Add your voice</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
-  <div class="wrap voice"><svg class="voicearrow" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 2v32M3 24l10 10 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
+  <div class="wrap voice"><button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">Thank you!</h2><p class="muted" id="helpSub"></p></div>
@@ -1619,12 +1605,14 @@ function fold(el,open){
   clearTimeout(el._t);el.classList.remove("settled");void el.offsetWidth;el.classList.toggle("open",open);
   if(open)el._t=setTimeout(function(){el.classList.add("settled");},650);
 }
-/* the phone-only "Sign below" pill scrolls to the form and hides once the form is on screen */
-(function(){var cue=$("signCue"),form=$("formPop").parentNode.parentNode;
+/* the phone-only pill: shown only while the big button is off screen (and not yet replaced by the confirmed help);
+   a tap scrolls the button to the middle of the screen. It carries the button's own words. */
+(function(){var cue=$("signCue"),btn=$("btnVoice");
   document.body.appendChild(cue); /* fixed position needs to sit outside the animated sections */
-  cue.addEventListener("click",function(){form.scrollIntoView({block:"start",behavior:CALM?"auto":"smooth"});});
-  function check(){var r=form.getBoundingClientRect();cue.classList.toggle("gone",r.top<innerHeight*.5);}
-  addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();
+  cue.addEventListener("click",function(){btn.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
+  function check(){var r=btn.getBoundingClientRect(),off=!btn.hidden&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
+    $("signCueText").textContent=$("voiceText").textContent;cue.classList.toggle("up",r.bottom<0);cue.classList.toggle("gone",!off);}
+  window.paintCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();
 function toTop(){setTimeout(function(){var d=$("signDlg");if(d.open)d.scrollTo({top:0,behavior:CALM?"auto":"smooth"});},60);}
 /* the sign-up popup: closes with the close button, a click outside it, or Escape. What was typed stays in the form. */
 function signed(){return !!S.token;}
@@ -1643,7 +1631,8 @@ function paintVoice(){var on=signed(),inline=on&&!!S.verified;
   var said="You're counted"+(S.mine?" for "+S.mine.name:"")+".";
   $("helpSub").textContent=said;$("countedTop").textContent=said;
   $("helpTop").hidden=!(inline&&S.thanking);
-  $("countedTop").hidden=!inline;$("countedTop").style.visibility=S.thanking?"hidden":"";}
+  $("countedTop").hidden=!inline;$("countedTop").style.visibility=S.thanking?"hidden":"";
+  if(window.paintCue)paintCue();}
 /* just confirmed from the emailed link: "Thank you!" and "You're counted for X." show for a moment; then the thanks
    fades, the counted line flies up above the People and Universities counts, and the help rises into the space */
 function thankYou(){
