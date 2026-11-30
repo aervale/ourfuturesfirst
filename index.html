@@ -522,6 +522,12 @@ textarea{display:block;min-height:150px;resize:none}
 .reachside .skyrings li{grid-template-columns:16px auto;row-gap:2px;text-align:left}
 .reachside .skyrings li span{grid-column:1/-1;font-size:.8125rem}
 .reachside #skyMore{margin-top:12px}
+/* "Across N universities" waits until the card is pointed at (computers); it stays while the list is open. Phones have no
+   hover, so it always shows there. */
+@media (hover:hover){
+  .reachside #skyMore{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
+  .spreadcard:hover #skyMore,.reachside #skyMore:focus-visible,.reachside #skyMore[aria-expanded="true"]{opacity:1;visibility:visible}
+}
 .reachside .reachunis{width:100%;text-align:left}
 @media (max-width:640px){
   .spreadcard{grid-template-columns:minmax(0,1fr);padding:22px 18px 24px;gap:26px;
