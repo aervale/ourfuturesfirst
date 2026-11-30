@@ -836,6 +836,8 @@ function start(session){
     dbTime(o.error?-1:performance.now()-t0);
     if(o.error){$("signin").hidden=false;$("msg").textContent=/not_admin/.test(o.error.message)?session.user.email+" is not on the admin list.":"Could not load. Try again.";return;}
     ROWS=o.data;$("dash").hidden=false;
+    /* this browser belongs to an admin: the public page stops counting its shares, copies and link opens */
+    try{localStorage.setItem("off_notrack","1");}catch(x){}
     paintUni=dropdown($("ddUni"),function(){var c=count(scope({noUni:true}),function(r){return r.dom;}),nm={};ROWS.forEach(function(r){nm[r.dom]=r.uni;});
       return [["","All universities",null]].concat(c.map(function(p){return [p[0],nm[p[0]],p[1]];}));},function(){return F.uni;},function(v){F.uni=v;},true);
     paintRole=dropdown($("ddRole"),function(){var c={};scope({noUni:false}).forEach(function(r){c[r.role]=(c[r.role]||0)+1;});

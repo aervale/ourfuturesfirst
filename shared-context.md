@@ -101,9 +101,16 @@ that makes it true.
   placeholder or "isn't shown" line).
 - 2026-11-30 April: "Thank you!" shows only right after confirming from the emailed link; then it fades, "You're
   counted for <university>." flies up to sit above the People and Universities counts (where it stays on later
-  visits), and the help section rises (`thankYou()`). The headline puts "Add your voice" on its own line.
+  visits), and the help section rises (`thankYou()`). It is a small red line at the top of the counts column.
+- 2026-11-30 April: the headline is always three lines: "Add your voice / to our student-written / open letter on
+  pacing AI". On computers it sits beside the map, level with the counts, and the subtitle runs full width below.
 - 2026-11-30 April: "Help it reach your campus" lists, in order, "I can help organize", "Email an invitation to my
   friends", then the Discord button. "Send it again" waits two minutes.
+- 2026-11-30 April: sharing shows two previews: the link's preview card as messages show it (Text, WhatsApp, Threads under it) and
+  the three Instagram stories fanned out (the front one is shared; "Share to Instagram" under them). The story
+  window has no "Your story is ready" heading.
+- 2026-11-30 April: admins' own browsers are not counted in share, copy and link-open stats. Signing in to the admin
+  page sets `off_notrack` in that browser; visiting the site once with `?notrack` does the same (`?track` undoes it).
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 ## Pitfalls
@@ -129,6 +136,9 @@ that makes it true.
 - **Two migration files must never share a version.** `supabase db reset` stops at the second one. Two pairs did
   (`20261127000500`, `20261127000600`); the second of each is now `…000550_mail_timing` and `…000650_review_fixes`.
   Live matches by name, so nothing there changes. (2026-11-28, April's session)
+- **Local sign-ups confirm themselves** (2026-11-30, April's session): with `dev` in config.js, a new sign-up calls
+  `dev_confirm()` (only in `supabase/seed.sql`, never on live) and plays the thank-you, so sharing can be tried
+  without the email. After a fresh `supabase db reset` it is there; on an older local database, run that part of seed.sql.
 - **Local admin page** uses `dev_admin_*` functions that exist only in `supabase/seed.sql`, never on live.
   `discord/test.mjs` expects the Discord tables empty, so seed data must not add rows there.
 - **Never add, drop or reorder columns of `public.signups`.** `sweep_unconfirmed()` copies its rows by position;
