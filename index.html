@@ -510,12 +510,15 @@ textarea{display:block;min-height:150px;resize:none}
 #mapLand .edge{fill:none;stroke:var(--line);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #mapDots .u{cursor:pointer}
 #mapDots .mk{transform-box:fill-box;transform-origin:center;transition:transform .25s var(--ease)}
-#mapDots .area{fill:var(--star)}
+/* university stars: gold that runs from pale at the top left to deep amber, a darker facet on each point, a faint warm glow */
+#mapDots .area{fill:url(#gGold)}
+#mapDots .facet{fill:#5A3510;opacity:.42;pointer-events:none}
+#mapDots .mk{filter:drop-shadow(0 0 1.6px rgba(237,187,92,.45))}
 #mapDots .u:hover .mk,#mapDots .u.on .mk{transform:scale(1.45)}
 #mapDots .u.pop{transform-box:fill-box;transform-origin:center;animation:arrive .55s var(--ease) var(--d,0ms) backwards}
 #mapDots .u.pop .area{animation:glow .5s ease-out var(--d,0ms) backwards}
 #mapDots .ping{fill:none;stroke:var(--star);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out both}
-@keyframes glow{from,30%{fill:#FFFFFF}to{fill:var(--star)}}
+@keyframes glow{from,30%{fill:#FFFFFF}to{fill:#EDBB5C}}
 @keyframes arrive{from{opacity:0;transform:scale(.15) rotate(-90deg)}60%{opacity:1}to{opacity:1;transform:none}}
 @keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3);opacity:0}}
 #mapTip{position:absolute;transform:translate(-50%,-100%);margin-top:-10px;padding:5px 9px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
@@ -781,7 +784,7 @@ body.withcount .dcount{display:block}
         <p class="sub">Together, we are calling for frontier labs to <b>pace AI development</b> and put our futures first. This is an interest form for anyone who resonates, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback if you feel the same, and we'll notify you when the letter is ready to sign.</p>
       </div>
       <div class="hero">
-        <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><g id="mapLand"></g><g id="mapDots"></g></svg>
+        <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C2"/><stop offset=".38" stop-color="#EDBB5C"/><stop offset=".72" stop-color="#C98A31"/><stop offset="1" stop-color="#8E5A1C"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
         <div id="mapTip" hidden></div>
         <div class="tally">
           <p class="counted" id="countedTop" hidden></p>
@@ -1502,6 +1505,8 @@ function pie(el,pairs){clear(el);pairs=pairs.filter(function(p){return p[1]>0;})
     sw.style.background=col;li.appendChild(sw);li.appendChild(mk("span","nm",p[0]));li.appendChild(mk("b",null,Math.round(f*100)+"%"));lg.appendChild(li);
     sl.addEventListener("mouseenter",function(){li.classList.add("hot");});sl.addEventListener("mouseleave",function(){li.classList.remove("hot");});});
   ring.appendChild(svg);el.appendChild(ring);el.appendChild(lg);}
+/* the shaded half of each of the eight points, laid over the star so it looks cut and lit from the top left */
+var FACET="M0 0L0 -30L3.81 -7.82ZM0 0L11.5 -11.5L7.82 -3.81ZM0 0L30 0L7.82 3.81ZM0 0L11.5 11.5L3.81 7.82ZM0 0L0 30L-3.81 7.82ZM0 0L-11.5 11.5L-7.82 3.81ZM0 0L-30 0L-7.82 -3.81ZM0 0L-11.5 -11.5L-3.81 -7.82Z";
 var STAR="M0 -30L3.81 -7.82L11.5 -11.5L7.82 -3.81L30 0L7.82 3.81L11.5 11.5L3.81 7.82L0 30L-3.81 7.82L-11.5 11.5L-7.82 3.81L-30 0L-7.82 -3.81L-11.5 -11.5L-3.81 -7.82Z";
 var NS="http://www.w3.org/2000/svg",demoKey="",popped=false,rippler=0,DOTS={};
 /* hovering a university in the moving strip or the lists lights its dot on the map */
@@ -1529,6 +1534,7 @@ function renderDemo(B){
   function star(u,rad){var R=rad*1.5,at=document.createElementNS(NS,"g"),mk=document.createElementNS(NS,"g");
     at.setAttribute("transform","translate("+u.x+" "+u.y+") scale("+(R/30).toFixed(3)+")");mk.setAttribute("class","mk");
     var p=document.createElementNS(NS,"path");p.setAttribute("class","area");p.setAttribute("d",STAR);mk.appendChild(p);
+    var fc=document.createElementNS(NS,"path");fc.setAttribute("class","facet");fc.setAttribute("d",FACET);mk.appendChild(fc);
     at.appendChild(mk);return at;}
   /* on first load the stars land in a random order, so they appear all over the map at once */
   var order=B.unis.map(function(u,i){return i;});
