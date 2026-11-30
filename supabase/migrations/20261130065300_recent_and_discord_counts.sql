@@ -5,7 +5,7 @@
 -- "+X in the last N hours" under the two big numbers.
 create or replace function public.recent_signups() returns jsonb
 language sql stable security definer set search_path = public as $$
-  with v as (select dom, verified_at from signups where verified_at is not null),
+  with v as (select dom, verified_at from signups where verified_at is not null and not is_test_dom(dom)),
        w as (select least(24, greatest(1, ceil(extract(epoch from now() - min(verified_at)) / 3600)))::int h from v)
   select jsonb_build_object(
     'hours', w.h,
@@ -21,8 +21,8 @@ grant execute on function public.recent_signups() to anon, authenticated;
 create or replace function public.discord_counts(p_dom text) returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
-    'uni', (select case when count(*) >= 5 then count(*) else 0 end from discord_members where dom = lower(coalesce(p_dom, ''))),
-    'total', (select case when count(*) >= 20 then count(*) else 0 end from discord_members));
+    'uni', (select case when count(*) >= 5 then count(*) else 0 end from discord_members where dom = lower(coalesce(p_dom, '')) and not is_test_dom(dom)),
+    'total', (select case when count(*) >= 20 then count(*) else 0 end from discord_members where not is_test_dom(dom)));
 $$;
 revoke execute on function public.discord_counts(text) from public;
 grant execute on function public.discord_counts(text) to anon, authenticated;

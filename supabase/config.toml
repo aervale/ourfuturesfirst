@@ -347,6 +347,9 @@ verify_jwt = false
 [functions.resend-webhook]
 verify_jwt = false
 
+[functions.test-link]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54427

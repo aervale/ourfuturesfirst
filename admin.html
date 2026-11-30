@@ -267,6 +267,7 @@ td.wide{white-space:normal;min-width:320px}
     <div class="dd" id="ddUni"></div>
     <div class="dd" id="ddRole"></div>
     <span class="grow"></span>
+    <button class="toggle" id="chTest" aria-pressed="false" hidden><i></i><span id="chTestText">Test sign-ups</span></button>
     <button class="toggle" id="chConfirmed" aria-pressed="true"><i></i>Confirmed only</button>
   </div>
   <div class="card chart">
@@ -451,6 +452,10 @@ function hideBtn(r){var b=mk("button","btn small",r.name_hidden?"Show name":"Hid
   b.addEventListener("click",function(){b.disabled=true;sb.rpc(C.dev?"dev_admin_set_hidden":"admin_set_hidden",{p_id:r.id,p_hidden:!r.name_hidden}).then(function(o){if(!o.error)r.name_hidden=!r.name_hidden;render();});});return b;}
 
 /* rows under the current filters. noUni: ignore the university filter. all: include unconfirmed. */
+var ALLROWS=[];
+function isTest(r){return /^(david|april)\.test$/.test(r.dom||"");}
+function setRows(){var n=ALLROWS.filter(isTest).length;ROWS=F.test?ALLROWS:ALLROWS.filter(function(r){return !isTest(r);});
+  $("chTest").hidden=!n;$("chTest").setAttribute("aria-pressed",String(!!F.test));$("chTestText").textContent="Test sign-ups ("+n+")";}
 function scope(o){o=o||{};return ROWS.filter(function(r){return (!F.role||r.role===F.role)&&(o.noUni||!F.uni||r.dom===F.uni)&&(o.all||!F.confirmed||r.verified_at);});}
 
 /* ---------- dropdown filters ---------- */
@@ -836,7 +841,8 @@ function start(session){
   sb.rpc(C.dev?"dev_admin_rows":"admin_rows").then(function(o){
     dbTime(o.error?-1:performance.now()-t0);
     if(o.error){$("signin").hidden=false;$("msg").textContent=/not_admin/.test(o.error.message)?session.user.email+" is not on the admin list.":"Could not load. Try again.";return;}
-    ROWS=o.data;$("dash").hidden=false;
+    /* test sign-ups (0@david.test to 999@april.test) are left out of every number here unless "Test sign-ups" is on */
+    ALLROWS=o.data;setRows();$("dash").hidden=false;
     /* this browser belongs to an admin: the public page stops counting its shares, copies and link opens */
     try{localStorage.setItem("off_notrack","1");}catch(x){}
     paintUni=dropdown($("ddUni"),function(){var c=count(scope({noUni:true}),function(r){return r.dom;}),nm={};ROWS.forEach(function(r){nm[r.dom]=r.uni;});
@@ -881,6 +887,7 @@ function start(session){
   });
 }
 $("chConfirmed").addEventListener("click",function(){F.confirmed=!F.confirmed;render();});
+$("chTest").addEventListener("click",function(){F.test=!F.test;setRows();render();});
 $("tabTotal").addEventListener("click",function(){F.mode="total";plot();});
 $("tabDay").addEventListener("click",function(){F.mode="day";plot();});
 $("plot").addEventListener("mousemove",hover);$("plot").addEventListener("mouseleave",unhover);

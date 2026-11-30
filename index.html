@@ -140,8 +140,8 @@ a{color:inherit}
 .voice:has(#helpHere:not([hidden])){padding-top:36px} /* confirmed: "Help it reach your campus" sits close under the map */
 .confirming .voice{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
-/* once confirmed, on phones everything reads top to bottom in the order people act: link, invite friends, the two
-   share previews, organizing, Discord, then your reach. On computers the same pieces sit on a grid: the link, the
+/* once confirmed, on phones everything reads top to bottom: your reach first, then link, invite friends, the two
+   share previews, organizing and Discord. On computers the same pieces sit on a grid: the link, the
    offers and the reach on the left; inviting friends and the share previews on the right. */
 @media (min-width:921px){
   .helphere #afterHelp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start;
@@ -160,7 +160,15 @@ a{color:inherit}
   .helphere #dscAfter{grid-area:dsc;margin-top:18px}
 }
 .invleft{white-space:nowrap}
-@media (max-width:920px){.helphere #spread{margin-top:36px}}
+@media (max-width:920px){
+  .helphere #spread{margin-top:36px}
+  /* phones and tablets: your reach comes first, right under the heading, to make sharing feel worth it */
+  .helphere #afterHelp{display:flex;flex-direction:column}
+  .helphere #afterHelp>.wait{order:-3}
+  .helphere #afterHelp>.campus{order:-2}
+  .helphere #afterHelp>.reachside{order:-1;margin:4px 0 30px;grid-template-columns:136px minmax(0,1fr)}
+  .helphere .reachside #sky{width:136px;height:136px}
+}
 }
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
 .helphere .helptop>.muted{margin:0 0 28px}
@@ -1814,7 +1822,7 @@ $("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("in
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="That doesn't look like an email address.";$("inAddr").focus();return;}
   if(!S.live){m.textContent="Preview mode: no email is sent.";return;}
   IN.busy=true;$("inSend").disabled=true;m.textContent="Sending";
-  captcha().then(function(t){return sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false,emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});})
+  (TESTMAIL.test(email)?testLink(email,true):captcha().then(function(t){return sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false,emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});}))
     .then(function(r){IN.busy=false;var err=r&&r.error;
       if(err&&(err.status===429||/rate|seconds/i.test(err.message||""))){$("inSend").disabled=false;m.textContent="You just asked for a link. Wait a minute and try again.";return;}
       /* no sign-up for this address shows the same message as a sent link */
@@ -1891,7 +1899,12 @@ function captcha(){
    press the button; its answer is good for five minutes and can be used once */
 var capEarly=null,capAt=0;
 function warmCaptcha(){if(capEarly||S.submitted||!CFG.turnstile||!window.turnstile)return;capAt=Date.now();capEarly=captcha();}
-function sendLink(email){var early=capEarly&&Date.now()-capAt<280000?capEarly:null;capEarly=null;
+/* test addresses (0@david.test to 999@april.test) have no mail server: their link is made and sent by the test-link
+   function to the test inbox instead of by Supabase's own email sign-in */
+var TESTMAIL=/^(0|[1-9][0-9]{0,2})@(david|april)\.test$/i;
+function testLink(email,signin){return fetch(CFG.url+"/functions/v1/test-link",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({email:email,signin:!!signin})})
+  .then(function(r){return r.ok?{}:r.json().then(function(j){return {error:{message:j.error||"x",status:r.status}};},function(){return {error:{message:"x",status:r.status}};});});}
+function sendLink(email){if(TESTMAIL.test(email))return testLink(email,false);var early=capEarly&&Date.now()-capAt<280000?capEarly:null;capEarly=null;
   return (early||captcha()).then(function(t){return sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});});}
 /* the question appears below the card's last line: bring it into view and onto its button, so it can't be missed */
 function askRemove(text){var r=$("removeRow");r.firstChild.textContent=text;r.hidden=false;

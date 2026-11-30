@@ -138,6 +138,15 @@ that makes it true.
   help organize" ticked it glows faster and gold sparkles keep coming, and its text stays. On phones an Instagram pill
   (April's pill style) takes you down to the story sharing while it is off screen.
 
+- 2026-11-30 David (on `next`): test addresses `0@david.test` to `999@april.test` sign up like anyone (university "Test
+  University (David)" / "(April)"), but never count toward anything public: totals, map, people list, poll results,
+  recent sign-ups, Discord counts (`is_test_dom()`, used in `board()` and the rest). Share links still count for them.
+  Their story number is the real count before them plus themselves. The admin page leaves them out unless
+  "Test sign-ups (N)" is switched on. Their emails (confirmation, sign-in, Discord codes, invitations) go to the
+  domain's inbox in `test_inboxes`; confirmation and sign-in go through the `test-link` function (verify JWT off),
+  never Supabase's own email. On live, fill `test_inboxes` by hand (two rows; the addresses are private, not in git).
+  Joining Discord with one makes a "Test University" campus channel and posts the intro in #introductions.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
