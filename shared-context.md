@@ -115,7 +115,7 @@ that makes it true.
   page sets `off_notrack` in that browser; visiting the site once with `?notrack` does the same (`?track` undoes it).
 - 2026-11-30 David: a countdown to the letter's release (Saturday 2026-12-05, 4 PM ET = 21:00 UTC) sits centered
   above the big button, behind the page switch `countdown` (starts off). It hides itself once the time has passed. The date
-  is `RELEASE` in index.html and the label text next to it: change both if the date moves.
+  is `RELEASE` in index.html; the label shows it in the visitor's time zone ("1 PM PT"), Eastern if the browser can't say.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 - 2026-11-30 David: new work goes on the `next` branch, not `main`; `main` stays what is deployed. `next` is merged
@@ -127,7 +127,7 @@ that makes it true.
   "N people from <university> are already there, and M in all" (`discord_counts`: a university from 5, the total
   from 20). The big numbers show "+X in the last N hours" (`recent_signups`).
 - 2026-11-30 David (on `next`): invitations carry the sender's full name or no name, never a first name alone
-  (migration `invite_full_name`; "Put my name in the email"). Personal addresses can be invited.
+  (migration `invite_full_name`; "Mention my name in the email"). Personal addresses can be invited.
 - 2026-11-30 David (on `next`): inviting friends shows "0/20 people" (counts up) and confirms after sending: who it went to,
   and which addresses were skipped as "already invited or signed up" (opt-outs too, never told apart). Skips and
   addresses past 20 don't count. `send_invites` returns `sent`, `skipped_emails`, `over` (migration

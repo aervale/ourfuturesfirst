@@ -434,7 +434,6 @@ textarea{display:block;min-height:150px;resize:none}
 .invbox{position:relative;display:grid;gap:8px;margin:22px 0 22px}
 .invlab{display:flex;align-items:center;gap:8px;height:18px}
 .mylink .invlab .lab,.mylink .invhead .invleft{display:block;margin:0}
-.invsub{margin:-2px 0 2px;color:var(--mute);font-size:.875rem}
 /* the "?" beside "Email your friends": hover (computers) or tap shows how inviting works */
 .qwrap{display:inline-flex;align-items:center}
 .qmark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0 0 1px;border:1px solid var(--line2);border-radius:50%;background:none;color:var(--mute);font-family:var(--mono);font-size:10px;font-weight:600;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
@@ -841,7 +840,7 @@ body.withcount .dcount{display:block}
   </section>
   <div class="wrap voice">
     <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
-      <p class="lab">Letter release <span>Saturday, Dec 5, 4 PM ET</span></p>
+      <p class="lab">Letter release <span id="cdWhen">Saturday, Dec 5, 4 PM ET</span></p>
       <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><div><b id="cdH">00</b><span class="lab">Hours</span></div><div><b id="cdM">00</b><span class="lab">Min</span></div><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
     </div>
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">Add your voice</span></button>
@@ -931,9 +930,8 @@ body.withcount .dcount{display:block}
           <!-- email friends an invitation: always shown, under the link -->
             <div class="invbox sharebit" id="sharePop">
               <p class="invhead"><span class="invlab"><label class="lab" for="inInvites">Email your friends</label><span class="qwrap" id="invQ"><button type="button" class="qmark" aria-label="How inviting works" aria-expanded="false" aria-controls="inviteNote">?</button><span class="qtip" id="inviteNote" role="tooltip" hidden>We'll send each of them one email with your name and your link. If someone is already invited or signed up, we'll skip them and let you know.</span></span></span><span class="lab invleft" id="invLeft">0/20 people</span></p>
-              <p class="invsub">Any address works, personal ones like Gmail too.</p>
               <div class="linkrow"><input type="text" id="inInvites" autocomplete="off" placeholder="friend@gmail.com, classmate@university.edu"><button class="btn" type="button" id="btnInvite">Send</button></div>
-              <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Put my name in the email</span></button>
+              <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Mention my name in the email</span></button>
               <p class="hint" id="inviteMsg" role="status"></p>
             </div>
           <!-- two previews: the message friends get (sent by text, WhatsApp or Threads) and the Instagram story, its three
@@ -2121,6 +2119,15 @@ function paintSwitches(){var f=S.show3;$("resPart").hidden=!f.results;$("whoPart
   document.body.classList.toggle("nodiscord",f.discord===false);orgWordTip();paintDcount();paintCountdown();route();}
 /* the countdown to the letter's release: Saturday December 5, 2026, 4 PM Eastern (EST, UTC-5). Gone once it has passed. */
 var RELEASE=Date.UTC(2026,11,5,21,0,0),cdTimer=null;
+/* the release time in the visitor's own time zone ("Saturday, Dec 5, 1 PM PT"); Eastern if the browser can't say */
+(function(){try{var d=new Date(RELEASE),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York",
+    o={timeZone:tz,weekday:"long",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"},f;
+  try{f=new Intl.DateTimeFormat("en-US",Object.assign({timeZoneName:"shortGeneric"},o));}catch(x){f=new Intl.DateTimeFormat("en-US",Object.assign({timeZoneName:"short"},o));}
+  var p={};f.formatToParts(d).forEach(function(x){p[x.type]=x.value;});
+  /* outside the U.S. the generic name can be long ("United Kingdom Time"): use the offset form instead ("GMT+1") */
+  if(/\s/.test(p.timeZoneName||""))new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"}).formatToParts(d).forEach(function(x){if(x.type==="timeZoneName")p.timeZoneName=x.value;});
+  $("cdWhen").textContent=p.weekday+", "+p.month+" "+p.day+", "+p.hour+(p.minute&&p.minute!=="00"?":"+p.minute:"")+" "+p.dayPeriod+" "+p.timeZoneName;
+}catch(x){}})();
 function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0;$("countdown").hidden=!on;
   if(!on){clearInterval(cdTimer);cdTimer=null;return;}
   var t=Math.floor(left/1000),two=function(n){return(n<10?"0":"")+n;};
