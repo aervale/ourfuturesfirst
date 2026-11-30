@@ -51,7 +51,7 @@ main{flex:1 0 auto}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 h1,h2,h3{margin:0;font-family:var(--head);font-weight:var(--hw);font-stretch:var(--hs);line-height:1.08;letter-spacing:0;text-wrap:balance}
 p{margin:0}
-a{color:inherit}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px} /* underlines sit well clear of the letters */
 [hidden]{display:none!important}
 .lab{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .muted{color:var(--mute)}
@@ -75,18 +75,19 @@ a{color:inherit}
 /* the night-sky banner across the top of the home page, above the headline and map (it never sits behind them).
    The light theme has its own version: the same picture as gold ink on paper. It runs edge to edge and fades
    only along the bottom, where the headline begins. */
-.hero-art{height:clamp(140px,19vw,290px);background:url(assets/banner-dark.jpg) 70% 45%/cover no-repeat;
+.hero-art{height:clamp(140px,19vw,290px);background:url(assets/banner-sky.jpg) 70% 45%/cover no-repeat; /* the picture is cut off above its horizon, so no width of screen shows that line */
   -webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 92%);mask-image:linear-gradient(to bottom,#000 48%,transparent 92%)}
-.hero-art+.banner{margin-top:clamp(-230px,-14vw,-90px)} /* the headline rises well into the picture */
+.hero-art+.banner{margin-top:clamp(-180px,-11vw,-70px)} /* the headline rises well into the picture */
+@media (min-width:561px){.hero-art{margin-top:-26px}} /* on wider screens the picture starts a little higher, under the see-through top bar */
 /* the headline and map always sit above the banner; the map's land is solid, so the banner never shows through it */
 .hero-art+.banner .wrap{z-index:1}
 :root[data-theme="light"] .hero-art{background-image:url(assets/banner-light.jpg)}
-/* phones: a taller strip, zoomed so the picture's bright horizon line falls below the crop, with the headline
-   sliding well up into it and the fade starting early, so there is no edge between picture and text */
+/* phones: a taller strip with the headline sliding well up into it; the picture is cut off on a diagonal, from
+   upper right down to lower left, fading out just before it reaches the words */
 @media (max-width:560px){
-  .hero-art{height:250px;background-size:auto 150%;background-position:72% 20%;
-    -webkit-mask-image:linear-gradient(to bottom,#000 25%,transparent 88%);mask-image:linear-gradient(to bottom,#000 25%,transparent 88%)}
-  .hero-art+.banner{margin-top:-218px}
+  .hero-art{height:250px;background-size:auto 200%;background-position:75% 100%;
+    -webkit-mask-image:linear-gradient(200deg,#000 34%,transparent 44%);mask-image:linear-gradient(200deg,#000 34%,transparent 44%)}
+  .hero-art+.banner{margin-top:-168px}
 }
 .banner .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:32px;padding-bottom:28px}
 /* on computers the headline and subtitle sit together in the left column, starting at the top so the headline's
@@ -95,7 +96,7 @@ a{color:inherit}
 .banner h1{font-size:clamp(2.3rem,4.4vw,3.8rem);font-weight:var(--hx);text-transform:var(--hc);letter-spacing:0;line-height:1.02}
 .banner h1 em{font-style:normal;color:inherit}
 .banner h1 .hl{display:block} /* always three lines: "Add your voice" / "to our student-written" / "open letter on pacing AI" */
-.banner .sub{margin-top:14px;max-width:64ch;font-size:1rem;color:var(--mute)}
+.banner .sub{margin-top:28px;max-width:64ch;font-size:1rem;color:var(--mute)}
 .banner .sub b{color:var(--ink);font-weight:600}
 .tally{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{padding:4px 0}
@@ -126,7 +127,7 @@ a{color:inherit}
 @keyframes tick{to{transform:translateX(-50%)}}
 .note{margin:0;padding:10px 0;font-family:var(--mono);font-size:12px;color:var(--mute)}
 .note b{color:var(--accent);font-weight:500}
-.note .link{margin-left:14px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.note .link{margin-left:14px;color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
 
 /* cards */
 .card{position:relative;border-left:2px solid var(--line2);padding:4px 0 4px 24px;transition:border-color .3s}
@@ -178,7 +179,15 @@ a{color:inherit}
    and the help below rises into the space (thankYou() in the script) */
 .helptop{overflow:hidden}
 .helptop.going{transition:height .8s var(--ease),opacity .8s ease}
-#helpHead.fade{opacity:0;transition:opacity 1.4s ease}
+#helpHead{overflow:hidden}
+#helpHead{transition:color .6s ease}
+#helpHead.gild{color:var(--star);text-shadow:0 0 18px color-mix(in srgb,var(--star) 55%,transparent)}
+#helpHead .ch{display:inline-block;white-space:pre;transition:opacity .7s ease,transform .9s var(--ease),filter .7s ease}
+#helpHead.fade .ch{opacity:0;transform:translateY(-10px) scale(.9);filter:blur(5px)}
+/* the gold dust "Thank you!" breaks into: tiny four-point stars that drift up and away */
+.dust{position:absolute;z-index:30;width:var(--s,6px);height:var(--s,6px);margin:calc(var(--s,6px) / -2) 0 0 calc(var(--s,6px) / -2);pointer-events:none;
+  background:var(--star);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 3px var(--star))}
+#helpHead.going{transition:opacity .6s ease,height .7s var(--ease),margin .7s var(--ease)}
 .flyer{position:fixed;z-index:30;margin:0;pointer-events:none;transform-origin:0 0;white-space:nowrap}
 .helphere #afterHelp{padding-top:0}
 .helphere .campus{margin-top:0} /* level with "Your personal link" at the top of the right column */
@@ -196,8 +205,8 @@ a{color:inherit}
 }
 /* phones and tablets (one column): the map, smaller, with the two counts stacked beside it on the same level */
 @media (max-width:920px){
-  .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center}
-  .hero #usMap{max-width:520px;width:100%;margin:0}
+  .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:center}
+  .hero #usMap{max-width:520px;width:calc(100% - 6px);margin:0 0 0 6px} /* a touch in from the edge */
   .hero .tally{grid-template-columns:auto;gap:14px}
 }
 @media (max-width:560px){
@@ -399,7 +408,6 @@ textarea{display:block;min-height:150px;resize:none}
 .lcard span{font-size:12px;color:var(--mute)}
 .srow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .srow .btn{flex-direction:column;gap:5px;padding:10px 4px;font-size:11px;letter-spacing:.06em} /* icon above the word, so "WhatsApp" fits on a phone */
-#shMore{width:100%}
 .fan{position:relative;flex:1;min-height:210px}
 .fan button{position:absolute;left:50%;top:8px;width:96px;aspect-ratio:9/16;margin-left:-48px;padding:0;border:1px solid var(--line2);border-radius:9px;
   background:#0C0C0E center/cover no-repeat;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .3s,border-color .3s}
@@ -561,6 +569,10 @@ textarea{display:block;min-height:150px;resize:none}
 .leadbox .lab{display:block;margin-top:8px}
 .leadbox .lab:first-child{margin-top:0}
 .linkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+/* where the device has a share sheet, the red Share button sits beside the link and Copy steps back */
+.linkrow:has(#shMore:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.linkrow:has(#shMore:not([hidden])) #btnCopy{background:var(--inset);border-color:var(--line2);color:var(--ink)}
+#shMore{gap:7px}#shMore .ic{width:15px;height:15px}
 .linkrow .btn{padding:0 18px}
 #myLink{font-family:var(--mono);font-size:.875rem;color:var(--ink)}
 /* your reach: you are the star in the middle; people who join from your link light up around you, and the people
@@ -630,6 +642,10 @@ textarea{display:block;min-height:150px;resize:none}
 .ask{font-size:clamp(1.35rem,2.1vw,1.7rem);margin:28px 0 8px}
 
 .about{max-width:calc(66ch + 56px);padding:56px 28px 80px}
+/* the About page opens under threads of light gathering into one star; the heading rises into its lower edge */
+.about-art{height:clamp(200px,30vw,380px);background:url(assets/about-star.jpg) 50% 42%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 95%);mask-image:linear-gradient(to bottom,#000 45%,transparent 95%)}
+.about-art+.about{position:relative;margin-top:clamp(-170px,-11vw,-70px)}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
 .about p+p{margin-top:12px}
@@ -691,7 +707,7 @@ body.withcount .dcount{display:block}
 /* "organize" in the organizer option links straight to About; on hover a small label says so. While About is off,
    the label is the explanation itself, and a click or tap shows it in place. */
 /* the underline is inset by the side bearings of "o" and "e", so it starts and ends exactly under the letters */
-.orgword{cursor:pointer;padding-bottom:3px;background:linear-gradient(var(--accent),var(--accent)) .046em 100%/calc(100% - .087em) 1.5px no-repeat;transition:color .15s,background-size .15s}
+.orgword{cursor:pointer;padding-bottom:6px;background:linear-gradient(var(--accent),var(--accent)) .046em 100%/calc(100% - .087em) 1.5px no-repeat;transition:color .15s,background-size .15s}
 .orgword:hover{color:color-mix(in srgb,var(--accent) 55%,var(--ink));background-size:calc(100% - .087em) 2px}
 .orgword::after{content:attr(data-tip);position:absolute;left:12px;top:calc(100% + 8px);z-index:6;width:max-content;max-width:min(340px,calc(100% - 24px));padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:.8125rem;line-height:1.45;white-space:pre-line;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .15s}
 @media (hover:hover){.orgword:hover::after{opacity:1}}
@@ -922,7 +938,7 @@ body.withcount .dcount{display:block}
           <div class="mylink">
             <div class="linkpart">
               <p class="lab">Your personal link</p>
-              <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button></div>
+              <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
               <p class="hint" id="copyMsg" role="status"></p>
             </div>
             <!-- the right column on computers: inviting friends, then the two share previews -->
@@ -944,7 +960,6 @@ body.withcount .dcount{display:block}
                 <a class="btn ghost" id="shWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
                 <a class="btn ghost" id="shThreads" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a>
               </div>
-              <button class="btn ghost" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button>
             </div>
             <div class="scard">
               <div class="fan" id="storyFan" role="group" aria-label="Story backgrounds"></div>
@@ -1025,6 +1040,7 @@ body.withcount .dcount{display:block}
 </div>
 
 <div id="viewAbout" hidden>
+  <div class="about-art" aria-hidden="true"></div>
   <div class="wrap about">
     <h1>About</h1>
     <h2>What is this?</h2>
@@ -1137,9 +1153,9 @@ body.withcount .dcount{display:block}
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="assets/story.js?v=4"></script>
-<script>/* design panel (palettes and fonts): only on your own machine, or with ?design in the address */
-if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||/[?&]design\b/.test(location.search)){["assets/design/coolors.js","assets/design/panel.js"].forEach(function(src){var s=document.createElement("script");s.src=src;s.async=false;document.body.appendChild(s);});}
+<script src="assets/story.js?v=5"></script>
+<script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
+if(/[?&]design\b/.test(location.search)){["assets/design/coolors.js","assets/design/panel.js"].forEach(function(src){var s=document.createElement("script");s.src=src;s.async=false;document.body.appendChild(s);});}
 /* on your own machine, a link to the admin page (it opens in local test mode, no sign-in) */
 if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var adm=document.createElement("a");adm.href="admin.html";adm.textContent="Admin";adm.title="Admin page (local test mode)";
   adm.style.cssText="position:fixed;left:16px;bottom:18px;z-index:30;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none";document.body.appendChild(adm);}
@@ -1560,6 +1576,7 @@ var FACET="M0 0L0 -30L3.81 -7.82ZM0 0L11.5 -11.5L7.82 -3.81ZM0 0L30 0L7.82 3.81Z
 var STAR="M0 -30L3.81 -7.82L11.5 -11.5L7.82 -3.81L30 0L7.82 3.81L11.5 11.5L3.81 7.82L0 30L-3.81 7.82L-11.5 11.5L-7.82 3.81L-30 0L-7.82 -3.81L-11.5 -11.5L-3.81 -7.82Z";
 var NS="http://www.w3.org/2000/svg",demoKey="",popped=false,rippler=0,DOTS={};
 /* hovering a university in the moving strip or the lists lights its dot on the map */
+var DOTEL={}; /* each university's star on the map, by name: the thank-you's gold dust flies to it */
 function lights(el,name){el.addEventListener("mouseenter",function(){if(DOTS[name])DOTS[name](true);});el.addEventListener("mouseleave",function(){if(DOTS[name])DOTS[name](false);});}
 function renderDemo(B){
   var D=B.demo||{role:{},year:{},major:[]},key=JSON.stringify(D)+B.unis.map(function(u){return u.key+u.n;}).join();
@@ -1598,7 +1615,7 @@ function renderDemo(B){
   var live=[];
   B.unis.filter(function(u){return u.x!=null;}).forEach(function(u,i){var el=svg("g"),rad=(5+17*Math.sqrt(u.n/top)).toFixed(1);
     el.setAttribute("class",play?"u pop":"u");if(play)el.style.setProperty("--d",Math.round(500+rank[B.unis.indexOf(u)]*gap)+"ms");
-    DOTS[u.name]=function(lit){show(lit?u:null,el);if(lit){g.appendChild(el);ripple(u,rad);}};
+    DOTS[u.name]=function(lit){show(lit?u:null,el);if(lit){g.appendChild(el);ripple(u,rad);}};DOTEL[u.name]=el;
     el.appendChild(star(u,rad));if(u.day>0)live.push([u,rad]);
     el.addEventListener("mouseenter",function(){show(u,el);});el.addEventListener("mouseleave",function(){show(null);});
     el.addEventListener("click",function(){on===el&&!tip.hidden?show(null):show(u,el);});g.appendChild(el);});
@@ -1782,24 +1799,54 @@ function thankYou(){
   S.thanking=true;paintVoice();
   var y=dest.getBoundingClientRect().top+scrollY-90;
   window.scrollTo({top:Math.max(0,y),behavior:CALM?"auto":"smooth"});
-  function finish(){[].forEach.call(document.querySelectorAll(".flyer"),function(x){x.remove();});if(!S.thanking)return;S.thanking=false;top.classList.remove("going");top.style.height=top.style.opacity="";head.classList.remove("fade");sub.style.visibility="";paintVoice();}
+  function finish(){[].forEach.call(document.querySelectorAll(".flyer,.dust"),function(x){x.remove();});if(!S.thanking)return;S.thanking=false;
+    top.classList.remove("going");top.style.height=top.style.opacity="";head.classList.remove("fade","going","gild");if(head.querySelector(".ch"))head.textContent=head.textContent;head.style.height=head.style.marginBottom="";
+    sub.style.visibility="";paintVoice();}
+  function shut(el){el.style.height=el.offsetHeight+"px";el.offsetHeight;el.classList.add("going");el.style.height="0px";}
+  /* in three steps: "Thank you!" fades and folds away so everything below moves up; then "You're counted for X."
+     flies up to the counts while the space it leaves closes */
   setTimeout(function(){
     if(CALM||!document.body.animate){finish();return;}
-    var a=sub.getBoundingClientRect(),b=dest.getBoundingClientRect(),
-        k=parseFloat(getComputedStyle(dest).fontSize)/parseFloat(getComputedStyle(sub).fontSize),
-        f=sub.cloneNode(true);f.removeAttribute("id");f.className="flyer";
-    var cs=getComputedStyle(sub);["fontFamily","fontSize","fontWeight","lineHeight","color"].forEach(function(p){f.style[p]=cs[p];});
-    f.style.left=a.left+"px";f.style.top=a.top+"px";document.body.appendChild(f);sub.style.visibility="hidden";
-    var ink=getComputedStyle(dest).color;
-    /* the flying copy is in the sub-line's font; near the end it fades into the heading, which fades in beneath it */
-    f.animate([{transform:"none",color:cs.color,opacity:1},{opacity:1,offset:.7},{transform:"translate("+(b.left-a.left)+"px,"+(b.top-a.top)+"px) scale("+k+")",color:ink,opacity:0}],
-      {duration:1300,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});
-    setTimeout(function(){dest.style.visibility="";dest.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});},850);
-    head.classList.add("fade");
-    setTimeout(function(){top.style.height=top.offsetHeight+"px";top.offsetHeight;top.classList.add("going");top.style.height="0px";top.style.opacity="0";
-      setTimeout(finish,850);},700);
-    setTimeout(finish,1700); /* after the flight: everything in its final place, the flying copy gone */
-  },3500); /* "Thank you!" stays a good three seconds before the line flies */
+    /* "Thank you!" warms to gold, then breaks into stars: its letters blur away while gold dust rises off them */
+    var txt=head.textContent;head.textContent="";txt.split("").forEach(function(c){head.appendChild(mk("span","ch",c));});
+    head.classList.add("gild");
+    setTimeout(function(){
+      var hr=head.getBoundingClientRect(),chs=head.querySelectorAll(".ch");
+      Array.prototype.forEach.call(chs,function(ch,i){ch.style.transitionDelay=(i*45)+"ms";});
+      head.classList.add("fade");
+      /* the dust gathers on this person's university on the map: a small burst off the letters, then a curving
+         flight to their star, which lights up as it lands (it simply rises and fades if the star isn't there) */
+      var home=S.mine&&DOTEL[S.mine.name],hr2=home&&home.getBoundingClientRect(),
+          tx=hr2&&hr2.width?hr2.left+hr2.width/2+scrollX:null,ty=hr2&&hr2.width?hr2.top+hr2.height/2+scrollY:null,landed=false;
+      for(var i=0;i<46;i++)(function(){var d=mk("i","dust"),cr=chs[Math.floor(Math.random()*chs.length)].getBoundingClientRect(),
+          x=cr.left+Math.random()*cr.width+scrollX,y=cr.top+cr.height*(.2+Math.random()*.6)+scrollY,sz=3+Math.random()*6;
+        d.style.left=x+"px";d.style.top=y+"px";d.style.setProperty("--s",sz.toFixed(1)+"px");document.body.appendChild(d);
+        var bx=(Math.random()-.5)*90,by=-(20+Math.random()*60),dur=1500+Math.random()*900,delay=Math.random()*450,frames;
+        if(tx!=null){var ex=tx-x,ey=ty-y,mx=(bx+ex)/2+(Math.random()-.5)*80,my=Math.min(by,ey)-40-Math.random()*60;
+          frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+bx+"px,"+by+"px) scale(1.2) rotate(30deg)",opacity:1,offset:.18},
+            {transform:"translate("+mx+"px,"+my+"px) scale(.9) rotate(120deg)",opacity:1,offset:.55},{transform:"translate("+ex+"px,"+ey+"px) scale(.3) rotate(200deg)",opacity:.2}];}
+        else{var dx=(Math.random()-.5)*120,dy=-(50+Math.random()*170);
+          frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+dx*.25+"px,"+dy*.2+"px) scale(1.2) rotate(20deg)",opacity:1,offset:.2},
+            {transform:"translate("+dx+"px,"+dy+"px) scale(.4) rotate(70deg)",opacity:0}];}
+        d.animate(frames,{duration:dur,delay:delay,easing:"cubic-bezier(.45,.05,.35,1)",fill:"both"}).onfinish=function(){d.remove();
+          if(tx!=null&&!landed&&DOTS[S.mine.name]){landed=true;DOTS[S.mine.name](true);setTimeout(function(){DOTS[S.mine.name](false);},1800);}};})();
+    },650);
+    setTimeout(function(){head.style.marginBottom="0";shut(head);},1500);
+    setTimeout(function(){
+      var a=sub.getBoundingClientRect(),b=dest.getBoundingClientRect(),
+          k=parseFloat(getComputedStyle(dest).fontSize)/parseFloat(getComputedStyle(sub).fontSize),
+          f=sub.cloneNode(true);f.removeAttribute("id");f.className="flyer";
+      var cs=getComputedStyle(sub);["fontFamily","fontSize","fontWeight","lineHeight","color"].forEach(function(p){f.style[p]=cs[p];});
+      f.style.left=a.left+"px";f.style.top=a.top+"px";document.body.appendChild(f);sub.style.visibility="hidden";
+      var ink=getComputedStyle(dest).color;
+      /* the flying copy is in the sub-line's font; near the end it fades into the heading, which fades in beneath it */
+      f.animate([{transform:"none",color:cs.color,opacity:1},{opacity:1,offset:.7},{transform:"translate("+(b.left-a.left)+"px,"+(b.top-a.top)+"px) scale("+k+")",color:ink,opacity:0}],
+        {duration:1300,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});
+      setTimeout(function(){dest.style.visibility="";dest.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});},850);
+      setTimeout(function(){shut(top);top.style.opacity="0";},300);
+      setTimeout(finish,1500); /* after the flight: everything in its final place, the flying copy gone */
+    },2300);
+  },3500); /* "Thank you!" stays a good three seconds first */
 }
 /* ---------- signing in from another browser ----------
    The link goes to the address only if it has a sign-up (no account is ever made here), but the answer on screen is the
@@ -1830,6 +1877,7 @@ $("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("in
       $("inSub").textContent="If "+email+" has a sign-up, a link is on its way from contact@ourfuturesfirst.org. Open it in this browser. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
       $("inForm").hidden=true;},
       function(){IN.busy=false;$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";});});
+if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
 $("signX").addEventListener("click",closeVoice);
@@ -2081,6 +2129,23 @@ $("form").addEventListener("submit",function(e){
 function devConfirm(){if(!CFG.dev||!S.live||!S.token||S.verified)return;
   sb.rpc("dev_confirm",{p_token:S.token}).then(function(r){if(r.error){console.warn("dev_confirm:",r.error.message);return;}
     if(!r.data)return;applyEntry(r.data);closeVoice();loadBoard();setTimeout(thankYou,300);},function(){});}
+/* on your own machine: a "Quick sign-up" pill beside the Admin one skips the form. It signs up a made-up person
+   (random answers, an address at a real university), and devConfirm() confirms them at once. Pressed while signed
+   up, it forgets this browser's sign-up first and starts over. */
+function quickSignup(){if(S.submitted||S.saving)return; /* once only: a second call would sign up a second person */
+  var doms=["mit.edu","harvard.edu","stanford.edu","berkeley.edu","umich.edu"],d=doms[Math.floor(Math.random()*doms.length)],n=Date.now()%100000;
+  $("inName").value="Test "+String.fromCharCode(65+n%26)+".";$("inEmail").value="quick"+n+"@"+d;
+  S.role="faculty";paintChips();Q.forEach(function(q){pick(q,q.o[Math.floor(Math.random()*q.o.length)]);});
+  openVoice();setTimeout(function(){$("form").requestSubmit?$("form").requestSubmit():$("btnSubmit").click();},300);}
+if(CFG.dev){(function(){var q=mk("button",null,"Quick sign-up");q.type="button";q.title="Sign up a made-up person and confirm at once (local test mode)";
+  q.style.cssText="position:fixed;left:92px;bottom:18px;z-index:30;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer";
+  q.addEventListener("click",function(){
+    if(!S.token){quickSignup();return;}
+    try{Object.keys(localStorage).forEach(function(k){if(/^sb-|^off_token$/.test(k))localStorage.removeItem(k);});sessionStorage.setItem("off_quick","1");}catch(x){}
+    location.href=location.pathname;});
+  document.body.appendChild(q);
+  var again=false;try{again=!!sessionStorage.getItem("off_quick");sessionStorage.removeItem("off_quick");}catch(x){}
+  if(again)setTimeout(quickSignup,1200);})();}
 /* fill the form from a stored entry: a returning visitor, or someone arriving from the emailed link */
 function applyEntry(c){
   S.email=c.email;S.verified=!!c.verified;S.token=c.token;S.ref=c.ref||"";S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};S.submitted=true;

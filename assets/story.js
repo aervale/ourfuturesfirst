@@ -14,7 +14,7 @@
   /* top: the baseline of "I signed"; gap: from the number down to the ask; width: the ask's line length;
      hush: [x, y, radius] of a soft dark pool behind the text where the picture is bright; shade: darken from this height down, so text over a busy part stays readable */
   var BACKS = window.STORY_BACKGROUNDS = [
-    { file: "story-bg-arcs.jpg", top: 380, gap: 118, width: 700, hush: [400, 560, 700] },
+    { file: "story-bg-hourglass.jpg", top: 800, gap: 118, width: 590, hush: [330, 1000, 620], shade: 1320 },
     { file: "story-bg-ribbons.jpg", top: 900, shade: 700 },
     { file: "story-bg-paper.jpg", top: 960, shade: 640 }
   ];
