@@ -146,12 +146,11 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px} /* und
    offers and the reach on the left; inviting friends and the share previews on the right. */
 @media (min-width:921px){
   .helphere #afterHelp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start;
-    grid-template-areas:"wait wait" "head side" "link side" "org side" "lead side" "full side" "dsc side" "reach side" ". side";
-    grid-template-rows:auto auto auto auto auto auto auto auto 1fr}
+    grid-template-areas:"wait wait" "head side" "link side" "org side" "lead side" "full side" "dsc side" ". side";
+    grid-template-rows:auto auto auto auto auto auto auto 1fr}
   .helphere .mylink,.helphere #spread{display:contents}
   .helphere #afterHelp>.wait{grid-area:wait}
   .helphere #afterHelp>.campus{grid-area:head}
-  .helphere .reachside{grid-area:reach;margin:30px 0 0}
   .helphere .linkpart{grid-area:link}
   .helphere .sidecol{grid-area:side;margin-top:4px}
   .helphere .sidecol .invbox{margin-top:0}
@@ -163,12 +162,9 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px} /* und
 .invleft{white-space:nowrap}
 @media (max-width:920px){
   .helphere #spread{margin-top:36px}
-  /* phones and tablets: your reach comes first, right under the heading, to make sharing feel worth it */
   .helphere #afterHelp{display:flex;flex-direction:column}
   .helphere #afterHelp>.wait{order:-3}
   .helphere #afterHelp>.campus{order:-2}
-  .helphere #afterHelp>.reachside{order:-1;margin:4px 0 30px;grid-template-columns:136px minmax(0,1fr)}
-  .helphere .reachside #sky{width:136px;height:136px}
 }
 }
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
@@ -581,44 +577,7 @@ textarea{display:block;min-height:150px;resize:none}
 .cardtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
 .reach{position:relative}
 /* your reach, at the top of the sharing column: the stars on the left, the numbers (or a nudge) beside them */
-.reachside{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:22px;align-items:center;margin:0 0 26px}
-.reachside>.reach{grid-row:1/span 3}
-.reachside #sky{width:118px;height:118px}
-#sky .st.ghost{fill:none;stroke:var(--star);stroke-width:.8;animation:ghost 3.6s ease-in-out infinite}
-@keyframes ghost{0%,100%{opacity:.16}50%{opacity:.55}}
-.reachside .skynone{margin:0;max-width:34ch;font-size:.9375rem;line-height:1.45}
-.reachside .skyrings{margin:0;display:flex;gap:26px}
-.reachside .skyrings li{grid-template-columns:16px auto;row-gap:2px;text-align:left}
-.reachside .skyrings li span{grid-column:1/-1;font-size:.8125rem}
-.reachside .unipop{position:relative;margin-top:10px;justify-self:start}
-/* the universities the chain reached: a small floating list over the label, on hover (computers) or tap (phones) */
-.reachside #skyMore::after{display:none}
-.reachside .unipop{display:inline-block}
-.reachside .reachunis{position:absolute;left:0;bottom:calc(100% + 8px);z-index:8;width:240px;max-height:240px;margin:0;padding:12px 14px;
-  text-align:left;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);animation:fade .15s var(--ease) both}
-@media (prefers-reduced-motion:reduce){#sky .st.ghost{animation:none;opacity:.35}}
-#sky{display:block;width:96px;height:96px;overflow:visible}
-#sky .orbit{fill:none;stroke:var(--line2);stroke-width:.6;stroke-dasharray:1.5 4}
-#sky .orbit.out{opacity:.55}
-#sky .me{fill:var(--ink)}
-/* each star carries its own brightness (--o): full at the middle, fainter the further out it sits */
-#sky .st{fill:var(--star);opacity:var(--o,1);transform-box:fill-box;transform-origin:center;animation:twinkle 4.5s ease-in-out infinite}
-#sky .st.born{animation:born 1.1s var(--ease) both,twinkle 4.5s ease-in-out 1.1s infinite}
-@keyframes twinkle{0%,100%{opacity:var(--o,1)}50%{opacity:calc(var(--o,1)*.5)}}
-@keyframes born{0%{transform:scale(0) rotate(-90deg);opacity:0}60%{transform:scale(1.9) rotate(10deg);opacity:1}100%{transform:none;opacity:var(--o,1)}}
-.skynone{margin-top:8px;color:var(--mute);font-size:.9375rem}
-.skyrings{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.skyrings li{display:grid;grid-template-columns:20px auto minmax(0,1fr);gap:10px;align-items:center;color:var(--mute);font-size:.9375rem}
-.skyrings svg{width:20px;height:20px}
-.skyrings circle{fill:none;stroke:var(--star);stroke-width:1.4;stroke-dasharray:1.5 2.5}
-.skyrings b{font-family:var(--head);font-weight:var(--hx);font-size:1.6rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
-#skyMore{margin-top:14px;display:flex;align-items:center;gap:8px}
-#skyMore::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-#skyMore[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
-.reachunis{list-style:none;margin:10px 0 0;padding:0;max-height:262px;overflow:auto;display:grid;gap:5px;font-size:.875rem;color:var(--mute)}
-.reachunis li{display:flex;justify-content:space-between;gap:14px}
-.reachunis b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-@media (max-width:520px){#sky{width:80px;height:80px}.cardtop{gap:10px}}
+@media (max-width:520px){.cardtop{gap:10px}}
 .mylink{margin:16px 0 22px}
 .mylink .lab{display:block;margin-bottom:6px}
 .mylink .hint:empty{display:none}
@@ -970,20 +929,6 @@ body.withcount .dcount{display:block}
           </div>
           </div>
           <div class="opts" id="spread"></div>
-          <!-- your reach: you are the star in the middle; each person who joins through your link lights a star on the
-               inner ring, and everyone they bring in lights one further out -->
-          <div class="reachside">
-            <div class="reach" id="reach" hidden><svg id="sky" viewBox="0 0 160 160" role="img" aria-label="Your reach"></svg></div>
-            <p class="skynone" id="skyNone">No one has joined through your link yet. Send it to a few friends and watch your first star light up.</p>
-            <ul class="skyrings" id="skyRings">
-              <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5"/></svg><b id="rDirect">0</b><span id="rDirectLab"></span></li>
-              <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/></svg><b id="rFar">0</b><span id="rFarLab"></span></li>
-            </ul>
-            <div class="unipop" id="uniPop">
-              <button type="button" class="link" id="skyMore" aria-expanded="false" aria-controls="reachUnis"></button>
-              <ul class="reachunis" id="reachUnis" hidden></ul>
-            </div>
-          </div>
         </div>
         <p class="signed" id="afterMine"><span id="mineText"></span><span class="acts"><button type="button" class="link" id="btnEdit">Edit my answers</button><button type="button" class="link" id="btnRemove">Remove me</button></span></p>
         <p class="signed" id="removeRow" hidden><span>Remove your sign-up? This deletes your answers and can't be undone.</span><span class="acts"><button type="button" class="link" id="btnRemoveYes">Yes, remove me</button><button type="button" class="link" id="btnRemoveNo">Keep it</button></span></p>
@@ -1673,7 +1618,7 @@ function renderAfter(){
     var og=function(p){var m=document.querySelector('meta[property="og:'+p+'"]');return m?m.content:"";},im=mk("img");
     im.src="og.png?v=7";im.alt="";card.appendChild(im);var tx=mk("div","lt");tx.appendChild(mk("b",null,og("title")));tx.appendChild(mk("span",null,"ourfuturesfirst.org"));card.appendChild(tx);}
   paintFan();
-  paintReach();paintDproof();paintInvLeft();
+  paintDproof();paintInvLeft();
   $("shMore").hidden=!navigator.share;
   $("removeRow").hidden=true;
   $("shSms").href="sms:?&body="+via("t");
@@ -1699,61 +1644,10 @@ $("btnSuggest").addEventListener("click",function(){var box=$("inSuggest"),m=$("
     paintSuggest();}
   sb.rpc("submit_suggestion",{p_body:text,p_token:named?S.token:null}).then(function(r){done(r.error?(r.error.message||"x"):"");},function(){done("x");});});
 
-/* ---------- your reach: the two numbers, the sky of stars, and where the chain has got to ---------- */
-var REACH={d:-1,t:-1,n:-1};
-function starPath(x,y,r){var k=r*.3;return "M"+x+" "+(y-r)+"L"+(x+k)+" "+(y-k)+"L"+(x+r)+" "+y+"L"+(x+k)+" "+(y+k)+"L"+x+" "+(y+r)+"L"+(x-k)+" "+(y+k)+"L"+(x-r)+" "+y+"L"+(x-k)+" "+(y-k)+"Z";}
-function paintReach(){
-  var d=S.invited||0,t=Math.max(S.downstream||0,d),far=t-d,grew=REACH.t>-1&&t>REACH.t,sky=$("sky"),NSV="http://www.w3.org/2000/svg",known=board().unis.length;
-  $("reach").hidden=!S.token;
-  if(d===REACH.d&&t===REACH.t&&known===REACH.n&&sky.firstChild)return;
-  function el(tag,cls,at){var n=document.createElementNS(NSV,tag);if(cls)n.setAttribute("class",cls);for(var k in at)n.setAttribute(k,at[k]);sky.appendChild(n);return n;}
-  clear(sky);
-  el("circle","orbit",{cx:80,cy:80,r:38});el("circle","orbit out",{cx:80,cy:80,r:66});
-  /* up to 14 stars on the inner ring and 46 beyond it; past that the numbers carry it */
-  var nd=Math.min(d,14),nf=Math.min(far,46),i,a,x,y,st,was=REACH.t>-1?Math.min(REACH.d,14):nd,wasF=REACH.t>-1?Math.min(REACH.t-REACH.d,46):nf;
-  for(i=0;i<nd;i++){a=-Math.PI/2+i*2*Math.PI/Math.max(nd,3);x=80+38*Math.cos(a);y=80+38*Math.sin(a);
-    st=el("path","st"+(i>=was?" born":""),{d:starPath(+x.toFixed(1),+y.toFixed(1),6.5)});st.style.animationDelay=(i>=was?(i-was)*120:-(i*700%4500))+"ms";}
-  for(i=0;i<nf;i++){a=i*2.39996+.6;var rr=58+(i*7%3)*8;x=80+rr*Math.cos(a);y=80+rr*Math.sin(a);
-    st=el("path","st far"+(i>=wasF?" born":""),{d:starPath(+x.toFixed(1),+y.toFixed(1),3.4)});st.style.animationDelay=(i>=wasF?(i-wasF)*90:-(i*530%4500))+"ms";st.style.setProperty("--o",[.7,.5,.34][i*7%3]);}
-  /* nobody yet: faint outlines show where the first stars will light up */
-  if(!t){for(i=0;i<6;i++){a=-Math.PI/2+i*Math.PI/3;st=el("path","st ghost",{d:starPath(+(80+38*Math.cos(a)).toFixed(1),+(80+38*Math.sin(a)).toFixed(1),6.5)});st.style.animationDelay=(i*600)+"ms";}
-    for(i=0;i<10;i++){a=i*2.39996+.6;var gr=58+(i*7%3)*8;st=el("path","st ghost far",{d:starPath(+(80+gr*Math.cos(a)).toFixed(1),+(80+gr*Math.sin(a)).toFixed(1),3.4)});st.style.animationDelay=(i*430)+"ms";}}
-  el("path","me",{d:starPath(80,80,11)});
-  /* the numbers live in the pop-up: who joined from the link, the entire chain, then every university the chain has reached */
-  var ul=$("reachUnis"),more=$("skyMore"),nm={},doms=Object.keys(S.chain||{}).sort(function(p,q){return S.chain[q]-S.chain[p]||(p<q?-1:1);});
-  sky.setAttribute("aria-label",t?"Your reach: "+num(d)+(d===1?" person":" people")+" joined from your link, "+num(t)+" in your entire chain.":"Your reach: nobody has joined from your link yet.");
-  $("skyNone").hidden=t>0;$("skyRings").hidden=!t;more.hidden=!doms.length;
-  $("rDirect").textContent=num(d);$("rDirectLab").textContent="joined from your link";
-  $("rFar").textContent=num(t);$("rFarLab").textContent="in your entire chain";
-  more.firstChild?more.firstChild.textContent=uniLabel(doms.length):more.appendChild(document.createTextNode(uniLabel(doms.length)));
-  clear(ul);board().unis.forEach(function(u){nm[u.key]=u.name;});
-  doms.forEach(function(k){var li=mk("li",null,nm[k]||k);li.appendChild(mk("b",null,num(S.chain[k])));ul.appendChild(li);});
-  if(grew)sparkle($("reach"));
-  REACH.d=d;REACH.t=t;REACH.n=known;
-}
-/* under "Join our Discord" once signed up: how many from your university are there (from 5) and how many in all (from 20).
-   The database withholds smaller numbers. Sample data shows made-up ones. */
-var DPROOF={dom:null,uni:0,total:0};
-function paintDproof(){var u=S.mine,el=$("dProof");if(!el)return;
-  if(u&&u.dom&&DPROOF.dom!==u.dom){DPROOF.dom=u.dom;
-    if(S.live)sb.rpc("discord_counts",{p_dom:u.dom}).then(function(r){if(!r.error&&r.data){DPROOF.uni=+r.data.uni||0;DPROOF.total=+r.data.total||0;paintDproof();}},function(){});
-    else{DPROOF.uni=7;DPROOF.total=46;}}
-  var n=DPROOF.uni>=5?DPROOF.uni:0,t=DPROOF.total>=20?DPROOF.total:0,name=(u&&u.name)||"your university";
-  el.hidden=!(n||t);if(el.hidden)return;clear(el);
-  function b(x){el.appendChild(mk("b",null,x));}function tx(x){el.appendChild(document.createTextNode(x));}
-  if(n){b(num(n)+" people from "+name);tx(" are already there"+(t?", and ":"."));}
-  if(t){if(n){b(num(t));tx(" in all.");}else{b(num(t)+" people");tx(" are already there.");}}}
-function uniLabel(n){return n===1?"At 1 university":"Across "+num(n)+" universities";}
-/* the universities the chain has reached open and close under the numbers */
-(function(){var box=$("uniPop"),more=$("skyMore"),list=$("reachUnis");
-  function show(on){more.setAttribute("aria-expanded",String(on));list.hidden=!on;}
-  if(window.matchMedia&&window.matchMedia("(hover:hover)").matches){box.addEventListener("mouseenter",function(){show(true);});box.addEventListener("mouseleave",function(){show(false);});}
-  more.addEventListener("click",function(){show(list.hidden);});
-  document.addEventListener("click",function(e){if(!box.contains(e.target))show(false);});
-  box.addEventListener("keydown",function(e){if(e.key==="Escape"){show(false);more.focus();}});})();
+/* ---------- your reach: kept in the data (S.invited, S.downstream, S.chain); the picture of it lives on the reach-graphic branch ---------- */
 /* the numbers refresh on their own while the page is open, so a new star can appear as you watch */
 function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)return;
-  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
+  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};},function(){});}
 /* the form folds away once submitted; Edit my answers brings it back */
 function fold(el,open){
   if(el.classList.contains("open")===open)return;

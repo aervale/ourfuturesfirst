@@ -125,9 +125,9 @@ that makes it true.
 - 2026-11-30 David: new work goes on the `next` branch, not `main`; `main` stays what is deployed. `next` is merged
   into `main` when David says deploy. Tag `wording-2026-11-30` keeps the site's wording from before the changes on `next`.
 - 2026-11-30 David (on `next`): once confirmed, "Help us spread the word" lays out as: personal link, invite box, the
-  two share previews (April's), "I'd like to help organize", Discord, then your reach (stars always shown, faint
-  outlines while nobody has joined; "Across N universities" opens a floating list on hover or tap). On computers the
-  previews are the right column and everything else the left (grid areas in `.helphere #afterHelp`). Discord shows
+  two share previews (April's), "I'd like to help organize", then Discord. On computers inviting friends and the
+  previews are the right column and everything else the left (grid areas in `.helphere #afterHelp`). The reach picture
+  (your stars, joined from your link, the chain's universities) is set aside on the `reach-graphic` branch. Discord shows
   "N people from <university> are already there, and M in all" (`discord_counts`: a university from 5, the total
   from 20). The big numbers show "+X in the last N hours" (`recent_signups`).
 - 2026-11-30 David (on `next`): invitations carry the sender's full name or no name, never a first name alone
