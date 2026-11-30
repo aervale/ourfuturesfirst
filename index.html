@@ -1456,6 +1456,7 @@ function pie(el,pairs){clear(el);pairs=pairs.filter(function(p){return p[1]>0;})
 var STAR="M0 -30L3.81 -7.82L11.5 -11.5L7.82 -3.81L30 0L7.82 3.81L11.5 11.5L3.81 7.82L0 30L-3.81 7.82L-11.5 11.5L-7.82 3.81L-30 0L-7.82 -3.81L-11.5 -11.5L-3.81 -7.82Z";
 var NS="http://www.w3.org/2000/svg",demoKey="",popped=false,rippler=0,DOTS={};
 /* hovering a university in the moving strip or the lists lights its dot on the map */
+var DOTEL={}; /* each university's star on the map, by name: the thank-you's gold dust flies to it */
 function lights(el,name){el.addEventListener("mouseenter",function(){if(DOTS[name])DOTS[name](true);});el.addEventListener("mouseleave",function(){if(DOTS[name])DOTS[name](false);});}
 function renderDemo(B){
   var D=B.demo||{role:{},year:{},major:[]},key=JSON.stringify(D)+B.unis.map(function(u){return u.key+u.n;}).join();
@@ -1493,7 +1494,7 @@ function renderDemo(B){
   var live=[];
   B.unis.filter(function(u){return u.x!=null;}).forEach(function(u,i){var el=svg("g"),rad=(5+17*Math.sqrt(u.n/top)).toFixed(1);
     el.setAttribute("class",play?"u pop":"u");if(play)el.style.setProperty("--d",Math.round(500+rank[B.unis.indexOf(u)]*gap)+"ms");
-    DOTS[u.name]=function(lit){show(lit?u:null,el);if(lit){g.appendChild(el);ripple(u,rad);}};
+    DOTS[u.name]=function(lit){show(lit?u:null,el);if(lit){g.appendChild(el);ripple(u,rad);}};DOTEL[u.name]=el;
     el.appendChild(star(u,rad));if(u.day>0)live.push([u,rad]);
     el.addEventListener("mouseenter",function(){show(u,el);});el.addEventListener("mouseleave",function(){show(null);});
     el.addEventListener("click",function(){on===el&&!tip.hidden?show(null):show(u,el);});g.appendChild(el);});
@@ -1671,13 +1672,22 @@ function thankYou(){
       var hr=head.getBoundingClientRect(),chs=head.querySelectorAll(".ch");
       Array.prototype.forEach.call(chs,function(ch,i){ch.style.transitionDelay=(i*45)+"ms";});
       head.classList.add("fade");
+      /* the dust gathers on this person's university on the map: a small burst off the letters, then a curving
+         flight to their star, which lights up as it lands (it simply rises and fades if the star isn't there) */
+      var home=S.mine&&DOTEL[S.mine.name],hr2=home&&home.getBoundingClientRect(),
+          tx=hr2&&hr2.width?hr2.left+hr2.width/2+scrollX:null,ty=hr2&&hr2.width?hr2.top+hr2.height/2+scrollY:null,landed=false;
       for(var i=0;i<46;i++)(function(){var d=mk("i","dust"),cr=chs[Math.floor(Math.random()*chs.length)].getBoundingClientRect(),
-          x=cr.left+Math.random()*cr.width,y=cr.top+cr.height*(.2+Math.random()*.6),sz=3+Math.random()*6;
-        d.style.left=(x+scrollX)+"px";d.style.top=(y+scrollY)+"px";d.style.setProperty("--s",sz.toFixed(1)+"px");document.body.appendChild(d);
-        var dx=(Math.random()-.5)*120,dy=-(50+Math.random()*170),dur=1300+Math.random()*1100;
-        d.animate([{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+dx*.25+"px,"+dy*.2+"px) scale(1.2) rotate(20deg)",opacity:1,offset:.2},
-          {transform:"translate("+dx+"px,"+dy+"px) scale(.4) rotate(70deg)",opacity:0}],
-          {duration:dur,delay:Math.random()*450,easing:"cubic-bezier(.2,.7,.3,1)",fill:"both"}).onfinish=function(){d.remove();};})();
+          x=cr.left+Math.random()*cr.width+scrollX,y=cr.top+cr.height*(.2+Math.random()*.6)+scrollY,sz=3+Math.random()*6;
+        d.style.left=x+"px";d.style.top=y+"px";d.style.setProperty("--s",sz.toFixed(1)+"px");document.body.appendChild(d);
+        var bx=(Math.random()-.5)*90,by=-(20+Math.random()*60),dur=1500+Math.random()*900,delay=Math.random()*450,frames;
+        if(tx!=null){var ex=tx-x,ey=ty-y,mx=(bx+ex)/2+(Math.random()-.5)*80,my=Math.min(by,ey)-40-Math.random()*60;
+          frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+bx+"px,"+by+"px) scale(1.2) rotate(30deg)",opacity:1,offset:.18},
+            {transform:"translate("+mx+"px,"+my+"px) scale(.9) rotate(120deg)",opacity:1,offset:.55},{transform:"translate("+ex+"px,"+ey+"px) scale(.3) rotate(200deg)",opacity:.2}];}
+        else{var dx=(Math.random()-.5)*120,dy=-(50+Math.random()*170);
+          frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+dx*.25+"px,"+dy*.2+"px) scale(1.2) rotate(20deg)",opacity:1,offset:.2},
+            {transform:"translate("+dx+"px,"+dy+"px) scale(.4) rotate(70deg)",opacity:0}];}
+        d.animate(frames,{duration:dur,delay:delay,easing:"cubic-bezier(.45,.05,.35,1)",fill:"both"}).onfinish=function(){d.remove();
+          if(tx!=null&&!landed&&DOTS[S.mine.name]){landed=true;DOTS[S.mine.name](true);setTimeout(function(){DOTS[S.mine.name](false);},1800);}};})();
     },650);
     setTimeout(function(){head.style.marginBottom="0";shut(head);},1500);
     setTimeout(function(){
@@ -1696,6 +1706,7 @@ function thankYou(){
     },2300);
   },3500); /* "Thank you!" stays a good three seconds first */
 }
+if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
 $("signX").addEventListener("click",closeVoice);
