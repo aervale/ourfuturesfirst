@@ -146,7 +146,7 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 .card>*{position:relative}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 44px;align-items:start;padding-top:32px;padding-bottom:48px}
 /* "Add your voice": one large button centered under the scrolling universities */
-.voice{display:flex;flex-direction:column;align-items:center;padding-top:36px;padding-bottom:52px}
+.voice{display:flex;flex-direction:column;align-items:center;padding-top:24px;padding-bottom:20px}
 .voice:has(#helpHere:not([hidden])){padding-top:36px} /* confirmed: "Help it reach your campus" sits close under the map */
 .confirming .voice{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
@@ -210,7 +210,7 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 @media (max-width:560px){.bigvoice{width:100%;padding:22px 20px;font-size:14px}}
 /* phones: a little less space above the big button */
 @media (max-width:560px){
-  .voice{padding-top:28px}
+  .voice{padding-top:20px}
   .banner .sub{margin-top:32px}
 }
 /* phones and tablets (one column): the map, smaller, with the two counts stacked beside it on the same level */
@@ -827,7 +827,7 @@ body.withcount .dcount{display:block}
   .banner .sub{margin-top:44px}
   .ticker{margin-top:16px;margin-bottom:16px}
   /* the countdown, big button and lines under it: one centred stack under the headline and map */
-  .voice{align-items:center;padding-top:24px;padding-bottom:64px}
+  .voice{align-items:center;padding-top:24px;padding-bottom:24px}
   .countdown{text-align:center;margin-bottom:40px}
   .voice .signinline{margin-top:20px}
   .voice .signinline+.signinline{margin-top:10px}
