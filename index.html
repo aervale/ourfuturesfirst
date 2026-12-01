@@ -146,7 +146,7 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 .card>*{position:relative}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 44px;align-items:start;padding-top:32px;padding-bottom:48px}
 /* "Add your voice": one large button centered under the scrolling universities */
-.voice{display:flex;flex-direction:column;align-items:center;padding-top:64px;padding-bottom:52px}
+.voice{display:flex;flex-direction:column;align-items:center;padding-top:36px;padding-bottom:52px}
 .voice:has(#helpHere:not([hidden])){padding-top:36px} /* confirmed: "Help it reach your campus" sits close under the map */
 .confirming .voice{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
@@ -210,7 +210,7 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 @media (max-width:560px){.bigvoice{width:100%;padding:22px 20px;font-size:14px}}
 /* phones: a little less space above the big button */
 @media (max-width:560px){
-  .voice{padding-top:40px}
+  .voice{padding-top:28px}
   .banner .sub{margin-top:32px}
 }
 /* phones and tablets (one column): the map, smaller, with the two counts stacked beside it on the same level */
@@ -826,14 +826,15 @@ body.withcount .dcount{display:block}
   .banner .wrap{padding-top:56px;padding-bottom:64px}
   .banner .sub{margin-top:44px}
   .ticker{margin-top:16px;margin-bottom:16px}
-  .voice{align-items:flex-start;padding-top:96px;padding-bottom:88px}
-  .voiceslot:not(:empty){display:flex;flex-direction:column;align-items:center;margin-top:60px} /* centred in the left column */
-  .voiceslot .countdown{margin-bottom:32px;text-align:center}
-  .voiceslot .signinline{margin-top:20px}
-  .voice:has(> #helpHere[hidden]):not(:has(> #btnVoice)){padding:0} /* the button moved up: nothing left down here */
-  .confirming .voiceslot{display:none}
-  .countdown{text-align:left;margin-bottom:52px}
-  .cols{padding-top:72px;padding-bottom:96px}
+  /* one centred stack under the headline and map: counts, countdown, button, the lines under it */
+  .voice{align-items:center;padding-top:24px;padding-bottom:64px}
+  .voice>.tally{display:flex;flex-wrap:wrap;justify-content:center;gap:0 112px;margin:0 0 56px;text-align:center}
+  .voice>.tally .counted{flex-basis:100%;margin:0 0 12px;text-align:center}
+  .voice>.tally .stat .recent{justify-content:center}
+  .countdown{text-align:center;margin-bottom:40px}
+  .voice .signinline{margin-top:20px}
+  .voice .signinline+.signinline{margin-top:10px}
+  .cols{padding-top:56px;padding-bottom:96px}
   .results{padding:72px 0 104px}
   .results h2{margin-bottom:40px}
   .helphere .helptop>.muted{margin-bottom:44px}
@@ -864,12 +865,11 @@ body.withcount .dcount{display:block}
       <div class="bhead">
         <h1><span class="hl">Students are writing</span> <span class="hl">an open letter on</span> <span class="hl">AI development.</span> <span class="hl">Help us steer the future.</span></h1>
         <p class="sub">Together, we are calling for frontier labs to commit to <b>shared safety and alignment standards</b> that require deliberately pacing the development of self-improving AI systems. This is an interest form for anyone who resonates, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
-        <div class="voiceslot" id="voiceSlot"></div> <!-- computers: the big button sits here, under the subtitle -->
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".25" stop-color="#F6D27A"/><stop offset=".5" stop-color="#DDA23F"/><stop offset=".78" stop-color="#A8681E"/><stop offset="1" stop-color="#5E3A0E"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
         <div id="mapTip" hidden></div>
-        <div class="tally">
+        <div class="tally" id="tally">
           <p class="counted" id="countedTop" hidden></p>
           <div class="stat"><b id="cPeople">0</b><span class="lab">People</span><span class="recent" id="rPeople" hidden></span></div>
           <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span><span class="recent" id="rUnis" hidden></span></div>
@@ -1895,11 +1895,12 @@ $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
 /* the logo goes home; already home, it goes back to the top */
 document.querySelector(".top .brand").addEventListener("click",function(e){if(!location.hash||location.hash==="#interest"){e.preventDefault();window.scrollTo({top:0,behavior:CALM?"auto":"smooth"});}});
-/* on computers the big button (and the countdown above it) sits in the banner's left column, under the subtitle;
-   narrower screens keep it in its own row below the map */
-(function(){var slot=$("voiceSlot"),help=$("helpHere"),home=help.parentNode,mq=matchMedia("(min-width:921px)");
-  function place(){var up=mq.matches;["countdown","btnVoice","signinLine","signinNote","supportLine"].forEach(function(id){var el=$(id);
-    if(up&&el.parentNode!==slot)slot.appendChild(el);else if(!up&&el.parentNode!==home)home.insertBefore(el,help);});
+/* on computers everything under the headline and map is one centred stack: the People and Universities counts, the
+   countdown, the big button and the lines under it. The counts move there from under the map; narrower screens keep
+   them beside the map. */
+(function(){var tally=$("tally"),hero=tally.parentNode,voice=$("btnVoice").parentNode,mq=matchMedia("(min-width:921px)");
+  function place(){var up=mq.matches;
+    if(up&&tally.parentNode!==voice)voice.insertBefore(tally,voice.firstChild);else if(!up&&tally.parentNode!==hero)hero.appendChild(tally);
     if(window.paintCue)paintCue();}
   if(mq.addEventListener)mq.addEventListener("change",place);else mq.addListener(place);place();})();
 $("signX").addEventListener("click",closeVoice);
