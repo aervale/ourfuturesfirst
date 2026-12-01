@@ -183,10 +183,10 @@ that makes it true.
   out; pointing at or tapping one says we're still gathering feedback and will email them when the letter is live.
   The phone pill to Instagram stays hidden. Migration `feedback_switch`.
 
-- 2026-12-01 David (on `next`): on computers (921px and up) everything under the headline and map is one centred
-  stack: People and Universities counts, then the countdown, the big button and the lines under it. The counts move
-  out from under the map into `.voice` by script (`#tally`); April's left-column `voiceSlot` is gone. Phones and
-  tablets keep the map beside the counts, with less space above the countdown.
+- 2026-12-01 David (on `next`): on computers (921px and up) the People and Universities counts stay under the map;
+  the countdown, the big button and the lines under it are one centred stack below the headline and map. April's
+  left-column `voiceSlot` is gone. Phones and tablets keep the map beside the counts, with less space above the
+  countdown.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;

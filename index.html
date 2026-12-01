@@ -826,11 +826,8 @@ body.withcount .dcount{display:block}
   .banner .wrap{padding-top:56px;padding-bottom:64px}
   .banner .sub{margin-top:44px}
   .ticker{margin-top:16px;margin-bottom:16px}
-  /* one centred stack under the headline and map: counts, countdown, button, the lines under it */
+  /* the countdown, big button and lines under it: one centred stack under the headline and map */
   .voice{align-items:center;padding-top:24px;padding-bottom:64px}
-  .voice>.tally{display:flex;flex-wrap:wrap;justify-content:center;gap:0 112px;margin:0 0 56px;text-align:center}
-  .voice>.tally .counted{flex-basis:100%;margin:0 0 12px;text-align:center}
-  .voice>.tally .stat .recent{justify-content:center}
   .countdown{text-align:center;margin-bottom:40px}
   .voice .signinline{margin-top:20px}
   .voice .signinline+.signinline{margin-top:10px}
@@ -1895,14 +1892,6 @@ $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
 /* the logo goes home; already home, it goes back to the top */
 document.querySelector(".top .brand").addEventListener("click",function(e){if(!location.hash||location.hash==="#interest"){e.preventDefault();window.scrollTo({top:0,behavior:CALM?"auto":"smooth"});}});
-/* on computers everything under the headline and map is one centred stack: the People and Universities counts, the
-   countdown, the big button and the lines under it. The counts move there from under the map; narrower screens keep
-   them beside the map. */
-(function(){var tally=$("tally"),hero=tally.parentNode,voice=$("btnVoice").parentNode,mq=matchMedia("(min-width:921px)");
-  function place(){var up=mq.matches;
-    if(up&&tally.parentNode!==voice)voice.insertBefore(tally,voice.firstChild);else if(!up&&tally.parentNode!==hero)hero.appendChild(tally);
-    if(window.paintCue)paintCue();}
-  if(mq.addEventListener)mq.addEventListener("change",place);else mq.addListener(place);place();})();
 $("signX").addEventListener("click",closeVoice);
 /* only a click outside the card closes it: a click on the card's own padding also lands on the dialog, so check where it was */
 $("signDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=this.getBoundingClientRect();
