@@ -1312,7 +1312,7 @@ function leadFull(){if(S.spread.lead||!S.mine||ROOM.dom!==S.mine.dom)return "";r
 /* the note on "organize" says Discord only while its switch is on, and "click" only while About is */
 function orgWordTip(){var a=$("orgWord");if(!a)return;var b=document.body.classList;
   var t="A campus organizer helps spread the word at their university. If you volunteer, we'll connect you with other organizers at your university"
-    +(b.contains("nodiscord")?"":" and on our Discord")+" and coordinate with you about spreading the word through university mailing lists, campus outreach, and engagements with faculty and staff. Organizers are marked publicly on the list.";
+    +(b.contains("nodiscord")?"":" and on our Discord")+". We'll coordinate with you about spreading the word through university mailing lists, campus outreach, and engagements with faculty and staff. Organizers are marked publicly on the list.";
   a.setAttribute("data-tip",t);}
 function renderLead(){
   paintShow();orgWordTip();
