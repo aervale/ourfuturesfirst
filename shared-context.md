@@ -174,7 +174,7 @@ that makes it true.
 - 2026-11-30 David (on `next`): faculty and staff don't sign up; they show their support. "Faculty or staff? Show your
   support" under the big button opens a box (name, university email, title, department, optional statement); a
   six-digit code (send-code with `support: true`, same bot check and limits) confirms it, and they're listed publicly
-  with title and university under "Faculty and staff", with a count. No hiding one's own name. All behind the page
+  with title and university under "Faculty and staff" (below People and Universities), with a count. No hiding one's own name. All behind the page
   switch `faculty` (starts off; on when the letter is out). Admins can hide an entry (Settings > Faculty and staff).
   The sign-up form's "I am" no longer offers faculty or staff. Migration `faculty_support`; deploy `send-code` too.
 

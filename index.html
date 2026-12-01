@@ -490,7 +490,7 @@ textarea{display:block;min-height:150px;resize:none}
 .list li:nth-last-child(-n+2) .lead::after{top:auto;bottom:calc(100% + 8px)}
 .list .empty,.bars .empty{color:var(--mute)}
 /* faculty and staff supporters: the same rows as the People list, with their statement underneath */
-.supporters{margin:0 0 8px}
+.supporters{margin:8px 0 0}
 .supcount{margin:0 0 6px;color:var(--mute)}
 .supcount b{color:var(--ink);font-weight:600}
 .suplist{max-height:520px}
@@ -1047,13 +1047,6 @@ body.withcount .dcount{display:block}
       </form>
     </dialog>
 
-    <!-- faculty and staff who support the letter (switch "faculty"): a count, then each one with title, department and university -->
-    <section class="supporters" id="supporters" hidden>
-      <h3 class="colh">Faculty and staff</h3>
-      <p class="supcount" id="supCount"></p>
-      <ul class="list suplist" id="supList"></ul>
-    </section>
-
     <aside class="card who" id="widget">
       <div class="seg" role="tablist">
         <button type="button" role="tab" id="segPeople" aria-selected="true">People</button>
@@ -1068,6 +1061,13 @@ body.withcount .dcount{display:block}
       </div>
       <div id="pUnis"><h3 class="colh">Universities</h3><ol class="bars" id="uniList"></ol></div>
     </aside>
+
+    <!-- faculty and staff who support the letter (switch "faculty"): a count, then each one with title, department and university -->
+    <section class="supporters" id="supporters" hidden>
+      <h3 class="colh">Faculty and staff</h3>
+      <p class="supcount" id="supCount"></p>
+      <ul class="list suplist" id="supList"></ul>
+    </section>
   </div>
 
 </div>
