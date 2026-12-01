@@ -41,7 +41,8 @@ Deno.serve(async request => {
 		return answer(403, { error: 'captcha', codes });
 	}
 
-	const sent = await fetch(`${SUPABASE_URL}/rest/v1/rpc/send_confirm_code`, {
+	// `support: true`: the token is a faculty or staff supporter's (send_support_code), not a sign-up's
+	const sent = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${input.support ? 'send_support_code' : 'send_confirm_code'}`, {
 		method: 'POST',
 		headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}`, 'content-type': 'application/json' },
 		body: JSON.stringify({ p_token: token })

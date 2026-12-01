@@ -171,6 +171,13 @@ that makes it true.
   ("<Full name> (<University>) thought you might want to hear about this.", an "Add your voice" button, no
   unsubscribe link in the text; the List-Unsubscribe header stays). Migration `invite_once_and_style`.
 
+- 2026-11-30 David (on `next`): faculty and staff don't sign up; they show their support. "Faculty or staff? Show your
+  support" under the big button opens a box (name, university email, title, department, optional statement); a
+  six-digit code (send-code with `support: true`, same bot check and limits) confirms it, and they're listed publicly
+  with title and university under "Faculty and staff", with a count. No hiding one's own name. All behind the page
+  switch `faculty` (starts off; on when the letter is out). Admins can hide an entry (Settings > Faculty and staff).
+  The sign-up form's "I am" no longer offers faculty or staff. Migration `faculty_support`; deploy `send-code` too.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once

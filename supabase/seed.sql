@@ -235,3 +235,21 @@ create or replace function public.dev_admin_removal_report() returns jsonb langu
   select removal_report();
 $$;
 grant execute on function public.dev_admin_removal_report() to anon, authenticated;
+
+-- Local test mode: faculty and staff supporters confirm at once, without a code (there is no bot check or Resend here).
+-- dev_confirm_support exists only in the local database, never on live.
+create or replace function public.dev_confirm_support(p_token uuid) returns jsonb
+language sql security definer set search_path = public as $$
+  update supporters set verified_at = coalesce(verified_at, now()) where token = p_token returning supporter_json(supporters);
+$$;
+grant execute on function public.dev_confirm_support(uuid) to anon, authenticated;
+-- Local test mode: the admin page's faculty and staff list without signing in (like the other dev_admin_* functions).
+create or replace function public.dev_admin_supporters() returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', id, 'email', email, 'name', name, 'title', title, 'department', department,
+    'uni', uni, 'dom', dom, 'statement', statement, 'verified_at', verified_at, 'created_at', created_at, 'hidden', hidden) order by created_at desc), '[]'::jsonb)
+  from supporters;
+$$;
+create or replace function public.dev_admin_set_supporter_hidden(p_id uuid, p_hidden boolean) returns boolean language sql security definer set search_path = public as $$
+  update supporters set hidden = p_hidden where id = p_id returning true;
+$$;
+grant execute on function public.dev_admin_supporters(), public.dev_admin_set_supporter_hidden(uuid, boolean) to anon, authenticated;
