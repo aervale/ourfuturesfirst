@@ -156,6 +156,10 @@ that makes it true.
   back (no sheen or glint: David doesn't want one); with "I'd like to help organize" ticked it's a little stronger (no sparkles), and its text stays. On phones an Instagram pill
   (April's pill style) takes you down to the story sharing while it is off screen.
 
+- 2026-11-30 David (on `next`): "I'd like to help organize this at my university" is plain text: no underline on
+  "organize" and no hover explanation. The thank-you note after ticking it links "campus organizer" to the About
+  FAQ (#organizers); while About is off that link is plain text.
+
 - 2026-11-30 David (on `next`): test addresses `0@david.test` to `999@april.test` sign up like anyone (university "Test
   University (David)" / "(April)"), but never count toward anything public: totals, map, people list, poll results,
   recent sign-ups, Discord counts (`is_test_dom()`, used in `board()` and the rest). Share links still count for them.

@@ -565,7 +565,9 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .nolist #widget{display:none}
 .nolist .cols{padding:0}
 /* a page that is switched off loses its tab and the links that lead to it; with both off there are no tabs at all */
-.noletter #tabDraft,.noletter a[href="#draft"],.noabout #tabAbout,.noabout .hint a[href="#organizers"],.noabout #viewDraft a[href="#why-wait"],.noletter.noabout .tabs{display:none}
+.noletter #tabDraft,.noletter a[href="#draft"],.noabout #tabAbout,.noabout #viewDraft a[href="#why-wait"],.noletter.noabout .tabs{display:none}
+/* while About is off, "campus organizer" in the thank-you note is plain text */
+.noabout #leadPop a[href="#organizers"]{color:inherit;text-decoration:none;pointer-events:none}
 .nosharing #reach,.nosharing .mylink,.nosharing .sharebit{display:none}
 
 .hero{position:relative}
@@ -690,16 +692,6 @@ body.withcount .dcount{display:block}
 @keyframes dhaloup{0%,100%{box-shadow:0 0 0 1px rgba(88,101,242,.45),0 4px 18px rgba(88,101,242,.24)}
   50%{box-shadow:0 0 0 4px rgba(88,101,242,.26),0 6px 26px rgba(88,101,242,.36)}}
 @media (prefers-reduced-motion:reduce){#dscAfter .dbtn,#afterHelp.leading #dscAfter .dbtn{animation:none;box-shadow:0 0 0 1px rgba(88,101,242,.35),0 4px 16px rgba(88,101,242,.2)}}
-/* "organize" in the organizer option links straight to About; on hover a small label says so. While About is off,
-   the label is the explanation itself, and a click or tap shows it in place. */
-/* the underline is inset by the side bearings of "o" and "e", so it starts and ends exactly under the letters */
-.orgword{cursor:pointer;padding-bottom:6px;background:linear-gradient(var(--accent),var(--accent)) .046em 100%/calc(100% - .087em) 1.5px no-repeat;transition:color .15s,background-size .15s}
-.orgword:hover{color:color-mix(in srgb,var(--accent) 55%,var(--ink));background-size:calc(100% - .087em) 2px}
-.orgword::after{content:attr(data-tip);position:absolute;left:12px;top:calc(100% + 8px);z-index:6;width:max-content;max-width:min(340px,calc(100% - 24px));padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:.8125rem;line-height:1.45;white-space:pre-line;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .15s}
-@media (hover:hover){.orgword:hover::after{opacity:1}}
-.orgword.open::after{opacity:1}
-#spread .opt{position:relative}
-#spread .opt:hover,#spread .opt:has(.orgword.open){z-index:6}
 /* the Discord icon at the top right */
 .tabs a.navd{color:var(--mute);border-bottom-color:transparent}
 .tabs a.navd:hover{color:#5865F2}
@@ -959,7 +951,7 @@ body.withcount .dcount{display:block}
             <p class="campushead">Help us spread the word</p>
           </div>
           <div class="pop" id="leadPop"><div><div class="leadtext">
-            <p class="hint">Thank you. Your name will be marked as a campus organizer on the public list, and we'll be in touch about next steps.</p>
+            <p class="hint">Thank you. Your name will be marked as a <a href="#organizers">campus organizer</a> on the public list, and we'll be in touch about next steps.</p>
             <p class="hint dsc"><b>Next step: join our Discord server.</b> You'll be introduced to campus organizers at other universities and be able to meet people from your own.</p>
           </div></div></div>
           <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Please join our Discord to talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
@@ -1312,11 +1304,7 @@ function buildForm(){
   var sp=$("spread");
   SPREAD.forEach(function(s){var b=mk("button","opt pick");b.type="button";b.setAttribute("aria-pressed","false");
     b.appendChild(mk("span","key"));
-    if(s.id==="lead"){var tx=mk("span"),w=mk("span","orgword","organize");w.id="orgWord";
-      tx.appendChild(document.createTextNode("I'd like to help "));tx.appendChild(w);tx.appendChild(document.createTextNode(" this at my university"));b.appendChild(tx);
-      /* the word explains itself on hover; a click anywhere on the row, the word included, ticks or unticks the box
-         (the word used to open About instead, which made the box hard to untick) */}
-    else b.appendChild(mk("span",null,s.t));b.appendChild(mk("span","saved","Saved"));
+    b.appendChild(mk("span",null,s.t));b.appendChild(mk("span","saved","Saved"));
     function set(v){S.spread[s.id]=v;b.setAttribute("aria-pressed",String(v));}
     b.addEventListener("click",function(){var was=!!S.spread[s.id];set(!was);renderLead();
       patch({spread:spreadList()}).then(function(){flash(b);},function(){set(was);renderLead();$("copyMsg").textContent=FAIL.save;});});
@@ -1351,13 +1339,8 @@ function loadRoom(){var d=S.mine&&S.mine.dom;if(!S.live||!d||!S.token)return;
   sb.rpc("organizer_room",{p_dom:d}).then(function(r){if(r.error||!r.data)return;ROOM={dom:d,cap:r.data.cap,count:r.data.count,closed:!!r.data.closed};renderLead();},function(){});}
 /* "closed": an admin has switched organizers off for this university. "full": it has reached its number. */
 function leadFull(){if(S.spread.lead||!S.mine||ROOM.dom!==S.mine.dom)return "";return ROOM.closed?"closed":ROOM.count>=ROOM.cap?"full":"";}
-/* the note on "organize" says Discord only while its switch is on, and "click" only while About is */
-function orgWordTip(){var a=$("orgWord");if(!a)return;var b=document.body.classList;
-  var t="A campus organizer helps spread the word at their university. If you volunteer, we'll connect you with other organizers at your university"
-    +(b.contains("nodiscord")?"":" and on our Discord")+". We'll coordinate with you about spreading the word through university mailing lists, campus outreach, and engagements with faculty and staff. Organizers are marked publicly on the list.";
-  a.setAttribute("data-tip",t);}
 function renderLead(){
-  paintShow();orgWordTip();
+  paintShow();
   var on=!!S.spread.lead,why=leadFull(),full=!!why,note=$("leadFull"),b=spreadBtns.lead;
   if(b){b.disabled=full;b.classList.toggle("full",full);}
   if(note){note.hidden=!full;if(full){clear(note);
@@ -2211,7 +2194,7 @@ window.addEventListener("hashchange",function(){route();var t=(ANCH[location.has
 function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.feedback);var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
-  document.body.classList.toggle("nodiscord",f.discord===false);orgWordTip();paintDcount();paintCountdown();route();}
+  document.body.classList.toggle("nodiscord",f.discord===false);paintDcount();paintCountdown();route();}
 /* the countdown to the letter's release: Saturday December 5, 2026, 4 PM Eastern (EST, UTC-5). Gone once it has passed. */
 var RELEASE=Date.UTC(2026,11,5,21,0,0),cdTimer=null;
 /* the release time in the visitor's own time zone ("Saturday, Dec 5, 1 PM PT"); Eastern if the browser can't say */
