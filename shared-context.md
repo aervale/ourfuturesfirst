@@ -152,8 +152,8 @@ that makes it true.
   `invites_report`); the page needs it, so apply it together with `next`.
 
 - 2026-11-30 David (on `next`): the invite box is always shown, not in a callout, with its explanation behind a "?"
-  (hover or tap). Phones: under the personal link, above the share previews; computers: top of the right column. The Discord button always glows slowly; with "I'd like to
-  help organize" ticked it glows faster (no sparkles), and its text stays. On phones an Instagram pill
+  (hover or tap). Phones: under the personal link, above the share previews; computers: top of the right column. The Discord button has a steady thin ring and soft halo that slowly deepen and ease
+  back (no sheen or glint: David doesn't want one); with "I'd like to help organize" ticked it's a little stronger (no sparkles), and its text stays. On phones an Instagram pill
   (April's pill style) takes you down to the story sharing while it is off screen.
 
 - 2026-11-30 David (on `next`): test addresses `0@david.test` to `999@april.test` sign up like anyone (university "Test
@@ -177,6 +177,12 @@ that makes it true.
   with title and university under "Faculty and staff" (below People and Universities), with a count. No hiding one's own name. All behind the page
   switch `faculty` (starts off; on when the letter is out). Admins can hide an entry (Settings > Faculty and staff).
   The sign-up form's "I am" no longer offers faculty or staff. Migration `faculty_support`; deploy `send-code` too.
+
+- 2026-12-01 David (on `next`): replaces the entry above. Faculty and staff don't back the letter while it isn't final.
+  The line under the big button is now "Faculty or staff? Hear when it's out": same box and code, minus the statement,
+  and nothing about them is shown on the site (no public list; `supporters_list()` returns nobody). Their details are
+  on the admin page so we can email them when the letter is out. The switch `faculty` now just shows that line, so it
+  can be on before release. Migration `faculty_notify`.
 
 - 2026-12-01 David (on `next`): page switch `feedback` ("Feedback stage (sharing paused)" on the admin page, starts off).
   While on, Copy and Share for the personal link, the invite Send, and Text, WhatsApp, Threads and Instagram are greyed

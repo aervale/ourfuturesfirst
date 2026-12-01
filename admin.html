@@ -120,12 +120,10 @@ input:focus{outline:0;background:var(--field-on)}
 .caprow .toggle{padding:2px 0}
 .caphead{color:var(--mute)}
 @media (max-width:620px){.caprow{grid-template-columns:minmax(0,1fr) 72px;gap:6px 12px}.caprow .st,.caprow .toggle{grid-column:1/-1}.caphead{display:none}}
-/* faculty and staff supporters: one row each, Hide on the right; a hidden one is dimmed */
-.suprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+/* faculty and staff who asked to hear when the letter is out: one row each */
+.suprow{padding:10px 0;border-top:1px solid var(--line)}
 .suprow:first-child{border-top:0}
-.suprow.off>div{opacity:.45}
 .suprow .small{font-size:.8125rem;margin-top:2px}
-.suprow .stmt{margin-top:4px;font-size:.875rem;font-style:italic;color:var(--mute)}
 .caps select{font:inherit;color:var(--ink);background:var(--field);border:0;border-radius:var(--r);padding:8px 10px;max-width:100%;margin-top:6px}
 #capMsg{font-size:.875rem}
 #swMsg.unsaved{color:var(--accent-ink);font-weight:600}
@@ -398,7 +396,7 @@ td.wide{white-space:normal;min-width:320px}
       <button class="toggle" id="swDiscord" aria-pressed="false" disabled><i></i>Discord link</button>
       <button class="toggle" id="swDiscordCount" aria-pressed="false" disabled><i></i>Discord member count</button>
       <button class="toggle" id="swCountdown" aria-pressed="false" disabled><i></i>Countdown to the letter release</button>
-      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty and staff support</button>
+      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty and staff: hear when it's out</button>
       <button class="toggle" id="swFeedback" aria-pressed="false" disabled><i></i>Feedback stage (sharing paused)</button>
     </div>
     <p class="swsave"><button class="btn main" id="btnSwSave" disabled>Save</button><button class="btn" id="btnSwUndo" hidden>Discard changes</button><span class="mute" id="swMsg" role="status"></span></p>
@@ -816,21 +814,17 @@ function saveCap(dom,val){var m=$(dom==="*"?"capMsg":"capMsg2");m.textContent="S
   sb.rpc(C.dev?"dev_admin_set_cap":"admin_set_cap",{p_dom:dom,p_cap:val}).then(function(o){
     if(o.error||!o.data){m.textContent=/not_admin/.test((o.error||{}).message||"")?"Your sign-in has expired. Reload and ask for a new link.":"That didn't save. Try again.";return;}
     CAPS=o.data;m.textContent="Saved.";renderCaps();});}
-/* faculty and staff who support the letter: everyone, with their email; an admin can hide one from the public list */
+/* faculty and staff who asked to hear when the letter is out: everyone, with their email. Nothing about them is public. */
 var SUPS=null;
 function loadSups(){sb.rpc(C.dev?"dev_admin_supporters":"admin_supporters").then(function(o){SUPS=o.error?null:o.data||[];renderSups();},function(){SUPS=null;renderSups();});}
 function renderSups(){var box=$("supAdmin"),note=$("supNote");clear(box);
-  if(!SUPS){note.textContent="Not available yet: the database change for faculty and staff support has not been applied.";return;}
-  var shown=SUPS.filter(function(p){return p.verified_at&&!p.hidden;}).length,waiting=SUPS.filter(function(p){return !p.verified_at;}).length;
-  note.textContent=num(shown)+" on the public list"+(waiting?", "+num(waiting)+" waiting to enter their code":"")+". Shown on the site only while \u201CFaculty and staff support\u201D is on.";
-  SUPS.forEach(function(p){var row=mk("div","suprow"+(p.hidden?" off":"")),who=mk("div");
+  if(!SUPS){note.textContent="Not available yet: the database change for faculty and staff has not been applied.";return;}
+  var shown=SUPS.filter(function(p){return p.verified_at;}).length,waiting=SUPS.filter(function(p){return !p.verified_at;}).length;
+  note.textContent=num(shown)+" confirmed"+(waiting?", "+num(waiting)+" waiting to enter their code":"")+". They asked to hear when the letter is out. None of this is shown on the site; the line under the big button shows while \u201CFaculty and staff: hear when it\u2019s out\u201D is on.";
+  SUPS.forEach(function(p){var row=mk("div","suprow"),who=mk("div");
     who.appendChild(mk("b",null,p.name));who.appendChild(mk("span","mute"," "+[p.title,p.department,p.uni].filter(Boolean).join(", ")));
     who.appendChild(mk("div","mute small",p.email+(p.verified_at?"":" (no code entered yet)")));
-    if(p.statement)who.appendChild(mk("div","stmt","\u201C"+p.statement+"\u201D"));
-    var b=mk("button","btn",p.hidden?"Show":"Hide");b.type="button";b.disabled=!p.verified_at;
-    b.addEventListener("click",function(){b.disabled=true;sb.rpc(C.dev?"dev_admin_set_supporter_hidden":"admin_set_supporter_hidden",{p_id:p.id,p_hidden:!p.hidden}).then(function(o){
-      if(!o.error)p.hidden=!p.hidden;renderSups();},function(){renderSups();});});
-    row.appendChild(who);row.appendChild(b);box.appendChild(row);});
+    row.appendChild(who);box.appendChild(row);});
   if(!SUPS.length)box.appendChild(mk("p","mute","Nobody yet."));}
 function renderCaps(){
   var list=$("capList"),add=$("capAdd"),all=$("capAll"),note=$("orgNote");
