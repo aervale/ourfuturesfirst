@@ -178,10 +178,11 @@ that makes it true.
   switch `faculty` (starts off; on when the letter is out). Admins can hide an entry (Settings > Faculty and staff).
   The sign-up form's "I am" no longer offers faculty or staff. Migration `faculty_support`; deploy `send-code` too.
 
-- 2026-12-01 David (on `next`): replaces the entry above. Faculty and staff don't back the letter while it isn't final.
-  The line under the big button is now "Faculty or staff? Hear when it's out": same box and code, minus the statement,
+- 2026-12-01 David (on `next`): replaces the entry above. Faculty and staff don't back the letter before it's released.
+  The line under the big button is now "Faculty or staff? Get notified when it's released", framed simply as signing up
+  to be notified (no explaining why they can't endorse): same box and code, minus the statement,
   and nothing about them is shown on the site (no public list; `supporters_list()` returns nobody). Their details are
-  on the admin page so we can email them when the letter is out. The switch `faculty` now just shows that line, so it
+  on the admin page so we can email them when it's released. The switch `faculty` now just shows that line, so it
   can be on before release. Migration `faculty_notify`.
 
 - 2026-12-01 David (on `next`): page switch `feedback` ("Feedback stage (sharing paused)" on the admin page, starts off).

@@ -882,7 +882,7 @@ body.withcount .dcount{display:block}
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
     <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
     <p class="signinnote" id="signinNote" role="status" hidden></p>
-    <p class="signinline" id="supportLine" hidden>Faculty or staff? <button type="button" class="link" id="btnSupport">Hear when it's out</button></p>
+    <p class="signinline" id="supportLine" hidden>Faculty or staff? <button type="button" class="link" id="btnSupport">Get notified when it's released</button></p>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">You're in</h2><p class="muted" id="helpSub"></p></div>
@@ -1005,18 +1005,18 @@ body.withcount .dcount{display:block}
     </dialog>
 
     <!-- signing in from another browser: we email a link that brings the sign-up back here -->
-    <!-- faculty and staff: ask to hear when the letter is out (switch "faculty"). The letter isn't final, so nobody endorses
-         it yet. Name, title, department and university email, confirmed with a six-digit code; seen only on the admin page. -->
+    <!-- faculty and staff: sign up to be notified when the letter is released (switch "faculty"). Name, title, department
+         and university email, confirmed with a six-digit code; seen only on the admin page. -->
     <dialog class="signdlg mini" id="supDlg" aria-labelledby="supHead">
       <button type="button" class="dx" id="supX" aria-label="Close">&times;</button>
-      <header class="signtop"><p class="lab">Our Futures First</p><h2 id="supHead">Hear when it's out</h2>
-        <p class="muted" id="supSub">For faculty and staff at U.S. universities. Students are still writing the letter, so it isn't ready for anyone to back yet. Leave your details and we'll email you when it's out, so you can read it and decide for yourself.</p></header>
+      <header class="signtop"><p class="lab">Our Futures First</p><h2 id="supHead">Get notified</h2>
+        <p class="muted" id="supSub">For faculty and staff at U.S. universities. Sign up and we'll email you when the letter is released.</p></header>
       <form id="supForm" class="stack" novalidate>
         <div class="field"><label class="lab" for="supName">Name <span class="req">*</span></label><input type="text" id="supName" autocomplete="name" maxlength="120" required></div>
         <div class="field"><label class="lab" for="supEmail">University email <span class="req">*</span></label><input type="email" id="supEmail" autocomplete="email" maxlength="160" placeholder="you@university.edu" required></div>
         <div class="field"><label class="lab" for="supTitle">Title <span class="req">*</span></label><input type="text" id="supTitle" autocomplete="organization-title" maxlength="120" placeholder="Professor of Physics" required></div>
         <div class="field"><label class="lab" for="supDept">Department</label><input type="text" id="supDept" maxlength="120" placeholder="Department of Physics"></div>
-        <p class="hint">We only use this to email you about the letter. Nothing here is shown on the site.</p>
+        <p class="hint">We'll only use this to email you about the letter.</p>
         <button type="submit" class="btn" id="supSend">Send me a code</button>
         <p class="hint" id="supMsg" role="status"></p>
       </form>
@@ -1092,7 +1092,7 @@ body.withcount .dcount{display:block}
     <p>On launch day, everyone who signed up gets an email at the same time, and you'll be able to add your signature to the finalized letter. You can optionally attach a public comment to your signature. Anyone with a verified .edu email will be able to sign, even if they didn't previously fill out the interest form.</p>
     <p>We anticipate many signatures from people who are hearing about this for the first time, so we'll be counting on everyone to help spread the word leading up to and especially on launch day. We currently plan launch day to be in early December, and we'll notify everyone by email the day before.</p>
     <h2>Who can take part?</h2>
-    <p>Anyone with a U.S. university email: undergraduates, graduate students and postdocs. The letter is written by students, so faculty and staff can show their support instead, and be listed with their title and university, once the letter is out.</p>
+    <p>Anyone with a U.S. university email: undergraduates, graduate students and postdocs. Faculty and staff can sign up to be notified when the letter is released.</p>
     <h2>Who are we?</h2>
     <p>This initiative was started by a group of students at MIT and is run entirely by students. We have been concerned about the ever-accelerating development of superintelligence and feel it is time for voices at academic institutions to express our concerns.</p>
     <h2 id="help">How can I help?</h2>
@@ -1383,7 +1383,7 @@ function go(i){
   },140);
 }
 /* who is answering: role, and year for undergraduates */
-var ROLES=["an undergraduate","a graduate student","a postdoc"] /* faculty and staff show their support instead (supDlg) */,YEARS=["Freshman","Sophomore","Junior","Senior"];
+var ROLES=["an undergraduate","a graduate student","a postdoc"] /* faculty and staff sign up to be notified instead (supDlg) */,YEARS=["Freshman","Sophomore","Junior","Senior"];
 /* in-page dropdown: a button and a list, with arrow keys, Enter and Escape */
 function dropdown(btn,items,get,set){
   var menu=btn.nextElementSibling,on=-1;
@@ -2242,10 +2242,10 @@ var SUP={token:null,busy:false,email:"",done:false};
 function supOn(){return !!S.show3.faculty;}
 function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token;} /* not for someone already signed up as a student */
 function supStep(step){if(step==="done")SUP.done=true;$("supForm").hidden=step!=="form";$("supCode").hidden=step!=="code";$("supDone").hidden=step!=="done";
-  $("supHead").textContent=step==="code"?"Check your email":step==="done"?"You're on the list":"Hear when it's out";
+  $("supHead").textContent=step==="code"?"Check your email":step==="done"?"You're on the list":"Get notified";
   $("supSub").textContent=step==="code"?"We sent a 6-digit code to "+SUP.email+" from contact@ourfuturesfirst.org. It can take a minute or two, and university mail filters sometimes put it in Junk."
-    :step==="done"?"We'll email you at "+SUP.email+" when the letter is out."
-    :"For faculty and staff at U.S. universities. Students are still writing the letter, so it isn\'t ready for anyone to back yet. Leave your details and we\'ll email you when it\'s out, so you can read it and decide for yourself.";
+    :step==="done"?"We'll email you at "+SUP.email+" when the letter is released."
+    :"For faculty and staff at U.S. universities. Sign up and we\'ll email you when the letter is released.";
   if(step==="code")setTimeout(function(){$("supCodeIn").focus();},80);}
 function openSupport(){var d=$("supDlg");closeVoice();$("supMsg").textContent="";supStep(SUP.done?"done":SUP.token&&SUP.email?"code":"form");
   if(d.showModal)d.showModal();else d.setAttribute("open","");if(!SUP.token&&!SUP.done)setTimeout(function(){$("supName").focus();},80);}
