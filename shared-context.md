@@ -211,6 +211,14 @@ that makes it true.
 - 2026-12-01 April: the confirmation code email has no border round the code (soft fill only) and its digits are in
   Helvetica/Arial. Migration `confirm_code_email_plain` (applied live).
 
+- 2026-12-01 April: "Check your email" shows only the code step (the sharing part waits until the code is in), with
+  the graphic `assets/check-email.jpg` beside the text (left on computers, below on phones). The code box's placeholder
+  is 000-000. A failed send is in red. An address that's already confirmed gets no token from submit_interest, so the
+  form now stops with "We can't start a new sign-up for this address…" instead of a stuck "Check your email".
+- 2026-12-01 April: the form asks "Anyone else who'd be interested?" under "I am" (optional, commas between
+  addresses). They're kept in the browser (`off_pinv`) and sent through send_invites once the person confirms
+  (`sendPending`, from applyEntry); not while the feedback switch is on.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once

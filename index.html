@@ -380,6 +380,18 @@ textarea{display:block;min-height:150px;resize:none}
 .resend{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:16px 0 0}
 #resendMsg{margin-top:6px}
 #resendMsg:empty{display:none}
+#resendMsg.bad{color:var(--accent)} /* the email didn't go */
+#knowField .hint{margin:8px 0 10px}
+/* "Check your email": only the code step, with the graphic beside it (left, clear of the close button); on phones
+   it sits under the text. The sharing part waits until the code is in. */
+.checkart{display:none}
+#after.checking{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);column-gap:36px;align-items:start}
+#after.checking>*{grid-column:2}
+#after.checking>.checkart{display:block;grid-column:1;grid-row:1/span 20;width:100%;height:0;min-height:100%;object-fit:cover;object-position:50% 22%;border-radius:10px}
+@media (max-width:620px){
+  #after.checking{display:flex;flex-direction:column;align-items:stretch}
+  #after.checking>.checkart{order:10;height:280px;min-height:0;margin-top:28px;object-position:50% 18%}
+}
 .link:disabled,.link:disabled:hover{color:var(--faint);cursor:default}
 .signed{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:24px 0 0;padding-top:6px;font-size:.875rem;color:var(--mute)}
 #after{border-color:var(--accent)}
@@ -908,6 +920,9 @@ body.withcount .dcount{display:block}
             <div class="field" id="titleField" hidden><label class="lab" for="inTitle">Title</label><input type="text" id="inTitle" maxlength="80" autocomplete="organization-title" placeholder="Professor of Physics"></div>
             <div class="field combo" id="yearField"><span class="lab" id="yearLab">Year</span><button type="button" class="sel" id="selYear" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="yearLab selYear"></button><ul class="menu" role="listbox" aria-labelledby="yearLab" hidden></ul></div>
           </div>
+          <!-- friends to invite: sent with the person's name once their own email is confirmed (sendPending) -->
+          <div class="field" id="knowField"><label class="lab" for="inKnow">Anyone else who'd be interested?</label><input type="text" id="inKnow" autocomplete="off" placeholder="them@university.edu">
+            <p class="hint">Separate addresses with commas.</p></div>
           <div id="showWrap"><button type="button" class="opt pick" id="pkShow" aria-pressed="true"><span class="key"></span><span id="showText">Show my first name and last initial on the public list</span></button>
             <button type="button" class="opt pick" id="pkInfo" aria-pressed="true"><span class="key"></span><span id="infoText"></span></button></div>
         </div>
@@ -925,6 +940,7 @@ body.withcount .dcount{display:block}
 
       <div id="cap"></div>
       <div class="pop" id="pop"><div><div class="card" id="after">
+        <img class="checkart" src="assets/check-email.jpg?v=2" alt="" aria-hidden="true">
         <div class="cardtop">
           <div>
             <p class="lab" id="afterLab"></p>
@@ -935,7 +951,7 @@ body.withcount .dcount{display:block}
         <!-- the six-digit code from the email; all six digits confirm it (codeBox in the script) -->
         <div class="codebox" id="codeBox" hidden>
           <label class="lab" for="inCode">Your code</label>
-          <input type="text" id="inCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-describedby="codeMsg">
+          <input type="text" id="inCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000-000" aria-describedby="codeMsg">
           <button type="button" class="link" id="btnPaste" hidden>Paste the code</button>
           <p class="hint" id="codeMsg" role="status"></p>
         </div>
@@ -1671,7 +1687,7 @@ function updateResults(){
 
 /* ---------- after Count me in: confirmation, help checkboxes, sharing ---------- */
 function renderAfter(){
-  var on=S.submitted,b=$("btnSubmit");
+  var on=S.submitted,b=$("btnSubmit");$("knowField").hidden=on||fbOn();
   /* a real sign-up cannot change its address; the admin preview can, so the email checks can be tried out */
   $("inEmail").readOnly=on&&!PREVIEW;if(!S.saving)b.textContent=on?"Save changes":"Count me in";
   $("btnCancel").hidden=!S.editing;fold($("formPop"),!on||S.editing);paintVoice();
@@ -1682,7 +1698,8 @@ function renderAfter(){
   $("afterHead").textContent=S.reveal?"Thank you!":S.verified?"You're in":"Check your email.";
   $("afterSub").textContent=S.reveal?"You're counted"+(u?" for "+u.name:"")+". Close this to help spread the word.":S.verified?"You're counted"+(u?" for "+u.name:"")+"."
     :S.live?"We sent a 6-digit code to "+S.email+". The email can take up to two minutes to arrive. Type it below to be counted.":"Preview mode: no email is sent.";
-  if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||!!S.reveal;if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
+  if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||!!S.reveal||(S.live&&!S.verified);
+  $("after").classList.toggle("checking",!!(S.live&&S.token&&!S.verified));if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
   var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students are writing an open letter on pacing AI development and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
   $("myLink").value=url.replace(/^https?:\/\//,"");
   /* the link as it shows in a message: its preview card (the page's own og image and title), as iMessage and
@@ -1916,10 +1933,11 @@ function paintResend(){
   if(S.sending){b.disabled=true;b.textContent="Sending";return;}
   b.disabled=left>0;b.textContent=left>0?"Send it again in "+Math.floor(left/60)+":"+(left%60<10?"0":"")+left%60:"Send it again";
   if(left>0)resendT=setTimeout(paintResend,1000);
-  else if(S.sentAt&&!m.textContent)m.textContent="Not there yet? Look in your spam and Promotions folders, then send it again.";
+  else if(S.sentAt&&!m.textContent){m.classList.remove("bad");m.textContent="Not there yet? Look in your spam and Promotions folders, then send it again.";}
 }
 $("btnResend").addEventListener("click",function(){var m=$("resendMsg");if(S.sending)return;
   function done(err){S.sending=false;
+    m.classList.toggle("bad",!!err);
     if(err)m.textContent=/rate|security|too many|429|slow_down/i.test(err)?"Too many emails to this address for now. Try again in a few minutes.":"That didn't send. Check your connection and try again.";
     else{S.sentAt=Date.now();$("inCode").value="";m.textContent="A new code went to "+S.email+" at "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+". It can take up to two minutes.";
       var w=$("waitNote").querySelector(".waitbar");w.parentNode.replaceChild(w.cloneNode(),w);}
@@ -2114,7 +2132,8 @@ $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.
     if(bl)showStory(bl);else copy("Link copied. Paste it into your story or a DM.",b);});});
 
 /* ---------- backend ---------- */
-var FAIL={busy:"A lot of people are signing up from your network right now. Please try again in a few minutes.",not_university:NOTUS,mail:"Your answers are saved, but we couldn't send the email. Wait a minute and try again.",save:"That didn't save. Check your connection and try again."};
+var FAIL={busy:"A lot of people are signing up from your network right now. Please try again in a few minutes.",not_university:NOTUS,mail:"Your answers are saved, but we couldn't send the email. Wait a minute and try again.",save:"That didn't save. Check your connection and try again.",
+  already:"We can't start a new sign-up for this address. If it's yours and already confirmed, use Sign in above to see it."};
 function formRow(){return {name:$("inName").value.trim(),show_name:S.show,show_info:S.info,major:$("inMajor").value.trim(),role:S.role,year:S.year,title:S.role==="faculty"||S.role==="staff"?$("inTitle").value.trim():"",
   answers:Q.reduce(function(a,q,k){if(asked(k)&&S.answers[q.id]){a[q.id]=S.answers[q.id];
     var t=(S.answers[q.id+"_other"]||"").trim();if(S.answers[q.id]==="Other"&&t)a[q.id+"_other"]=t.slice(0,140);}return a;},{}),concern:$("inConcern").value.trim(),spread:spreadList(),ref_by:REF};}
@@ -2125,12 +2144,15 @@ function save(row){
     return Promise.resolve({dom:u.dom,name:u.name,token:"local"});}
   return sb.rpc("submit_interest",{p:row}).then(function(r){
     if(r.error)throw (/not_university/.test(r.error.message)?"not_university":/slow_down/.test(r.error.message)?"busy":"save");
+    /* an address that's already confirmed gets no token back (its sign-up can't be taken over from here), so there is
+       no code to send: say so, rather than showing "Check your email" with nothing coming */
+    if(!r.data||!r.data.token)throw "already";
     /* the card shows as soon as the answers are saved; the email goes out behind it. Waiting for the bot check and
        the mail server first made "Count me in" sit for several seconds. If sending fails, the card says so and
        "Send it again" is ready at once. */
     S.sending=true;
     sendCode(r.data.token).then(function(o){return o.error;},function(x){return x||"mail";}).then(function(err){
-      S.sending=false;if(err){S.sentAt=0;$("resendMsg").textContent="Your answers are saved, but we couldn't send the email. Press Send it again.";}
+      S.sending=false;if(err){S.sentAt=0;$("resendMsg").classList.add("bad");$("resendMsg").textContent="Your answers are saved, but we couldn't send the email. Press Send it again.";}
       paintResend();});
     return r.data;
   });
@@ -2151,6 +2173,8 @@ $("form").addEventListener("submit",function(e){
   if(!row.name){fail("Enter your name.",$("inName"));return;}
   if(!MAIL.test(email)){fail("Enter your university email.",$("inEmail"));return;}
   if(!S.role){fail("Tell us your role at your university.",$("selRole"));return;}
+  var know=S.submitted?[]:$("inKnow").value.split(/[\s,;]+/).filter(Boolean),knowBad=know.filter(function(x){return !MAIL.test(x);});
+  if(knowBad.length){fail("This doesn't look like an email address: "+knowBad[0],$("inKnow"));return;}
   /* in the admin preview the address can be changed on an existing sign-up, and is checked the way a new one would be */
   if(PREVIEW&&S.submitted){var pu=uniFromEmail(email);if(!pu){fail(NOTUS,$("inEmail"));return;}S.email=email;S.mine=pu;}
   S.saving=true;updateBtn();$("err").textContent="";
@@ -2162,6 +2186,7 @@ $("form").addEventListener("submit",function(e){
   }
   row.email=email;
   save(row).then(function(u){
+    if(know.length){try{localStorage.setItem("off_pinv",JSON.stringify(know));}catch(x){}$("inKnow").value="";}
     S.mine={dom:u.dom,name:u.name};S.email=email;S.token=u.token||null;S.ref=u.ref||"";S.submitted=true;S.panel="unis";idle();loadRoom();
     if(LINK&&S.live&&S.token)sb.rpc("claim_link",{p_token:S.token,p_slug:LINK}).then(function(){},function(){});
     /* for a few seconds the new +1 beside their university is the loudest thing on the page, and its dot lights on the map */
@@ -2172,7 +2197,7 @@ $("form").addEventListener("submit",function(e){
     /* on your own machine the sign-up confirms itself, as if the emailed link had been opened in this browser:
        the popup closes and the thank-you plays (dev_confirm exists only in the local database) */
     if(S.quick)setTimeout(devConfirm,1200);
-  },function(x){idle();fail(FAIL[x]||FAIL.save,x==="not_university"?$("inEmail"):null);});
+  },function(x){idle();fail(FAIL[x]||FAIL.save,x==="not_university"||x==="already"?$("inEmail"):null);});
 });
 /* on your own machine a sign-up confirms itself, as if the emailed link had been opened in this browser: right after
    "Count me in", and for an unconfirmed entry already saved in this browser. dev_confirm exists only locally. */
@@ -2207,8 +2232,15 @@ function applyEntry(c){
   S.spread={};(c.spread||[]).forEach(function(k){S.spread[k]=true;});
   Object.keys(spreadBtns).forEach(function(k){spreadBtns[k].setAttribute("aria-pressed",String(!!S.spread[k]));});
   try{if(!PREVIEW)localStorage.setItem("off_token",c.token);}catch(x){}
-  showUni({dom:c.dom,name:c.uni},true);renderLead();renderNav();renderAll();loadRoom();
+  showUni({dom:c.dom,name:c.uni},true);renderLead();renderNav();renderAll();loadRoom();sendPending();
 }
+/* the friends named on the form ("Do you know anyone…?") are invited once this person's own email is confirmed */
+function sendPending(){var list=null;try{list=JSON.parse(localStorage.getItem("off_pinv")||"null");}catch(x){}
+  if(!list||!list.length||!S.verified||!S.live||!S.token||fbOn())return;
+  try{localStorage.removeItem("off_pinv");}catch(x){}
+  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED}).then(function(r){if(r.error||!r.data)return;
+    var sent=r.data.sent||[],m=$("inviteMsg");S.invitesSent=r.data.total;paintInvLeft();
+    if(sent.length){m.textContent="Sent! Invitations are on their way to "+andList(sent)+".";m.classList.add("ok");}},function(){});}
 
 /* ---------- tabs ---------- */
 var ANCH={"#organizers":1,"#why-wait":1,"#help":1,"#why-draft":1,"#contact":1};
