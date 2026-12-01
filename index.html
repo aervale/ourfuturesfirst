@@ -690,12 +690,16 @@ body.withcount .dcount{display:block}
 #dscAfter{position:relative;justify-content:center;text-align:center;margin-top:18px;margin-bottom:12px}
 #dscAfter .dgen,#dscAfter .dcount{flex-basis:100%}
 #dscAfter .dgen{overflow:hidden;max-height:5em;transition:max-height .45s var(--ease),opacity .3s ease}
-/* the Discord button never sits still: a slow glow, which quickens once someone offers to organize */
-#dscAfter .dbtn{animation:dglow 4.2s ease-in-out infinite}
-#afterHelp.leading #dscAfter .dbtn{animation:dglowup 2s ease-in-out infinite}
-@keyframes dglowup{0%,100%{box-shadow:0 0 4px 0 rgba(88,101,242,.2)}50%{box-shadow:0 0 16px 1px rgba(88,101,242,.38)}}
-@keyframes dglow{0%,100%{box-shadow:0 0 0 0 rgba(88,101,242,0)}50%{box-shadow:0 0 12px 0 rgba(88,101,242,.24)}}
-@media (prefers-reduced-motion:reduce){#dscAfter .dbtn,#afterHelp.leading #dscAfter .dbtn{animation:none}}
+/* the Discord button: a steady soft halo, and now and then a faint glint crosses it, more often once someone offers
+   to organize */
+#dscAfter .dbtn{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 10px 0 rgba(88,101,242,.22)}
+#dscAfter .dbtn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.18) 50%,transparent 62%);transform:translateX(-110%);
+  animation:dglint 7s cubic-bezier(.4,0,.2,1) infinite}
+#afterHelp.leading #dscAfter .dbtn{box-shadow:0 0 14px 1px rgba(88,101,242,.32)}
+#afterHelp.leading #dscAfter .dbtn::after{animation-duration:4s}
+@keyframes dglint{0%{transform:translateX(-110%)}22%,100%{transform:translateX(110%)}}
+@media (prefers-reduced-motion:reduce){#dscAfter .dbtn::after{animation:none;display:none}}
 /* "organize" in the organizer option links straight to About; on hover a small label says so. While About is off,
    the label is the explanation itself, and a click or tap shows it in place. */
 /* the underline is inset by the side bearings of "o" and "e", so it starts and ends exactly under the letters */
