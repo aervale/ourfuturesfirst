@@ -187,7 +187,11 @@ that makes it true.
   to be notified (no explaining why they can't endorse): same box and code, minus the statement,
   and nothing about them is shown on the site (no public list; `supporters_list()` returns nobody). Their details are
   on the admin page so we can email them when it's released. The switch `faculty` now just shows that line, so it
-  can be on before release. Migration `faculty_notify`.
+  can be on before release. Migration `faculty_notify` (live 2026-12-01).
+
+- 2026-12-01 David: the letter is described as "an open letter on pacing AI development" everywhere: headline,
+  share previews, share text and the invitation email (migration `invite_pacing_wording`, live). Pitfall: port 54322
+  on David's Mac can be another project's local Supabase; check `\dt public.*` shows `signups` before running SQL there.
 
 - 2026-12-01 David (on `next`): page switch `feedback` ("Feedback stage (sharing paused)" on the admin page, starts off).
   While on, Copy and Share for the personal link, the invite Send, and Text, WhatsApp, Threads and Instagram are greyed
