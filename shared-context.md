@@ -203,6 +203,14 @@ that makes it true.
   left-column `voiceSlot` is gone. Phones and tablets keep the map beside the counts, with less space above the
   countdown.
 
+- 2026-12-01 April: a correct code leaves the sign-up popup open with only "Thank you! You're counted for X. Close this
+  to help spread the word." Closing it (X, outside click, Escape) fades the popup while the help pieces glide out from it
+  onto the page (`thankInPopup`, `reveal`). The emailed-link path still plays the on-page `thankYou`.
+- 2026-12-01 April: help layout. Computers: "Help us spread the word" across the top; left column is organizing, Discord,
+  then the personal link; right is inviting and the share previews. Phones: the personal link is last.
+- 2026-12-01 April: the confirmation code email has no border round the code (soft fill only) and its digits are in
+  Helvetica/Arial. Migration `confirm_code_email_plain` (applied live).
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
