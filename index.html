@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Our Futures First</title>
-<meta name="description" content="Students are writing an open letter on pacing AI development and asking what belongs in it. Open to anyone at a U.S. university.">
+<meta name="description" content="Students are writing an open letter on slowing the AI race and asking what belongs in it. Open to anyone at a U.S. university.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Students are writing an open letter on pacing AI development. Help us steer the future.">
+<meta property="og:title" content="Students are writing an open letter on slowing the AI race. Help us steer the future.">
 <meta property="og:site_name" content="Our Futures First">
-<meta property="og:description" content="Students are writing an open letter on pacing AI development and asking what belongs in it. Open to anyone at a U.S. university.">
+<meta property="og:description" content="Students are writing an open letter on slowing the AI race and asking what belongs in it. Open to anyone at a U.S. university.">
 <meta property="og:image" content="https://ourfuturesfirst.org/og.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,8 +17,8 @@
 <meta property="og:url" content="https://ourfuturesfirst.org/">
 <link rel="canonical" href="https://ourfuturesfirst.org/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Students are writing an open letter on pacing AI development. Help us steer the future.">
-<meta name="twitter:description" content="Students are writing an open letter on pacing AI development and asking what belongs in it.">
+<meta name="twitter:title" content="Students are writing an open letter on slowing the AI race. Help us steer the future.">
+<meta name="twitter:description" content="Students are writing an open letter on slowing the AI race and asking what belongs in it.">
 <meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=7">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=gold">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,9 +104,10 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 .banner h1 .hl{display:block}
 /* each page's title (the home headline, About, Privacy, the Letter page, Results) is in Prata; other headings in Tenor Sans */
 .banner h1,.about h1,#resPart>h2{font-family:"Prata",Georgia,serif}
-.banner h1{font-size:clamp(2rem,4vw,3.1rem)} /* Prata runs wider than Garamond: this keeps the headline to three lines */ /* always three lines: "Show your interest" / "in our student-written" / "open letter on pacing AI" */
+.banner h1{font-size:clamp(2rem,4vw,3.1rem)} /* Prata runs wider than Garamond: this keeps the headline to three lines */ /* four lines: "Students are writing" / "an open letter on" / "slowing the AI race." / "Help us steer the future." */
 .banner .sub{margin-top:28px;max-width:64ch;font-size:1rem;color:var(--mute)}
 .banner .sub b{color:var(--ink);font-weight:600}
+.banner .sub.sub2{margin-top:14px} /* the subtitle's second paragraph */
 .tally{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{padding:4px 0}
 .stat b{display:block;font-family:var(--head);font-weight:var(--hx);font-stretch:var(--hs);font-size:clamp(2.2rem,3.6vw,3.1rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -148,6 +149,7 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 /* "Add your voice": one large button centered under the scrolling universities */
 .voice{display:flex;flex-direction:column;align-items:center;padding-top:24px;padding-bottom:8px}
 .voice:has(#helpHere:not([hidden])){padding-top:36px} /* confirmed: "Help it reach your campus" sits close under the map */
+#helpHere{margin-top:var(--firstpad,0px)} /* fitFirst(): the first screen ends before "Help us spread the word" */
 .confirming .voice{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
 /* once confirmed, on phones everything reads top to bottom: your reach first, then link, invite friends, the two
@@ -711,7 +713,6 @@ body.withcount .dcount{display:block}
 /* the Discord icon at the top right */
 .tabs a.navd{color:var(--mute);border-bottom-color:transparent}
 .tabs a.navd:hover{color:#5865F2}
-.tabs a.navi:hover{color:#E1306C} /* Instagram's own pink, as Discord hovers to its blurple */
 .navd .dico{width:18px;height:18px;transform:translateY(-.5px)} /* the logo's ink sits half a pixel below the capitals' centre */
 .unsubnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;margin:0;max-width:calc(100% - 32px);padding:12px 16px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.4);color:var(--ink);font-size:.9375rem;transition:opacity .4s}
 .unsubnote.gone{opacity:0;pointer-events:none}
@@ -854,7 +855,6 @@ body.withcount .dcount{display:block}
     <a href="#results" id="tabResults">Results</a>
     <a href="#draft" id="tabDraft">Letter</a>
     <a href="#about" id="tabAbout">About</a>
-    <a class="navd navi" href="https://www.instagram.com/ourfuturesfirst/" target="_blank" rel="noopener" aria-label="Our Futures First on Instagram" title="Our Futures First on Instagram"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
     <a class="navd dsc" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
   </nav>
 </div></header>
@@ -865,8 +865,9 @@ body.withcount .dcount{display:block}
   <section class="banner">
     <div class="wrap">
       <div class="bhead">
-        <h1><span class="hl">Students are writing</span> <span class="hl">an open letter on</span> <span class="hl">pacing AI development.</span> <span class="hl">Help us steer the future.</span></h1>
-        <p class="sub">Together, we are calling for frontier labs to commit to <b>shared safety and alignment standards</b> that require deliberately pacing the development of self-improving AI systems. This is an interest form for anyone who resonates, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
+        <h1><span class="hl">Students are writing</span> <span class="hl">an open letter on</span> <span class="hl">slowing the AI race.</span> <span class="hl">Help us steer the future.</span></h1>
+        <p class="sub">The US and China are racing to build superintelligence, but their limited communication may lead to the development of an unsafe technology for the entire world.</p>
+        <p class="sub sub2">We are students calling for the US government to work towards <b>an international agreement on the pace of AI development</b>. This is an interest form for anyone who resonates with our cause, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".25" stop-color="#F6D27A"/><stop offset=".5" stop-color="#DDA23F"/><stop offset=".78" stop-color="#A8681E"/><stop offset="1" stop-color="#5E3A0E"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
@@ -1163,9 +1164,9 @@ body.withcount .dcount{display:block}
 
 <div id="viewDraft" hidden>
   <div class="wrap about">
-    <h1>Help us edit our message</h1>
+    <h1>Help us improve our message</h1>
     <p style="margin-bottom:28px">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
-    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before AI companies race further, or the human future itself is at risk. <span class="last">We ask the US government and AI companies to put our futures first: to lead negotiations on international rules that pace the development of superintelligence.</span></blockquote>
+    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
     <p class="lab" style="margin:-12px 0 20px;font-size:10px">Last updated December 1, 2026.</p>
     <!-- suggestions on the wording: always anonymous -->
     <div class="card suggest" id="suggest">
@@ -1697,11 +1698,11 @@ function renderAfter(){
   var u=S.mine;
   $("afterLab").textContent=S.verified?"Confirmed":"One step left";
   $("afterHead").textContent=S.reveal?"Thank you!":S.verified?"You're in":"Check your email.";
-  $("afterSub").textContent=S.reveal?"You're counted"+(u?" for "+u.name:"")+". Close this to help spread the word.":S.verified?"You're counted"+(u?" for "+u.name:"")+"."
+  $("afterSub").textContent=S.reveal?"You're counted"+(u?" for "+u.name:"")+".":S.verified?"You're counted"+(u?" for "+u.name:"")+"."
     :S.live?"We sent a 6-digit code to "+S.email+". The email can take up to two minutes to arrive. Type it below to be counted.":"Preview mode: no email is sent.";
-  if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||!!S.reveal||(S.live&&!S.verified);
+  if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||(S.live&&!S.verified);
   $("after").classList.toggle("checking",!!(S.live&&S.token&&!S.verified));if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
-  var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students are writing an open letter on pacing AI development and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
+  var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students are writing an open letter on slowing the AI race and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
   $("myLink").value=url.replace(/^https?:\/\//,"");
   paintFan();
   paintDproof();paintInvLeft();
@@ -1834,7 +1835,7 @@ function paintVoice(){var on=signed(),inline=on&&!!S.verified&&!S.reveal;
   $("helpSub").textContent=said;$("countedTop").textContent=said;
   $("helpTop").hidden=!(inline&&S.thanking);
   $("countedTop").hidden=!inline;$("countedTop").style.visibility=S.thanking?"hidden":"";
-  if(window.paintCue)paintCue();if(window.paintIgCue)setTimeout(paintIgCue,50);}
+  if(window.paintCue)paintCue();if(window.paintIgCue)setTimeout(paintIgCue,50);if(window.fitFirst)fitFirst();}
 /* just confirmed from the emailed link: "You're in" and "You're counted for X." show for a moment; then the thanks
    fades, the counted line flies up above the People and Universities counts, and the help rises into the space */
 function thankYou(){
@@ -1920,6 +1921,16 @@ $("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("in
       $("inSub").textContent="If "+email+" has a sign-up, a link is on its way from contact@ourfuturesfirst.org. Open it in this browser. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
       $("inForm").hidden=true;},
       function(){IN.busy=false;$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";});});
+/* confirmed visitors: the first screen is the headline, map and counts; "Help us spread the word" starts just below it.
+   The space it needs goes under the counts and is measured again whenever the page or window changes size. */
+function fitFirst(){var h=$("helpHere"),root=document.documentElement;
+  if(h.hidden){root.style.setProperty("--firstpad","0px");return;}
+  var cur=parseFloat(getComputedStyle(h).marginTop)||0,top=h.getBoundingClientRect().top+scrollY-cur,
+      need=Math.max(0,Math.round(root.clientHeight+24-top)); /* clientHeight: steady while a phone's toolbar slides away */
+  if(Math.abs(need-cur)>2)root.style.setProperty("--firstpad",need+"px");}
+addEventListener("resize",fitFirst);
+if(window.ResizeObserver)new ResizeObserver(function(){fitFirst();}).observe(document.querySelector(".banner"));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFirst);
 if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
@@ -2051,7 +2062,7 @@ $("btnCopy").addEventListener("click",function(){copy("Link copied. Paste it any
 [["shSms","text"],["shWa","whatsapp"],["shThreads","threads"]].forEach(function(p){$(p[0]).addEventListener("click",function(){track(p[1],S.ref);});});
 /* phones and some browsers have their own share sheet */
 $("shMore").addEventListener("click",function(){track("share",S.ref);
-  try{navigator.share({title:"Our Futures First",text:"Students are writing an open letter on pacing AI development and asking what should be in it. It takes two minutes.",url:shareUrl("n")}).then(function(){},function(){});}catch(x){}});
+  try{navigator.share({title:"Our Futures First",text:"Students are writing an open letter on slowing the AI race and asking what should be in it. It takes two minutes.",url:shareUrl("n")}).then(function(){},function(){});}catch(x){}});
 $("myLink").addEventListener("focus",function(){this.select();});
 /* friends' addresses go to us, and the invitations are sent from the project's own address */
 /* "a", "a and b", "a, b and c" */

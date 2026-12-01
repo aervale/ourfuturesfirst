@@ -223,6 +223,16 @@ that makes it true.
   then Text, WhatsApp and Threads a third each. On computers "Email your friends" is under the personal link on the
   left; on phones it's last. A correct code morphs the popup into the thanks (fade out, resize, fade in; 0.75 s).
 
+- 2026-12-01 April: new wording, live. Headline "Students are writing / an open letter on / slowing the AI race. / Help us
+  steer the future."; the subtitle is two paragraphs (the US and China racing; we ask the US government to work towards
+  an international agreement on the pace of AI development; "anyone who resonates with our cause"). The letter draft is
+  the new paragraph ending "Now is the time to put our futures first and to refuse…" (last updated December 1); its page
+  is "Help us improve our message". Link preview, search description, share messages and the invitation email say "an
+  open letter on slowing the AI race" (migration `invite_ai_race_wording`, applied live).
+- 2026-12-01 April: the thank-you popup shows all the sharing (link, inviting, stories and tiles, organizing, Discord)
+  under "Thank you! You're counted for X."; closing it still glides those pieces onto the page. For confirmed visitors the
+  first screen ends before "Help us spread the word" (`fitFirst`). No Instagram icon in the top bar any more.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
