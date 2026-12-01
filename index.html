@@ -880,7 +880,7 @@ body.withcount .dcount{display:block}
     <dialog class="signdlg" id="signDlg" aria-labelledby="signHead">
       <button type="button" class="dx" id="signX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="signHead">Add your voice</h2>
-        <p class="muted">Tell us who you are and answer a few short questions. We'll send a link to your university email to confirm it's you.</p>
+        <p class="muted">Tell us who you are and, if you like, answer a few short questions. We'll email a 6-digit code to your university address to confirm it's you.</p>
         <p class="signinalt">Already signed up? <button type="button" class="link" id="btnSignin2">Sign in</button></p></header>
     <div class="signin">
       <div class="pop open settled" id="formPop"><div><form id="form" class="stack" novalidate>
@@ -1247,7 +1247,7 @@ function buildForm(){
   function add(sl){var k=slides.length;sl.hidden=k>0;stage.appendChild(sl);slides.push(sl);
     var d=mk("i");d.addEventListener("click",function(){go(k);});dots.appendChild(d);}
   Q.forEach(function(q,qi){
-    var sl=mk("section","slide"),h=mk("h2",null,q.q+" ");h.appendChild(mk("span","req","*"));q.h=h;sl.appendChild(h);
+    var sl=mk("section","slide"),h=mk("h2",null,q.q);q.h=h;sl.appendChild(h);
     var os=mk("div","opts");optBtns[q.id]={};
     q.o.forEach(function(o,oi){var b=mk("button","opt");b.type="button";b.setAttribute("aria-pressed","false");
       b.appendChild(mk("span","key","ABCDE".charAt(oi)));b.appendChild(mk("span",null,o));b.appendChild(mk("span","opct"));optBtns[q.id][o]=b;
@@ -1291,12 +1291,12 @@ function renderNav(){
   $("dots").querySelectorAll("i").forEach(function(x,k){
     var filled=k<Q.length?S.answers[Q[k].id]:$(TEXTQ[k-Q.length].id).value.trim();x.className=k===i?"cur":filled?"done":"";x.style.display=asked(k)?"":"none";});
   $("btnBack").style.visibility=step(i,-1)>=0?"visible":"hidden";
-  $("btnNext").style.visibility=i<slides.length-1&&(i>=Q.length||S.answers[Q[i].id])?"visible":"hidden";
+  $("btnNext").style.visibility=i<slides.length-1?"visible":"hidden"; /* the poll questions are optional: Next skips one */
   updateBtn();
 }
-/* the main button stays grey until every question is answered and the last box (the open question) has been reached;
-   then it lights up. Someone changing an earlier sign-up can save at any time. */
-function ready(){return (S.submitted||S.reachedEnd)&&Q.every(function(q,k){return !asked(k)||S.answers[q.id];});}
+/* the poll questions are optional (April, 2026-11-30): "Count me in" works at any time; name, email and role are
+   still required and checked when it is pressed */
+function ready(){return true;}
 /* which slides this person is asked, and the next one in a direction */
 function asked(k){return k>=Q.length||!Q[k].stu||ROLES.indexOf(S.role)<2;}
 function step(i,dir){do{i+=dir;}while(i>=0&&i<slides.length&&!asked(i));return i;}
@@ -2091,12 +2091,10 @@ function patch(p){
 function fail(msg,el){$("err").textContent=msg;if(el){el.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});if(el.focus)el.focus({preventScroll:true});}}
 $("form").addEventListener("submit",function(e){
   e.preventDefault();
-  var miss=-1,email=$("inEmail").value.trim(),b=$("btnSubmit"),row=formRow();
-  Q.forEach(function(q,i){if(miss<0&&asked(i)&&!S.answers[q.id])miss=i;});
+  var email=$("inEmail").value.trim(),b=$("btnSubmit"),row=formRow();
   if(!row.name){fail("Enter your name.",$("inName"));return;}
   if(!MAIL.test(email)){fail("Enter your university email.",$("inEmail"));return;}
   if(!S.role){fail("Tell us your role at your university.",$("selRole"));return;}
-  if(miss>-1){go(miss);fail("Answer every question first.",$("pollCard"));return;}
   /* in the admin preview the address can be changed on an existing sign-up, and is checked the way a new one would be */
   if(PREVIEW&&S.submitted){var pu=uniFromEmail(email);if(!pu){fail(NOTUS,$("inEmail"));return;}S.email=email;S.mine=pu;}
   S.saving=true;updateBtn();$("err").textContent="";
