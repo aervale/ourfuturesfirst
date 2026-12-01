@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Our Futures First</title>
-<meta name="description" content="Students are writing an open letter on regulating AI development and asking what belongs in it. Open to anyone at a U.S. university.">
+<meta name="description" content="Students are writing an open letter on pacing AI development and asking what belongs in it. Open to anyone at a U.S. university.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Students are writing an open letter on AI development. Help us steer the future.">
+<meta property="og:title" content="Students are writing an open letter on pacing AI development. Help us steer the future.">
 <meta property="og:site_name" content="Our Futures First">
-<meta property="og:description" content="Students are writing an open letter on regulating AI development and asking what belongs in it. Open to anyone at a U.S. university.">
+<meta property="og:description" content="Students are writing an open letter on pacing AI development and asking what belongs in it. Open to anyone at a U.S. university.">
 <meta property="og:image" content="https://ourfuturesfirst.org/og.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,8 +17,8 @@
 <meta property="og:url" content="https://ourfuturesfirst.org/">
 <link rel="canonical" href="https://ourfuturesfirst.org/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Students are writing an open letter on AI development. Help us steer the future.">
-<meta name="twitter:description" content="Students are writing an open letter on regulating AI development and asking what belongs in it.">
+<meta name="twitter:title" content="Students are writing an open letter on pacing AI development. Help us steer the future.">
+<meta name="twitter:description" content="Students are writing an open letter on pacing AI development and asking what belongs in it.">
 <meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=7">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=gold">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -849,7 +849,7 @@ body.withcount .dcount{display:block}
   <section class="banner">
     <div class="wrap">
       <div class="bhead">
-        <h1><span class="hl">Students are writing</span> <span class="hl">an open letter on</span> <span class="hl">AI development.</span> <span class="hl">Help us steer the future.</span></h1>
+        <h1><span class="hl">Students are writing</span> <span class="hl">an open letter on</span> <span class="hl">pacing AI development.</span> <span class="hl">Help us steer the future.</span></h1>
         <p class="sub">Together, we are calling for frontier labs to commit to <b>shared safety and alignment standards</b> that require deliberately pacing the development of self-improving AI systems. This is an interest form for anyone who resonates, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
       </div>
       <div class="hero">
@@ -1682,7 +1682,7 @@ function renderAfter(){
   $("afterSub").textContent=S.verified?"You're counted"+(u?" for "+u.name:"")+"."
     :S.live?"We sent a 6-digit code to "+S.email+". The email can take up to two minutes to arrive. Type it below to be counted.":"Preview mode: no email is sent.";
   if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
-  var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students are writing an open letter on regulating AI development and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
+  var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students are writing an open letter on pacing AI development and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
   $("myLink").value=url.replace(/^https?:\/\//,"");
   /* the link as it shows in a message: its preview card (the page's own og image and title), as iMessage and
      WhatsApp draw it */
@@ -1989,7 +1989,7 @@ $("btnCopy").addEventListener("click",function(){copy("Link copied. Paste it any
 [["shSms","text"],["shWa","whatsapp"],["shThreads","threads"]].forEach(function(p){$(p[0]).addEventListener("click",function(){track(p[1],S.ref);});});
 /* phones and some browsers have their own share sheet */
 $("shMore").addEventListener("click",function(){track("share",S.ref);
-  try{navigator.share({title:"Our Futures First",text:"Students are writing an open letter on regulating AI development and asking what should be in it. It takes two minutes.",url:shareUrl("n")}).then(function(){},function(){});}catch(x){}});
+  try{navigator.share({title:"Our Futures First",text:"Students are writing an open letter on pacing AI development and asking what should be in it. It takes two minutes.",url:shareUrl("n")}).then(function(){},function(){});}catch(x){}});
 $("myLink").addEventListener("focus",function(){this.select();});
 /* friends' addresses go to us, and the invitations are sent from the project's own address */
 /* "a", "a and b", "a, b and c" */
