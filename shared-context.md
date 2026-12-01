@@ -219,6 +219,10 @@ that makes it true.
   addresses). They're kept in the browser (`off_pinv`) and sent through send_invites once the person confirms
   (`sendPending`, from applyEntry); not while the feedback switch is on.
 
+- 2026-12-01 April: sharing. The link preview card is gone; under a bigger story carousel, Instagram runs full width,
+  then Text, WhatsApp and Threads a third each. On computers "Email your friends" is under the personal link on the
+  left; on phones it's last. A correct code morphs the popup into the thanks (fade out, resize, fade in; 0.75 s).
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
