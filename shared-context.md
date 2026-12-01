@@ -178,6 +178,11 @@ that makes it true.
   switch `faculty` (starts off; on when the letter is out). Admins can hide an entry (Settings > Faculty and staff).
   The sign-up form's "I am" no longer offers faculty or staff. Migration `faculty_support`; deploy `send-code` too.
 
+- 2026-12-01 David (on `next`): page switch `feedback` ("Feedback stage (sharing paused)" on the admin page, starts off).
+  While on, Copy and Share for the personal link, the invite Send, and Text, WhatsApp, Threads and Instagram are greyed
+  out; pointing at or tapping one says we're still gathering feedback and will email them when the letter is live.
+  The phone pill to Instagram stays hidden. Migration `feedback_switch`.
+
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once

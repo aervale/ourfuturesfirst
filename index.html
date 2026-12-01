@@ -503,6 +503,14 @@ textarea{display:block;min-height:150px;resize:none}
 #supDlg #supMsg:empty,#supDlg #supCodeMsg:empty{display:none}
 #supCodeMsg.bad,#supMsg.bad{color:var(--accent)}
 #supCode .resend{justify-content:center}
+/* feedback stage (switch "feedback"): the sharing buttons are greyed out; pointing at or tapping one shows a note (fbTip) */
+body.feedback :is(#btnCopy,#shMore,#shSms,#shWa,#shThreads,#shInsta,#btnInvite),
+body.feedback :is(#btnCopy,#shMore,#shSms,#shWa,#shThreads,#shInsta,#btnInvite):hover{background:var(--inset)!important;background-image:none!important;
+  color:var(--faint)!important;border-color:var(--line)!important;box-shadow:none!important;transform:none!important;cursor:not-allowed}
+body.feedback :is(#btnCopy,#shMore,#shSms,#shWa,#shThreads,#shInsta,#btnInvite) .ic{transform:none!important}
+body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
+.fbtip{position:fixed;z-index:40;max-width:min(280px,calc(100vw - 24px));padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);
+  box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:.875rem;line-height:1.45;color:var(--ink);pointer-events:none;animation:fade .15s var(--ease) both}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .bars li{display:grid;grid-template-columns:1fr auto;gap:7px 8px;align-items:baseline;padding:8px 10px;border-radius:var(--r);cursor:pointer;transition:background .2s}
 .bars li:hover{background:var(--hover)}
@@ -1775,7 +1783,7 @@ function fold(el,open){
   cue.addEventListener("click",function(){var t=target();if(t)t.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
   function check(){var t=target(),show=false,up=false;
     if(t&&!$("helpHere").hidden&&!document.body.classList.contains("nosharing")&&t.offsetParent){var r=t.getBoundingClientRect();up=r.bottom<0;show=r.top>innerHeight||up;}
-    cue.classList.toggle("up",up);cue.classList.toggle("gone",!show||!!$("signDlg").open);}
+    cue.classList.toggle("up",up);cue.classList.toggle("gone",!show||!!$("signDlg").open||fbOn());}
   window.paintIgCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);setTimeout(check,600);})();
 function toTop(){setTimeout(function(){var d=$("signDlg");if(d.open)d.scrollTo({top:0,behavior:CALM?"auto":"smooth"});},60);}
 /* the sign-up popup: closes with the close button, a click outside it, or Escape. What was typed stays in the form. */
@@ -2220,7 +2228,7 @@ function route(){
 }
 window.addEventListener("hashchange",function(){route();var t=(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
 /* ---------- boot ---------- */
-function paintSwitches(){var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
+function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.feedback);var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
   document.body.classList.toggle("nodiscord",f.discord===false);orgWordTip();paintDcount();paintCountdown();route();}
@@ -2260,7 +2268,7 @@ function loadSupporters(){if(!supOn()){SUP.list=null;paintSupporters();return;}
   sb.rpc("supporters_list").then(function(r){if(!r.error){SUP.list=r.data;paintSupporters();}},function(){});}
 function paintSupporters(){var on=supOn(),L=SUP.list,box=$("supporters"),ul=$("supList");
   if(on&&!L&&!S.live){loadSupporters();return;} /* preview: made-up supporters */
-  $("supportLine").hidden=!on;
+  $("supportLine").hidden=!on||!!S.token; /* not for someone already signed up as a student */
   box.hidden=!(on&&L&&L.total>0);if(box.hidden)return;
   var c=$("supCount");clear(c);c.appendChild(mk("b",null,num(L.total)));c.appendChild(document.createTextNode(L.total===1?" faculty or staff member supports the letter.":" faculty and staff support the letter."));
   clear(ul);L.people.forEach(function(p){var li=mk("li"),who=mk("span","who1");who.appendChild(document.createTextNode(p.name));
@@ -2314,6 +2322,20 @@ $("supCodeIn").addEventListener("input",function(){var el=this,v=el.value.replac
       e==="expired"?"That code has expired. Press Send it again for a new one.":
       e==="too_many"?"Too many tries. Press Send it again for a new code.":"That didn't go through. Check your connection and try again.";
   },function(){SUP.busy=false;supFail(m,"x");});});
+/* ---------- feedback stage: sharing is paused until the letter is live ---------- */
+var FBSEL="#btnCopy,#shMore,#shSms,#shWa,#shThreads,#shInsta,#btnInvite",FBTIP=null,FBT=0;
+function fbOn(){return document.body.classList.contains("feedback");}
+function fbShow(el,stay){if(!FBTIP){FBTIP=mk("div","fbtip","We're still gathering feedback on the letter. Sharing opens once it's live, and we'll email you when it is.");FBTIP.setAttribute("role","status");document.body.appendChild(FBTIP);}
+  FBTIP.hidden=false;var r=el.getBoundingClientRect(),t=FBTIP.getBoundingClientRect(),x=Math.min(Math.max(12,r.left+r.width/2-t.width/2),innerWidth-t.width-12),y=r.top-t.height-10;
+  if(y<12)y=r.bottom+10;FBTIP.style.left=x+"px";FBTIP.style.top=y+"px";clearTimeout(FBT);if(stay)FBT=setTimeout(fbHide,3500);}
+function fbHide(){if(FBTIP)FBTIP.hidden=true;}
+document.addEventListener("click",function(e){if(!fbOn())return;var t=e.target.closest&&e.target.closest(FBSEL);if(!t)return;
+  e.preventDefault();e.stopImmediatePropagation();fbShow(t,true);},true);
+document.addEventListener("mouseover",function(e){if(!fbOn())return;var t=e.target.closest&&e.target.closest(FBSEL);if(t)fbShow(t,false);});
+document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.target.closest(FBSEL);if(t&&!t.contains(e.relatedTarget))fbHide();});
+document.addEventListener("focusin",function(e){if(fbOn()&&e.target.closest&&e.target.closest(FBSEL))fbShow(e.target,false);});
+document.addEventListener("focusout",fbHide);
+addEventListener("scroll",fbHide,{passive:true});
 function loadSwitches(){if(!S.live||PLIVE){loadSupporters();return;}sb.rpc("page_switches").then(function(r){if(r.error||!r.data)return;var was=!!S.show3.faculty;S.show3=r.data;if(!!S.show3.faculty!==was||!SUP.list)loadSupporters();renderAll();},function(){});}
 function renderAll(){$("previewNote").hidden=S.live&&!PLIVE;paintSwitches();paintSupporters();paintSuggest();renderWidget();updateResults();renderAfter();}
 function loadBoard(){return sb.rpc("board").then(function(r){if(!r.error&&r.data){S.remote=r.data;renderAll();}else if(!S.remote.total)setTimeout(loadBoard,3000);});}
