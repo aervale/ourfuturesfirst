@@ -183,8 +183,8 @@ that makes it true.
   out; pointing at or tapping one says we're still gathering feedback and will email them when the letter is live.
   The phone pill to Instagram stays hidden. Migration `feedback_switch`.
 
-- 2026-12-01 David (on `next`): on computers (921px and up) the People and Universities counts stay under the map;
-  the countdown, the big button and the lines under it are one centred stack below the headline and map. April's
+- 2026-12-01 David (on `next`): on computers (921px and up) the People and Universities counts stay under the map,
+  each centred in its half of the map's width; the countdown, the big button and the lines under it are one centred stack below the headline and map. April's
   left-column `voiceSlot` is gone. Phones and tablets keep the map beside the counts, with less space above the
   countdown.
 
