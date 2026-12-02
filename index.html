@@ -693,30 +693,30 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)}
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
 .about p{color:var(--mute);font-size:1.0625rem}
-/* timeline (About, "Why can't I sign the letter now?"): a vertical line with a ring for each date (the text inside),
-   and what happens in between hanging off the line on dotted leaders, alternating sides. Each ring fills in gold
-   as its date approaches, counted from December 1, and is complete once the date has come. */
-.vt{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);align-items:center;max-width:620px;margin:34px auto 12px}
-.vtc{grid-column:2;width:132px;height:132px;border-radius:50%;position:relative;display:grid;place-items:center;text-align:center;--p:0;
+/* timeline (About, "Why can't I sign the letter now?"): a horizontal line with a ring for each date (the text inside);
+   what happens in between hangs above or below the line on dotted leaders. Each ring fills in gold as its date
+   approaches, counted from December 1, and is complete once the date has come. */
+.vt{display:flex;align-items:center;margin:28px 0 12px;padding:96px 0}
+.vtc{flex:none;width:128px;height:128px;border-radius:50%;position:relative;display:grid;place-items:center;text-align:center;--p:0;
   background:conic-gradient(var(--star) calc(var(--p) * 1%),color-mix(in srgb,var(--star) 22%,transparent) 0)}
 .vtc::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg)}
 .vtc>div{position:relative;padding:0 14px}
-.vtc b{display:block;font-family:var(--head);font-weight:var(--hw);font-size:1.02rem;line-height:1.2;color:var(--ink)}
+.vtc b,.vtn b{display:block;font-family:var(--head);font-weight:var(--hw);font-size:1.02rem;line-height:1.2;color:var(--ink)}
 .vtd{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--star);margin-bottom:4px}
-.vts{grid-column:2;justify-self:center;position:relative;width:4px;height:92px;background:color-mix(in srgb,var(--star) 60%,transparent)}
-.vts::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:var(--star);transform:translate(-50%,-50%)}
-.vts.end{background:linear-gradient(var(--star),transparent);height:110px}
-.vts.end::after{top:42%}
-.vtl{display:flex;align-items:center;gap:0;min-width:0}
-.vtl b{font-family:var(--head);font-weight:var(--hw);font-size:1.02rem;line-height:1.25;color:var(--ink)}
-.vtl.l{grid-column:1;flex-direction:column;align-items:flex-end;text-align:right;position:relative;padding-right:22px}
-.vtl.r{grid-column:3;flex-direction:column;align-items:flex-start;text-align:left;position:relative;padding-left:22px}
-/* the dotted leader runs from the label to the dot on the line, across half the middle column */
-.vtl i{position:absolute;top:50%;width:68px;border-top:2px dotted color-mix(in srgb,var(--star) 55%,transparent)}
-.vtl.l i{right:-58px}.vtl.r i{left:-58px}
-.vtl.empty{padding:0}
-@media (max-width:620px){.vt{grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr)}.vtc{width:108px;height:108px}.vtc::before{inset:6px}.vtc>div{padding:0 10px}
-  .vtc b,.vtl b{font-size:.92rem}.vtd{font-size:9.5px;letter-spacing:.08em}.vtl.l{padding-right:14px}.vtl.r{padding-left:14px}.vtl i{width:52px}.vtl.l i{right:-46px}.vtl.r i{left:-46px}.vts{height:80px}}
+.vts{flex:2;position:relative;height:4px;background:color-mix(in srgb,var(--star) 60%,transparent)}
+.vts.end{flex:1;background:linear-gradient(90deg,var(--star),transparent)}
+.vtn{position:absolute;top:50%;width:0;height:0}
+.vtn::before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--star);transform:translate(-50%,-50%)}
+.vtn .lbl{position:absolute;left:0;transform:translateX(-50%);width:max-content;max-width:150px;text-align:center}
+.vtn .lbl::after{content:"";position:absolute;left:50%;height:30px;border-left:2px dotted color-mix(in srgb,var(--star) 55%,transparent)}
+.vtn.up .lbl{bottom:12px;padding-bottom:34px}.vtn.up .lbl::after{bottom:0}
+.vtn.down .lbl{top:12px;padding-top:34px}.vtn.down .lbl::after{top:0}
+.vtd em{font-style:normal}
+.vtn.last .lbl{transform:translateX(-70%)}.vtn.last .lbl::after{left:70%}
+@media (max-width:620px){.vt{padding:86px 0}.vtc{width:88px;height:88px}.vtc::before{inset:6px}.vtc>div{padding:0 6px}
+  .vtc b,.vtn b{font-size:.84rem}.vtd{font-size:8.5px;letter-spacing:.06em;margin-bottom:2px}.vtn .lbl{max-width:96px}
+  .vtn.up .lbl{padding-bottom:24px}.vtn.down .lbl{padding-top:24px}.vtn .lbl::after{height:20px}
+  .vtd em{display:none}.vtc b{font-size:.78rem}.vtn.last .lbl{transform:translateX(-85%);padding-top:44px}.vtn.last .lbl::after{left:85%;height:40px}}
 /* graduation-year projection (About, pacing section) */
 .gradfig{margin:32px 0 8px;--lab:118px;--m:calc((100% - var(--lab)) * .2776 + var(--lab));--y:calc((100% - var(--lab)) * .5552 + var(--lab));--d:calc((100% - var(--lab)) * .8329 + var(--lab))}
 .gradfig h3{font-family:var(--head);font-weight:var(--hw);font-size:1.25rem;line-height:1.25;margin:0 0 18px;color:var(--ink)}
@@ -896,6 +896,7 @@ body.withcount .dcount{display:block}
 /* big screens: every page uses more of the width, with less empty space at the sides */
 @media (min-width:1360px){
   .wrap{max-width:min(1520px,calc(100vw - 120px))}
+  #viewInterest .wrap{max-width:1200px} /* the main page keeps its usual width */
   html .about{max-width:calc(108ch + 56px)} /* "html" so these beat the 921px rule below */
   html #viewDraft .about{max-width:calc(88ch + 56px)} /* the Letter page a little narrower than the rest */
 }
@@ -948,7 +949,8 @@ body.withcount .dcount{display:block}
       <div class="bhead">
         <h1><span class="hl">Students are writing</span><br class="t3"> <span class="hl">an open letter on</span> <span class="hl">slowing the<br class="t3"> AI race.</span> <span class="hl">Help us steer the future.</span></h1>
         <p class="sub">The US and China are racing to build superintelligence, but their limited communication may lead to the development of an unsafe technology for the entire world.</p>
-        <p class="sub sub2">We are students calling for the US government to work towards <b>an international agreement on the pace of AI development</b>. This is an interest form for anyone who resonates with our cause, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
+        <p class="sub sub2">As students, the generation that has to live with the risks from superintelligence the longest, we call for the government to enact change. If AI continues to progress at current rates, the futures that many of us plan for won&rsquo;t exist. Our goal is to raise enough support to show policymakers that students want <b>an international agreement on the pace of AI</b>.</p>
+        <p class="sub sub2">This is an interest form for anyone who also wants to put our futures first, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".25" stop-color="#F6D27A"/><stop offset=".5" stop-color="#DDA23F"/><stop offset=".78" stop-color="#A8681E"/><stop offset="1" stop-color="#5E3A0E"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
@@ -1193,10 +1195,9 @@ body.withcount .dcount{display:block}
     <p>We want this initiative to reach many campuses across the U.S. and to hear from as many people as possible before settling on the wording. <a href="#draft">The current wording is here.</a> We'll post any updates here on this site and follow up with everyone when the letter is ready to sign. In the meantime, we'd greatly appreciate your help with spreading the word within and between campuses.</p>
     <div class="vt" id="tline" aria-label="Timeline">
       <div class="vtc" data-at="2026-12-03T05:00:00Z"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
-      <div class="vtl l"><span class="vtd">Dec 3&ndash;7</span><b>Spread interest</b><i></i></div><div class="vts"></div><div></div>
-      <div class="vtl l empty"></div><div class="vts"></div><div class="vtl r"><i></i><span class="vtd">Dec 3&ndash;7</span><b>Collect opinions</b></div>
-      <div class="vtc" data-at="2026-12-07T21:00:00Z"><div><span class="vtd">Dec 7, 4 PM ET</span><b>Letter release</b></div></div>
-      <div></div><div class="vts end"></div><div class="vtl r"><i></i><span class="vtd">After Dec 7</span><b>Sign the letter</b></div>
+      <div class="vts"><span class="vtn up" style="left:30%"><span class="lbl"><span class="vtd">Dec 3&ndash;7</span><b>Spread interest</b></span></span><span class="vtn down" style="left:70%"><span class="lbl"><span class="vtd">Dec 3&ndash;7</span><b>Collect opinions</b></span></span></div>
+      <div class="vtc" data-at="2026-12-07T21:00:00Z"><div><span class="vtd">Dec 7<em>, 4 PM ET</em></span><b>Letter release</b></div></div>
+      <div class="vts end"><span class="vtn down last" style="left:42%"><span class="lbl"><span class="vtd">After Dec 7</span><b>Sign the letter</b></span></span></div>
     </div>
     <h2 id="help">How can I help?</h2>
     <p>The best thing you can do is spread the word to your friends at your own university and at others, and in the communities you're part of.</p>
