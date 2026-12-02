@@ -102,6 +102,7 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 .banner h1{font-size:clamp(2.3rem,4.4vw,3.8rem);font-weight:var(--hx);text-transform:var(--hc);letter-spacing:0;line-height:1.02}
 .banner h1 em{font-style:normal;color:inherit}
 .banner h1 .hl{display:block}
+.banner h1 br.t3{display:none} /* line breaks used only for the three-line headline on tablets (below) */
 /* each page's title (the home headline, About, Privacy, the Letter page, Results) is in Prata; other headings in Tenor Sans */
 .banner h1,.about h1,#resPart>h2{font-family:"Prata",Georgia,serif}
 .banner h1{font-size:clamp(2rem,4vw,3.1rem)} /* Prata runs wider than Garamond: this keeps the headline to three lines */ /* four lines: "Students are writing" / "an open letter on" / "slowing the AI race." / "Help us steer the future." */
@@ -118,28 +119,30 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 /* under the Discord button: how many are already there */
 .dproof{flex-basis:100%;color:var(--ink);font-size:.875rem}
 .dproof b{font-weight:600}
-/* countdown to the letter's release, centered above the big button (switch "countdown") */
+/* countdown to the letter's release (switch "countdown"): floats centred just below the top bar on every page */
 /* framed in a thin gold line with a slow glow; the date above the figures, "Letter release" below them in the same
    letters. Square corners; each figure has a fixed width, so the frame never changes size as the numbers tick.
    Every value is a variable, so the countdown tuner (?cdtune) can try others. */
 .countdown{--cd-line:color-mix(in srgb,var(--star) 55%,transparent);--cd-bw:1px;--cd-tint:12%;--cd-glow:42%;--cd-speed:4s;
-  --cd-fig:3.2rem;--cd-top:var(--ink);--cd-bot:color-mix(in srgb,var(--star) 75%,var(--ink));--cd-colon:color-mix(in srgb,var(--star) 70%,transparent);
-  --cd-label:var(--star);--cd-gap:16px;--cd-padx:34px;--cd-pady:22px;--cd-font:var(--head);
-  position:relative;display:inline-block;margin:8px 0 56px;padding:var(--cd-pady) var(--cd-padx) calc(var(--cd-pady) - 2px);text-align:center;
+  --cd-fig:2rem;--cd-top:var(--ink);--cd-bot:color-mix(in srgb,var(--star) 75%,var(--ink));--cd-colon:color-mix(in srgb,var(--star) 70%,transparent);
+  --cd-label:var(--star);--cd-gap:12px;--cd-padx:22px;--cd-pady:12px;--cd-font:var(--head);
+  position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:4;display:inline-block;margin:0;padding:var(--cd-pady) var(--cd-padx) calc(var(--cd-pady) - 2px);text-align:center;
   border:var(--cd-bw) solid var(--cd-line);border-radius:0;
-  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--star) var(--cd-tint),transparent),transparent 70%),color-mix(in srgb,var(--ink) 3%,transparent);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--star) var(--cd-tint),transparent),transparent 70%),color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   animation:cdglow var(--cd-speed) ease-in-out infinite}
 @keyframes cdglow{0%,100%{box-shadow:0 0 28px -6px color-mix(in srgb,var(--star) calc(var(--cd-glow) * .55),transparent)}50%{box-shadow:0 0 46px -4px color-mix(in srgb,var(--star) var(--cd-glow),transparent)}}
-.cdwhen,.cdname{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cd-label)}
-.cdwhen{margin:0 0 16px}
-.cdname{margin:16px 0 0}
+.cdwhen,.cdname{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cd-label)}
+.cdwhen{margin:0 0 8px}
+.cdname{margin:8px 0 0}
+.countdown .lab{font-size:9.5px}
+.cdspace{height:150px}
 .cdrow{display:flex;justify-content:center;align-items:flex-start;gap:var(--cd-gap)}
 .cdrow>i{font-style:normal;font-family:var(--cd-font);font-size:calc(var(--cd-fig) * .86);line-height:1;color:var(--cd-colon);transform:translateY(-.06em)}
 .cdrow b{display:block;width:2.4ch;margin:0 auto;font-family:var(--cd-font);font-weight:var(--hx);font-stretch:var(--hs);font-size:min(var(--cd-fig),11vw);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,var(--cd-top) 30%,var(--cd-bot));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cdrow .lab{display:block;margin-top:9px}
+.cdrow .lab{display:block;margin-top:5px}
 @media (prefers-reduced-motion:reduce){.countdown{animation:none}}
-@media (max-width:560px){.countdown{margin-bottom:36px;--cd-padx:16px;--cd-pady:18px;--cd-gap:8px;--cd-fig:2.1rem}.cdwhen,.cdname{font-size:11px;letter-spacing:.14em}}
+@media (max-width:560px){.countdown{--cd-padx:14px;--cd-pady:9px;--cd-gap:6px;--cd-fig:1.5rem}.cdwhen,.cdname{font-size:9.5px;letter-spacing:.14em}.cdspace{height:124px}}
 .ticker{position:relative;overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker div{display:inline-block;animation:tick 60s linear infinite}
 .ticker:hover div{animation-play-state:paused}
@@ -240,6 +243,11 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 }
 @media (min-width:561px) and (max-width:920px){
   .hero{column-gap:72px} /* tablets: plenty of room, so the counts stand well clear of the map */
+  /* the headline in three lines ("Students are writing" / "an open letter on slowing the" / "AI race. Help us steer
+     the future."), and the grey subtitle across the full width */
+  .banner h1 .hl{display:inline}
+  .banner h1 br.t3{display:inline}
+  .banner .sub{max-width:none}
 }
 @media (max-width:560px){
   /* three lines on any phone: "Add your voice", then two lines that just fit the screen's width */
@@ -679,6 +687,49 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)}
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
 .about p{color:var(--mute);font-size:1.0625rem}
+/* timeline (About, "Why can't I sign the letter now?"): a solid bar labelled with the days of December 1-9 (no tick
+   marks), with each event hanging below it on a thin line, staggered so the labels never overlap. The two stretches
+   (collecting opinions, then signing) are gold lines just under the bar. Positions are % of the nine days, ET. */
+.tl{position:relative;margin:30px 0 8px;height:230px;--bar:26px}
+.tlbar{position:relative;height:var(--bar);background:var(--star)}
+.tlbar span{position:absolute;top:0;height:100%;display:flex;align-items:center;padding-left:6px;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.tlbar em{font-style:normal}
+.tlspan{position:absolute;top:calc(var(--bar) + 4px);height:3px;background:var(--star)}
+.tlspan.open{background:linear-gradient(90deg,var(--star),transparent)}
+.tlnow{position:absolute;top:-9px;width:0;height:0;border:6px solid transparent;border-top-color:#D8352B;transform:translateX(-6px)}
+.tlev{position:absolute;top:var(--bar);width:max-content;max-width:190px;padding:var(--d) 0 0 10px;border-left:1px solid var(--faint)}
+.tlev.l1{--d:22px}.tlev.l2{--d:84px}.tlev.l3{--d:146px}
+.tlev.mid{transform:translateX(-50%);border-left:0;text-align:center;padding-left:0}
+.tlev.mid::before{content:"";position:absolute;left:50%;top:4px;height:calc(var(--d) - 8px);border-left:1px solid var(--faint)}
+.tlev.end{transform:translateX(-100%);border-left:0;border-right:1px solid var(--faint);padding:var(--d) 10px 0 0;text-align:right}
+.tlev .tldate{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--star);margin-bottom:3px}
+.tlev b{display:block;font-family:var(--head);font-weight:var(--hw);font-size:1rem;line-height:1.25;color:var(--ink)}
+/* phones: four depths, ordered so no line passes through a label above it; the opinions line drops from the middle of the screen */
+@media (max-width:620px){.tl{height:286px;--bar:24px}.tlbar span{font-size:9.5px;letter-spacing:.04em;padding-left:4px}.tlbar em{display:none}.tlev{max-width:128px}.tlev b{font-size:.92rem}.tlev .tldate{font-size:10px}
+  .tlev.l1{--d:18px}.tlev.ev-op{--d:70px;left:52%!important;max-width:140px}.tlev.ev-rel{--d:144px}.tlev.ev-sign{--d:198px}}
+/* graduation-year projection (About, pacing section) */
+.gradfig{margin:32px 0 8px;--lab:118px;--m:calc((100% - var(--lab)) * .2776 + var(--lab));--y:calc((100% - var(--lab)) * .5552 + var(--lab));--d:calc((100% - var(--lab)) * .8329 + var(--lab))}
+.gradfig h3{font-family:var(--head);font-weight:var(--hw);font-size:1.25rem;line-height:1.25;margin:0 0 18px;color:var(--ink)}
+.gfrows{display:grid;gap:10px}
+.gfrow{display:grid;grid-template-columns:var(--lab) 1fr;align-items:center;min-height:34px}
+.gfrow .gfyr{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.gfrow .gfyr b{display:block;font-family:var(--head);font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:var(--hw)}
+.gftrack{position:relative;height:34px;border-left:1px solid var(--line2)}
+.gfbar{position:absolute;top:8px;height:18px;min-width:6px;background:linear-gradient(90deg,var(--star),#C42B22);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gradfig.on .gfbar{transform:scaleX(1)}
+.gfrow.now .gfbar{background:var(--star)}
+.gfval{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;white-space:nowrap;color:var(--ink);padding-left:8px;opacity:0;transition:opacity .4s .9s}
+.gradfig.on .gfval{opacity:1}
+.gfaxis{position:relative;height:18px;margin-top:6px}
+.gfaxis span{position:absolute;top:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);transform:translateX(-2px);white-space:nowrap}
+.gfaxis span:first-child{left:var(--lab)!important}
+.gflegend{font-size:12.5px!important;color:var(--mute);margin:14px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.gflegend span{display:inline-flex;align-items:center;gap:6px;margin-right:12px}.gflegend i{display:inline-block;flex:none;width:14px;height:8px}
+.gflegend .gfslow{background:var(--star)}.gflegend .gffast{background:#C42B22}
+.gradfig figcaption{font-size:12px;line-height:1.5;color:var(--faint);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.gradfig figcaption a{color:var(--mute)}
+@media (max-width:560px){.gradfig{--lab:64px}.gfrow .gfyr{font-size:10px}.gfrow .gfyr b{font-size:1rem}.gfaxis span:nth-child(2){display:none}.gfaxis span:last-child{transform:translateX(-50%)}.gfaxis span:nth-child(3){transform:translateX(-50%)}.gfval{font-size:11.5px}}
 #viewDraft .about p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
@@ -833,6 +884,12 @@ body.withcount .dcount{display:block}
 @media (max-width:520px){.themebtn{width:34px;height:34px;left:12px;bottom:12px}}
 /* computers (April, 2026-11-30): About and Privacy a bit wider too; a little more room between things everywhere;
    the big "Add your voice" button (and the countdown above it) lines up with the left column instead of the middle */
+/* big screens: every page uses more of the width, with less empty space at the sides */
+@media (min-width:1360px){
+  .wrap{max-width:min(1520px,calc(100vw - 120px))}
+  html .about{max-width:calc(108ch + 56px)} /* "html" so these beat the 921px rule below */
+  html #viewDraft .about{max-width:calc(88ch + 56px)} /* the Letter page a little narrower than the rest */
+}
 @media (min-width:921px){
   .about{max-width:calc(80ch + 56px);padding-top:96px;padding-bottom:128px}
   #viewDraft .about{max-width:calc(90ch + 56px)}
@@ -844,7 +901,6 @@ body.withcount .dcount{display:block}
   .ticker{margin-top:16px;margin-bottom:16px}
   /* the countdown, big button and lines under it: one centred stack under the headline and map */
   .voice{align-items:center;padding-top:24px;padding-bottom:8px}
-  .countdown{text-align:center;margin-bottom:56px}
   /* the counts under the map: each centred in its half of the map's width */
   .hero>.tally{text-align:center}
   .hero>.tally .stat .recent{justify-content:center}
@@ -871,6 +927,14 @@ body.withcount .dcount{display:block}
     <a class="navd dsc" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
   </nav>
 </div></header>
+<!-- the release countdown: a framed timer that floats centred just below the top bar on every page while the countdown switch is on;
+ the spacer after it keeps it from covering the top of the page before you scroll -->
+<div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
+  <p class="cdwhen" id="cdWhen">Monday, Dec 7, 4 PM ET</p>
+  <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
+  <p class="cdname">Letter release</p>
+</div>
+<div class="cdspace" id="cdSpace" hidden></div>
 
 <main>
 <div id="viewInterest">
@@ -878,7 +942,7 @@ body.withcount .dcount{display:block}
   <section class="banner">
     <div class="wrap">
       <div class="bhead">
-        <h1><span class="hl">Students are writing</span> <span class="hl">an open letter on</span> <span class="hl">slowing the AI race.</span> <span class="hl">Help us steer the future.</span></h1>
+        <h1><span class="hl">Students are writing</span><br class="t3"> <span class="hl">an open letter on</span> <span class="hl">slowing the<br class="t3"> AI race.</span> <span class="hl">Help us steer the future.</span></h1>
         <p class="sub">The US and China are racing to build superintelligence, but their limited communication may lead to the development of an unsafe technology for the entire world.</p>
         <p class="sub sub2">We are students calling for the US government to work towards <b>an international agreement on the pace of AI development</b>. This is an interest form for anyone who resonates with our cause, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
       </div>
@@ -897,12 +961,6 @@ body.withcount .dcount{display:block}
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
   <div class="wrap voice">
-    <!-- a framed timer: the date on top, the four figures, "Letter release" underneath (April, 2026-12-01) -->
-    <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
-      <p class="cdwhen" id="cdWhen">Monday, Dec 7, 4 PM ET</p>
-      <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
-      <p class="cdname">Letter release</p>
-    </div>
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
     <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
     <p class="signinnote" id="signinNote" role="status" hidden></p>
@@ -1107,20 +1165,31 @@ body.withcount .dcount{display:block}
 <div id="viewAbout" hidden>
   <div class="wrap about">
     <h1>About</h1>
-    <h2>What is this?</h2>
-    <p>This is a student-run initiative to give U.S. universities a voice in how AI is governed. We're gathering opinions from academic institutions across the country to together design an open letter, then build as much support behind it as we can. Before the letter is final, we want to hear from as many people as possible to accurately represent overall opinion.</p>
-    <h2 id="pacing">Why does the letter center around pacing?</h2>
-    <p>We believe the pace at which AI is developed is too quick. There is some good that could come out of AI development, but as even frontier labs say, proceeding at the current pace of development is detrimental for all. Instead, we believe we can develop this technology much safer if we can establish a global pacing proposal.</p>
-    <p>Leadership at frontier AI companies has <a href="https://x.com/DarioAmodei/status/2098773920774074715" target="_blank" rel="noopener">already</a> <a href="https://x.com/sama/status/2098811563415150910" target="_blank" rel="noopener">said</a> <a href="https://x.com/elonmusk/status/2098789109980332057" target="_blank" rel="noopener">this</a> <a href="https://x.com/demishassabis/status/2098909516582490602" target="_blank" rel="noopener">publicly</a>: the industry should slow down. The will to pace AI development is there, and we want students' voices behind it.</p>
+    <h2 id="who">Who are we?</h2>
+    <p>Our Futures First was started recently by a group of students at MIT and continues to be completely student-run. Like many of you, we cannot accept allowing AI to change our future prospects faster than we can keep up with. We have since been gathering opinions from academic institutions across the country to together design an open letter, then build as much support behind it as we can. Before that, however, we want to hear from as many people as possible&ndash;you included!&ndash;to accurately represent overall opinion. We're not funded or affiliated with any company, political party, or organization.</p>
+    <p>If you&rsquo;re interested in joining us, we want to expand the campus organizers we work with to universities across the US. You can join us on our <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">Discord server</a> or contact us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
+    <h2 id="pacing">Why does the letter center around international pacing?</h2>
+    <p>We believe the pace at which AI is developed is too quick, expedited by the fact that China and the US are separately building towards superintelligence. AI could do real good, but as leadership at frontier AI companies have <a href="https://x.com/DarioAmodei/status/2098773920774074715" target="_blank" rel="noopener">already</a> <a href="https://x.com/sama/status/2098811563415150910" target="_blank" rel="noopener">publicly</a> <a href="https://x.com/elonmusk/status/2098789109980332057" target="_blank" rel="noopener">said</a>, the industry should <a href="https://x.com/demishassabis/status/2098909516582490602" target="_blank" rel="noopener">slow down</a>.</p>
+    <p>Currently, <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR estimates</a> the length of task AI can complete on its own doubles every 3.6 months, far faster than researchers are able to ensure this is safe. The heads of the leading AI labs have <a href="https://aistatement.com/" target="_blank" rel="noopener">signed a statement</a> that &ldquo;mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.&rdquo; As students, we also deserve to have a say before we graduate into a world endangered by the speed of superintelligence development.</p>
+    <figure class="gradfig" id="gradFig" aria-labelledby="gradTitle">
+      <h3 id="gradTitle">How many times more capable AI could be by the time we graduate</h3>
+      <div class="gfrows" id="gradRows"></div>
+      <div class="gfaxis" aria-hidden="true"><span style="left:0">1&times;</span><span style="left:var(--m)">10&times;</span><span style="left:var(--y)">100&times;</span><span style="left:var(--d)">1,000&times;</span></div>
+      <p class="gflegend"><span><i class="gfslow"></i>Long-run pace: doubling every 7 months (2019&ndash;2025)</span><span><i class="gffast"></i>2026 pace: doubling every 3.6 months</span></p>
+      <figcaption>Projection from <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR's November 2026 measurements</a> of how long a task AI agents can complete on their own, extended to each class's graduation in May. &ldquo;Times more capable&rdquo; means how many times longer that task can be than today. This is a projection, not a prediction, as METR calls its estimates &ldquo;quite speculative&rdquo; and the trend may either speed up or slow down.</figcaption>
+    </figure>
+    <p>Since no one company or country can slow down alone, we believe the answer is a global pacing proposal. This is a difficult feat to achieve, and will need more global infrastructure such as a <a href="https://www.axios.com/2026/09/22/trump-china-ai-hotline-xi-summit" target="_blank" rel="noopener">US-China AI incident hotline</a>, <a href="https://pacing-ai.com/home" target="_blank" rel="noopener">compute verification</a>, and <a href="https://carnegieendowment.org/emissary/2026/07/ai-safety-parallel-us-china" target="_blank" rel="noopener">shared testing standards</a>. There is much work to be done, but the will to pace AI development is there, and we want students' voices behind it.</p>
     <h2 id="why-wait">Why can't I sign the letter now?</h2>
     <p>We want this initiative to reach many campuses across the U.S. and to hear from as many people as possible before settling on the wording. <a href="#draft">The current wording is here.</a> We'll post any updates here on this site and follow up with everyone when the letter is ready to sign. In the meantime, we'd greatly appreciate your help with spreading the word within and between campuses.</p>
-    <h2>What happens on launch day?</h2>
-    <p>On launch day, everyone who signed up gets an email at the same time, and you'll be able to add your signature to the finalized letter. You can optionally attach a public comment to your signature. Anyone with a verified .edu email will be able to sign, even if they didn't previously fill out the interest form.</p>
-    <p>We anticipate many signatures from people who are hearing about this for the first time, so we'll be counting on everyone to help spread the word leading up to and especially on launch day. We currently plan launch day to be in early December, and we'll notify everyone by email the day before.</p>
-    <h2>Who can take part?</h2>
-    <p>Anyone with a U.S. university email: undergraduates, graduate students and postdocs. Faculty and staff can sign up to be notified when the letter is released.</p>
-    <h2>Who are we?</h2>
-    <p>This initiative was started by a group of students at MIT and is run entirely by students. We have been concerned about the ever-accelerating development of superintelligence and feel it is time for voices at academic institutions to express our concerns.</p>
+    <div class="tl" id="tline" role="img" aria-label="Timeline: December 3, pre-release. December 3 to 7, spread interest and collect opinions. December 7 at 4 PM Eastern, letter release. After December 7, sign the letter.">
+      <div class="tlbar" aria-hidden="true"><span style="left:0.000%"><em>Dec&nbsp;</em>1</span><span style="left:11.111%">2</span><span style="left:22.222%">3</span><span style="left:33.333%">4</span><span style="left:44.444%">5</span><span style="left:55.556%">6</span><span style="left:66.667%">7</span><span style="left:77.778%">8</span><span style="left:88.889%">9</span><i class="tlnow" id="tlNow" hidden></i></div>
+      <div class="tlspan" style="left:22.222%;width:51.852%"></div>
+      <div class="tlspan open" style="left:74.074%;right:0"></div>
+      <div class="tlev l1" style="left:22.222%"><span class="tldate">Dec 3</span><b>Pre-release</b></div>
+      <div class="tlev l2 mid ev-op" style="left:48.148%"><span class="tldate">Dec 3&ndash;7</span><b>Spread interest and collect opinions</b></div>
+      <div class="tlev l1 end ev-rel" style="left:74.074%"><span class="tldate">Dec 7, 4 PM ET</span><b>Letter release</b></div>
+      <div class="tlev l3 end ev-sign" style="left:87.037%"><span class="tldate">After Dec 7</span><b>Sign the letter</b></div>
+    </div>
     <h2 id="help">How can I help?</h2>
     <p>The best thing you can do is spread the word to your friends at your own university and at others, and in the communities you're part of.</p>
     <p>If you know student groups, faculty or staff on your campus, we'd love your help as a campus organizer. If your university has its full number of organizers and you'd still like to help organize, reach out to us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
@@ -1128,11 +1197,13 @@ body.withcount .dcount{display:block}
     <h2 id="organizers">What is a campus organizer?</h2>
     <p>A campus organizer is anyone who has offered to help spread the word at their university. A university can have several organizers.</p>
     <p>If you volunteer, we'll connect you with other organizers at your university. Organizers are marked publicly on <a href="#interest">the list</a>. We'll coordinate with organizers about spreading the word through university mailing lists, campus outreach, and engagements with faculty and staff.</p>
-    <h2 class="dsc" id="join">Join us on Discord</h2>
-    <p class="dsc">Our Discord is where everyone who signs up talks. News reaches it first, every university has its own chat, and organizers plan there together. To get in, confirm your university email and write a line or two about yourself.</p>
-    <p class="dcall dsc"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a></p>
+    <h2>What happens on launch day?</h2>
+    <p>On launch day, everyone who signed up gets an email at the same time, and you'll be able to add your signature to the finalized letter. You can optionally attach a public comment to your signature. Anyone with a verified .edu email will be able to sign, even if they didn't previously fill out the interest form.</p>
+    <p>We anticipate many signatures from people who are hearing about this for the first time, so we'll be counting on everyone to help spread the word leading up to and especially on launch day. We currently plan launch day to be in early December, and we'll notify everyone by email the day before.</p>
+    <h2>Who can take part?</h2>
+    <p>Anyone with a U.S. university email: undergraduates, graduate students, postdocs, faculty and staff.</p>
     <h2>What happens to my information?</h2>
-    <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. Poll answers are anonymously shown as totals. Your answer to “What concerns you most about AI?” won't be displayed publicly. You can find more details on our <a href="#privacy">privacy page</a>.</p>
+    <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. Poll answers are anonymously shown as totals. Your answer to &ldquo;What concerns you most about AI?&rdquo; won't be displayed publicly. You can find more details on our <a href="#privacy">privacy page</a>.</p>
     <h2 id="contact">Contact</h2>
     <ul class="contact" id="contactList"></ul>
   </div>
@@ -1181,7 +1252,7 @@ body.withcount .dcount{display:block}
   <div class="wrap about">
     <h1>Help us improve our message</h1>
     <p style="margin-bottom:28px">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
-    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
+    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race to develop it further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
     <p class="lab" style="margin:-12px 0 20px;font-size:10px">Last updated December 1, 2026.</p>
     <!-- suggestions on the wording: always anonymous -->
     <div class="card suggest" id="suggest">
@@ -1222,7 +1293,7 @@ body.withcount .dcount{display:block}
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
-if(/[?&]cdtune\b/.test(location.search)){var ct=document.createElement("script");ct.src="assets/design/countdown-tuner.js?v=2";document.body.appendChild(ct);}
+if(/[?&]cdtune\b/.test(location.search)){var ct=document.createElement("script");ct.src="assets/design/countdown-tuner.js?v=5";document.body.appendChild(ct);}
 if(/[?&]design\b/.test(location.search)){["assets/design/coolors.js?v=2","assets/design/panel.js?v=4"].forEach(function(src){var s=document.createElement("script");s.src=src;s.async=false;document.body.appendChild(s);});}
 /* on your own machine, a link to the admin page (it opens in local test mode, no sign-in) */
 if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){var adm=document.createElement("a");adm.href="admin.html";adm.textContent="Admin";adm.title="Admin page (local test mode)";
@@ -2276,6 +2347,31 @@ function sendPending(){var list=null;try{list=JSON.parse(localStorage.getItem("o
     var sent=r.data.sent||[],m=$("inviteMsg");S.invitesSent=r.data.total;paintInvLeft();
     if(sent.length){m.textContent="Sent! Invitations are on their way to "+andList(sent)+".";m.classList.add("ok");}},function(){});}
 
+/* ---------- About timeline: a gold marker on the bar at the current moment, while it is within December 1-9 (ET) ---------- */
+(function(){var m=$("tlNow");if(!m)return;var A=Date.UTC(2026,11,1,5),B=Date.UTC(2026,11,10,5);
+  function paint(){var t=Date.now(),f=(t-A)/(B-A);m.hidden=!(f>=0&&f<=1);if(!m.hidden)m.style.left=(f*100)+"%";}
+  paint();setInterval(paint,60000);})();
+
+/* ---------- graduation-year projection (About) ----------
+   How many times longer a task the best AI agents can finish on their own (METR's 50% time horizon, about 40 hours
+   on 2026-11-20) could be by May 31 of each graduation year, at two doubling times: 7 months (2019-2025) and 3.6
+   months (2026). The bar runs from the slow to the fast estimate on a log scale from 1x to 4000x; the axis ticks
+   are placed in the .gradfig CSS. */
+(function(){var box=$("gradRows");if(!box)return;
+  var BASE=Date.UTC(2026,10,20),MAXL=Math.log10(4000),pct=function(x){return Math.max(0,Math.min(1,Math.log10(Math.max(x,1))/MAXL))*100;};
+  /* two significant figures, with commas: 3.2 -> 3, 31.7 -> 32, 3253 -> 3,300 */
+  function fmt(x){if(x<10)return String(Math.round(x));var k=Math.pow(10,Math.floor(Math.log10(x))-1);return (Math.round(x/k)*k).toLocaleString("en-US");}
+  var rows=[["Today","Nov 2026",null]];[2027,2028,2029,2030].forEach(function(y){rows.push([""+y,"Class of",Date.UTC(y,4,31)]);});
+  rows.forEach(function(r){var mo=r[2]?(r[2]-BASE)/(30.44*864e5):0,slow=Math.pow(2,mo/7),fast=Math.pow(2,mo/3.6);
+    var row=mk("div","gfrow"+(r[2]?"":" now")),yr=mk("div","gfyr"),t=mk("div","gftrack"),bar=mk("span","gfbar"),val=mk("span","gfval");
+    if(r[2])yr.appendChild(document.createTextNode(r[1]));yr.appendChild(mk("b",null,r[0]));if(!r[2])yr.appendChild(document.createTextNode(r[1]));
+    var a=pct(slow),b=Math.max(pct(fast),a+1.2);bar.style.left=(r[2]?a:0)+"%";bar.style.width=(r[2]?b-a:1.2)+"%";
+    val.textContent=r[2]?(fmt(slow)===fmt(fast)?fmt(fast):fmt(slow)+"\u2013"+fmt(fast))+"\u00d7":"1\u00d7";
+    if(b>70){val.style.right=(100-b)+"%";val.style.padding="0 8px";val.style.color="#fff";}else val.style.left=b+"%";
+    t.appendChild(bar);t.appendChild(val);row.appendChild(yr);row.appendChild(t);box.appendChild(row);});
+  var fig=$("gradFig");if("IntersectionObserver" in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){fig.classList.add("on");o.disconnect();}},{threshold:.35}).observe(fig);}else fig.classList.add("on");
+})();
+
 /* ---------- tabs ---------- */
 var ANCH={"#organizers":1,"#why-wait":1,"#help":1,"#why-draft":1,"#contact":1};
 var CONTACT=[["Email","mailto:contact@ourfuturesfirst.org","contact@ourfuturesfirst.org","assets/mail.svg"],["Instagram","https://www.instagram.com/ourfuturesfirst/","ourfuturesfirst","assets/instagram.svg"],["X","https://x.com/ourfuturesfirst","ourfuturesfirst","assets/x.svg"],["Discord","https://discord.gg/NqcenEuMFR","discord.gg/NqcenEuMFR","assets/discord.svg"]];
@@ -2310,7 +2406,7 @@ var RELEASE=Date.UTC(2026,11,7,21,0,0),cdTimer=null;
   if(/\s/.test(p.timeZoneName||""))new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"}).formatToParts(d).forEach(function(x){if(x.type==="timeZoneName")p.timeZoneName=x.value;});
   $("cdWhen").textContent=p.weekday+", "+p.month+" "+p.day+", "+p.hour+(p.minute&&p.minute!=="00"?":"+p.minute:"")+" "+p.dayPeriod+" "+p.timeZoneName;
 }catch(x){}})();
-function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0;$("countdown").hidden=!on;
+function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0;$("countdown").hidden=!on;$("cdSpace").hidden=!on;
   if(!on){clearInterval(cdTimer);cdTimer=null;return;}
   var t=Math.floor(left/1000),two=function(n){return(n<10?"0":"")+n;};
   $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=two(Math.floor(t/3600)%24);$("cdM").textContent=two(Math.floor(t/60)%60);$("cdS").textContent=two(t%60);

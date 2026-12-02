@@ -49,11 +49,12 @@ var p=document.createElement("div");p.id="cdTune";
 var h=document.createElement("h4");h.innerHTML="Countdown tuner <span><button type='button' data-a='jump'>Show</button> <button type='button' data-a='min'>&minus;</button></span>";p.appendChild(h);
 C.forEach(function(c){var l=document.createElement("label"),t=document.createElement("span");t.textContent=c[1];l.appendChild(t);var inp;
   if(c[2]==="color"){inp=document.createElement("input");inp.type="color";inp.value=val(c[0]);l.appendChild(inp);}
+  else if(c[2]==="check"){inp=document.createElement("input");inp.type="checkbox";inp.checked=!!val(c[0]);l.appendChild(inp);}
   else if(c[2]==="font"){var o=document.createElement("output");l.appendChild(o);inp=document.createElement("select");
     FONTS.forEach(function(f){var op=document.createElement("option");op.value=op.textContent=f;inp.appendChild(op);});inp.value=val(c[0]);l.appendChild(inp);}
   else{var out=document.createElement("output");out.textContent=val(c[0])+c[7];l.appendChild(out);inp=document.createElement("input");inp.type="range";
     inp.min=c[4];inp.max=c[5];inp.step=c[6];inp.value=val(c[0]);l.appendChild(inp);}
-  inp.addEventListener("input",function(){V[c[0]]=c[2]==="range"?+inp.value:inp.value;if(out)out.textContent=inp.value+c[7];apply();});
+  inp.addEventListener("input",function(){V[c[0]]=c[2]==="range"?+inp.value:c[2]==="check"?inp.checked:inp.value;if(out)out.textContent=inp.value+c[7];apply();});
   p.appendChild(l);});
 var row=document.createElement("div");row.className="row";row.innerHTML="<button type='button' data-a='copy'>Copy CSS</button><button type='button' data-a='reset'>Reset</button>";p.appendChild(row);
 var msg=document.createElement("p");msg.className="msg";p.appendChild(msg);
@@ -61,7 +62,7 @@ p.addEventListener("click",function(e){var a=e.target.getAttribute&&e.target.get
   if(a==="min")p.classList.toggle("min");
   if(a==="jump")box.scrollIntoView({block:"center",behavior:"smooth"});
   if(a==="reset"){V={};try{localStorage.removeItem(KEY);}catch(x){}apply();location.reload();}
-  if(a==="copy"){var o=vars(),txt=Object.keys(o).length?".countdown{"+Object.keys(o).map(function(k){return k+":"+o[k];}).join(";")+"}":"/* nothing changed */";
+  if(a==="copy"){var o=vars(),txt=(Object.keys(o).length?".countdown{"+Object.keys(o).map(function(k){return k+":"+o[k];}).join(";")+"}":"/* countdown styles unchanged */")+"";
     var done=function(){msg.textContent="Copied. Paste it to Claude or into index.html.";};
     try{navigator.clipboard.writeText(txt).then(done,function(){msg.textContent=txt;});}catch(x){msg.textContent=txt;}}});
 document.body.appendChild(p);apply();
