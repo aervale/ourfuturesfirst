@@ -116,6 +116,15 @@ that makes it true.
 - 2026-11-30 David: a countdown to the letter's release (Saturday 2026-12-05, 4 PM ET = 21:00 UTC) sits centered
   above the big button, behind the page switch `countdown` (starts off). It hides itself once the time has passed. The date
   is `RELEASE` in index.html; the label shows it in the visitor's time zone ("1 PM PT"), Eastern if the browser can't say.
+- 2026-12-01 April: the release is now Monday 2026-12-07, 4 PM ET (21:00 UTC). The big countdown is a framed timer
+  (gold line, slow glow, date on top, "Letter release" below); a small copy sits in the top bar on every page
+  (`body.cdhead`), floating centred under the bar on phones. Both follow the `countdown` switch. `?cdtune` opens a
+  styling panel (assets/design/countdown-tuner.js). Branch `about-page-countdown`, not merged yet.
+- 2026-12-01 April (branch `about-page-countdown`): About rewritten ("Who are we?", "Why does the letter center around
+  international pacing?" with sources), a graduation-year chart of how many times more capable AI could be (METR
+  time-horizon doubling every 7 and 3.6 months, log scale), and a vertical timeline under "Why can't I sign the letter
+  now?": rings for pre-release (Dec 3) and letter release (Dec 7, 4 PM ET), spreading interest and collecting opinions
+  in between, signing after. Big screens use more width (Letter a little narrower than About).
 - 2026-11-30 April: wider screens use the full banner (`assets/banner-dark.jpg`, its horizon inside the fade); phones
   use `assets/banner-sky.jpg` (cut off above the horizon), zoomed on the star, fading out on a diagonal just above
   the headline. The About page has no banner for now (`assets/about-star.jpg` is kept for later). Story backgrounds: hourglass, ribbons, paper (arcs dropped).

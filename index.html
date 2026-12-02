@@ -73,6 +73,14 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 /* narrow phones: the star alone stands for the name, so the four tabs and both icons fit; the words stay for screen readers */
 @media (max-width:480px){.top .brand{font-size:0;gap:0;letter-spacing:0}}
 .tabs{display:flex;gap:28px;align-self:stretch}
+.cdtop{display:none;align-items:center;gap:10px;margin:0 auto 0 28px;padding:5px 0;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--star);text-decoration:none;white-space:nowrap}
+.cdtop b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+body.cdhead .cdtop:not([hidden]){display:inline-flex}
+@media (max-width:760px) and (min-width:621px){body.cdhead .cdtop:not([hidden]){margin-left:12px;gap:6px;padding:4px 0}.cdtop span{display:none}}
+/* phones: the countdown floats centred just below the top bar, and stays there as the page scrolls */
+@media (max-width:620px){body.cdhead .cdtop:not([hidden]){position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);margin:0;gap:8px;padding:5px 12px;font-size:10px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
 .tabs a{display:flex;align-items:center;text-decoration:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -119,30 +127,28 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 /* under the Discord button: how many are already there */
 .dproof{flex-basis:100%;color:var(--ink);font-size:.875rem}
 .dproof b{font-weight:600}
-/* countdown to the letter's release (switch "countdown"): floats centred just below the top bar on every page */
+/* countdown to the letter's release, centered above the big button (switch "countdown") */
 /* framed in a thin gold line with a slow glow; the date above the figures, "Letter release" below them in the same
    letters. Square corners; each figure has a fixed width, so the frame never changes size as the numbers tick.
    Every value is a variable, so the countdown tuner (?cdtune) can try others. */
 .countdown{--cd-line:color-mix(in srgb,var(--star) 55%,transparent);--cd-bw:1px;--cd-tint:12%;--cd-glow:42%;--cd-speed:4s;
-  --cd-fig:2rem;--cd-top:var(--ink);--cd-bot:color-mix(in srgb,var(--star) 75%,var(--ink));--cd-colon:color-mix(in srgb,var(--star) 70%,transparent);
-  --cd-label:var(--star);--cd-gap:12px;--cd-padx:22px;--cd-pady:12px;--cd-font:var(--head);
-  position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:4;display:inline-block;margin:0;padding:var(--cd-pady) var(--cd-padx) calc(var(--cd-pady) - 2px);text-align:center;
+  --cd-fig:3.2rem;--cd-top:var(--ink);--cd-bot:color-mix(in srgb,var(--star) 75%,var(--ink));--cd-colon:color-mix(in srgb,var(--star) 70%,transparent);
+  --cd-label:var(--star);--cd-gap:16px;--cd-padx:34px;--cd-pady:22px;--cd-font:var(--head);
+  position:relative;display:inline-block;margin:8px 0 56px;padding:var(--cd-pady) var(--cd-padx) calc(var(--cd-pady) - 2px);text-align:center;
   border:var(--cd-bw) solid var(--cd-line);border-radius:0;
-  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--star) var(--cd-tint),transparent),transparent 70%),color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--star) var(--cd-tint),transparent),transparent 70%),color-mix(in srgb,var(--ink) 3%,transparent);
   animation:cdglow var(--cd-speed) ease-in-out infinite}
 @keyframes cdglow{0%,100%{box-shadow:0 0 28px -6px color-mix(in srgb,var(--star) calc(var(--cd-glow) * .55),transparent)}50%{box-shadow:0 0 46px -4px color-mix(in srgb,var(--star) var(--cd-glow),transparent)}}
-.cdwhen,.cdname{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cd-label)}
-.cdwhen{margin:0 0 8px}
-.cdname{margin:8px 0 0}
-.countdown .lab{font-size:9.5px}
-.cdspace{height:150px}
+.cdwhen,.cdname{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cd-label)}
+.cdwhen{margin:0 0 16px}
+.cdname{margin:16px 0 0}
 .cdrow{display:flex;justify-content:center;align-items:flex-start;gap:var(--cd-gap)}
 .cdrow>i{font-style:normal;font-family:var(--cd-font);font-size:calc(var(--cd-fig) * .86);line-height:1;color:var(--cd-colon);transform:translateY(-.06em)}
 .cdrow b{display:block;width:2.4ch;margin:0 auto;font-family:var(--cd-font);font-weight:var(--hx);font-stretch:var(--hs);font-size:min(var(--cd-fig),11vw);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,var(--cd-top) 30%,var(--cd-bot));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cdrow .lab{display:block;margin-top:5px}
+.cdrow .lab{display:block;margin-top:9px}
 @media (prefers-reduced-motion:reduce){.countdown{animation:none}}
-@media (max-width:560px){.countdown{--cd-padx:14px;--cd-pady:9px;--cd-gap:6px;--cd-fig:1.5rem}.cdwhen,.cdname{font-size:9.5px;letter-spacing:.14em}.cdspace{height:124px}}
+@media (max-width:560px){.countdown{margin-bottom:36px;--cd-padx:16px;--cd-pady:18px;--cd-gap:8px;--cd-fig:2.1rem}.cdwhen,.cdname{font-size:11px;letter-spacing:.14em}}
 .ticker{position:relative;overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker div{display:inline-block;animation:tick 60s linear infinite}
 .ticker:hover div{animation-play-state:paused}
@@ -687,27 +693,30 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)}
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
 .about p{color:var(--mute);font-size:1.0625rem}
-/* timeline (About, "Why can't I sign the letter now?"): a solid bar labelled with the days of December 1-9 (no tick
-   marks), with each event hanging below it on a thin line, staggered so the labels never overlap. The two stretches
-   (collecting opinions, then signing) are gold lines just under the bar. Positions are % of the nine days, ET. */
-.tl{position:relative;margin:30px 0 8px;height:230px;--bar:26px}
-.tlbar{position:relative;height:var(--bar);background:var(--star)}
-.tlbar span{position:absolute;top:0;height:100%;display:flex;align-items:center;padding-left:6px;
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap}
-.tlbar em{font-style:normal}
-.tlspan{position:absolute;top:calc(var(--bar) + 4px);height:3px;background:var(--star)}
-.tlspan.open{background:linear-gradient(90deg,var(--star),transparent)}
-.tlnow{position:absolute;top:-9px;width:0;height:0;border:6px solid transparent;border-top-color:#D8352B;transform:translateX(-6px)}
-.tlev{position:absolute;top:var(--bar);width:max-content;max-width:190px;padding:var(--d) 0 0 10px;border-left:1px solid var(--faint)}
-.tlev.l1{--d:22px}.tlev.l2{--d:84px}.tlev.l3{--d:146px}
-.tlev.mid{transform:translateX(-50%);border-left:0;text-align:center;padding-left:0}
-.tlev.mid::before{content:"";position:absolute;left:50%;top:4px;height:calc(var(--d) - 8px);border-left:1px solid var(--faint)}
-.tlev.end{transform:translateX(-100%);border-left:0;border-right:1px solid var(--faint);padding:var(--d) 10px 0 0;text-align:right}
-.tlev .tldate{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--star);margin-bottom:3px}
-.tlev b{display:block;font-family:var(--head);font-weight:var(--hw);font-size:1rem;line-height:1.25;color:var(--ink)}
-/* phones: four depths, ordered so no line passes through a label above it; the opinions line drops from the middle of the screen */
-@media (max-width:620px){.tl{height:286px;--bar:24px}.tlbar span{font-size:9.5px;letter-spacing:.04em;padding-left:4px}.tlbar em{display:none}.tlev{max-width:128px}.tlev b{font-size:.92rem}.tlev .tldate{font-size:10px}
-  .tlev.l1{--d:18px}.tlev.ev-op{--d:70px;left:52%!important;max-width:140px}.tlev.ev-rel{--d:144px}.tlev.ev-sign{--d:198px}}
+/* timeline (About, "Why can't I sign the letter now?"): a vertical line with a ring for each date (the text inside),
+   and what happens in between hanging off the line on dotted leaders, alternating sides. Each ring fills in gold
+   as its date approaches, counted from December 1, and is complete once the date has come. */
+.vt{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);align-items:center;max-width:620px;margin:34px auto 12px}
+.vtc{grid-column:2;width:132px;height:132px;border-radius:50%;position:relative;display:grid;place-items:center;text-align:center;--p:0;
+  background:conic-gradient(var(--star) calc(var(--p) * 1%),color-mix(in srgb,var(--star) 22%,transparent) 0)}
+.vtc::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg)}
+.vtc>div{position:relative;padding:0 14px}
+.vtc b{display:block;font-family:var(--head);font-weight:var(--hw);font-size:1.02rem;line-height:1.2;color:var(--ink)}
+.vtd{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--star);margin-bottom:4px}
+.vts{grid-column:2;justify-self:center;position:relative;width:4px;height:92px;background:color-mix(in srgb,var(--star) 60%,transparent)}
+.vts::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:var(--star);transform:translate(-50%,-50%)}
+.vts.end{background:linear-gradient(var(--star),transparent);height:110px}
+.vts.end::after{top:42%}
+.vtl{display:flex;align-items:center;gap:0;min-width:0}
+.vtl b{font-family:var(--head);font-weight:var(--hw);font-size:1.02rem;line-height:1.25;color:var(--ink)}
+.vtl.l{grid-column:1;flex-direction:column;align-items:flex-end;text-align:right;position:relative;padding-right:22px}
+.vtl.r{grid-column:3;flex-direction:column;align-items:flex-start;text-align:left;position:relative;padding-left:22px}
+/* the dotted leader runs from the label to the dot on the line, across half the middle column */
+.vtl i{position:absolute;top:50%;width:68px;border-top:2px dotted color-mix(in srgb,var(--star) 55%,transparent)}
+.vtl.l i{right:-58px}.vtl.r i{left:-58px}
+.vtl.empty{padding:0}
+@media (max-width:620px){.vt{grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr)}.vtc{width:108px;height:108px}.vtc::before{inset:6px}.vtc>div{padding:0 10px}
+  .vtc b,.vtl b{font-size:.92rem}.vtd{font-size:9.5px;letter-spacing:.08em}.vtl.l{padding-right:14px}.vtl.r{padding-left:14px}.vtl i{width:52px}.vtl.l i{right:-46px}.vtl.r i{left:-46px}.vts{height:80px}}
 /* graduation-year projection (About, pacing section) */
 .gradfig{margin:32px 0 8px;--lab:118px;--m:calc((100% - var(--lab)) * .2776 + var(--lab));--y:calc((100% - var(--lab)) * .5552 + var(--lab));--d:calc((100% - var(--lab)) * .8329 + var(--lab))}
 .gradfig h3{font-family:var(--head);font-weight:var(--hw);font-size:1.25rem;line-height:1.25;margin:0 0 18px;color:var(--ink)}
@@ -901,6 +910,7 @@ body.withcount .dcount{display:block}
   .ticker{margin-top:16px;margin-bottom:16px}
   /* the countdown, big button and lines under it: one centred stack under the headline and map */
   .voice{align-items:center;padding-top:24px;padding-bottom:8px}
+  .countdown{text-align:center;margin-bottom:56px}
   /* the counts under the map: each centred in its half of the map's width */
   .hero>.tally{text-align:center}
   .hero>.tally .stat .recent{justify-content:center}
@@ -915,10 +925,12 @@ body.withcount .dcount{display:block}
 }
 </style>
 </head>
-<body>
+<body class="cdhead">
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#interest" aria-label="Our Futures First, home"><svg class="star" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="ofs0" gradientUnits="userSpaceOnUse" x1="30.46" y1="29.30" x2="40.58" y2="18.94"><stop offset="0" stop-color="#AE711A"/><stop offset="1" stop-color="#CB8A23"/></linearGradient><linearGradient id="ofs1" gradientUnits="userSpaceOnUse" x1="30.70" y1="29.54" x2="41.06" y2="19.42"><stop offset="0" stop-color="#AE711A"/><stop offset="1" stop-color="#CB8A23"/></linearGradient><linearGradient id="ofs2" gradientUnits="userSpaceOnUse" x1="30.70" y1="30.46" x2="41.06" y2="40.58"><stop offset="0" stop-color="#EFB24D"/><stop offset="1" stop-color="#E39F32"/></linearGradient><linearGradient id="ofs3" gradientUnits="userSpaceOnUse" x1="30.46" y1="30.70" x2="40.58" y2="41.06"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs4" gradientUnits="userSpaceOnUse" x1="29.54" y1="30.70" x2="19.42" y2="41.06"><stop offset="0" stop-color="#4F2A0A"/><stop offset="1" stop-color="#4A2809"/></linearGradient><linearGradient id="ofs5" gradientUnits="userSpaceOnUse" x1="29.30" y1="30.46" x2="18.94" y2="40.58"><stop offset="0" stop-color="#4F2A0A"/><stop offset="1" stop-color="#4A2809"/></linearGradient><linearGradient id="ofs6" gradientUnits="userSpaceOnUse" x1="29.30" y1="29.54" x2="18.94" y2="19.42"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs7" gradientUnits="userSpaceOnUse" x1="29.54" y1="29.30" x2="19.42" y2="18.94"><stop offset="0" stop-color="#EFB24D"/><stop offset="1" stop-color="#E39F32"/></linearGradient><linearGradient id="ofs8" gradientUnits="userSpaceOnUse" x1="29.82" y1="28.62" x2="29.65" y2="2.05"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs9" gradientUnits="userSpaceOnUse" x1="30.18" y1="28.62" x2="30.35" y2="2.05"><stop offset="0" stop-color="#E5A43A"/><stop offset="1" stop-color="#F1C76C"/></linearGradient><linearGradient id="ofs10" gradientUnits="userSpaceOnUse" x1="31.38" y1="29.82" x2="57.95" y2="29.65"><stop offset="0" stop-color="#E5A43A"/><stop offset="1" stop-color="#F1C76C"/></linearGradient><linearGradient id="ofs11" gradientUnits="userSpaceOnUse" x1="31.38" y1="30.18" x2="57.95" y2="30.35"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs12" gradientUnits="userSpaceOnUse" x1="30.18" y1="31.38" x2="30.35" y2="57.95"><stop offset="0" stop-color="#C88621"/><stop offset="1" stop-color="#925914"/></linearGradient><linearGradient id="ofs13" gradientUnits="userSpaceOnUse" x1="29.82" y1="31.38" x2="29.65" y2="57.95"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs14" gradientUnits="userSpaceOnUse" x1="28.62" y1="30.18" x2="2.05" y2="30.35"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs15" gradientUnits="userSpaceOnUse" x1="28.62" y1="29.82" x2="2.05" y2="29.65"><stop offset="0" stop-color="#C88621"/><stop offset="1" stop-color="#925914"/></linearGradient></defs><path d="M30 30L41.5 18.5L30 24Z" fill="url(#ofs0)" stroke="url(#ofs0)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 18.5L36 30Z" fill="url(#ofs1)" stroke="url(#ofs1)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 41.5L36 30Z" fill="url(#ofs2)" stroke="url(#ofs2)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 41.5L30 36Z" fill="url(#ofs3)" stroke="url(#ofs3)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 41.5L30 36Z" fill="url(#ofs4)" stroke="url(#ofs4)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 41.5L24 30Z" fill="url(#ofs5)" stroke="url(#ofs5)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 18.5L24 30Z" fill="url(#ofs6)" stroke="url(#ofs6)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 18.5L30 24Z" fill="url(#ofs7)" stroke="url(#ofs7)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 0L25.6 25.6Z" fill="url(#ofs8)" stroke="url(#ofs8)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 0L34.4 25.6Z" fill="url(#ofs9)" stroke="url(#ofs9)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L60 30L34.4 25.6Z" fill="url(#ofs10)" stroke="url(#ofs10)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L60 30L34.4 34.4Z" fill="url(#ofs11)" stroke="url(#ofs11)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 60L34.4 34.4Z" fill="url(#ofs12)" stroke="url(#ofs12)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 60L25.6 34.4Z" fill="url(#ofs13)" stroke="url(#ofs13)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L0 30L25.6 34.4Z" fill="url(#ofs14)" stroke="url(#ofs14)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L0 30L25.6 25.6Z" fill="url(#ofs15)" stroke="url(#ofs15)" stroke-width=".15" stroke-linejoin="round"/></svg>Our Futures First</a>
+  <!-- a small countdown in the top bar on every page, shown while the countdown switch is on (the "cdhead" class on <body>; the countdown tuner can turn it off to compare) -->
+  <a class="cdtop" id="cdTop" href="#interest" hidden><span>Letter release</span><b id="cdTopT">0d 00:00:00</b></a>
   <nav class="tabs" aria-label="Sections">
     <a href="#interest" id="tabInterest">Interest</a>
     <a href="#results" id="tabResults">Results</a>
@@ -927,14 +939,6 @@ body.withcount .dcount{display:block}
     <a class="navd dsc" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
   </nav>
 </div></header>
-<!-- the release countdown: a framed timer that floats centred just below the top bar on every page while the countdown switch is on;
- the spacer after it keeps it from covering the top of the page before you scroll -->
-<div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
-  <p class="cdwhen" id="cdWhen">Monday, Dec 7, 4 PM ET</p>
-  <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
-  <p class="cdname">Letter release</p>
-</div>
-<div class="cdspace" id="cdSpace" hidden></div>
 
 <main>
 <div id="viewInterest">
@@ -961,6 +965,12 @@ body.withcount .dcount{display:block}
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
   <div class="wrap voice">
+    <!-- a framed timer: the date on top, the four figures, "Letter release" underneath (April, 2026-12-01) -->
+    <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
+      <p class="cdwhen" id="cdWhen">Monday, Dec 7, 4 PM ET</p>
+      <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
+      <p class="cdname">Letter release</p>
+    </div>
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
     <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
     <p class="signinnote" id="signinNote" role="status" hidden></p>
@@ -1181,14 +1191,12 @@ body.withcount .dcount{display:block}
     <p>Since no one company or country can slow down alone, we believe the answer is a global pacing proposal. This is a difficult feat to achieve, and will need more global infrastructure such as a <a href="https://www.axios.com/2026/09/22/trump-china-ai-hotline-xi-summit" target="_blank" rel="noopener">US-China AI incident hotline</a>, <a href="https://pacing-ai.com/home" target="_blank" rel="noopener">compute verification</a>, and <a href="https://carnegieendowment.org/emissary/2026/07/ai-safety-parallel-us-china" target="_blank" rel="noopener">shared testing standards</a>. There is much work to be done, but the will to pace AI development is there, and we want students' voices behind it.</p>
     <h2 id="why-wait">Why can't I sign the letter now?</h2>
     <p>We want this initiative to reach many campuses across the U.S. and to hear from as many people as possible before settling on the wording. <a href="#draft">The current wording is here.</a> We'll post any updates here on this site and follow up with everyone when the letter is ready to sign. In the meantime, we'd greatly appreciate your help with spreading the word within and between campuses.</p>
-    <div class="tl" id="tline" role="img" aria-label="Timeline: December 3, pre-release. December 3 to 7, spread interest and collect opinions. December 7 at 4 PM Eastern, letter release. After December 7, sign the letter.">
-      <div class="tlbar" aria-hidden="true"><span style="left:0.000%"><em>Dec&nbsp;</em>1</span><span style="left:11.111%">2</span><span style="left:22.222%">3</span><span style="left:33.333%">4</span><span style="left:44.444%">5</span><span style="left:55.556%">6</span><span style="left:66.667%">7</span><span style="left:77.778%">8</span><span style="left:88.889%">9</span><i class="tlnow" id="tlNow" hidden></i></div>
-      <div class="tlspan" style="left:22.222%;width:51.852%"></div>
-      <div class="tlspan open" style="left:74.074%;right:0"></div>
-      <div class="tlev l1" style="left:22.222%"><span class="tldate">Dec 3</span><b>Pre-release</b></div>
-      <div class="tlev l2 mid ev-op" style="left:48.148%"><span class="tldate">Dec 3&ndash;7</span><b>Spread interest and collect opinions</b></div>
-      <div class="tlev l1 end ev-rel" style="left:74.074%"><span class="tldate">Dec 7, 4 PM ET</span><b>Letter release</b></div>
-      <div class="tlev l3 end ev-sign" style="left:87.037%"><span class="tldate">After Dec 7</span><b>Sign the letter</b></div>
+    <div class="vt" id="tline" aria-label="Timeline">
+      <div class="vtc" data-at="2026-12-03T05:00:00Z"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
+      <div class="vtl l"><span class="vtd">Dec 3&ndash;7</span><b>Spread interest</b><i></i></div><div class="vts"></div><div></div>
+      <div class="vtl l empty"></div><div class="vts"></div><div class="vtl r"><i></i><span class="vtd">Dec 3&ndash;7</span><b>Collect opinions</b></div>
+      <div class="vtc" data-at="2026-12-07T21:00:00Z"><div><span class="vtd">Dec 7, 4 PM ET</span><b>Letter release</b></div></div>
+      <div></div><div class="vts end"></div><div class="vtl r"><i></i><span class="vtd">After Dec 7</span><b>Sign the letter</b></div>
     </div>
     <h2 id="help">How can I help?</h2>
     <p>The best thing you can do is spread the word to your friends at your own university and at others, and in the communities you're part of.</p>
@@ -2347,9 +2355,9 @@ function sendPending(){var list=null;try{list=JSON.parse(localStorage.getItem("o
     var sent=r.data.sent||[],m=$("inviteMsg");S.invitesSent=r.data.total;paintInvLeft();
     if(sent.length){m.textContent="Sent! Invitations are on their way to "+andList(sent)+".";m.classList.add("ok");}},function(){});}
 
-/* ---------- About timeline: a gold marker on the bar at the current moment, while it is within December 1-9 (ET) ---------- */
-(function(){var m=$("tlNow");if(!m)return;var A=Date.UTC(2026,11,1,5),B=Date.UTC(2026,11,10,5);
-  function paint(){var t=Date.now(),f=(t-A)/(B-A);m.hidden=!(f>=0&&f<=1);if(!m.hidden)m.style.left=(f*100)+"%";}
+/* ---------- About timeline: each ring fills as its date approaches, counted from December 1 (ET) ---------- */
+(function(){var c=[].slice.call(document.querySelectorAll("#tline .vtc"));if(!c.length)return;var A=Date.UTC(2026,11,1,5);
+  function paint(){var t=Date.now();c.forEach(function(e){var at=Date.parse(e.getAttribute("data-at")),f=Math.max(0,Math.min(1,(t-A)/(at-A)));e.style.setProperty("--p",(f*100).toFixed(1));});}
   paint();setInterval(paint,60000);})();
 
 /* ---------- graduation-year projection (About) ----------
@@ -2406,10 +2414,11 @@ var RELEASE=Date.UTC(2026,11,7,21,0,0),cdTimer=null;
   if(/\s/.test(p.timeZoneName||""))new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"}).formatToParts(d).forEach(function(x){if(x.type==="timeZoneName")p.timeZoneName=x.value;});
   $("cdWhen").textContent=p.weekday+", "+p.month+" "+p.day+", "+p.hour+(p.minute&&p.minute!=="00"?":"+p.minute:"")+" "+p.dayPeriod+" "+p.timeZoneName;
 }catch(x){}})();
-function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0;$("countdown").hidden=!on;$("cdSpace").hidden=!on;
+function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0;$("countdown").hidden=!on;$("cdTop").hidden=!on;
   if(!on){clearInterval(cdTimer);cdTimer=null;return;}
   var t=Math.floor(left/1000),two=function(n){return(n<10?"0":"")+n;};
   $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=two(Math.floor(t/3600)%24);$("cdM").textContent=two(Math.floor(t/60)%60);$("cdS").textContent=two(t%60);
+  $("cdTopT").textContent=Math.floor(t/86400)+"d "+two(Math.floor(t/3600)%24)+":"+two(Math.floor(t/60)%60)+":"+two(t%60);
   if(!cdTimer)cdTimer=setInterval(paintCountdown,1000);}
 /* how many people are in our Discord: read from its public invite, once per visit, only while the switch is on */
 var DCOUNT=null;

@@ -11,6 +11,7 @@ var FONTS=["(site heading)","Prata","Tenor Sans","EB Garamond","Playfair Display
   "Bebas Neue","Oswald","Big Shoulders Display","Anton","League Spartan","Jost","Montserrat","Space Grotesk","IBM Plex Mono","DM Mono"];
 /* [key, label, kind, default, min, max, step, unit] */
 var C=[
+  ["head","Also in the top bar","check",true],
   ["lineHex","Border colour","color","#D3993C"],["lineA","Border strength","range",55,0,100,1,"%"],["bw","Border width","range",1,0,6,1,"px"],
   ["tint","Gold wash","range",12,0,50,1,"%"],["glow","Glow","range",42,0,100,1,"%"],["speed","Glow speed","range",4,1,12,.5,"s"],
   ["font","Figure font","font","(site heading)"],["fig","Figure size","range",3.2,2,8,.1,"rem"],
@@ -27,8 +28,10 @@ function vars(){var o={};
   Object.keys(m).forEach(function(k){if(!(k in V))return;var c=C.filter(function(c){return c[0]===k;})[0];o[m[k]]=V[k]+(c[7]||"");});
   if("font" in V&&V.font!=="(site heading)")o["--cd-font"]='"'+V.font+'",var(--head)';
   return o;}
+function headOn(){return !!val("head");}
 function apply(){["--cd-line","--cd-bw","--cd-tint","--cd-glow","--cd-speed","--cd-fig","--cd-top","--cd-bot","--cd-colon","--cd-label","--cd-gap","--cd-padx","--cd-pady","--cd-font"].forEach(function(p){box.style.removeProperty(p);});
   var o=vars();Object.keys(o).forEach(function(p){box.style.setProperty(p,o[p]);});fontLink(V.font);
+  document.body.classList.toggle("cdhead",headOn());var top=document.getElementById("cdTop");if(top&&headOn())top.hidden=false;
   try{localStorage.setItem(KEY,JSON.stringify(V));}catch(x){}}
 
 /* ---------- the panel ---------- */
@@ -62,7 +65,7 @@ p.addEventListener("click",function(e){var a=e.target.getAttribute&&e.target.get
   if(a==="min")p.classList.toggle("min");
   if(a==="jump")box.scrollIntoView({block:"center",behavior:"smooth"});
   if(a==="reset"){V={};try{localStorage.removeItem(KEY);}catch(x){}apply();location.reload();}
-  if(a==="copy"){var o=vars(),txt=(Object.keys(o).length?".countdown{"+Object.keys(o).map(function(k){return k+":"+o[k];}).join(";")+"}":"/* countdown styles unchanged */")+"";
+  if(a==="copy"){var o=vars(),txt=(Object.keys(o).length?".countdown{"+Object.keys(o).map(function(k){return k+":"+o[k];}).join(";")+"}":"/* countdown styles unchanged */")+(headOn()?"":"\n/* hide the top-bar countdown (remove body.cdhead) */");
     var done=function(){msg.textContent="Copied. Paste it to Claude or into index.html.";};
     try{navigator.clipboard.writeText(txt).then(done,function(){msg.textContent=txt;});}catch(x){msg.textContent=txt;}}});
 document.body.appendChild(p);apply();
