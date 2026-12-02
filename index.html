@@ -695,8 +695,8 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .draft{margin:0 0 28px;padding:6px 0 6px 24px;border-left:3px solid var(--accent);font-family:var(--head);font-weight:var(--hw);font-size:clamp(1.0625rem,.7rem + 1.5vw,1.7rem);line-height:1.3;color:var(--ink)}
 /* the letter sits between large quotation marks: the opening one on its own line above the text, the closing one below
    on the right, so neither ever covers a word. More space between lines than the rest of the page. */
-.draft{quotes:"\201C" "\201D";border-left:0;padding:0 0 0 36px;line-height:1.6;margin-bottom:36px}
-.draft::before,.draft::after{display:block;font-family:var(--head);font-size:4.2em;line-height:1;height:.5em;color:var(--accent);pointer-events:none}
+.draft{quotes:"\201C" "\201D";border-left:0;padding:0 36px;line-height:1.6;margin-bottom:36px}
+.draft::before,.draft::after{display:block;font-family:var(--head);font-size:4.2em;line-height:1;height:.5em;color:var(--star);pointer-events:none}
 .draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)}
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
 .about p{color:var(--mute);font-size:1.0625rem}
@@ -843,7 +843,7 @@ body.withcount .dcount{display:block}
   .contact li{grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:1rem}
   .contact a{overflow-wrap:anywhere}
   /* the letter: less indent, more room for the words */
-  .draft{padding-left:20px}
+  .draft{padding-left:20px;padding-right:20px}
   .draft::before{margin-left:calc(-20px - .04em)}
 }
 @media (max-width:360px){
@@ -903,14 +903,12 @@ body.withcount .dcount{display:block}
    the big "Add your voice" button (and the countdown above it) lines up with the left column instead of the middle */
 /* big screens: every page uses more of the width, with less empty space at the sides */
 @media (min-width:1360px){
-  .wrap{max-width:min(1520px,calc(100vw - 120px))}
+  .wrap{max-width:min(1360px,calc(100vw - 120px))}
   #viewInterest .wrap{max-width:1200px} /* the main page keeps its usual width */
-  html .about{max-width:calc(108ch + 56px)} /* "html" so these beat the 921px rule below */
-  html #viewDraft .about{max-width:calc(88ch + 56px)} /* the Letter page a little narrower than the rest */
 }
 @media (min-width:921px){
-  .about{max-width:calc(80ch + 56px);padding-top:96px;padding-bottom:128px}
-  #viewDraft .about{max-width:calc(90ch + 56px)}
+  .about,#viewDraft .about{max-width:920px} /* About, Letter and Privacy all the same width */
+  .about{padding-top:96px;padding-bottom:128px}
   .about h1{margin-bottom:56px}
   .about h2{margin-top:64px;margin-bottom:16px}
   .about p+p{margin-top:20px}
