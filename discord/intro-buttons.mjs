@@ -64,7 +64,7 @@ if (hello) {
 // campus channels: the "is the first one here" / "just joined" line, then the quoted intro
 for (const c of campuses) {
 	for (const m of await history(c.id)) {
-		const who = ours(m) && m.content.includes('\n\n> ') && m.content.match(/^<@(\d+)> (is the first one here|just joined from)/)?.[1];
+		const who = ours(m) && m.content.includes('\n> ') && m.content.match(/^<@(\d+)> (is the first one here|just joined from)/)?.[1];
 		if (who && members.has(who) && !found[who]?.campus_msg) (found[who] ??= {}).campus_msg = m.id, (found[who].campus_channel = c.id);
 	}
 }

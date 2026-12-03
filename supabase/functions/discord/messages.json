@@ -47,7 +47,7 @@
   "placed": "You're in{name}! Your campus chat is {campus} for **{uni}**, where {people}.\n\n**A few things to do first**\n1. Your intro is up in {introductions} and {campus}, so say hi to the others there.\n2. Send your personal link from {site} to a few people at {uni}.\n3. Keep an eye on {announcements} for launch day.",
   "notSigned": "\n\nOne more thing: we couldn't find a confirmed sign-up for this email. Add your voice at {site} so you're counted.",
   "campusFirst": "{user} is the first one here from **{uni}**! Everyone else who joins from {uni} will land in this channel too.",
-  "campusJoined": "{user} just joined from **{uni}**, so there are {count} of you now.",
+  "campusJoined": "{user} just joined from **{uni}**.",
   "campusTopic": "Everyone from {uni}. Only people who've confirmed a {uni} email can see this channel.",
   "errors": {
     "bad_email": "That doesn't look like an email address. Try again with your university email.",

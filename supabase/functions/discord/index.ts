@@ -227,7 +227,7 @@ async function settle(guild: string, bot: string, userId: string, result: Json, 
 	const intro = quote(result.intro);
 	const edit = intro ? editButton(userId) : [];
 	const atCampus = await discord('POST', `/channels/${spot.channel}/messages`, {
-		content: (fill(result.count > 1 ? M.campusJoined : M.campusFirst, { user: `<@${userId}>`, uni: result.uni, count: result.count }) + (intro ? `\n\n${intro}` : '')).slice(0, 2000),
+		content: (fill(result.count > 1 ? M.campusJoined : M.campusFirst, { user: `<@${userId}>`, uni: result.uni }) + (intro ? `\n${intro}` : '')).slice(0, 2000),
 		allowed_mentions: { users: [userId] }, components: edit
 	}).catch(error => (console.error(error), null));
 	const hello = channels.find((c: Json) => c.type === 0 && c.name === NAMES.introductions);
@@ -352,8 +352,9 @@ async function editIntro(interaction: Json): Promise<Json> {
 		const was = await discord('GET', path).catch(() => null);
 		if (was) {
 			const text = String(was.content ?? '');
-			const cut = text.indexOf('\n\n> ');
-			await discord('PATCH', path, { content: `${cut >= 0 ? text.slice(0, cut) : text}\n\n${intro}`.slice(0, 2000), allowed_mentions: { parse: [] } }).catch(error => console.error(error));
+			const cut = text.indexOf('\n> ');
+			const head = (cut >= 0 ? text.slice(0, cut) : text).replace(/\n+$/, '').replace(/, so there are \d+ of you now\./, '.'); // older posts had a count
+			await discord('PATCH', path, { content: `${head}\n${intro}`.slice(0, 2000), allowed_mentions: { parse: [] } }).catch(error => console.error(error));
 		}
 	}
 	const log = channels.find((c: Json) => c.type === 0 && c.name === NAMES.log);
