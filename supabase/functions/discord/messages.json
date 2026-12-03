@@ -83,5 +83,14 @@
     "opened": "Your ticket is open: {thread}. Only you and the core team can see it, and we'll reply there.",
     "log": "{user} opened a ticket: {thread}"
   },
-  "startAgain": "Start again"
+  "startAgain": "Start again",
+  "introEdit": {
+    "button": "Edit my intro",
+    "title": "Edit your intro",
+    "notYours": "Only the person who wrote this intro can edit it.",
+    "saved": "Done! Your intro is updated in {introductions} and your campus chat.",
+    "shortLead": "Since you joined as an organizer, your intro needs at least 100 characters. Press **Edit my intro** to try again.",
+    "notMember": "We couldn't find you as a member here. Open a ticket in #tickets and the core team will sort it out.",
+    "log": "{user} edited their intro.\n\n**Before**\n{old}\n\n**After**\n{new}"
+  }
 }

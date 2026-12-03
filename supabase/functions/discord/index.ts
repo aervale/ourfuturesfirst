@@ -14,6 +14,9 @@
 //
 // "Open a ticket" in #tickets opens a private thread between that person and the core team (openTicket).
 //
+// Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
+// new text go to #mod-log.
+//
 // Secrets (supabase secrets set): DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN.
 // The words the bot says, and the names of the channels and roles it looks for, are in messages.json.
 // The server's channels and roles, and the message in #start-here, are made by discord/setup.mjs.
@@ -100,6 +103,13 @@ const emailModal = (lead: boolean, draft: Json = {}) =>
 		{ custom_id: 'intro', style: 2, label: M.introLabel, placeholder: lead ? M.introPlaceholderLead : M.introPlaceholder, min_length: lead ? 100 : 20, max_length: 1000, ...(draft.intro ? { value: String(draft.intro) } : {}) });
 const ticketModal = () =>
 	modal('ticket', M.tickets.title, { custom_id: 'text', style: 2, label: M.tickets.label, placeholder: M.tickets.placeholder, min_length: 10, max_length: 1500 });
+/** "Edit my intro", under someone's intro posts. The id names whose intro it is, so nobody else can use it. */
+const editButton = (userId: string) => buttons([`intro:${userId}`, M.introEdit.button]);
+const introModal = (draft: Json = {}) =>
+	modal('introedit', M.introEdit.title, {
+		custom_id: 'intro', style: 2, label: M.introLabel, placeholder: draft.lead ? M.introPlaceholderLead : M.introPlaceholder,
+		min_length: draft.lead ? 100 : 20, max_length: 1000, ...(draft.intro ? { value: String(draft.intro) } : {})
+	});
 const codeModal = () => modal('verify', 'Enter your code', { custom_id: 'code', label: 'The 6-digit code we emailed you', placeholder: '123456', min_length: 6, max_length: 12 });
 const typed = (interaction: Json, id: string): string =>
 	(interaction.data?.components ?? []).flatMap((row: Json) => row.components ?? []).find((input: Json) => input.custom_id === id)?.value ?? '';
@@ -215,17 +225,18 @@ async function settle(guild: string, bot: string, userId: string, result: Json, 
 	}
 
 	const intro = quote(result.intro);
-	await discord('POST', `/channels/${spot.channel}/messages`, {
+	const edit = intro ? editButton(userId) : [];
+	const atCampus = await discord('POST', `/channels/${spot.channel}/messages`, {
 		content: (fill(result.count > 1 ? M.campusJoined : M.campusFirst, { user: `<@${userId}>`, uni: result.uni, count: result.count }) + (intro ? `\n\n${intro}` : '')).slice(0, 2000),
-		allowed_mentions: { users: [userId] }
-	}).catch(error => console.error(error));
+		allowed_mentions: { users: [userId] }, components: edit
+	}).catch(error => (console.error(error), null));
 	const hello = channels.find((c: Json) => c.type === 0 && c.name === NAMES.introductions);
-	if (hello && intro) {
-		await discord('POST', `/channels/${hello.id}/messages`, {
-			content: fill(M.introPost, { user: `<@${userId}>`, uni: result.uni, intro }).slice(0, 2000),
-			allowed_mentions: { parse: [] }
-		}).catch(error => console.error(error));
-	}
+	const posted = hello && intro ? await discord('POST', `/channels/${hello.id}/messages`, {
+		content: fill(M.introPost, { user: `<@${userId}>`, uni: result.uni, intro }).slice(0, 2000),
+		allowed_mentions: { parse: [] }, components: edit
+	}).catch(error => (console.error(error), null)) : null;
+	// remembered so "Edit my intro" can rewrite both
+	await rpc('discord_intro_posted', { p_discord_id: userId, p_intro_msg: posted?.id ?? '', p_campus_msg: atCampus?.id ?? '' }).catch(error => console.error(error));
 
 	const values = {
 		name: result.first_name ? `, ${result.first_name}` : '', uni: result.uni, campus: `<#${spot.channel}>`, site: M.site,
@@ -314,6 +325,46 @@ async function decide(interaction: Json, requestId: string, approve: boolean): P
 	}
 }
 
+// ---------- Editing an intro ----------
+/** The edit form was sent: save the new intro, rewrite both posts, and show the change in #mod-log. */
+async function editIntro(interaction: Json): Promise<Json> {
+	const guild: string = interaction.guild_id;
+	const user = interaction.member?.user ?? interaction.user;
+	const saved = await rpc('discord_set_intro', { p_discord_id: user.id, p_intro: typed(interaction, 'intro') });
+	if (saved.error) {
+		const again = buttons([`intro:${user.id}`, M.introEdit.button, 1]);
+		if (saved.error === 'short_organizer_intro') return { content: M.introEdit.shortLead, components: again };
+		if (saved.error === 'not_member') return { content: M.introEdit.notMember, components: [] };
+		return { content: problem(saved.error), components: again };
+	}
+	const channels = await discord('GET', `/guilds/${guild}/channels`);
+	const intro = quote(saved.intro);
+	const hello = channels.find((c: Json) => c.type === 0 && c.name === NAMES.introductions);
+	if (hello && saved.intro_msg) {
+		await discord('PATCH', `/channels/${hello.id}/messages/${saved.intro_msg}`, {
+			content: fill(M.introPost, { user: `<@${user.id}>`, uni: saved.uni, intro }).slice(0, 2000), allowed_mentions: { parse: [] }
+		}).catch(error => console.error(error));
+	}
+	const spot = saved.campus_msg ? await rpc('discord_uni', { p_dom: saved.dom, p_uni: saved.uni }).catch(() => null) : null;
+	if (spot?.channel_id) {
+		// keep the "just joined" line above the intro as it was, and swap only the intro
+		const path = `/channels/${spot.channel_id}/messages/${saved.campus_msg}`;
+		const was = await discord('GET', path).catch(() => null);
+		if (was) {
+			const text = String(was.content ?? '');
+			const cut = text.indexOf('\n\n> ');
+			await discord('PATCH', path, { content: `${cut >= 0 ? text.slice(0, cut) : text}\n\n${intro}`.slice(0, 2000), allowed_mentions: { parse: [] } }).catch(error => console.error(error));
+		}
+	}
+	const log = channels.find((c: Json) => c.type === 0 && c.name === NAMES.log);
+	if (log) {
+		await discord('POST', `/channels/${log.id}/messages`, {
+			content: fill(M.introEdit.log, { user: `<@${user.id}>`, old: quote(saved.old) || '> (empty)', new: intro }).slice(0, 2000), allowed_mentions: { parse: [] }
+		}).catch(error => console.error(error));
+	}
+	return { content: fill(M.introEdit.saved, { introductions: mention(channels, NAMES.introductions) }), components: [] };
+}
+
 // ---------- Tickets ----------
 /**
  * "Open a ticket" in #tickets: a private thread that only the sender and the core team can see. The sender is added by
@@ -379,6 +430,12 @@ async function answer(request: Request): Promise<Response> {
 			if (id === 'nocode') return reply({ content: M.noCodeHelp, components: buttons(['request', M.askTeam, 1], ['code', M.enterCode]) });
 			if (id === 'request') return later(interaction, () => askTeam(interaction));
 			if (id === 'ticket') return ticketModal();
+			// "Edit my intro": only for the person whose intro it is. The form opens with their current intro.
+			const mine = id.match(/^intro:(\d+)$/);
+			if (mine) {
+				if (mine[1] !== user.id) return reply({ content: M.introEdit.notYours });
+				return introModal(await within(1000, rpc('discord_intro', { p_discord_id: user.id }), {}));
+			}
 			const verdict = id.match(/^(approve|decline):(\d+)$/);
 			if (verdict) return later(interaction, () => decide(interaction, verdict[2], verdict[1] === 'approve'), true);
 		}
@@ -399,6 +456,7 @@ async function answer(request: Request): Promise<Response> {
 		// The code form: answer at once ("thinking"), then do the placing and fill the answer in.
 		if (interaction.type === 5 && id === 'verify') return later(interaction, () => place(interaction));
 		if (interaction.type === 5 && id === 'ticket') return later(interaction, () => openTicket(interaction));
+		if (interaction.type === 5 && id === 'introedit') return later(interaction, () => editIntro(interaction));
 	} catch (error) {
 		console.error(error);
 		return reply({ content: problem('other') });
