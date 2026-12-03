@@ -124,7 +124,7 @@ that makes it true.
   international pacing?" with sources), a graduation-year chart of how many times more capable AI could be (METR
   time-horizon doubling every 7 and 3.6 months, log scale), and a horizontal ring timeline under "Why can't I sign the letter
   now?": rings for pre-release (Dec 3) and letter release (Dec 7, 4 PM ET), spreading interest and collecting opinions
-  in between, signing after. On computers About, Letter and Privacy are all 920px wide; on big screens Results and the top bar go to 1360px while the home page keeps 1200px. The letter's quote marks are gold. New home subtitle text.
+  in between, signing after. The Letter tab is gone: its content (letter text, Suggest a change) sits at the bottom of the main page in `#letter`, and `#draft`/`#letter` links scroll there; the `letter` switch hides that section. The timeline has gold ticks instead of rings. On computers About, Privacy and the letter section are all 920px wide; on big screens Results and the top bar go to 1360px while the home page keeps 1200px. The letter's quote marks are gold. New home subtitle text.
 - 2026-11-30 April: wider screens use the full banner (`assets/banner-dark.jpg`, its horizon inside the fade); phones
   use `assets/banner-sky.jpg` (cut off above the horizon), zoomed on the star, fading out on a diagonal just above
   the headline. The About page has no banner for now (`assets/about-star.jpg` is kept for later). Story backgrounds: hourglass, ribbons, paper (arcs dropped).

@@ -617,7 +617,7 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .nolist #widget{display:none}
 .nolist .cols{padding:0}
 /* a page that is switched off loses its tab and the links that lead to it; with both off there are no tabs at all */
-.noletter #tabDraft,.noletter a[href="#draft"],.noabout #tabAbout,.noabout #viewDraft a[href="#why-wait"],.noletter.noabout .tabs{display:none}
+.noletter #letter,.noletter a[href="#draft"],.noabout #tabAbout,.noabout #letter a[href="#why-wait"],.noletter.noabout .tabs{display:none}
 /* while About is off, "campus organizer" in the thank-you note is plain text */
 .noabout #leadPop a[href="#organizers"]{color:inherit;text-decoration:none;pointer-events:none}
 .nosharing #reach,.nosharing .mylink,.nosharing .sharebit{display:none}
@@ -687,7 +687,8 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .ask{font-size:clamp(1.35rem,2.1vw,1.7rem);margin:28px 0 8px}
 
 .about{max-width:calc(66ch + 56px);padding:56px 28px 80px}
-#viewDraft .about{max-width:calc(90ch + 56px)} /* the Letter page runs wider on computers, with less empty space either side */
+#letter{max-width:calc(90ch + 56px)}
+#letter .lh{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:0 0 20px}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
 .about p+p{margin-top:12px}
@@ -695,18 +696,21 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .draft{margin:0 0 28px;padding:6px 0 6px 24px;border-left:3px solid var(--accent);font-family:var(--head);font-weight:var(--hw);font-size:clamp(1.0625rem,.7rem + 1.5vw,1.7rem);line-height:1.3;color:var(--ink)}
 /* the letter sits between large quotation marks: the opening one on its own line above the text, the closing one below
    on the right, so neither ever covers a word. More space between lines than the rest of the page. */
-.draft{quotes:"\201C" "\201D";border-left:0;padding:0 36px;line-height:1.6;margin-bottom:36px}
+.draft{quotes:"\201C" "\201D";border-left:0;padding:0 72px;line-height:1.6;margin-bottom:36px}
 .draft::before,.draft::after{display:block;font-family:var(--head);font-size:4.2em;line-height:1;height:.5em;color:var(--star);pointer-events:none}
-.draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)}
+.draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)} /* the marks hang 36px outside the text */
+.draft::after{margin-right:-36px}
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
 .about p{color:var(--mute);font-size:1.0625rem}
 /* timeline (About, "Why can't I sign the letter now?"): a horizontal line with a ring for each date (the text inside);
    what happens in between hangs above or below the line on dotted leaders. Each ring fills in gold as its date
    approaches, counted from December 1, and is complete once the date has come. */
 .vt{display:flex;align-items:center;margin:8px 0 4px;padding:64px 0}
-.vtc{flex:none;width:80px;height:80px;border-radius:50%;position:relative;display:grid;place-items:center;text-align:center;background:var(--star)}
-.vtc::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
-.vtc>div{position:relative;padding:0 8px}
+.vtc{flex:none;width:110px;height:28px;position:relative;text-align:center;--ln:color-mix(in srgb,var(--star) 60%,transparent);
+  background:linear-gradient(var(--ln),var(--ln)) center/100% 4px no-repeat} /* a milestone: a gold tick across the line, its date above and name below */
+.vtc:first-child{background-position:right center;background-size:50% 4px}
+.vtc::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:var(--star)}
+.vtc>div{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content} /* milestones above the line, what happens below it */
 .vtc b,.vtn b{display:block;font-family:var(--head);font-weight:var(--hw);font-size:.95rem;line-height:1.2;color:var(--ink)}
 .vtd{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--star);margin-bottom:4px}
 .vts{flex:2;position:relative;height:4px;background:color-mix(in srgb,var(--star) 60%,transparent)}
@@ -718,13 +722,11 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .vtn.up .lbl{bottom:10px;padding-bottom:16px}.vtn.up .lbl::after{bottom:0}
 .vtn.down .lbl{top:10px;padding-top:16px}.vtn.down .lbl::after{top:0}
 .vtd em{font-style:normal}
-.vtc>.vtd{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;margin:0} /* the ring's date sits just above it */
-.vtc b{font-size:.85rem}
 .vtn.last .lbl{transform:translateX(-70%)}.vtn.last .lbl::after{left:70%}
-@media (max-width:620px){.vt{padding:56px 0}.vtc{width:60px;height:60px}.vtc::before{inset:3px}.vtc>div{padding:0 3px}
+@media (max-width:620px){.vt{padding:56px 0}.vtc{width:64px;height:22px}
   .vtc b,.vtn b{font-size:.84rem}.vtd{font-size:8.5px;letter-spacing:.06em;margin-bottom:2px}.vtn .lbl{max-width:96px}
   .vtn.up .lbl{padding-bottom:14px}.vtn.down .lbl{padding-top:14px}.vtn .lbl::after{height:12px}
-  .vtd em{display:none}.vtc b{font-size:.62rem}.vtn.last .lbl{transform:translateX(-85%);padding-top:26px}.vtn.last .lbl::after{left:85%;height:24px}}
+  .vtd em{display:none}.vtn.last .lbl{transform:translateX(-85%)}.vtn.last .lbl::after{left:85%}}
 /* graduation-year projection (About, pacing section) */
 .gradfig{margin:32px 0 8px;--lab:118px;--m:calc((100% - var(--lab)) * .2776 + var(--lab));--y:calc((100% - var(--lab)) * .5552 + var(--lab));--d:calc((100% - var(--lab)) * .8329 + var(--lab))}
 .gradfig h3{font-family:var(--head);font-weight:var(--hw);font-size:1.25rem;line-height:1.25;margin:0 0 18px;color:var(--ink)}
@@ -747,16 +749,16 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .gradfig figcaption{font-size:12px;line-height:1.5;color:var(--faint);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .gradfig figcaption a{color:var(--mute)}
 @media (max-width:560px){.gradfig{--lab:64px}.gfrow .gfyr{font-size:10px}.gfrow .gfyr b{font-size:1rem}.gfaxis span:nth-child(2){display:none}.gfaxis span:last-child{transform:translateX(-50%)}.gfaxis span:nth-child(3){transform:translateX(-50%)}.gfval{font-size:11.5px}}
-#viewDraft .about p:not(.lab){font-size:16.5px}
+#letter p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
 .suggest h2{margin:0 0 8px}
-#viewDraft .about .suggest p.hint{font-size:.875rem;margin-top:0}
+#letter .suggest p.hint{font-size:.875rem;margin-top:0}
 .suggest .lab{display:block;margin:18px 0 6px}
 .suggest textarea{min-height:120px;margin-top:14px}
 .sugrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px!important}
 .sugrow .btn{padding:11px 18px}
-#viewDraft .about .sugrow .hint{margin:0}
+#letter .sugrow .hint{margin:0}
 #sugMsg.ok{color:var(--ink)}
 /* inviting friends: how many are left sits on the label's line; a sent batch is confirmed in full white */
 .invhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;line-height:1}
@@ -843,8 +845,9 @@ body.withcount .dcount{display:block}
   .contact li{grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:1rem}
   .contact a{overflow-wrap:anywhere}
   /* the letter: less indent, more room for the words */
-  .draft{padding-left:20px;padding-right:20px}
+  .draft{padding-left:28px;padding-right:28px}
   .draft::before{margin-left:calc(-20px - .04em)}
+  .draft::after{margin-right:-20px}
 }
 @media (max-width:360px){
   .brand{font-size:.74rem;gap:4px;letter-spacing:.03em}
@@ -904,10 +907,10 @@ body.withcount .dcount{display:block}
 /* big screens: every page uses more of the width, with less empty space at the sides */
 @media (min-width:1360px){
   .wrap{max-width:min(1360px,calc(100vw - 120px))}
-  #viewInterest .wrap{max-width:1200px} /* the main page keeps its usual width */
+  #viewInterest .wrap:not(#letter){max-width:1200px} /* the main page keeps its usual width */
 }
 @media (min-width:921px){
-  .about,#viewDraft .about{max-width:920px} /* About, Letter and Privacy all the same width */
+  .about,#letter{max-width:920px} /* About, Privacy and the letter on the main page all the same width */
   .about{padding-top:96px;padding-bottom:128px}
   .about h1{margin-bottom:56px}
   .about h2{margin-top:64px;margin-bottom:16px}
@@ -941,7 +944,6 @@ body.withcount .dcount{display:block}
   <nav class="tabs" aria-label="Sections">
     <a href="#interest" id="tabInterest">Interest</a>
     <a href="#results" id="tabResults">Results</a>
-    <a href="#draft" id="tabDraft">Letter</a>
     <a href="#about" id="tabAbout">About</a>
     <a class="navd dsc" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
   </nav>
@@ -1160,6 +1162,22 @@ body.withcount .dcount{display:block}
 
   </div>
 
+  <!-- the letter as it stands and suggestions on its wording, below the sign-up (this was the Letter page; #draft and #letter still lead here) -->
+  <section class="wrap about" id="letter">
+    <h2 class="lh">Help us improve our message</h2>
+    <p style="margin-bottom:28px">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
+    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race to develop it further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
+    <p class="lab" style="margin:-12px 0 20px;font-size:10px">Last updated December 1, 2026.</p>
+    <!-- suggestions on the wording: always anonymous -->
+    <div class="card suggest" id="suggest">
+      <h2>Suggest a change</h2>
+      <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
+      <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
+      <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
+    </div>
+    <p><a href="#why-wait">Why can't I sign the letter now?</a></p>
+  </section>
+
 </div>
 
 <!-- Results: the poll answers and who has signed, on their own page -->
@@ -1201,9 +1219,9 @@ body.withcount .dcount{display:block}
     <h2 id="why-wait">Why can't I sign the letter now?</h2>
     <p>We want this initiative to reach many campuses across the U.S. and to hear from as many people as possible before settling on the wording. <a href="#draft">The current wording is here.</a> We'll post any updates here on this site and follow up with everyone when the letter is ready to sign. In the meantime, we'd greatly appreciate your help with spreading the word within and between campuses.</p>
     <div class="vt" id="tline" aria-label="Timeline">
-      <div class="vtc"><span class="vtd">Dec 3</span><div><b>Pre-<br>release</b></div></div>
-      <div class="vts"><span class="vtn up" style="left:30%"><span class="lbl"><b>Spread interest</b></span></span><span class="vtn down" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
-      <div class="vtc"><span class="vtd">Dec 7<em>, 4 PM ET</em></span><div><b>Letter<br>release</b></div></div>
+      <div class="vtc"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
+      <div class="vts"><span class="vtn down" style="left:30%"><span class="lbl"><b>Spread interest</b></span></span><span class="vtn down" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
+      <div class="vtc"><div><span class="vtd">Dec 7<em>, 4 PM ET</em></span><b>Letter release</b></div></div>
       <div class="vts end"><span class="vtn down last" style="left:42%"><span class="lbl"><b>Sign the letter</b></span></span></div>
     </div>
     <h2 id="help">How can I help?</h2>
@@ -1264,22 +1282,6 @@ body.withcount .dcount{display:block}
   </div>
 </div>
 
-<div id="viewDraft" hidden>
-  <div class="wrap about">
-    <h1>Help us improve our message</h1>
-    <p style="margin-bottom:28px">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
-    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race to develop it further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
-    <p class="lab" style="margin:-12px 0 20px;font-size:10px">Last updated December 1, 2026.</p>
-    <!-- suggestions on the wording: always anonymous -->
-    <div class="card suggest" id="suggest">
-      <h2>Suggest a change</h2>
-      <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
-      <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
-      <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
-    </div>
-    <p><a href="#why-wait">Why can't I sign the letter now?</a></p>
-  </div>
-</div>
 </main>
 
 <footer><div class="wrap foot lab">
@@ -2391,16 +2393,18 @@ CONTACT.forEach(function(c){if(!c[1])return;var li=mk("li",c[0]==="Discord"?"dsc
   else k.appendChild(mk("span"));k.appendChild(mk("span",null,c[0]));li.appendChild(k);
   a.href=c[1];if(c[1].indexOf("mailto:")!==0){a.target="_blank";a.rel="noopener";}li.appendChild(a);$("contactList").appendChild(li);});
 function route(){
-  var h=location.hash,v=(h==="#results")?"viewResults":(h==="#draft"||h==="#letter")?"viewDraft":(h==="#privacy"||h==="#texts"||h==="#discord"||h==="#cookies")?"viewPrivacy":(h==="#about"||ANCH[h])?"viewAbout":"viewInterest",el,about;
+  var h=location.hash,v=(h==="#results")?"viewResults":(h==="#privacy"||h==="#texts"||h==="#discord"||h==="#cookies")?"viewPrivacy":(h==="#about"||ANCH[h])?"viewAbout":"viewInterest",el,about;
   /* a page an admin has switched off cannot be opened, whatever the address says */
-  if((v==="viewDraft"&&S.show3.letter===false)||(v==="viewAbout"&&S.show3.about===false)||(v==="viewResults"&&!S.show3.results&&!S.show3.who))v="viewInterest";
+  if((v==="viewAbout"&&S.show3.about===false)||(v==="viewResults"&&!S.show3.results&&!S.show3.who))v="viewInterest";
   if(!$(v).hidden&&v===route.at)return;route.at=v;el=$(v);about=v!=="viewInterest";
-  ["viewInterest","viewResults","viewAbout","viewDraft","viewPrivacy"].forEach(function(id){$(id).hidden=id!==v;});
+  ["viewInterest","viewResults","viewAbout","viewPrivacy"].forEach(function(id){$(id).hidden=id!==v;});
   el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
-  [["tabInterest","viewInterest"],["tabResults","viewResults"],["tabDraft","viewDraft"],["tabAbout","viewAbout"]].forEach(function(t){
+  [["tabInterest","viewInterest"],["tabResults","viewResults"],["tabAbout","viewAbout"]].forEach(function(t){
     if(t[1]===v)$(t[0]).setAttribute("aria-current","page");else $(t[0]).removeAttribute("aria-current");});
 }
-window.addEventListener("hashchange",function(){route();var t=(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
+window.addEventListener("hashchange",function(){route();var t=(location.hash==="#draft"||location.hash==="#letter")?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
+/* an old link to the Letter page (#draft) opens the main page at the letter */
+if(location.hash==="#draft")window.addEventListener("load",function(){$("letter").scrollIntoView();});
 /* ---------- boot ---------- */
 function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.feedback);var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
