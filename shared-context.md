@@ -223,6 +223,8 @@ that makes it true.
   web fonts don't load (Gmail, Outlook). Migration `confirm_code_email_prata` (applied live).
 - 2026-12-02 April: changed again: the code's digits are in Nunito Sans (bold), falling back to Helvetica/Arial.
   Migration `confirm_code_email_nunito` (applied live).
+- 2026-12-02 April: and again: Menlo/Consolas (bold), Courier New after, no web font. Migration
+  `confirm_code_email_menlo` (applied live).
 - 2026-12-02 April (branch `april-restructuring`): the main page's first screen is only the headline, map and counts;
   `fitFirst()` now pushes the countdown (`#cdWrap`) just below it, and `body.attop` hides the top-bar countdown until you
   scroll a third of a screen. "Already signed up" is a white note and doesn't scroll. Grey text runs full width.
