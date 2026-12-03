@@ -326,6 +326,9 @@ that makes it true.
   Same length rules as joining. Migration `discord_intro_edit` (columns `intro_msg`, `campus_msg` on
   `discord_members`). Live 2026-12-03 (bot v15). The 17 earlier members' intros got the button too, through
   `discord/intro-buttons.mjs` (run it again if posts ever lack the button; it only touches posts without one).
+- 2026-12-03 David: the campus-channel post no longer says "so there are N of you now" (it went stale as people
+  joined), and the quoted intro sits right under the "just joined" line with no blank line. Bot v16. The 18 existing
+  campus posts were edited to match; editing an intro also tidies an old-style post.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
