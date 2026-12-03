@@ -228,7 +228,23 @@ that makes it true.
 - 2026-12-02 April (branch `april-restructuring`): the main page's first screen is only the headline, map and counts;
   later the same day the countdown became a wide, low band right under the headline (no scroll effects; `fitFirst()` is
   now empty), with `body.attop` hiding the top-bar countdown while the band is on screen or near the top. Release moved to
-  Dec 7, 3 PM ET. The letter's helper text sits under the letter. "Already signed up" is a white note and doesn't scroll. Grey text runs full width.
+  Dec 7, 3 PM ET. The letter's helper text sits above the letter, "Last updated" under it. "Already signed up" is a white note and doesn't scroll. Grey text runs full width.
+- 2026-12-02 April (branch `april-restructuring`): new home-page and letter wording. Subtitle: "will live with the consequences
+  of superintelligence the longest", "faster than our ability to control it", "an international agreement on a safe pace for
+  AI development". The sign-up note no longer says who can sign. The letter now asks the U.S. government to "strengthen its
+  channel of communication with China" toward "an internationally coordinated pace" and ends "so we ask our leaders to put
+  our futures first." The
+  About chart now shows METR's 95% range (doubling every 2.1 to 4.9 months) with a 3.6-month marker.
+  Trying: from 621 to 1359px every page is as wide as About (66ch + 56px up to 920px, then 920px), so side margins match.
+  Except the main page from 921 to 1359px: it spans the width with max(28px, 5vw) gutters, the same as the top bar, so the
+  headline and map aren't squeezed.
+  Thank-you popup order is now link, email your friends, organizing and Discord, then the Instagram stories and sharing last
+  (CSS order under `.signdlg #afterHelp`; the page layout after closing is unchanged). A blurred fade along the popup's
+  bottom shows while there's more to scroll (`dlgEnd()` sets `.atend`).
+- 2026-12-03 April (branch `april-restructuring`): headline is now "Join students nationwide / shaping an open letter /
+  for safer AI." Link previews (index.html and functions/_middleware.js), the search description and share messages now say
+  "Students nationwide are shaping an open letter for safer AI…". The invitation email (live DB) still says "slowing the AI race".
+  About timeline: up to 920px wide, "Collect opinions" (`.vtn.lo`) sits on a second row below the line so the labels never overlap.
 
 - 2026-12-01 April: "Check your email" shows only the code step (the sharing part waits until the code is in), with
   the graphic `assets/check-email.jpg` beside the text (left on computers, below on phones). The code box's placeholder

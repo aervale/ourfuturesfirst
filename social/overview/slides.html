@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Instagram posts for Our Futures First, 1080x1350 each: the overview carousel plus single-image posts for later.
+     Edit the words in POSTS below. Open slides.html to see everything; slides.html?g=overview&s=2 shows one slide alone
+     (for export). Export: social/overview/export.sh writes out/<post>-<n>.png.
+     The pictures show as they are; each slide's text sits in that picture's empty area ("at"), clear of the picture's
+     details, in white with a soft shadow (black on the light picture). No highlight boxes. The site's star sits in a corner, with "Our Futures First" and the contact email along the bottom.
+     Wording comes from the "University AI Safety Publicity" Google Doc (Front Page, About Page); quotes are quoted as is.
+     Fonts are the site's: Prata for titles, Tenor Sans for headings, Nunito Sans for everything else. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Overview Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=EB+Garamond:wght@400;500&family=Tenor+Sans&family=Nunito+Sans:wght@300..700&display=block" rel="stylesheet">
+<style>
+:root{--white:#FFFDF7;--ink:#17171A;--shadow:0 2px 18px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#222;color:#ddd;font-family:system-ui,sans-serif}
+body.all{padding:24px}
+body.all h2{margin:24px 0 12px;font-size:18px;font-weight:600}
+body.all .row{display:flex;flex-wrap:wrap;gap:24px}
+body.all .slide{zoom:.4}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--white);font-family:"Nunito Sans",system-ui,sans-serif;background:#111}
+.slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.txt{position:absolute;display:flex;flex-direction:column;gap:52px}
+.txt.center{text-align:center;align-items:center}
+.txt.flow{display:block}.txt.flow p{text-wrap-style:auto}.txt.flow p+p{margin-top:48px}.txt.flow .edge{float:right;height:100%}
+.txt p{margin:0;text-shadow:var(--shadow);text-wrap-style:balance}
+.title{font-family:Prata,Georgia,serif;font-size:88px;line-height:1.2}
+.head{font-family:"Tenor Sans",Georgia,serif;font-size:var(--hs,58px);line-height:1.32;letter-spacing:.01em}
+.body{font-weight:400;font-size:var(--bs,42px);line-height:1.55;letter-spacing:.01em}
+.quote{font-family:Prata,Georgia,serif;font-size:var(--qs,46px);line-height:1.34}
+.quote::before{content:"\201C";color:#E2AE4E}.quote::after{content:"\201D";color:#E2AE4E}
+.src{font-weight:700;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:#F1D9A8}
+.txt p.big{font-family:Prata,Georgia,serif;font-size:200px;line-height:1;white-space:nowrap}
+.url{font-weight:400;font-size:54px;letter-spacing:.06em}
+/* the last slide: a gold rule, then the address large in EB Garamond, left-aligned like the other slides */
+.txt p.rule{width:260px;height:1px;background:linear-gradient(90deg,transparent,#E2AE4E,transparent);text-shadow:none}
+.txt p.cta{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:92px;line-height:1.1;white-space:nowrap;color:var(--white)}
+.cta .txt .head{font-size:50px}
+.txt p.rule{background:linear-gradient(90deg,#E2AE4E,transparent)}
+.light .txt p{text-shadow:none;color:var(--ink)}.light .txt .src{color:#6B4310}
+.dots{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:12px}
+.dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,253,247,.45);box-shadow:0 1px 4px rgba(0,0,0,.5)}.dots i.on{background:var(--white)}
+.light .dots i{background:rgba(23,23,26,.3);box-shadow:none}.light .dots i.on{background:var(--ink)}
+/* every slide: the site's star in a corner, and "Our Futures First" with the contact email along the bottom, stacked at the bottom left in
+   light, widely spaced capitals (Nunito Sans 300) like the story image. The arrow is gone: the footer has the bottom, the dots show there's more. */
+.ostar{position:absolute;width:58px;height:58px;filter:drop-shadow(0 0 14px rgba(226,174,78,.55))}
+.ostar.tr{top:56px;right:60px}.ostar.tl{top:56px;left:60px}.ostar.br{bottom:110px;right:60px}.ostar.bl{bottom:110px;left:60px}
+.foot{position:absolute;left:64px;bottom:var(--fb,64px);display:flex;flex-direction:column;gap:14px;
+  font-family:"Nunito Sans",system-ui,sans-serif;font-weight:300;font-size:23px;letter-spacing:.38em;text-transform:uppercase;color:#F1EBDD;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.foot .mail{font-size:17px;letter-spacing:.3em;opacity:.85}
+.light .foot{color:var(--ink);text-shadow:none}
+</style></head>
+<body>
+<script>
+/* ---- the words: edit here ----
+   Each post is a list of slides (one slide = a single-image post). bg: letter | horizon | armillary | circle | dial | ribbon.
+   at: [left, top, width, height] in pixels (height only needed with curve), inside the picture's empty area. light: the picture is light, so the text is black.
+   curve: [centre x, centre y, radius, gap]: the lines end that gap inside a circle in the picture (slide 3).
+   star: the corner for the star (tr, tl, br, bl; top right if left out).
+   style: optional sizes for that slide, e.g. "--hs:50px;--bs:38px" (heading and body size), "--fb:180px" (raise the footer).
+   Each part: [kind, text]. Kinds: title, head, body, quote, src, big, url. */
+var POSTS={
+  /* the carousel: what Our Futures First is, in the order a newcomer needs it */
+  overview:[
+    {bg:"letter",at:[92,300,800],parts:[
+      ["title","Join students nationwide shaping an open letter for safer AI."]]},
+    {bg:"horizon",at:[92,150,896],style:"--hs:64px",parts:[
+      ["head","The US and China are racing to build superintelligence, but their limited communication may lead to the development of an unsafe technology for the entire world."]]},
+    {bg:"circle",star:"tl",at:[84,190,996,860],curve:[88,611,771,56],style:"--bs:50px;--fb:180px",parts:[
+      ["body","As students, the generation that will live with the consequences of superintelligence the longest, we call for the government to enact change."],
+      ["body","If AI keeps advancing faster than our ability to control it, it will upend the futures that many of us plan for."]]},
+    {bg:"armillary",light:true,at:[80,90,840],parts:[
+      ["head","Our Futures First is a movement started by MIT students to show policymakers that students want an international agreement on a safe pace for AI development."]]},
+    {bg:"dial",star:"br",cta:true,at:[120,500,860],parts:[
+      ["head","Sign up to be notified once we release our official statement."],
+      ["rule",""],
+      ["cta","ourfuturesfirst.org"]]}
+  ],
+  /* single posts for later */
+  metr:[
+    {bg:"dial",star:"br",at:[170,450,820],parts:[
+      ["big","3.6 months"],
+      ["body","Currently, METR estimates the length of task AI can complete on its own doubles every 3.6 months, far faster than researchers are able to ensure this is safe."]]}],
+  statement:[
+    {bg:"ribbon",at:[330,140,690],style:"--qs:42px;--bs:38px",parts:[
+      ["body","The heads of the leading AI labs have signed a statement that"],
+      ["quote","mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war."],
+      ["src","Center for AI Safety, 2023"]]}]
+};
+/* ---- drawing ---- */
+var q=new URLSearchParams(location.search),G=q.get("g"),one=q.get("s");
+if(q.has("list")){document.body.textContent=Object.keys(POSTS).map(function(k){return k+" "+POSTS[k].length;}).join("\n");}
+else{
+if(!one)document.body.className="all";
+/* the outside of the picture's circle as a float, so the lines end a set gap inside its edge.
+   curve: [centre x, centre y, radius, gap] in slide pixels; the float spans the text block. */
+function edge(s){var a=s.at,c=s.curve,W=a[2],H=a[3],pts=[],n=24;
+  for(var k=0;k<=n;k++){var y=H*k/n,dy=a[1]+y-c[1],x=c[0]+Math.sqrt(Math.max(0,c[2]*c[2]-dy*dy))-c[3]-a[0];pts.push(Math.max(0,Math.min(W,x)).toFixed(1)+"px "+y.toFixed(1)+"px");}
+  return '<i class="edge" style="width:'+W+'px;shape-outside:polygon('+pts.join(",")+","+W+"px "+H+"px,"+W+'px 0px)"></i>';}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+Object.keys(POSTS).forEach(function(g){if(G&&G!==g)return;var list=POSTS[g],row="";
+  list.forEach(function(s,i){if(one&&+one!==i+1)return;
+    var a=s.at,h='<section class="slide'+(s.light?" light":"")+(s.cta?" cta":"")+'" style="'+(s.style||"")+'"><img class="bg" src="bg/'+s.bg+'.jpg" alt="">'+
+      '<div class="txt'+(s.center?" center":"")+(s.curve?" flow":"")+'" style="left:'+a[0]+'px;top:'+a[1]+'px;width:'+a[2]+'px'+(a[3]?';height:'+a[3]+'px':"")+'">'+(s.curve?edge(s):"");
+    s.parts.forEach(function(p){h+='<p class="'+p[0]+'">'+esc(p[1])+"</p>";});
+    h+="</div>";
+    h+='<img class="ostar '+(s.star||"tr")+'" src="star.svg" alt="">'+
+      '<div class="foot"><span>Our Futures First</span><span class="mail">contact@ourfuturesfirst.org</span></div>';
+    if(list.length>1){
+      h+='<div class="dots">'+list.map(function(_,k){return '<i'+(k===i?' class="on"':"")+"></i>";}).join("")+"</div>";}
+    row+=h+"</section>";});
+  document.body.insertAdjacentHTML("beforeend",one?row:"<h2>"+g+"</h2><div class=\"row\">"+row+"</div>");});
+/* the big number never wraps: it shrinks to fit its area */
+document.fonts.ready.then(function(){document.querySelectorAll(".big,.cta p.cta").forEach(function(p){var f=parseFloat(getComputedStyle(p).fontSize);
+  while(p.scrollWidth>p.parentNode.clientWidth+2&&f>40){f-=4;p.style.fontSize=f+"px";}});});
+}
+</script>
+</body></html>
