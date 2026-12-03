@@ -142,7 +142,7 @@ body.attop .cdtop{opacity:0;pointer-events:none} /* the main page's first screen
   --cd-label:var(--star);--cd-gap:16px;--cd-padx:34px;--cd-pady:22px;--cd-font:var(--head);
   position:relative;display:inline-block;margin:8px 0 56px;padding:var(--cd-pady) var(--cd-padx) calc(var(--cd-pady) - 2px);text-align:center;
   border:var(--cd-bw) solid var(--cd-line);border-radius:0;
-  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--star) var(--cd-tint),transparent),transparent 70%),color-mix(in srgb,var(--ink) 3%,transparent);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--star) var(--cd-tint),transparent),transparent 70%),linear-gradient(color-mix(in srgb,var(--ink) 3%,transparent),color-mix(in srgb,var(--ink) 3%,transparent)),var(--bg); /* solid, so it reads when held over the page */
   animation:cdglow var(--cd-speed) ease-in-out infinite}
 @keyframes cdglow{0%,100%{box-shadow:0 0 28px -6px color-mix(in srgb,var(--star) calc(var(--cd-glow) * .55),transparent)}50%{box-shadow:0 0 46px -4px color-mix(in srgb,var(--star) var(--cd-glow),transparent)}}
 .cdwhen,.cdname{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cd-label)}
@@ -155,6 +155,12 @@ body.attop .cdtop{opacity:0;pointer-events:none} /* the main page's first screen
 .cdrow .lab{display:block;margin-top:9px}
 @media (prefers-reduced-motion:reduce){.countdown{animation:none}}
 @media (max-width:560px){.countdown{margin-bottom:36px;--cd-padx:16px;--cd-pady:18px;--cd-gap:8px;--cd-fig:2.1rem}.cdwhen,.cdname{font-size:11px;letter-spacing:.14em}}
+.countdown{display:grid;width:100%;box-sizing:border-box;margin:0;grid-template-columns:1fr auto 1fr;grid-template-areas:"when row name";align-items:center;
+  column-gap:24px;--cd-fig:2.5rem;--cd-pady:14px;--cd-padx:32px;padding:var(--cd-pady) var(--cd-padx)} /* a wide, low band across the page: date left, figures centre, name right */
+.countdown .cdwhen{grid-area:when;margin:0;text-align:left}.countdown .cdrow{grid-area:row}.countdown .cdname{grid-area:name;margin:0;text-align:right}
+.countdown .cdrow .lab{margin-top:6px}
+@media (max-width:560px){.countdown{grid-template-columns:1fr 1fr;grid-template-areas:"when name" "row row";row-gap:10px;column-gap:12px;--cd-fig:1.9rem;--cd-pady:12px;--cd-padx:14px;margin-bottom:0}
+  .countdown .cdwhen,.countdown .cdname{font-size:10px;letter-spacing:.1em}}
 .ticker{position:relative;overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker div{display:inline-block;animation:tick 60s linear infinite}
 .ticker:hover div{animation-play-state:paused}
@@ -177,7 +183,8 @@ body.attop .cdtop{opacity:0;pointer-events:none} /* the main page's first screen
 /* "Add your voice": one large button centered under the scrolling universities */
 .voice{display:flex;flex-direction:column;align-items:center;padding-top:24px;padding-bottom:8px}
 .voice:has(#helpHere:not([hidden])){padding-top:36px} /* confirmed: "Help it reach your campus" sits close under the map */
-#cdWrap{margin-top:var(--firstpad,0px)} /* fitFirst(): the first screen is only the headline, map and counts; the countdown starts just below it */
+/* the countdown band sits in its own place under the headline, above the letter, and scrolls with the page */
+html #cdWrap{padding-bottom:0;margin-bottom:40px}
 .confirming .voice,.confirming #letter{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
 /* once confirmed, on phones everything reads top to bottom: your reach first, then link, invite friends, the two
@@ -690,12 +697,13 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .ask{font-size:clamp(1.35rem,2.1vw,1.7rem);margin:28px 0 8px}
 
 .about{max-width:calc(66ch + 56px);padding:56px 28px 80px}
-#letter{max-width:1200px;--lin:56px} /* the same width as the rest of the main page, so the edges line up */
+#letter{max-width:1200px;--lin:36px} /* the same width as the rest of the main page, so the edges line up */
 html #letter{padding-top:0;padding-bottom:48px}
-@media (max-width:560px){#letter{--lin:22px}#letter p.lintro{font-size:.9375rem}}
-/* tablets and computers: the letter itself in a centred column a little wider than the countdown above, quote marks just outside;
-   everything else in this section lines up with the text at the top of the page */
-@media (min-width:561px){html #letter .draft{max-width:660px;margin-left:auto;margin-right:auto;padding:0;--lin:40px}} /* between the countdown and the button */
+@media (max-width:560px){#letter p.lintro{font-size:.9375rem}}
+/* everything else in this section lines up with the text at the top of the page */
+/* the letter: at most 660px of text, centred, with the quote marks the same distance (--lin) outside it at every size;
+   on narrow screens the marks sit at the page's edges and the text is pulled in by that same distance */
+html #letter .draft{max-width:calc(660px + 2 * var(--lin));margin-left:auto;margin-right:auto;padding:0 var(--lin)}
 .voice:has(+#letter){padding-bottom:0}.voice.voice2{padding-top:0}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
@@ -707,7 +715,7 @@ html #letter{padding-top:0;padding-bottom:48px}
 .draft{quotes:"\201C" "\201D";border-left:0;padding:0 var(--lin);line-height:1.6;margin-bottom:0;font-family:inherit;font-weight:400;font-size:clamp(1.0625rem,.9rem + .6vw,1.35rem)} /* in the text font, edge to edge with the page */
 .draft::before,.draft::after{display:block;font-family:var(--head);font-size:4.2em;line-height:1;height:.5em;color:var(--star);pointer-events:none}
 .draft::before{content:open-quote;margin:0 0 .12em calc(-1 * var(--lin))}
-.draft::after{margin-right:calc(-1 * var(--lin))}
+.draft::after{margin-right:calc(-1 * var(--lin))} /* the marks sit --lin outside the text */
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
 .about p{color:var(--mute);font-size:1.0625rem}
 /* timeline (About, "Why can't I sign the letter now?"): a horizontal line with a ring for each date (the text inside);
@@ -760,8 +768,8 @@ html #letter{padding-top:0;padding-bottom:48px}
 #letter p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
-#letter p.lintro{margin:0 0 20px;max-width:none;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page: lined up with it and across the full width */
-#letter p.lupd{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
+#letter p.lintro{margin:24px 0 0;max-width:none;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page: lined up with it and across the full width */
+#letter p.lupd{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
 #suggest{margin:0 0 32px;padding-left:0;padding-right:0;text-align:left} /* signed-up people only: above the sharing, as wide as the rest of the page */
 #suggest textarea{min-height:64px}
 .suggest h2{margin:0 0 8px}
@@ -897,7 +905,7 @@ body.withcount .dcount{display:block}
 .themebtn{position:fixed;left:16px;bottom:16px;z-index:20;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:border-color .2s}
 .themebtn:hover{border-color:var(--accent)}.themebtn svg{width:17px;height:17px}
 /* phones and computers: while the big button is off screen and you haven't signed up, a red pill at the bottom brings it to the middle of the screen */
-.signcue{display:flex;align-items:center;gap:7px;position:fixed;left:50%;bottom:20px;z-index:19;transform:translate(-50%,0);padding:11px 22px 12px;border:0;border-radius:999px;background:var(--accent);color:#FFFFFF;font-family:var(--head);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease);animation:cuein .5s var(--ease) 1.2s backwards}
+.signcue{display:flex;align-items:center;gap:7px;position:fixed;left:50%;bottom:calc(20px + var(--pillup,0px));z-index:19;transform:translate(-50%,0);padding:11px 22px 12px;border:0;border-radius:999px;background:var(--accent);color:#FFFFFF;font-family:var(--head);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease);animation:cuein .5s var(--ease) 1.2s backwards}
 .signcue svg{width:13px;height:13px;transition:transform .3s var(--ease)}
 .signcue.up svg{transform:rotate(180deg)} /* the button is above: the arrow points up */
 .signcue.gone{opacity:0;transform:translate(-50%,14px);pointer-events:none}
@@ -988,15 +996,15 @@ body.withcount .dcount{display:block}
   <div class="wrap voice" id="cdWrap">
     <!-- a framed timer: the date on top, the four figures, "Letter release" underneath (April, 2026-12-01) -->
     <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
-      <p class="cdwhen" id="cdWhen">Monday, Dec 7, 4 PM ET</p>
+      <p class="cdwhen" id="cdWhen">Monday, Dec 7, 3 PM ET</p>
       <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
       <p class="cdname">Official Letter Release</p>
     </div>
   </div>
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
-    <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who signs can have an impact on the letter we release. As your answers come in, we will update the text accordingly.</p>
     <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and demonstrably safe before we race further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for the development of AI. <span class="last">Now is the time to put our futures first and refuse to risk the human future for an unsafe technological race.</span></blockquote>
+    <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who signs can have an impact on the letter we release. As your answers come in, we will update the text accordingly.</p>
     <p class="lupd"><span class="lab">Last updated December 1, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a></p>
   </section>
   <div class="wrap voice voice2">
@@ -1231,7 +1239,7 @@ body.withcount .dcount{display:block}
     <div class="vt" id="tline" aria-label="Timeline">
       <div class="vtc"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
       <div class="vts"><span class="vtn down" style="left:30%"><span class="lbl"><b>Spread interest</b></span></span><span class="vtn down" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
-      <div class="vtc"><div><span class="vtd">Dec 7<em>, 4 PM ET</em></span><b>Letter release</b></div></div>
+      <div class="vtc"><div><span class="vtd">Dec 7<em>, 3 PM ET</em></span><b>Letter release</b></div></div>
       <div class="vts end"><span class="vtn down last" style="left:42%"><span class="lbl"><b>Sign the letter</b></span></span></div>
     </div>
     <h2 id="help">How can I help?</h2>
@@ -2037,20 +2045,16 @@ $("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("in
       $("inSub").textContent="If "+email+" has a sign-up, a link is on its way from contact@ourfuturesfirst.org. Open it in this browser. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
       $("inForm").hidden=true;},
       function(){IN.busy=false;$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";});});
-/* the first screen is the headline, map and counts and nothing else: the countdown starts just below it, like a title
-   page you scroll past. The space it needs goes above the countdown and is measured again whenever the page or window
-   changes size. */
-function fitFirst(){var h=$("cdWrap"),root=document.documentElement;
-  if($("viewInterest").hidden)return; /* measured only while the main page shows */
-  var cur=parseFloat(getComputedStyle(h).marginTop)||0,top=h.getBoundingClientRect().top+scrollY-cur,
-      need=Math.max(0,Math.round(root.clientHeight+24-top)); /* clientHeight: steady while a phone's toolbar slides away */
-  if(Math.abs(need-cur)>2)root.style.setProperty("--firstpad",need+"px");}
-addEventListener("resize",fitFirst);
+function fitFirst(){} /* nothing is pushed below the first screen any more; kept so the calls to it still work */
 /* on the main page, until you have scrolled about a third of the way past the headline, the top bar shows no countdown */
-function paintAtTop(){document.body.classList.toggle("attop",!$("viewInterest").hidden&&scrollY<document.documentElement.clientHeight*.35);}
-addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",paintAtTop);addEventListener("hashchange",function(){setTimeout(function(){paintAtTop();fitFirst();},0);});paintAtTop();
-if(window.ResizeObserver)new ResizeObserver(function(){fitFirst();}).observe(document.querySelector(".banner"));
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFirst);
+function paintAtTop(){var c=$("countdown"),on=!$("viewInterest").hidden&&!c.hidden,r=on?c.getBoundingClientRect():null,
+    seen=on&&r.bottom>46&&r.top<innerHeight;
+  /* no countdown in the top bar while the band is on screen (or at the top of the page) */
+  document.body.classList.toggle("attop",!$("viewInterest").hidden&&(seen||scrollY<document.documentElement.clientHeight*.35));
+  /* the Sign pill sits just above the band while the band is held at the bottom */
+  document.documentElement.style.setProperty("--pillup",seen&&r.bottom>innerHeight-40?Math.round(innerHeight-r.top+10)+"px":"0px");}
+addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",paintAtTop);addEventListener("hashchange",function(){setTimeout(paintAtTop,0);});paintAtTop();
+
 if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",openVoice);
@@ -2424,9 +2428,9 @@ if(location.hash==="#draft")window.addEventListener("load",function(){$("letter"
 function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.feedback);var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
-  document.body.classList.toggle("nodiscord",f.discord===false);paintDcount();paintCountdown();route();}
-/* the countdown to the letter's release: Monday December 7, 2026, 4 PM Eastern (EST, UTC-5). Gone once it has passed. */
-var RELEASE=Date.UTC(2026,11,7,21,0,0),cdTimer=null;
+  document.body.classList.toggle("nodiscord",f.discord===false);paintDcount();paintCountdown();route();if(window.fitFirst)fitFirst();}
+/* the countdown to the letter's release: Monday December 7, 2026, 3 PM Eastern (EST, UTC-5). Gone once it has passed. */
+var RELEASE=Date.UTC(2026,11,7,20,0,0),cdTimer=null;
 /* the release time in the visitor's own time zone ("Monday, Dec 7, 1 PM PT"); Eastern if the browser can't say */
 (function(){try{var d=new Date(RELEASE),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York",
     o={timeZone:tz,weekday:"long",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"},f;

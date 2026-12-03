@@ -116,14 +116,14 @@ that makes it true.
 - 2026-11-30 David: a countdown to the letter's release (Saturday 2026-12-05, 4 PM ET = 21:00 UTC) sits centered
   above the big button, behind the page switch `countdown` (starts off). It hides itself once the time has passed. The date
   is `RELEASE` in index.html; the label shows it in the visitor's time zone ("1 PM PT"), Eastern if the browser can't say.
-- 2026-12-01 April: the release is now Monday 2026-12-07, 4 PM ET (21:00 UTC). The big countdown is a framed timer
+- 2026-12-01 April: the release is now Monday 2026-12-07, 3 PM ET (20:00 UTC; was 4 PM until 2026-12-02). The big countdown is a framed timer
   (gold line, slow glow, date on top, "Letter release" below); a small copy sits in the top bar on every page
   (`body.cdhead`), floating centred under the bar on phones. Both follow the `countdown` switch. `?cdtune` opens a
   styling panel (assets/design/countdown-tuner.js). Branch `april-restructuring`, not merged yet.
 - 2026-12-01 April (branch `april-restructuring`): About rewritten ("Who are we?", "Why does the letter center around
   international pacing?" with sources), a graduation-year chart of how many times more capable AI could be (METR
   time-horizon doubling every 7 and 3.6 months, log scale), and a horizontal ring timeline under "Why can't I sign the letter
-  now?": rings for pre-release (Dec 3) and letter release (Dec 7, 4 PM ET), spreading interest and collecting opinions
+  now?": rings for pre-release (Dec 3) and letter release (Dec 7, 3 PM ET), spreading interest and collecting opinions
   in between, signing after. The Letter tab is gone: the letter sits on the main page in `#letter`, between the countdown (now "Official Letter Release") and the I'm interested button: helper text and "Last updated" line up with the top text, the letter itself is a centred 600px column. Suggest a change (`#suggest`) shows only after sign-up, inside `#helpHere` above the sharing. A red "Sign below" pill shows on all screens until someone signs up, and `#draft`/`#letter` links scroll there; the `letter` switch hides that section. The timeline has gold ticks instead of rings. On computers About, Privacy and the letter section are all 920px wide; on big screens Results and the top bar go to 1360px while the home page keeps 1200px. The letter's quote marks are gold. New home subtitle text.
 - 2026-11-30 April: wider screens use the full banner (`assets/banner-dark.jpg`, its horizon inside the fade); phones
   use `assets/banner-sky.jpg` (cut off above the horizon), zoomed on the star, fading out on a diagonal just above
@@ -226,8 +226,9 @@ that makes it true.
 - 2026-12-02 April: and again: Menlo/Consolas (bold), Courier New after, no web font. Migration
   `confirm_code_email_menlo` (applied live).
 - 2026-12-02 April (branch `april-restructuring`): the main page's first screen is only the headline, map and counts;
-  `fitFirst()` now pushes the countdown (`#cdWrap`) just below it, and `body.attop` hides the top-bar countdown until you
-  scroll a third of a screen. "Already signed up" is a white note and doesn't scroll. Grey text runs full width.
+  later the same day the countdown became a wide, low band right under the headline (no scroll effects; `fitFirst()` is
+  now empty), with `body.attop` hiding the top-bar countdown while the band is on screen or near the top. Release moved to
+  Dec 7, 3 PM ET. The letter's helper text sits under the letter. "Already signed up" is a white note and doesn't scroll. Grey text runs full width.
 
 - 2026-12-01 April: "Check your email" shows only the code step (the sharing part waits until the code is in), with
   the graphic `assets/check-email.jpg` beside the text (left on computers, below on phones). The code box's placeholder
