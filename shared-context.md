@@ -323,9 +323,9 @@ that makes it true.
 - 2026-12-03 David: people can edit their own Discord intro. Both intro posts (#introductions and the campus channel)
   get an "Edit my intro" button; only the intro's author can use it (`intro:<discord id>`), and it opens the intro form
   filled in. Saving rewrites both posts and puts the old and new text in #mod-log, since nobody checks intros first.
-  Same length rules as joining. Intros posted before this have no button. Migration `discord_intro_edit` (columns
-  `intro_msg`, `campus_msg` on `discord_members`). Not live until David says so: apply the migration before deploying
-  the function.
+  Same length rules as joining. Migration `discord_intro_edit` (columns `intro_msg`, `campus_msg` on
+  `discord_members`). Live 2026-12-03 (bot v15). The 17 earlier members' intros got the button too, through
+  `discord/intro-buttons.mjs` (run it again if posts ever lack the button; it only touches posts without one).
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
