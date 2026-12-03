@@ -111,7 +111,7 @@ body.cdhead .cdtop:not([hidden]){display:inline-flex}
 .banner h1 em{font-style:normal;color:inherit}
 .banner h1 .hl{display:block}
 .banner .formnote-m{display:none}
-@media (max-width:920px){ /* phones and tablets: "This is an interest form" moves under the map */
+@media (max-width:920px){ /* phones and tablets: the "Sign up to be notified" paragraph moves under the map */
   .banner .formnote{display:none}
   .banner .formnote-m{display:block;margin-top:20px}
 }
@@ -689,7 +689,10 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .about{max-width:calc(66ch + 56px);padding:56px 28px 80px}
 #letter{max-width:1200px;--lin:56px} /* the same width as the rest of the main page, so the edges line up */
 html #letter{padding-top:0;padding-bottom:48px}
-@media (max-width:560px){#letter{--lin:22px}} /* between the countdown and the button */
+@media (max-width:560px){#letter{--lin:22px}#letter p.lintro{font-size:.9375rem}}
+/* tablets and computers: the letter itself in a centred column a little wider than the countdown above, quote marks just outside;
+   everything else in this section lines up with the text at the top of the page */
+@media (min-width:561px){html #letter .draft{max-width:600px;margin-left:auto;margin-right:auto;padding:0;--lin:40px}} /* between the countdown and the button */
 .voice:has(+#letter){padding-bottom:0}.voice.voice2{padding-top:0}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
@@ -754,18 +757,17 @@ html #letter{padding-top:0;padding-bottom:48px}
 #letter p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
-#letter .lintro{margin:0 0 20px}
-#letter .lupd{margin:6px var(--lin) 0;font-size:10px}
-#letter .sugnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px} /* the note on the left, "Why can't I sign" on the right */
-#letter .suggest{margin:20px 0 24px;padding-left:0;padding-right:0} /* straight under the letter, as wide as the rest of the page */
-#letter .suggest textarea{min-height:64px}
+#letter p.lintro{margin:0 0 20px;max-width:64ch;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page, and lined up with it */
+#letter p.lupd{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
+#suggest{margin:0 0 32px;padding-left:0;padding-right:0;text-align:left} /* signed-up people only: above the sharing, as wide as the rest of the page */
+#suggest textarea{min-height:64px}
 .suggest h2{margin:0 0 8px}
-#letter .suggest p.hint{font-size:.875rem;margin-top:0}
+#suggest p.hint{font-size:.875rem;margin-top:0}
 .suggest .lab{display:block;margin:18px 0 6px}
 .suggest textarea{min-height:120px;margin-top:14px}
 .sugrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px!important}
 .sugrow .btn{padding:11px 18px}
-#letter .sugrow .hint{margin:0}
+#suggest .sugrow .hint{margin:0}
 #sugMsg.ok{color:var(--ink)}
 /* inviting friends: how many are left sits on the label's line; a sent batch is confirmed in full white */
 .invhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;line-height:1}
@@ -891,13 +893,14 @@ body.withcount .dcount{display:block}
 @media (max-width:560px){#btnConfirm{width:100%}}
 .themebtn{position:fixed;left:16px;bottom:16px;z-index:20;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:border-color .2s}
 .themebtn:hover{border-color:var(--accent)}.themebtn svg{width:17px;height:17px}
-/* phones: while the big button is off screen, a small pill brings it to the middle of the screen */
-.signcue{display:none}
+/* phones and computers: while the big button is off screen and you haven't signed up, a red pill at the bottom brings it to the middle of the screen */
+.signcue{display:flex;align-items:center;gap:7px;position:fixed;left:50%;bottom:20px;z-index:19;transform:translate(-50%,0);padding:11px 22px 12px;border:0;border-radius:999px;background:var(--accent);color:#FFFFFF;font-family:var(--head);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease);animation:cuein .5s var(--ease) 1.2s backwards}
+.signcue svg{width:13px;height:13px;transition:transform .3s var(--ease)}
+.signcue.up svg{transform:rotate(180deg)} /* the button is above: the arrow points up */
+.signcue.gone{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+.igcue{display:none}
 @media (max-width:560px){
-  .signcue{display:flex;align-items:center;gap:7px;position:fixed;left:50%;bottom:16px;z-index:19;transform:translate(-50%,0);padding:8px 16px 9px;border:0;border-radius:999px;background:var(--accent);color:#FFFFFF;font-family:var(--head);font-size:1.0625rem;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease);animation:cuein .5s var(--ease) 1.2s backwards}
-  .signcue svg{width:11px;height:11px;transition:transform .3s var(--ease)}
-  .signcue.up svg{transform:rotate(180deg)} /* the button is above: the arrow points up */
-  .signcue.gone{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+  .igcue{display:flex}
   /* once confirmed: the same pill, in Instagram's colours, takes you down to the story sharing */
   .igcue{background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);gap:8px;animation:none}
   .igcue svg.ig{width:15px;height:15px}
@@ -961,8 +964,8 @@ body.withcount .dcount{display:block}
       <div class="bhead">
         <h1><span class="hl">Students are writing</span><br class="t3"> <span class="hl">an open letter on</span> <span class="hl">slowing the<br class="t3"> AI race.</span> <span class="hl">Help us steer the future.</span></h1>
         <p class="sub">The US and China are racing to build superintelligence, but their limited communication may lead to the development of an unsafe technology for the entire world.</p>
-        <p class="sub sub2">As students, the generation that has to live with the risks from superintelligence the longest, we call for the government to enact change. If AI continues to progress at current rates, the futures that many of us plan for won&rsquo;t exist. Our goal is to raise enough support to show policymakers that students want <b>an international agreement on the pace of AI</b>.</p>
-        <p class="sub sub2 formnote">This is an interest form for anyone who also wants to put our futures first, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
+        <p class="sub sub2">As students, the generation that has to live with the risks from superintelligence the longest, we call for the government to enact change. If AI continues to progress at current rates, the futures that many of us plan for won&rsquo;t exist. Our Futures First is a movement started by MIT students for this very purpose: to show policymakers that students want <b>an international agreement on the pace of AI</b>.</p>
+        <p class="sub sub2 formnote">Sign up to be notified once we release our official statement if you also put our futures first, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback below.</p>
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".25" stop-color="#F6D27A"/><stop offset=".5" stop-color="#DDA23F"/><stop offset=".78" stop-color="#A8681E"/><stop offset="1" stop-color="#5E3A0E"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
@@ -973,10 +976,10 @@ body.withcount .dcount{display:block}
           <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span><span class="recent" id="rUnis" hidden></span></div>
         </div>
       </div>
-      <p class="sub sub2 formnote-m">This is an interest form for anyone who also wants to put our futures first, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback and we'll notify you when the letter is ready to sign.</p>
+      <p class="sub sub2 formnote-m">Sign up to be notified once we release our official statement if you also put our futures first, open to <b>anyone at a U.S. university</b>. Leave your university email and feedback below.</p>
     </div>
     <button type="button" class="signcue igcue gone" id="igCue"><svg class="ig" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 1.8c2.8 0 3.1 0 4.2.1 2.8.1 4.1 1.5 4.2 4.2.1 1.1.1 1.4.1 4.2v3.4c0 2.8 0 3.1-.1 4.2-.1 2.7-1.4 4.1-4.2 4.2-1.1.1-1.4.1-4.2.1s-3.1 0-4.2-.1c-2.8-.1-4.1-1.5-4.2-4.2C3.5 16.6 3.5 16.3 3.5 13.5v-3.4c0-2.8 0-3.1.1-4.2C3.7 3.3 5.1 2 7.8 1.9 8.9 1.8 9.2 1.8 12 1.8Z"/></svg><span>Share to Instagram</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button type="button" class="signcue" id="signCue"><span id="signCueText">I'm interested</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="signcue" id="signCue"><span id="signCueText">Sign below</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
   <div class="wrap voice">
@@ -984,21 +987,14 @@ body.withcount .dcount{display:block}
     <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
       <p class="cdwhen" id="cdWhen">Monday, Dec 7, 4 PM ET</p>
       <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
-      <p class="cdname">Letter release</p>
+      <p class="cdname">Official Letter Release</p>
     </div>
   </div>
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
-    <p class="lintro">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
-    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race to develop it further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
-    <p class="lab lupd">Last updated December 1, 2026.</p>
-    <!-- suggestions on the wording: always anonymous -->
-    <div class="card suggest" id="suggest">
-      <h2>Suggest a change</h2>
-      <p class="hint sugnote"><span>Only the organizers read these, nothing written here will be shown publicly.</span> <a href="#why-wait">Why can't I sign the letter now?</a></p>
-      <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
-      <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
-    </div>
+    <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who signs can have an impact on the letter we release. As your answers come in, we will update the text accordingly.</p>
+    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and demonstrably safe before we race further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for the development of AI. <span class="last">Now is the time to put our futures first and refuse to risk the human future for an unsafe technological race.</span></blockquote>
+    <p class="lupd"><span class="lab">Last updated December 1, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a></p>
   </section>
   <div class="wrap voice voice2">
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
@@ -1008,6 +1004,13 @@ body.withcount .dcount{display:block}
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">You're in</h2><p class="muted" id="helpSub"></p></div>
+      <!-- suggestions on the wording, once signed up, above the sharing: always anonymous -->
+      <div class="card suggest" id="suggest">
+        <h2>Suggest a change</h2>
+        <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
+        <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
+        <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
+      </div>
       <div id="helpSlot"></div>
       <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your sign-up</button></p>
     </section></div>
@@ -1863,13 +1866,13 @@ function fold(el,open){
   clearTimeout(el._t);el.classList.remove("settled");void el.offsetWidth;el.classList.toggle("open",open);
   if(open)el._t=setTimeout(function(){el.classList.add("settled");},650);
 }
-/* the phone-only pill: shown only while the big button is off screen (and not yet replaced by the confirmed help);
-   a tap scrolls the button to the middle of the screen. It carries the button's own words. */
+/* the red pill (phones and computers): shown only to people who haven't signed up, while the big button is off screen (and not yet replaced by the confirmed help);
+   a tap scrolls the button to the middle of the screen. It reads "Sign below" ("Sign above" once you've scrolled past). */
 (function(){var cue=$("signCue"),btn=$("btnVoice");
   document.body.appendChild(cue); /* fixed position needs to sit outside the animated sections */
   cue.addEventListener("click",function(){btn.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
-  function check(){var r=btn.getBoundingClientRect(),off=!btn.hidden&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
-    $("signCueText").textContent=$("voiceText").textContent;cue.classList.toggle("up",r.bottom<0);cue.classList.toggle("gone",!off);}
+  function check(){var r=btn.getBoundingClientRect(),off=!btn.hidden&&!signed()&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
+    $("signCueText").textContent=r.bottom<0?"Sign above":"Sign below";cue.classList.toggle("up",r.bottom<0);cue.classList.toggle("gone",!off);}
   window.paintCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();
 /* phones, once confirmed: a pill that takes you to the Instagram story sharing, shown while it is off screen */
 (function(){var cue=$("igCue");document.body.appendChild(cue);
