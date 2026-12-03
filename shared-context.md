@@ -119,8 +119,8 @@ that makes it true.
 - 2026-12-01 April: the release is now Monday 2026-12-07, 4 PM ET (21:00 UTC). The big countdown is a framed timer
   (gold line, slow glow, date on top, "Letter release" below); a small copy sits in the top bar on every page
   (`body.cdhead`), floating centred under the bar on phones. Both follow the `countdown` switch. `?cdtune` opens a
-  styling panel (assets/design/countdown-tuner.js). Branch `about-page-countdown`, not merged yet.
-- 2026-12-01 April (branch `about-page-countdown`): About rewritten ("Who are we?", "Why does the letter center around
+  styling panel (assets/design/countdown-tuner.js). Branch `april-restructuring`, not merged yet.
+- 2026-12-01 April (branch `april-restructuring`): About rewritten ("Who are we?", "Why does the letter center around
   international pacing?" with sources), a graduation-year chart of how many times more capable AI could be (METR
   time-horizon doubling every 7 and 3.6 months, log scale), and a horizontal ring timeline under "Why can't I sign the letter
   now?": rings for pre-release (Dec 3) and letter release (Dec 7, 4 PM ET), spreading interest and collecting opinions
