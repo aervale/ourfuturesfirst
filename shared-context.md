@@ -264,6 +264,9 @@ that makes it true.
   the new paragraph ending "Now is the time to put our futures first and to refuse…" (last updated December 1); its page
   is "Help us improve our message". Link preview, search description, share messages and the invitation email say "an
   open letter on slowing the AI race" (migration `invite_ai_race_wording`, applied live).
+- 2026-12-02 April: the headline is now three lines, "Join students nationwide / shaping an open letter / for safer AI."
+  (also the link preview titles). Not changed yet: the search and preview descriptions, share messages and invitation
+  email still say "slowing the AI race", and the preview image has not been re-rendered.
 - 2026-12-01 April: the thank-you popup shows all the sharing (link, inviting, stories and tiles, organizing, Discord)
   under "Thank you! You're counted for X."; closing it still glides those pieces onto the page. For confirmed visitors the
   first screen ends before "Help us spread the word" (`fitFirst`). No Instagram icon in the top bar any more.
