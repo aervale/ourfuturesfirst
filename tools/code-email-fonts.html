@@ -1,0 +1,100 @@
+<title>Code Email Fonts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Nunito+Sans:wght@400;700&family=Prata&family=IBM+Plex+Mono:wght@400;700&family=DM+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Inter:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: a column of email-like cards, one per font, each showing the test code exactly as the confirmation email draws it.
+   Single light look on purpose: the email itself is white on a pale grey ground in every mail app. */
+:root{
+  color-scheme:light;
+  --ground:#F4F3EE;   /* the email's outer background */
+  --card:#FFFFFF;     /* the email's white panel */
+  --fill:#FBF7F2;     /* the soft fill behind the code */
+  --red:#9E1A1A;      /* the code's colour */
+  --ink:#17171A; --mute:#55555C; --faint:#8A8A90; --line:#E4E1D8;
+  --ok:#2E6B3A; --warn:#8A5A12;
+  --serif:Georgia,"Times New Roman",serif;
+  --ui:"Nunito Sans",system-ui,-apple-system,sans-serif;
+}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5}
+.page{max-width:980px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 20px;max-width:65ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 24px;font-size:14px;color:var(--mute)}
+.bar label{display:flex;align-items:center;gap:8px}
+.bar input[type=text]{font:inherit;width:8ch;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);letter-spacing:.1em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:13px;border:0;background:none;padding:6px 14px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible,.bar input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:32px 0 4px}
+.sec{color:var(--mute);margin:0 0 14px;font-size:14px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.now{box-shadow:0 0 0 2px var(--red)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.name{font-weight:700;font-size:15px}
+.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tag.all{color:var(--ok)}.tag.apple{color:var(--warn)}.tag.cur{color:var(--red)}
+.codebox{align-self:center;padding:18px 30px 18px 40px;border-radius:10px;background:var(--fill);font-size:40px;line-height:44px;letter-spacing:10px;color:var(--red);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;max-width:100%;overflow-x:auto}
+.note{font-size:13px;color:var(--mute);margin:0}
+.stack{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--faint);margin:0;overflow-wrap:anywhere}
+@media (max-width:420px){.codebox{font-size:32px;letter-spacing:7px;padding:14px 18px 14px 25px}}
+</style>
+
+<div class="page">
+  <h1>Which font for the code?</h1>
+  <p class="lede">Each card draws the code the way the confirmation email does: 40px, spaced out, in the site's red on the soft fill. The first group works in every mail app. The second only shows in Apple Mail and the iPhone Mail app; Gmail and Outlook fall back to the font named underneath.</p>
+
+  <div class="bar">
+    <label for="codeIn">Code <input type="text" id="codeIn" value="482913" maxlength="6" inputmode="numeric"></label>
+    <span class="seg" role="group" aria-label="Weight"><button type="button" data-w="700" aria-pressed="true">Bold</button><button type="button" data-w="400" aria-pressed="false">Regular</button></span>
+  </div>
+
+  <h2>Works everywhere</h2>
+  <p class="sec">Fonts already on people's computers and phones. Helvetica shows as Arial on Windows, and Menlo as Consolas.</p>
+  <div class="grid" id="safe"></div>
+
+  <h2>Apple Mail and iPhone only</h2>
+  <p class="sec">Web fonts the email can load. Most students read mail in Gmail, where these won't load, so they'd see the fallback instead.</p>
+  <div class="grid" id="web"></div>
+</div>
+
+<script>
+var SAFE=[
+  ["Helvetica / Arial","'Helvetica Neue',Helvetica,Arial,sans-serif","In use now",1],
+  ["Arial","Arial,Helvetica,sans-serif","",0],
+  ["Verdana","Verdana,Geneva,sans-serif","Wide and very clear at small sizes",0],
+  ["Tahoma","Tahoma,Verdana,sans-serif","Narrower than Verdana",0],
+  ["Trebuchet MS","'Trebuchet MS',Helvetica,sans-serif","A little rounder and friendlier",0],
+  ["Georgia","Georgia,'Times New Roman',serif","The email's own text font; its 3, 4, 5, 7 and 9 drop below the line",0],
+  ["Times New Roman","'Times New Roman',Times,serif","",0],
+  ["Courier New","'Courier New',Courier,monospace","Typewriter look, thin strokes",0],
+  ["Menlo / Consolas","Menlo,Consolas,'Courier New',monospace","Code-style digits, every one the same width",0]
+];
+var WEB=[
+  ["Nunito Sans","'Nunito Sans',Helvetica,Arial,sans-serif","The site's body font","Helvetica / Arial"],
+  ["EB Garamond","'EB Garamond',Georgia,serif","The site's serif","Georgia"],
+  ["Prata","Prata,Georgia,serif","The site's headline font","Georgia"],
+  ["Inter","Inter,Helvetica,Arial,sans-serif","","Helvetica / Arial"],
+  ["IBM Plex Mono","'IBM Plex Mono',Menlo,Consolas,monospace","","Menlo / Consolas"],
+  ["DM Mono","'DM Mono',Menlo,Consolas,monospace","Light and airy","Menlo / Consolas"],
+  ["Space Mono","'Space Mono',Menlo,Consolas,monospace","Quirky shapes","Menlo / Consolas"],
+  ["Roboto Mono","'Roboto Mono',Menlo,Consolas,monospace","","Menlo / Consolas"]
+];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function card(name,stack,note,tagText,tagCls,now){
+  var c=el("div","card"+(now?" now":"")),h=el("div","head");
+  h.appendChild(el("span","name",name));h.appendChild(el("span","tag "+tagCls,tagText));c.appendChild(h);
+  var b=el("div","codebox");b.style.fontFamily=stack;b.dataset.code="1";c.appendChild(b);
+  if(note)c.appendChild(el("p","note",note));
+  c.appendChild(el("p","stack",stack.replace(/'/g,"")));return c;}
+SAFE.forEach(function(f){document.getElementById("safe").appendChild(card(f[0],f[1],f[2],f[3]?"Current":"All mail apps",f[3]?"cur":"all",f[3]));});
+WEB.forEach(function(f){document.getElementById("web").appendChild(card(f[0],f[1],(f[2]?f[2]+". ":"")+"Elsewhere shows as "+f[3]+".","Apple Mail only","apple",0));});
+var W=700;
+function paint(){var v=(document.getElementById("codeIn").value||"482913").replace(/\D/g,"")||"482913";
+  document.querySelectorAll("[data-code]").forEach(function(b){b.textContent=v;b.style.fontWeight=W;});}
+document.getElementById("codeIn").addEventListener("input",paint);
+document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){W=+b.dataset.w;
+  document.querySelectorAll(".seg button").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});paint();});});
+paint();
+</script>

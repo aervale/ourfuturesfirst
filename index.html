@@ -73,10 +73,11 @@ a.brand{text-decoration:none;color:var(--ink)} /* the logo is a link home */
 /* narrow phones: the star alone stands for the name, so the four tabs and both icons fit; the words stay for screen readers */
 @media (max-width:480px){.top .brand{font-size:0;gap:0;letter-spacing:0}}
 .tabs{display:flex;gap:28px;align-self:stretch}
-.cdtop{display:none;align-items:center;gap:10px;margin:0 auto 0 28px;padding:5px 0;
+.cdtop{transition:opacity .35s,transform .35s;display:none;align-items:center;gap:10px;margin:0 auto 0 28px;padding:5px 0;
   font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--star);text-decoration:none;white-space:nowrap}
 .cdtop b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.08em}
 body.cdhead .cdtop:not([hidden]){display:inline-flex}
+body.attop .cdtop{opacity:0;pointer-events:none} /* the main page's first screen stays clean: the top-bar countdown appears once you scroll down */
 @media (max-width:760px) and (min-width:621px){body.cdhead .cdtop:not([hidden]){margin-left:12px;gap:6px;padding:4px 0}.cdtop span{display:none}}
 /* phones: the countdown floats centred just below the top bar, and stays there as the page scrolls */
 @media (max-width:620px){body.cdhead .cdtop:not([hidden]){position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);margin:0;gap:8px;padding:5px 12px;font-size:10px;
@@ -119,7 +120,7 @@ body.cdhead .cdtop:not([hidden]){display:inline-flex}
 /* each page's title (the home headline, About, Privacy, the Letter page, Results) is in Prata; other headings in Tenor Sans */
 .banner h1,.about h1,#resPart>h2{font-family:"Prata",Georgia,serif}
 .banner h1{font-size:clamp(2rem,4vw,3.1rem)} /* Prata runs wider than Garamond: this keeps the headline to three lines */ /* four lines: "Students are writing" / "an open letter on" / "slowing the AI race." / "Help us steer the future." */
-.banner .sub{margin-top:28px;max-width:64ch;font-size:1rem;color:var(--mute)}
+.banner .sub{margin-top:28px;max-width:none;font-size:1rem;color:var(--mute)}
 .banner .sub b{color:var(--ink);font-weight:600}
 .banner .sub.sub2{margin-top:14px} /* the subtitle's second paragraph */
 .tally{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -176,7 +177,7 @@ body.cdhead .cdtop:not([hidden]){display:inline-flex}
 /* "Add your voice": one large button centered under the scrolling universities */
 .voice{display:flex;flex-direction:column;align-items:center;padding-top:24px;padding-bottom:8px}
 .voice:has(#helpHere:not([hidden])){padding-top:36px} /* confirmed: "Help it reach your campus" sits close under the map */
-#helpHere{margin-top:var(--firstpad,0px)} /* fitFirst(): the first screen ends before "Help us spread the word" */
+#cdWrap{margin-top:var(--firstpad,0px)} /* fitFirst(): the first screen is only the headline, map and counts; the countdown starts just below it */
 .confirming .voice,.confirming #letter{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
 /* once confirmed, on phones everything reads top to bottom: your reach first, then link, invite friends, the two
@@ -515,6 +516,7 @@ textarea{display:block;min-height:150px;resize:none}
 .qtip{position:absolute;left:0;top:26px;z-index:8;width:max-content;max-width:min(320px,100%);padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);font-family:var(--sans);font-size:.875rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.45;color:var(--ink);animation:fade .15s var(--ease) both}
 .leadbox textarea{min-height:120px}
 .err{color:var(--accent);margin:12px 0 0;min-height:1.5em;font-size:.9375rem}
+.err.note{color:var(--ink)} /* not a mistake (e.g. already signed up): white, not red */
 
 /* board */
 .who{position:static}
@@ -523,6 +525,7 @@ textarea{display:block;min-height:150px;resize:none}
 #widget.card{border-left:0;padding-left:0} /* no accent bar beside the people and universities lists */
 #widget>.seg{display:none}
 .colh{font-size:1.6rem;margin:0 0 14px}
+.campushead,#suggest h2{font-size:1.6rem} /* "Help us spread the word", "Suggest a change", "People" and "Universities" all one size */
 @media (max-width:760px){#widget{grid-template-columns:minmax(0,1fr);gap:36px}}
 .noresview #tabResults{display:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--inset);border:1px solid var(--line);border-radius:var(--r);padding:4px;margin-bottom:14px}
@@ -692,7 +695,7 @@ html #letter{padding-top:0;padding-bottom:48px}
 @media (max-width:560px){#letter{--lin:22px}#letter p.lintro{font-size:.9375rem}}
 /* tablets and computers: the letter itself in a centred column a little wider than the countdown above, quote marks just outside;
    everything else in this section lines up with the text at the top of the page */
-@media (min-width:561px){html #letter .draft{max-width:600px;margin-left:auto;margin-right:auto;padding:0;--lin:40px}} /* between the countdown and the button */
+@media (min-width:561px){html #letter .draft{max-width:660px;margin-left:auto;margin-right:auto;padding:0;--lin:40px}} /* between the countdown and the button */
 .voice:has(+#letter){padding-bottom:0}.voice.voice2{padding-top:0}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
@@ -757,7 +760,7 @@ html #letter{padding-top:0;padding-bottom:48px}
 #letter p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
-#letter p.lintro{margin:0 0 20px;max-width:64ch;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page, and lined up with it */
+#letter p.lintro{margin:0 0 20px;max-width:none;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page: lined up with it and across the full width */
 #letter p.lupd{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
 #suggest{margin:0 0 32px;padding-left:0;padding-right:0;text-align:left} /* signed-up people only: above the sharing, as wide as the rest of the page */
 #suggest textarea{min-height:64px}
@@ -982,7 +985,7 @@ body.withcount .dcount{display:block}
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Sign below</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
-  <div class="wrap voice">
+  <div class="wrap voice" id="cdWrap">
     <!-- a framed timer: the date on top, the four figures, "Letter release" underneath (April, 2026-12-01) -->
     <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
       <p class="cdwhen" id="cdWhen">Monday, Dec 7, 4 PM ET</p>
@@ -2034,14 +2037,18 @@ $("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("in
       $("inSub").textContent="If "+email+" has a sign-up, a link is on its way from contact@ourfuturesfirst.org. Open it in this browser. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
       $("inForm").hidden=true;},
       function(){IN.busy=false;$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";});});
-/* confirmed visitors: the first screen is the headline, map and counts; "Help us spread the word" starts just below it.
-   The space it needs goes under the counts and is measured again whenever the page or window changes size. */
-function fitFirst(){var h=$("helpHere"),root=document.documentElement;
-  if(h.hidden){root.style.setProperty("--firstpad","0px");return;}
+/* the first screen is the headline, map and counts and nothing else: the countdown starts just below it, like a title
+   page you scroll past. The space it needs goes above the countdown and is measured again whenever the page or window
+   changes size. */
+function fitFirst(){var h=$("cdWrap"),root=document.documentElement;
+  if($("viewInterest").hidden)return; /* measured only while the main page shows */
   var cur=parseFloat(getComputedStyle(h).marginTop)||0,top=h.getBoundingClientRect().top+scrollY-cur,
       need=Math.max(0,Math.round(root.clientHeight+24-top)); /* clientHeight: steady while a phone's toolbar slides away */
   if(Math.abs(need-cur)>2)root.style.setProperty("--firstpad",need+"px");}
 addEventListener("resize",fitFirst);
+/* on the main page, until you have scrolled about a third of the way past the headline, the top bar shows no countdown */
+function paintAtTop(){document.body.classList.toggle("attop",!$("viewInterest").hidden&&scrollY<document.documentElement.clientHeight*.35);}
+addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",paintAtTop);addEventListener("hashchange",function(){setTimeout(function(){paintAtTop();fitFirst();},0);});paintAtTop();
 if(window.ResizeObserver)new ResizeObserver(function(){fitFirst();}).observe(document.querySelector(".banner"));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFirst);
 if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
@@ -2263,7 +2270,7 @@ $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.
 
 /* ---------- backend ---------- */
 var FAIL={busy:"A lot of people are signing up from your network right now. Please try again in a few minutes.",not_university:NOTUS,mail:"Your answers are saved, but we couldn't send the email. Wait a minute and try again.",save:"That didn't save. Check your connection and try again.",
-  already:"We can't start a new sign-up for this address. If it's yours and already confirmed, use Sign in above to see it."};
+  already:"You've already signed up with this address. Use Sign in above to see your sign-up."};
 function formRow(){return {name:$("inName").value.trim(),show_name:S.show,show_info:S.info,major:$("inMajor").value.trim(),role:S.role,year:S.year,title:S.role==="faculty"||S.role==="staff"?$("inTitle").value.trim():"",
   answers:Q.reduce(function(a,q,k){if(asked(k)&&S.answers[q.id]){a[q.id]=S.answers[q.id];
     var t=(S.answers[q.id+"_other"]||"").trim();if(S.answers[q.id]==="Other"&&t)a[q.id+"_other"]=t.slice(0,140);}return a;},{}),concern:$("inConcern").value.trim(),spread:spreadList(),ref_by:REF};}
@@ -2296,7 +2303,7 @@ function patch(p){
     if(r.data&&r.data.spread&&p.spread&&S.spread.lead&&r.data.spread.indexOf("lead")<0){S.spread.lead=false;spreadBtns.lead.setAttribute("aria-pressed","false");loadRoom();}
     return loadBoard();});
 }
-function fail(msg,el){$("err").textContent=msg;if(el){el.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});if(el.focus)el.focus({preventScroll:true});}}
+function fail(msg,el){$("err").textContent=msg;$("err").classList.remove("note");if(el){el.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});if(el.focus)el.focus({preventScroll:true});}}
 $("form").addEventListener("submit",function(e){
   e.preventDefault();
   var email=$("inEmail").value.trim(),b=$("btnSubmit"),row=formRow();
@@ -2327,7 +2334,8 @@ $("form").addEventListener("submit",function(e){
     /* on your own machine the sign-up confirms itself, as if the emailed link had been opened in this browser:
        the popup closes and the thank-you plays (dev_confirm exists only in the local database) */
     if(S.quick)setTimeout(devConfirm,1200);
-  },function(x){idle();fail(FAIL[x]||FAIL.save,x==="not_university"||x==="already"?$("inEmail"):null);});
+  },function(x){idle();if(x==="already"){$("err").textContent=FAIL.already;$("err").classList.add("note");return;} /* already signed up: a plain white note, and the page stays put */
+    fail(FAIL[x]||FAIL.save,x==="not_university"?$("inEmail"):null);});
 });
 /* on your own machine a sign-up confirms itself, as if the emailed link had been opened in this browser: right after
    "Count me in", and for an unconfirmed entry already saved in this browser. dev_confirm exists only locally. */

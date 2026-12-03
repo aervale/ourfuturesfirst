@@ -219,6 +219,11 @@ that makes it true.
   then the personal link; right is inviting and the share previews. Phones: the personal link is last.
 - 2026-12-01 April: the confirmation code email has no border round the code (soft fill only) and its digits are in
   Helvetica/Arial. Migration `confirm_code_email_plain` (applied live).
+- 2026-12-02 April: the code's digits are now in Prata (one weight, so not bold), falling back to Times New Roman where
+  web fonts don't load (Gmail, Outlook). Migration `confirm_code_email_prata` (applied live).
+- 2026-12-02 April (branch `april-restructuring`): the main page's first screen is only the headline, map and counts;
+  `fitFirst()` now pushes the countdown (`#cdWrap`) just below it, and `body.attop` hides the top-bar countdown until you
+  scroll a third of a screen. "Already signed up" is a white note and doesn't scroll. Grey text runs full width.
 
 - 2026-12-01 April: "Check your email" shows only the code step (the sharing part waits until the code is in), with
   the graphic `assets/check-email.jpg` beside the text (left on computers, below on phones). The code box's placeholder
