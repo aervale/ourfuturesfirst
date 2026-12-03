@@ -177,7 +177,7 @@ body.cdhead .cdtop:not([hidden]){display:inline-flex}
 .voice{display:flex;flex-direction:column;align-items:center;padding-top:24px;padding-bottom:8px}
 .voice:has(#helpHere:not([hidden])){padding-top:36px} /* confirmed: "Help it reach your campus" sits close under the map */
 #helpHere{margin-top:var(--firstpad,0px)} /* fitFirst(): the first screen ends before "Help us spread the word" */
-.confirming .voice{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
+.confirming .voice,.confirming #letter{display:none} /* arriving from the email: only "Confirm my email" shows, not the big button too */
 .helphere{align-self:stretch;width:100%} /* all the width the page's content has, lined up with the rest of the page; on computers the help splits into two columns */
 /* once confirmed, on phones everything reads top to bottom: your reach first, then link, invite friends, the two
    share previews, organizing and Discord. On computers the same pieces sit on a grid: the link, the
@@ -687,8 +687,10 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .ask{font-size:clamp(1.35rem,2.1vw,1.7rem);margin:28px 0 8px}
 
 .about{max-width:calc(66ch + 56px);padding:56px 28px 80px}
-#letter{max-width:calc(90ch + 56px)}
-#letter .lh{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:0 0 20px}
+#letter{max-width:1200px;--lin:56px} /* the same width as the rest of the main page, so the edges line up */
+html #letter{padding-top:0;padding-bottom:48px}
+@media (max-width:560px){#letter{--lin:22px}} /* between the countdown and the button */
+.voice:has(+#letter){padding-bottom:0}.voice.voice2{padding-top:0}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
 .about p+p{margin-top:12px}
@@ -696,10 +698,10 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .draft{margin:0 0 28px;padding:6px 0 6px 24px;border-left:3px solid var(--accent);font-family:var(--head);font-weight:var(--hw);font-size:clamp(1.0625rem,.7rem + 1.5vw,1.7rem);line-height:1.3;color:var(--ink)}
 /* the letter sits between large quotation marks: the opening one on its own line above the text, the closing one below
    on the right, so neither ever covers a word. More space between lines than the rest of the page. */
-.draft{quotes:"\201C" "\201D";border-left:0;padding:0 72px;line-height:1.6;margin-bottom:36px}
+.draft{quotes:"\201C" "\201D";border-left:0;padding:0 var(--lin);line-height:1.6;margin-bottom:0;font-family:inherit;font-weight:400;font-size:clamp(1.0625rem,.9rem + .6vw,1.35rem)} /* in the text font, edge to edge with the page */
 .draft::before,.draft::after{display:block;font-family:var(--head);font-size:4.2em;line-height:1;height:.5em;color:var(--star);pointer-events:none}
-.draft::before{content:open-quote;margin:0 0 .12em calc(-36px - .04em)} /* the marks hang 36px outside the text */
-.draft::after{margin-right:-36px}
+.draft::before{content:open-quote;margin:0 0 .12em calc(-1 * var(--lin))}
+.draft::after{margin-right:calc(-1 * var(--lin))}
 .draft::after{content:close-quote;text-align:right;margin-top:.08em}
 .about p{color:var(--mute);font-size:1.0625rem}
 /* timeline (About, "Why can't I sign the letter now?"): a horizontal line with a ring for each date (the text inside);
@@ -752,6 +754,11 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 #letter p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
+#letter .lintro{margin:0 0 20px}
+#letter .lupd{margin:6px var(--lin) 0;font-size:10px}
+#letter .sugnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px} /* the note on the left, "Why can't I sign" on the right */
+#letter .suggest{margin:20px 0 24px;padding-left:0;padding-right:0} /* straight under the letter, as wide as the rest of the page */
+#letter .suggest textarea{min-height:64px}
 .suggest h2{margin:0 0 8px}
 #letter .suggest p.hint{font-size:.875rem;margin-top:0}
 .suggest .lab{display:block;margin:18px 0 6px}
@@ -845,9 +852,6 @@ body.withcount .dcount{display:block}
   .contact li{grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:1rem}
   .contact a{overflow-wrap:anywhere}
   /* the letter: less indent, more room for the words */
-  .draft{padding-left:28px;padding-right:28px}
-  .draft::before{margin-left:calc(-20px - .04em)}
-  .draft::after{margin-right:-20px}
 }
 @media (max-width:360px){
   .brand{font-size:.74rem;gap:4px;letter-spacing:.03em}
@@ -907,10 +911,10 @@ body.withcount .dcount{display:block}
 /* big screens: every page uses more of the width, with less empty space at the sides */
 @media (min-width:1360px){
   .wrap{max-width:min(1360px,calc(100vw - 120px))}
-  #viewInterest .wrap:not(#letter){max-width:1200px} /* the main page keeps its usual width */
+  #viewInterest .wrap{max-width:1200px} /* the main page keeps its usual width */
 }
 @media (min-width:921px){
-  .about,#letter{max-width:920px} /* About, Privacy and the letter on the main page all the same width */
+  .about:not(#letter){max-width:920px} /* About and Privacy the same width */
   .about{padding-top:96px;padding-bottom:128px}
   .about h1{margin-bottom:56px}
   .about h2{margin-top:64px;margin-bottom:16px}
@@ -982,6 +986,21 @@ body.withcount .dcount{display:block}
       <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
       <p class="cdname">Letter release</p>
     </div>
+  </div>
+  <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
+  <section class="wrap about" id="letter">
+    <p class="lintro">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
+    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race to develop it further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
+    <p class="lab lupd">Last updated December 1, 2026.</p>
+    <!-- suggestions on the wording: always anonymous -->
+    <div class="card suggest" id="suggest">
+      <h2>Suggest a change</h2>
+      <p class="hint sugnote"><span>Only the organizers read these, nothing written here will be shown publicly.</span> <a href="#why-wait">Why can't I sign the letter now?</a></p>
+      <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
+      <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
+    </div>
+  </section>
+  <div class="wrap voice voice2">
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
     <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
     <p class="signinnote" id="signinNote" role="status" hidden></p>
@@ -1162,21 +1181,6 @@ body.withcount .dcount{display:block}
 
   </div>
 
-  <!-- the letter as it stands and suggestions on its wording, below the sign-up (this was the Letter page; #draft and #letter still lead here) -->
-  <section class="wrap about" id="letter">
-    <h2 class="lh">Help us improve our message</h2>
-    <p style="margin-bottom:28px">This is what we have written for the letter so far. We will update it as your answers come in. On launch day, you'll see the final text and then decide whether to sign.</p>
-    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. But today, that enterprise is being taken over, automated at ever-increasing rates by systems no one can yet reliably control. We believe superintelligence must be independently tested and shown to be safe before we race to develop it further, a condition no one country can guarantee alone. We ask that the U.S. government open a standing channel of communication with China and other nations through which they agree on a safe pace for superintelligence development. <span class="last">Now is the time to put our futures first and to refuse to risk the human future for an unsafe technological race.</span></blockquote>
-    <p class="lab" style="margin:-12px 0 20px;font-size:10px">Last updated December 1, 2026.</p>
-    <!-- suggestions on the wording: always anonymous -->
-    <div class="card suggest" id="suggest">
-      <h2>Suggest a change</h2>
-      <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
-      <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
-      <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
-    </div>
-    <p><a href="#why-wait">Why can't I sign the letter now?</a></p>
-  </section>
 
 </div>
 
