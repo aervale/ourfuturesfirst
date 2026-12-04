@@ -341,6 +341,10 @@ that makes it true.
   stops a university taking new organizers stays (Universities tab, "Taking new ones"). Migration `no_organizer_cap`;
   the sign-up page no longer greys out "full" universities, and the admin page lost the limit inputs. The
   `organizer_caps` table and `admin_caps`/`admin_set_cap` are still in the database, unused.
+- 2026-12-04 David: your reach is back as one line under the personal link: "N joined from your link, M total
+  downstream, across K universities." (gold N; "Nobody has joined from your link yet." at zero). Numbers come from
+  `entry_json` (`invited`, `downstream`, `chain`; confirmed sign-ups only) and refresh every 30 s. Hidden with the
+  Sharing switch. No milestones or progress bar on purpose (David: too gamey). The old sky picture stays on `reach-graphic`.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.

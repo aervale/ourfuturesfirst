@@ -687,6 +687,13 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .mylink{margin:16px 0 22px}
 .mylink .lab{display:block;margin-bottom:6px}
 .mylink .hint:empty{display:none}
+/* your reach: one line under the personal link (David, 2026-12-04) */
+.reach{margin:12px 0 0;font-size:.9375rem;color:var(--mute)}
+.reach b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.reach b.gold{color:var(--star)}
+.reach.bump b.gold{animation:rbump .7s var(--ease)}
+@keyframes rbump{40%{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.reach.bump b.gold{animation:none}}
 #afterHelp .pop .leadbox{margin-top:8px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 22px}
 .foot .by{margin-left:auto}
@@ -1129,6 +1136,8 @@ body.withcount .dcount{display:block}
               <p class="lab">Your personal link</p>
               <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
               <p class="hint" id="copyMsg" role="status"></p>
+              <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
+              <p class="reach" id="reach" title="Total downstream: everyone who joined from your link, and everyone who joined from theirs"></p>
             </div>
             <!-- the right column on computers: inviting friends, then the two share previews -->
           <div class="sidecol">
@@ -1848,6 +1857,7 @@ function renderAfter(){
   $("after").classList.toggle("checking",!!(S.live&&S.token&&!S.verified));if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
   var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students nationwide are shaping an open letter for safer AI and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
   $("myLink").value=url.replace(/^https?:\/\//,"");
+  paintReach();
   paintFan();
   paintDproof();paintInvLeft();
   $("shMore").hidden=!navigator.share;
@@ -1887,10 +1897,20 @@ function paintDproof(){var u=S.mine,el=$("dProof");if(!el)return;
   function b(x){el.appendChild(mk("b",null,x));}function tx(x){el.appendChild(document.createTextNode(x));}
   if(n){b(num(n)+" people from "+name);tx(" are already there"+(t?", and ":"."));}
   if(t){if(n){b(num(t));tx(" in all.");}else{b(num(t)+" people");tx(" are already there.");}}}
-/* ---------- your reach: kept in the data (S.invited, S.downstream, S.chain); the picture of it lives on the reach-graphic branch ---------- */
+/* ---------- your reach: S.invited, S.downstream, S.chain, shown under the personal link (the old sky picture is on the reach-graphic branch) ---------- */
 /* the numbers refresh on their own while the page is open, so a new star can appear as you watch */
 function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)return;
-  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};},function(){});}
+  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
+/* one line under the personal link: who joined from it, everyone downstream, how many universities. Only confirmed sign-ups count (entry_json). */
+var REACHWAS=-1;
+function paintReach(){var box=$("reach");if(!box)return;
+  var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
+  clear(box);
+  if(!d){box.textContent="Nobody has joined from your link yet.";REACHWAS=d;return;}
+  function b(x,c){box.appendChild(mk("b",c||null,num(x)));}function tx(x){box.appendChild(document.createTextNode(x));}
+  b(d,"gold");tx(" joined from your link, ");b(t);tx(" total downstream"+(n>1?", across "+num(n)+" universities.":"."));
+  if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
+  REACHWAS=d;}
 /* the form folds away once submitted; Edit my answers brings it back */
 function fold(el,open){
   if(el.classList.contains("open")===open)return;
