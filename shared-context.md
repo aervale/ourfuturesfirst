@@ -270,6 +270,14 @@ that makes it true.
 - 2026-12-01 April: the thank-you popup shows all the sharing (link, inviting, stories and tiles, organizing, Discord)
   under "Thank you! You're counted for X."; closing it still glides those pieces onto the page. For confirmed visitors the
   first screen ends before "Help us spread the word" (`fitFirst`). No Instagram icon in the top bar any more.
+- 2026-12-03 David: site visits are counted (migration `site_visits`, live). The page calls `log_visit` once per
+  browser session (not for admins or previews); the database keeps a salted HMAC of the IP (salt in `visit_salt`,
+  never in the repo), country, time zone, device, referring host, link and whether the browser has a sign-up. Repeat
+  visits from one address within 30 minutes count once. The About page's Analytics section says so.
+- 2026-12-03 David: the admin page has four tabs: Overview (now with Visits and Letter suggestions), Universities
+  (organizers' Discord intros and Discord members' intros show on hover, not as a column), People (all sign-ups,
+  held names, Discord waiting list, written answers) and Settings. "To review" is gone. Nothing scrolls sideways:
+  tables wrap, and below 760px (1100px for tables with 8+ columns) each row stacks with its column names.
 - 2026-12-03 April: new letter text ("As students, we've spent years investing in our education…put our futures first.").
   The letter's width follows its column smoothly (container query units on `#letter`): full width on phones, narrowing
   to 70% of the column once it is 850px or wider, no breakpoint. Justified with no hyphenation (whole words, stretched
@@ -324,6 +332,26 @@ that makes it true.
   `?unsub=<key>`), and should carry a List-Unsubscribe header (`unsub_key()`). Invitations no longer show the link
   in their text, since nobody gets a second one. Invitations do
   (2026-11-28). mail-tester.com scored an invitation 9.5/10; the only deduction was the domain being new.
+- 2026-12-03 David: people can edit their own Discord intro. Both intro posts (#introductions and the campus channel)
+  get an "Edit my intro" button; only the intro's author can use it (`intro:<discord id>`), and it opens the intro form
+  filled in. Saving rewrites both posts and puts the old and new text in #mod-log, since nobody checks intros first.
+  Same length rules as joining. Migration `discord_intro_edit` (columns `intro_msg`, `campus_msg` on
+  `discord_members`). Live 2026-12-03 (bot v15). The 17 earlier members' intros got the button too, through
+  `discord/intro-buttons.mjs` (run it again if posts ever lack the button; it only touches posts without one).
+- 2026-12-03 David: the campus-channel post no longer says "so there are N of you now" (it went stale as people
+  joined), and the quoted intro sits right under the "just joined" line with no blank line. Bot v16. The 18 existing
+  campus posts were edited to match; editing an intro also tidies an old-style post.
+- 2026-12-04 David: no limit on campus organizers per university any more (was 5, MIT 15). The admin switch that
+  stops a university taking new organizers stays (Universities tab, "Taking new ones"). Migration `no_organizer_cap`;
+  the sign-up page no longer greys out "full" universities, and the admin page lost the limit inputs. The
+  `organizer_caps` table and `admin_caps`/`admin_set_cap` are still in the database, unused.
+- 2026-12-04 David: your reach is back as one line under the personal link: "N joined from your link, M total
+  downstream, across K universities." (gold N; "Nobody has joined from your link yet." at zero). Numbers come from
+  `entry_json` (`invited`, `downstream`, `chain`; confirmed sign-ups only) and refresh every 30 s. Hidden with the
+  Sharing switch. No milestones or progress bar on purpose (David: too gamey). The old sky picture stays on `reach-graphic`.
+- 2026-12-04 David: Discord user ayans1 was let in by hand to NYU (Member + NYU roles) with no email and no intro.
+  That made the NYU campus (role, #nyu channel, saved in `discord_unis`), so later NYU joiners land there as usual.
+  They are not in `discord_members` (it needs an email), so Discord counts leave them out and "Edit my intro" won't work for them.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.

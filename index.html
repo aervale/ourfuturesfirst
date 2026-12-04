@@ -687,6 +687,13 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .mylink{margin:16px 0 22px}
 .mylink .lab{display:block;margin-bottom:6px}
 .mylink .hint:empty{display:none}
+/* your reach: one line under the personal link (David, 2026-12-04) */
+.reach{margin:12px 0 0;font-size:.9375rem;color:var(--mute)}
+.reach b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.reach b.gold{color:var(--star)}
+.reach.bump b.gold{animation:rbump .7s var(--ease)}
+@keyframes rbump{40%{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.reach.bump b.gold{animation:none}}
 #afterHelp .pop .leadbox{margin-top:8px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 22px}
 .foot .by{margin-left:auto}
@@ -1123,6 +1130,8 @@ body.withcount .dcount{display:block}
               <p class="lab">Your personal link</p>
               <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
               <p class="hint" id="copyMsg" role="status"></p>
+              <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
+              <p class="reach" id="reach" title="Total downstream: everyone who joined from your link, and everyone who joined from theirs"></p>
             </div>
             <!-- the right column on computers: inviting friends, then the two share previews -->
           <div class="sidecol">
@@ -1259,7 +1268,7 @@ body.withcount .dcount{display:block}
     </div>
     <h2 id="help">How can I help?</h2>
     <p>The best thing you can do is spread the word to your friends at your own university and at others, and in the communities you're part of.</p>
-    <p>If you know student groups, faculty or staff on your campus, we'd love your help as a campus organizer. If your university has its full number of organizers and you'd still like to help organize, reach out to us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
+    <p>If you know student groups, faculty or staff on your campus, we'd love your help as a campus organizer.</p>
     <p>If you have general feedback or suggestions, feel free to contact us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
     <h2 id="organizers">What is a campus organizer?</h2>
     <p>A campus organizer is anyone who has offered to help spread the word at their university. A university can have several organizers.</p>
@@ -1305,6 +1314,7 @@ body.withcount .dcount{display:block}
     <h2 id="cookies">Analytics and advertising cookies</h2>
     <p>We use no cookies for analytics or advertising, and no pixels that follow you to other websites. We do not build profiles of visitors, and we do not sell or share information for advertising.</p>
     <p>We do count two things about sharing, so we can see how the letter spreads. When someone opens a personal share link, we record that the link was opened and, if the link says so, whether it was sent by text, WhatsApp, Threads or email. When you press Copy or one of the share buttons on your own confirmation page, we record which button. Each record is tied to the share link, not to the person who opened it: we keep no cookie, no IP address and no device details with it.</p>
+    <p>We also count visits to the site, so we can see how many people come and how they find it. When the page opens we record the time, a scrambled code made from your IP address, your time zone, whether you're on a phone, tablet or computer, the website that sent you, the link you came through, and whether this browser has already signed up. We never store the IP address itself, and the scrambled code can't be turned back into it; it only tells us when the same network comes back.</p>
     <p>What your browser does keep is only what the site needs to work: a code that lets you reopen your own entry, the code of the share link you arrived through, and, after you open the link in our email, a sign-in for that confirmation. The spam check from Cloudflare may set a cookie of its own while it confirms you are not a bot. Because nothing here is optional, there is no cookie banner to accept.</p>
     <h2>Do Not Track</h2>
     <p>We do not track you across other websites, so this site behaves the same way whatever your browser's Do Not Track setting is.</p>
@@ -1490,20 +1500,18 @@ function asked(k){return k>=Q.length||!Q[k].stu||ROLES.indexOf(S.role)<2;}
 function step(i,dir){do{i+=dir;}while(i>=0&&i<slides.length&&!asked(i));return i;}
 function updateBtn(){var b=$("btnSubmit"),was=b.disabled;b.disabled=S.saving||!ready();if(was&&!b.disabled&&!S.saving&&!S.submitted)flash(b);
   b.classList.toggle("lit",!b.disabled&&!S.saving&&!S.submitted);}
-/* each university takes a set number of campus organizers. When it is full the option stays in view, greyed out, with
+/* when an admin has switched a university off for new campus organizers, the option stays in view, greyed out, with
    the reason and who to write to. Someone who is already an organizer is not affected. */
-var ROOM={dom:"",cap:0,count:0,closed:false};
+var ROOM={dom:"",closed:false};
 function loadRoom(){var d=S.mine&&S.mine.dom;if(!S.live||!d||!S.token)return;
-  sb.rpc("organizer_room",{p_dom:d}).then(function(r){if(r.error||!r.data)return;ROOM={dom:d,cap:r.data.cap,count:r.data.count,closed:!!r.data.closed};renderLead();},function(){});}
-/* "closed": an admin has switched organizers off for this university. "full": it has reached its number. */
-function leadFull(){if(S.spread.lead||!S.mine||ROOM.dom!==S.mine.dom)return "";return ROOM.closed?"closed":ROOM.count>=ROOM.cap?"full":"";}
+  sb.rpc("organizer_room",{p_dom:d}).then(function(r){if(r.error||!r.data)return;ROOM={dom:d,closed:!!r.data.closed};renderLead();},function(){});}
+function leadFull(){if(S.spread.lead||!S.mine||ROOM.dom!==S.mine.dom)return "";return ROOM.closed?"closed":"";}
 function renderLead(){
   paintShow();
   var on=!!S.spread.lead,why=leadFull(),full=!!why,note=$("leadFull"),b=spreadBtns.lead;
   if(b){b.disabled=full;b.classList.toggle("full",full);}
   if(note){note.hidden=!full;if(full){clear(note);
-    note.appendChild(document.createTextNode(why==="closed"?"We aren't taking on campus organizers at "+(S.mine.name||"your university")+" at the moment. If you'd still like to help there, write to "
-      :(S.mine.name||"Your university")+" already has "+(ROOM.cap===1?"its one campus organizer":"its "+num(ROOM.cap)+" campus organizers")+", which is as many as we take at one university for now. If you'd still like to help there, write to "));
+    note.appendChild(document.createTextNode("We aren't taking on campus organizers at "+(S.mine.name||"your university")+" at the moment. If you'd still like to help there, write to "));
     var a=mk("a",null,"contact@ourfuturesfirst.org");a.href="mailto:contact@ourfuturesfirst.org?subject="+encodeURIComponent("Helping at "+(S.mine.name||"my university"));note.appendChild(a);note.appendChild(document.createTextNode("."));}}
   $("leadPop").classList.toggle("open",on);$("afterHelp").classList.toggle("leading",on);
 }
@@ -1843,6 +1851,7 @@ function renderAfter(){
   $("after").classList.toggle("checking",!!(S.live&&S.token&&!S.verified));if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
   var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students nationwide are shaping an open letter for safer AI and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
   $("myLink").value=url.replace(/^https?:\/\//,"");
+  paintReach();
   paintFan();
   paintDproof();paintInvLeft();
   $("shMore").hidden=!navigator.share;
@@ -1882,10 +1891,20 @@ function paintDproof(){var u=S.mine,el=$("dProof");if(!el)return;
   function b(x){el.appendChild(mk("b",null,x));}function tx(x){el.appendChild(document.createTextNode(x));}
   if(n){b(num(n)+" people from "+name);tx(" are already there"+(t?", and ":"."));}
   if(t){if(n){b(num(t));tx(" in all.");}else{b(num(t)+" people");tx(" are already there.");}}}
-/* ---------- your reach: kept in the data (S.invited, S.downstream, S.chain); the picture of it lives on the reach-graphic branch ---------- */
+/* ---------- your reach: S.invited, S.downstream, S.chain, shown under the personal link (the old sky picture is on the reach-graphic branch) ---------- */
 /* the numbers refresh on their own while the page is open, so a new star can appear as you watch */
 function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)return;
-  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};},function(){});}
+  sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
+/* one line under the personal link: who joined from it, everyone downstream, how many universities. Only confirmed sign-ups count (entry_json). */
+var REACHWAS=-1;
+function paintReach(){var box=$("reach");if(!box)return;
+  var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
+  clear(box);
+  if(!d){box.textContent="Nobody has joined from your link yet.";REACHWAS=d;return;}
+  function b(x,c){box.appendChild(mk("b",c||null,num(x)));}function tx(x){box.appendChild(document.createTextNode(x));}
+  b(d,"gold");tx(" joined from your link, ");b(t);tx(" total downstream"+(n>1?", across "+num(n)+" universities.":"."));
+  if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
+  REACHWAS=d;}
 /* the form folds away once submitted; Edit my answers brings it back */
 function fold(el,open){
   if(el.classList.contains("open")===open)return;
@@ -2139,6 +2158,13 @@ var REF="";try{var rm=/[?&]r=([a-z0-9]{8})\b/.exec(location.search);if(rm)localS
 var LINK="";try{var lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(location.search);if(lm){localStorage.setItem("off_link",lm[1]);
   if(S.live&&!NOTRACK&&sessionStorage.getItem("off_lopen")!==lm[1]){sessionStorage.setItem("off_lopen",lm[1]);sb.rpc("open_link",{p_slug:lm[1]}).then(function(){},function(){});}}
   LINK=localStorage.getItem("off_link")||"";}catch(x){}
+/* one visit, for the admin page's Visits section. Nothing that identifies the visitor is sent: the database reads the
+   address from the request and keeps only a salted hash of it (supabase/migrations/*_site_visits.sql) */
+(function(){if(!S.live||NOTRACK)return;try{if(sessionStorage.getItem("off_visit"))return;sessionStorage.setItem("off_visit","1");}catch(x){}
+  var q=location.search,rm=/[?&]r=([a-z0-9]{8})\b/.exec(q),sm=/[?&]s=([a-z])\b/.exec(q),lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(q),tz="",signed=false;
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(x){}try{signed=!!localStorage.getItem("off_token");}catch(x){}
+  var dev=matchMedia("(pointer:coarse)").matches?(Math.min(screen.width,screen.height)>=600?"tablet":"phone"):"computer";
+  try{sb.rpc("log_visit",{p_tz:tz,p_device:dev,p_referrer:document.referrer||"",p_ref:rm?rm[1]:"",p_link:lm?lm[1]:"",p_src:sm?sm[1]:"",p_signed:signed}).then(function(){},function(){});}catch(x){}})();
 /* spam check: a Cloudflare Turnstile token goes with every request for an emailed link */
 var capId=null,capWait=null;
 function captcha(){

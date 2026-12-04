@@ -253,3 +253,26 @@ create or replace function public.dev_admin_set_supporter_hidden(p_id uuid, p_hi
   update supporters set hidden = p_hidden where id = p_id returning true;
 $$;
 grant execute on function public.dev_admin_supporters(), public.dev_admin_set_supporter_hidden(uuid, boolean) to anon, authenticated;
+
+-- Site visits (migration site_visits): what the admin page reads in local test mode, and about 1,500 made-up
+-- visits over three weeks from ~700 addresses, a few of them coming back often.
+create or replace function public.dev_admin_visits() returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'since', (select min(at) from visits),
+    'visits', coalesce((select jsonb_agg(jsonb_build_array(extract(epoch from v.at)::bigint, encode(substring(v.h from 1 for 4), 'hex'),
+        v.country, v.tz, v.device, v.referrer, v.ref, v.link, v.src, v.signed) order by v.at)
+      from (select * from visits where at > now() - interval '90 days' order by at desc limit 50000) v), '[]'::jsonb));
+$$;
+grant execute on function public.dev_admin_visits() to anon, authenticated;
+select setseed(0.17);
+insert into visits (at, h, country, tz, device, referrer, ref, src, signed)
+select now() - (power(random(), 1.6) * interval '21 days'),
+       extensions.digest('visitor' || floor(power(random(), 2.2) * 700)::text, 'sha256'),
+       case when random() < .94 then 'US' else (array['CA','GB','IN','DE'])[1 + floor(random() * 4)::int] end,
+       (array['America/New_York','America/New_York','America/New_York','America/Chicago','America/Los_Angeles','America/Los_Angeles','America/Denver'])[1 + floor(random() * 7)::int],
+       case when random() < .62 then 'phone' when random() < .1 then 'tablet' else 'computer' end,
+       (array['','','','','instagram.com','l.instagram.com','t.co','discord.com','mail.google.com','reddit.com','facebook.com'])[1 + floor(random() * 11)::int],
+       case when random() < .3 then (select ref from signups order by random() limit 1) else '' end,
+       (array['','','t','w','e'])[1 + floor(random() * 5)::int],
+       random() < .2
+from generate_series(1, 1500);

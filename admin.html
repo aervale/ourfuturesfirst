@@ -41,11 +41,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font
 header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px)}
 /* the four sections of the dashboard */
 .atabs{position:sticky;top:46px;z-index:5;display:flex;gap:34px;overflow-x:auto;margin:0 -28px 26px;padding:0 28px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px)}
-.atabs button{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;border-bottom:2px solid transparent;padding:15px 0 13px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .15s}
+.atabs button{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;border-bottom:2px solid transparent;padding:15px 0 13px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .15s}
 .atabs button:hover{color:var(--ink)}
 .atabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .atabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.atabs b{min-width:18px;padding:1px 6px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:700;letter-spacing:0;line-height:16px;text-align:center}
 .pane>h2:first-child{margin-top:8px}
 .pane>.svcs{margin-bottom:18px}
 .fnote{margin:-8px 0 18px;font-size:.875rem;color:var(--mute)}
@@ -65,7 +64,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin:56px 0 18px}
 .mailh .mute{font-family:var(--sans);font-size:.8125rem}
 #tConfirm .bad,#tMail .bad{color:var(--accent)}
 h2 small{font-family:var(--head);font-style:italic;font-size:.6em;font-weight:400;color:var(--mute);margin-left:.5em}
-th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+th{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 a{color:var(--ink)}
 .card{position:relative;border-left:2px solid var(--line2);padding:4px 0 4px 24px;transition:border-color .3s}
 .card:hover{border-color:var(--mute)}
@@ -74,11 +73,11 @@ a{color:var(--ink)}
 .card h3{font-size:1.3rem;line-height:1.25;margin:0 0 14px}
 .card h3 .mute{font-family:var(--sans);font-size:.8125rem}
 button,input{font:inherit;color:var(--ink)}
-.btn{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:var(--field);border:1px solid transparent;border-radius:var(--r);padding:11px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:var(--field);border:1px solid transparent;border-radius:var(--r);padding:11px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700;letter-spacing:.14em;padding:13px 20px}
 .btn.main:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.small{padding:6px 10px;font-size:10px}
+.small{padding:6px 10px;font-size:11.5px}
 input{background:var(--field);border:0;border-radius:var(--r);padding:10px 13px;width:100%;max-width:340px;transition:background .2s}
 input:focus{outline:0;background:var(--field-on)}
 .mute{color:var(--mute)}
@@ -96,8 +95,8 @@ input:focus{outline:0;background:var(--field-on)}
 .menu button{display:flex;justify-content:space-between;gap:20px;width:100%;border:0;background:none;border-radius:4px;padding:7px 10px;text-align:left;cursor:pointer}
 .menu button:hover,.menu button.on{background:var(--hover)}
 .menu button[aria-selected="true"]{color:var(--accent)}
-.menu button span:last-child{font-family:var(--mono);font-size:12px;color:var(--mute)}
-.toggle{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.menu button span:last-child{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.toggle{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .toggle i{width:34px;height:20px;border-radius:10px;background:var(--line2);position:relative;transition:background .15s}
 .toggle i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:left .15s}
 .toggle[aria-pressed="true"] i{background:var(--accent)}
@@ -114,18 +113,16 @@ input:focus{outline:0;background:var(--field-on)}
 .mklink .slug{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mklink .slug input{max-width:220px}
 @media (max-width:560px){.mklink .mkrow{grid-template-columns:1fr;gap:4px}}
 .caps input[type=number]{width:84px;padding:7px 10px}
-.caprow{display:grid;grid-template-columns:minmax(0,240px) 84px 140px 170px;gap:14px;align-items:center;padding:5px 0;font-size:.9rem}
-.caprow .st{font-family:var(--mono);font-size:12px;color:var(--mute)}
-.caprow .st.full{color:var(--accent-ink)}
+.caprow{display:grid;grid-template-columns:minmax(0,240px) 140px 170px;gap:14px;align-items:center;padding:5px 0;font-size:.9rem}
+.caprow .st{font-family:var(--mono);font-size:13px;color:var(--mute)}
 .caprow .toggle{padding:2px 0}
 .caphead{color:var(--mute)}
-@media (max-width:620px){.caprow{grid-template-columns:minmax(0,1fr) 72px;gap:6px 12px}.caprow .st,.caprow .toggle{grid-column:1/-1}.caphead{display:none}}
+@media (max-width:620px){.caprow{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px}.caphead{display:none}}
 /* faculty and staff who signed up to be notified when the letter is released: one row each */
 .suprow{padding:10px 0;border-top:1px solid var(--line)}
 .suprow:first-child{border-top:0}
 .suprow .small{font-size:.8125rem;margin-top:2px}
 .caps select{font:inherit;color:var(--ink);background:var(--field);border:0;border-radius:var(--r);padding:8px 10px;max-width:100%;margin-top:6px}
-#capMsg{font-size:.875rem}
 #swMsg.unsaved{color:var(--accent-ink);font-weight:600}
 .swsave .btn{padding:6px 14px}
 .swnote{margin:6px 0 12px;color:var(--mute);font-size:.875rem}
@@ -138,7 +135,7 @@ input:focus{outline:0;background:var(--field-on)}
 .toggle[aria-pressed="true"] i::after{left:17px}
 
 /* summary */
-.lab{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lab{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:0 48px}
 .facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0}
 .facts div>span:first-child{white-space:nowrap}
@@ -162,23 +159,23 @@ input:focus{outline:0;background:var(--field-on)}
 .chart .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 12px;margin-bottom:10px}
 .chart .pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
 .tabs{display:flex;gap:28px}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
 #plot{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
-#plot text{font-family:var(--mono);font-size:11px;fill:var(--mute)}
+#plot text{font-family:var(--mono);font-size:12px;fill:var(--mute)}
 #plot .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 1s cubic-bezier(.3,.6,.2,1) both}
 #plot .ar{fill:var(--accent);opacity:.1;animation:fade .9s .25s both}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fade{from{opacity:0}to{opacity:.1}}
 #tip{position:absolute;pointer-events:none;transform:translate(-50%,-100%);margin-top:-14px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);padding:7px 10px;font-size:.85rem;white-space:nowrap;transition:left .08s linear,top .08s linear}
-#tip b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#tip b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 #tip em{font-style:normal;color:var(--accent-ink)}
 
 /* bars: slim, white for sign-ups, red for campus organizers */
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:6px 8px;margin:0 -8px;border-radius:4px;font-size:.9rem;transition:background .15s}
 .row:hover{background:var(--hover)}
-.row span:nth-child(2){font-family:var(--mono);font-size:12px;color:var(--mute)}
+.row span:nth-child(2){font-family:var(--mono);font-size:13px;color:var(--mute)}
 .row i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line)}
 .row i u{display:block;height:100%;border-radius:2px;background:var(--ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0 0 10px}
@@ -191,24 +188,55 @@ input:focus{outline:0;background:var(--field-on)}
 .urow .tr{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .urow .fl{display:flex;height:100%;border-radius:2px;background:var(--ink);overflow:hidden;transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .urow .og{height:100%;background:var(--accent)}
-.urow .n,.urow .wk,.urow .oc{font-family:var(--mono);font-size:12px;text-align:right;white-space:nowrap}
+.urow .n,.urow .wk,.urow .oc{font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap}
 .urow .wk{color:var(--mute)}
 .urow .oc{color:var(--accent-ink)}
 .more{margin-top:12px}
 @media (prefers-reduced-motion:reduce){#plot .ln,#plot .ar{animation:none}.row i u,.urow .fl,#tip{transition:none}}
 
-.scroll{overflow:auto;max-height:520px}
-table{border-collapse:collapse;width:100%;font-size:.875rem}
-th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-th{position:sticky;top:0;background:var(--bg)}
+/* tables wrap instead of scrolling sideways; long lists scroll down inside their box */
+.scroll{overflow-x:hidden;overflow-y:auto;max-height:560px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--bg);white-space:nowrap}
 tr:hover td{background:var(--hover)}
-td.wide{white-space:normal;min-width:320px}
+td.wide{min-width:min(320px,40vw)}
+/* a name with a note on hover: the organizer's or Discord member's introduction */
+.hov{cursor:help;text-decoration:underline dotted;text-decoration-color:var(--faint);text-underline-offset:4px}
+.hov:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn,td:has(>.btn){white-space:nowrap}
+td{overflow-wrap:break-word}
+/* narrow screens (and, below 1100px, tables with many columns): each row becomes a small block, every cell with
+   its column name beside it */
+@media (max-width:1100px){
+  table.many,table.many tbody,table.many tr,table.many td{display:block;width:100%}
+  table.many tr:first-child{display:none}
+  table.many tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  table.many td{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr);gap:10px;padding:3px 0;border:0}
+  table.many td::before{content:attr(data-label);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  table.many td[data-label=""]::before{content:none}table.many td[data-label=""]{grid-template-columns:minmax(0,1fr)}
+  table.many td.empty{display:none}
+  table.many td.wide{min-width:0}
+  table.many tr:hover td{background:none}
+}
+@media (max-width:760px){
+  table,tbody,tr,td{display:block;width:100%}
+  table tr:first-child{display:none}
+  tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  td{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr);gap:10px;padding:3px 0;border:0}
+  td::before{content:attr(data-label);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  td[data-label=""]::before{content:none}td[data-label=""]{grid-template-columns:minmax(0,1fr)}
+  td.empty{display:none}
+  td.wide{min-width:0}
+  tr:hover td{background:none}
+}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 #signin{max-width:420px;margin:12vh auto 0}
 #signin .card{border-left-color:var(--accent)}
 #signin p{margin:10px 0}
 @media (max-width:520px){
-  .atabs{margin:0 -16px 20px;padding:0 16px;gap:20px}
+  .atabs{margin:0 -16px 20px;padding:0 16px;gap:0;justify-content:space-between}
+  .atabs button{font-size:12px;letter-spacing:.06em}
   .dd>button{white-space:nowrap}
   /* phones: each fact's label sits above its value instead of squeezing beside it */
 
@@ -242,8 +270,7 @@ td.wide{white-space:normal;min-width:320px}
   <nav class="atabs" role="tablist" aria-label="Sections">
     <button role="tab" id="atab-overview" aria-selected="true">Overview</button>
     <button role="tab" id="atab-universities" aria-selected="false">Universities</button>
-    <button role="tab" id="atab-review" aria-selected="false">To review<b id="reviewN" hidden></b></button>
-    <button role="tab" id="atab-signups" aria-selected="false">Sign-ups</button>
+    <button role="tab" id="atab-people" aria-selected="false">People</button>
     <button role="tab" id="atab-settings" aria-selected="false">Settings</button>
   </nav>
   <p class="fnote" id="fnote" hidden></p>
@@ -280,6 +307,17 @@ td.wide{white-space:normal;min-width:320px}
     <div id="tip" hidden></div>
   </div>
 
+  <!-- site visits (supabase/migrations/*_site_visits.sql): one row per visit, the IP address only as a salted hash -->
+  <h2>Visits <small id="visNote"></small></h2>
+  <div class="card facts" id="visFacts"></div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><h3>Visits per day <span class="mute" style="font-weight:400">last 14 days</span></h3><div id="visDays"></div></div>
+    <div class="card"><h3>Where they came from</h3><div id="visFrom"></div></div>
+    <div class="card"><h3>Device</h3><div id="visDevice"></div><h3 style="margin-top:22px">Time zone</h3><div id="visTz"></div></div>
+  </div>
+  <h3 class="mailh">Visitors who came back most <span class="mute" style="font-weight:400">each is one network address, shown as a short code; a campus or dorm network can be many people</span></h3>
+  <div class="scroll"><table id="tVisitors"></table></div>
+
   <h2>Breakdown <small id="scopeNote"></small></h2>
   <div class="grid three">
     <div class="card"><h3>Role</h3><div id="byRole"></div><h3 style="margin-top:22px">Undergraduate year <span class="mute" style="font-weight:400">share of undergraduates</span></h3><div id="byYear"></div></div>
@@ -289,6 +327,11 @@ td.wide{white-space:normal;min-width:320px}
 
   <h2>Poll answers <small id="pollNote"></small></h2>
   <div class="grid three" id="poll"></div>
+
+  <h2>Letter suggestions <small id="sugNote"></small></h2>
+  <p class="mute">Left on the Letter page. Anonymous ones carry no name; the rest were sent by confirmed sign-ups who chose to add theirs. Never shown publicly.</p>
+  <div class="tools" style="margin-bottom:10px"><button class="toggle" id="chSugOpen" aria-pressed="true"><i></i>Hide the ones marked done</button></div>
+  <div class="scroll"><table id="tSug"></table></div>
 
   <h2>Sharing <small id="shareNote"></small></h2>
   <div class="card facts" id="shareFacts"></div>
@@ -325,7 +368,8 @@ td.wide{white-space:normal;min-width:320px}
   </div>
 
   <h2>Campus organizers <small id="orgNote"></small></h2>
-  <p class="mute">Each university takes a set number of organizers, and can also be switched off by hand. When it is full or switched off, the option on the sign-up page is greyed out there and people are asked to write to us. Existing organizers are never removed by either; use Remove for that.</p>
+  <p class="mute">Point at a name to read the introduction they wrote when they joined Discord.</p>
+  <p class="mute">There's no limit on organizers, but a university can be switched off by hand. When it is, the option on the sign-up page is greyed out there and people are asked to write to us. Existing organizers are never removed by it; use Remove for that.</p>
   <div class="card caps">
     <p class="capline"><span class="mute" id="capMsg2" role="status"></span></p>
     <div id="capList"></div>
@@ -353,12 +397,11 @@ td.wide{white-space:normal;min-width:320px}
   <div class="scroll"><table id="tRef"></table></div>
   </section>
 
-  <!-- To review: things that wait for one of us to do something -->
-  <section class="pane" id="pane-review" hidden>
-  <h2>Letter suggestions <small id="sugNote"></small></h2>
-  <p class="mute">Left on the Letter page. Anonymous ones carry no name; the rest were sent by confirmed sign-ups who chose to add theirs. Never shown publicly.</p>
-  <div class="tools" style="margin-bottom:10px"><button class="toggle" id="chSugOpen" aria-pressed="true"><i></i>Hide the ones marked done</button></div>
-  <div class="scroll"><table id="tSug"></table></div>
+  <!-- People: every person, what they wrote, and the few who wait on one of us -->
+  <section class="pane" id="pane-people" hidden>
+  <h2>All sign-ups <small id="allNote"></small></h2>
+  <div class="bar"><input type="search" id="inSearch" placeholder="Search name, email or university"><button class="btn" id="btnCsv">Download CSV</button><span class="mute" id="count"></span></div>
+  <div class="scroll"><table id="tAll"></table></div>
 
   <h2>Names held back from the public list <small id="heldNote"></small></h2>
   <p class="mute">Names caught by the automatic screen, or hidden by an admin. The person is still counted; only the name is hidden.</p>
@@ -367,13 +410,6 @@ td.wide{white-space:normal;min-width:320px}
   <h2>Waiting to be let into Discord <small id="waitNote"></small></h2>
   <p class="mute">People whose code never arrived and who asked to be let in by hand. Approve or decline them with the buttons in #mod-log; they leave this list once someone does.</p>
   <div class="scroll"><table id="tDscWait"></table></div>
-  </section>
-
-  <!-- Sign-ups: every person and what they wrote -->
-  <section class="pane" id="pane-signups" hidden>
-  <h2>All sign-ups <small id="allNote"></small></h2>
-  <div class="bar"><input type="search" id="inSearch" placeholder="Search name, email or university"><button class="btn" id="btnCsv">Download CSV</button><span class="mute" id="count"></span></div>
-  <div class="scroll"><table id="tAll"></table></div>
 
   <h2>Written answers</h2>
   <div class="scroll"><table id="tConcern"></table></div>
@@ -410,11 +446,6 @@ td.wide{white-space:normal;min-width:320px}
     <div id="supAdmin"></div>
   </div>
 
-  <h2>Campus organizers</h2>
-  <div class="card caps">
-    <p class="capline"><label class="lab" for="capAll">Organizers per university</label><input type="number" id="capAll" min="0" max="1000" inputmode="numeric"><span class="mute" id="capMsg" role="status"></span></p>
-    <p class="mute" style="margin:8px 0 0;font-size:.875rem">This is the number every university follows unless it has its own. Give one university its own number, or stop it taking new organizers, under Universities.</p>
-  </div>
   </section>
   <p>&nbsp;</p>
 </div>
@@ -434,7 +465,7 @@ if(!C.url){$("signin").hidden=false;$("msg").textContent="No backend is configur
 var sb=window.supabase.createClient(C.url,C.key);
 /* the Discord server (its id is public: it is in every invite link) and what the bot has recorded about it */
 var GUILD="1575762632462307399",DSC=null;
-var TAB="overview",TABS=["overview","universities","review","signups","settings"],BIOS={},CAPS=null,CLOSED=[],SHOWN={},SUGS=null,SUGOPEN=true,EV={events:[],invites:[],ok:false},ROWS=[],F={uni:"",role:"",confirmed:true,mode:"total",allUnis:false};
+var TAB="overview",TABS=["overview","universities","people","settings"],BIOS={},CLOSED=[],SHOWN={},SUGS=null,SUGOPEN=true,EV={events:[],invites:[],ok:false},ROWS=[],F={uni:"",role:"",confirmed:true,mode:"total",allUnis:false};
 var ROLES=["an undergraduate","a graduate student","a postdoc","faculty","staff"],YEARS=["Freshman","Sophomore","Junior","Senior"];
 var RLAB={"an undergraduate":"Undergraduates","a graduate student":"Graduate students","a postdoc":"Postdocs","faculty":"Faculty","staff":"Staff"};
 var QS={feel:"How do you feel about where AI is headed?",plans:"Has AI changed your plans?",job:"When can AI do an entry-level job in your field?",
@@ -456,9 +487,11 @@ function bars(el,pairs,total,limit){clear(el);if(!pairs.length){el.appendChild(m
   pairs.slice(0,limit||50).forEach(function(p){var r=mk("div","row");r.appendChild(mk("span",null,p[0]));
     r.appendChild(mk("span",null,num(p[1])+" ("+Math.round(p[1]/total*100)+"%)"));
     var i=mk("i"),u=mk("u");u.style.width=p[1]/top*100+"%";i.appendChild(u);r.appendChild(i);el.appendChild(r);});}
-function table(el,heads,rows,cells){clear(el);var tr=mk("tr");heads.forEach(function(h){tr.appendChild(mk("th",null,h));});el.appendChild(tr);
+function table(el,heads,rows,cells){clear(el);el.classList.toggle("many",heads.length>=8);var tr=mk("tr");heads.forEach(function(h){tr.appendChild(mk("th",null,h));});el.appendChild(tr);
   if(!rows.length){var e=mk("tr"),td=mk("td","mute","Nothing here.");td.colSpan=heads.length;e.appendChild(td);el.appendChild(e);}
-  rows.forEach(function(r){var tr=mk("tr");cells(r).forEach(function(c){var td=mk("td");if(c&&c.nodeType)td.appendChild(c);else td.textContent=c==null?"":c;if(c&&c.wide)td.className="wide";tr.appendChild(td);});el.appendChild(tr);});}
+  rows.forEach(function(r){var tr=mk("tr");cells(r).forEach(function(c,k){var td=mk("td");td.setAttribute("data-label",heads[k]||"");if(c&&c.nodeType)td.appendChild(c);else td.textContent=c==null?"":c;if(c&&c.wide)td.className="wide";if(c==null||c==="")td.classList.add("empty");tr.appendChild(td);});el.appendChild(tr);});}
+/* a name with a note that shows on hover (and on tap, as the browser's own tooltip) */
+function hov(text,note){var e=mk("span",note?"hov":null,text);if(note)e.title=note;e.tabIndex=note?0:-1;return e;}
 function day(s){return s?s.slice(0,10):"";}
 function hideBtn(r){var b=mk("button","btn small",r.name_hidden?"Show name":"Hide name");
   b.addEventListener("click",function(){b.disabled=true;sb.rpc(C.dev?"dev_admin_set_hidden":"admin_set_hidden",{p_id:r.id,p_hidden:!r.name_hidden}).then(function(o){if(!o.error)r.name_hidden=!r.name_hidden;render();});});return b;}
@@ -494,13 +527,10 @@ function dropdown(box,items,get,set,search){
 var paintUni,paintUni2,paintRole;
 function setUni(dom){F.uni=F.uni===dom?"":dom;render();}
 /* ---------- the four tabs ---------- */
-function showTab(t,keep){if(t==="responses")t="review";if(TABS.indexOf(t)<0)t="overview";TAB=t;
+function showTab(t,keep){if(t==="responses"||t==="review"||t==="signups")t="people";if(TABS.indexOf(t)<0)t="overview";TAB=t;
   TABS.forEach(function(k){$("pane-"+k).hidden=k!==t;$("atab-"+k).setAttribute("aria-selected",String(k===t));});
   try{history.replaceState(null,"",t==="overview"?location.pathname+location.search:"#"+t);}catch(x){}
   paintFnote();if(t==="overview"&&!$("dash").hidden)plot();if(!keep)window.scrollTo(0,0);}
-/* the count on the To review tab: suggestions nobody has dealt with, names waiting to be looked at, and people waiting to be let into Discord (whatever the filters say) */
-function paintReviewN(){var n=(SUGS?SUGS.filter(function(g){return !g.done;}).length:0)+ROWS.filter(function(r){return r.name_hidden;}).length+(DSC?DSC.waiting.length:0),b=$("reviewN");
-  b.hidden=!n;b.textContent=num(n);$("atab-review").setAttribute("aria-label","To review"+(n?", "+n+" waiting":""));}
 /* the filters live on Overview but narrow every tab, so the other tabs say when one is on */
 function paintFnote(){var n=$("fnote"),parts=[];if(F.uni&&TAB!=="universities")parts.push(uniName());if(F.role)parts.push(RLAB[F.role]);if(!F.confirmed)parts.push("including unconfirmed sign-ups");
   n.hidden=!parts.length||TAB==="overview"||TAB==="settings";if(n.hidden)return;clear(n);n.appendChild(document.createTextNode("Filtered to "+parts.join(", ")+"."));
@@ -582,7 +612,6 @@ function render(){
   var heldN=rows.filter(function(r){return r.name_hidden;}).length,waiting=scope({all:true}).filter(function(r){return !r.verified_at;}).length;
   $("heldNote").textContent=heldN?plural(heldN,"name","names")+" to look at":"none at the moment";
   $("allNote").textContent=num(rows.length)+(F.confirmed?" confirmed":" in all")+", "+num(waiting)+" awaiting confirmation"+(F.confirmed?" and not counted":"");
-  paintReviewN();
   /* the chart follows the filters just above it */
   SER=series(rows);
   $("plotNote").textContent="Hover for any day";plot();
@@ -593,7 +622,8 @@ function render(){
   $("uniNote").textContent=plural(unis.length,"university","universities")+", "+plural(unis.filter(function(u){return u.org;}).length,"has","have")+" an organizer";
   if(!unis.length)box.appendChild(mk("p","mute","Nothing yet."));
   unis.slice(0,F.allUnis?unis.length:12).forEach(function(u){var b=mk("button","urow");b.type="button";b.setAttribute("aria-pressed",String(F.uni===u.dom));
-    b.title=u.name+": "+plural(u.n,"sign-up","sign-ups")+", "+plural(u.org,"organizer","organizers")+", "+num(u.wk)+" in the past 7 days";
+    var on=all.filter(function(r){return r.dom===u.dom&&isLead(r);}).map(function(r){return r.name;});
+    b.title=u.name+": "+plural(u.n,"sign-up","sign-ups")+", "+num(u.wk)+" in the past 7 days"+(on.length?"\nOrganizers: "+on.join(", "):"");
     b.appendChild(mk("span","nm",u.name));var tr=mk("span","tr"),fl=mk("span","fl"),og=mk("span","og");
     fl.style.width=Math.max(1,u.n/max*100)+"%";og.style.width=u.org?"max("+u.org/u.n*100+"%,"+Math.min(u.org*5,40)+"px)":"0";fl.appendChild(og);tr.appendChild(fl);b.appendChild(tr);
     b.appendChild(mk("span","n",num(u.n)));b.appendChild(mk("span","wk","+"+num(u.wk)+" this week"));b.appendChild(mk("span","oc",u.org?plural(u.org,"organizer","organizers"):""));
@@ -643,13 +673,12 @@ function render(){
   $("refNote").textContent=rows.length?num(viaAll)+" of "+num(rows.length)+" joined through someone's link ("+Math.round(viaAll/rows.length*100)+"%), from "+plural(bring,"person's link","people's links"):"";
   table($("tRef"),["Name","University","Opens","Direct","Downstream","Buttons","Organizer","Email"],refs.slice(0,50),function(x){return [x.r.name,x.r.uni,num(x.opens),num(x.direct),num(x.down),num(x.press),isLead(x.r)?"Yes":"",x.r.email];});
 
-  table($("tOrg"),["Name","University","Discord intro","Email","Confirmed","Signed up",""],org,function(r){
-    var about=mk("span",BIOS[r.id]?null:"mute",BIOS[r.id]||"Hasn't linked Discord");about.wide=true;
-    return [r.name,r.uni,about,r.email,r.verified_at?"Yes":"No",day(r.created_at),removeBtn(r)];});
+  table($("tOrg"),["Name","University","Email","On Discord","Confirmed","Signed up",""],org,function(r){
+    return [hov(r.name,BIOS[r.id]||""),r.uni,r.email,BIOS[r.id]?"Yes":"Not yet",r.verified_at?"Yes":"No",day(r.created_at),removeBtn(r)];});
   renderDiscord();paintLinkForm();renderLinks();
   var up=$("uniPick");if(F.uni){var all=ROWS.filter(function(r){return r.dom===F.uni;}),lead=all.filter(isLead).length,shutU=CLOSED.indexOf(F.uni)>-1;
-    up.textContent=plural(all.filter(function(r){return r.verified_at;}).length,"confirmed sign-up","confirmed sign-ups")+", "+plural(lead,"organizer","organizers")+" of "+num(capOf(F.uni))+", "+(shutU?"not taking new organizers":"taking new organizers");}
-  else up.textContent="Pick one to manage its organizers, limit and links on their own.";
+    up.textContent=plural(all.filter(function(r){return r.verified_at;}).length,"confirmed sign-up","confirmed sign-ups")+", "+plural(lead,"organizer","organizers")+", "+(shutU?"not taking new organizers":"taking new organizers");}
+  else up.textContent="Pick one to manage its organizers and links on their own.";
   renderCaps();
   table($("tHidden"),["Name","University","Email","Confirmed",""],rows.filter(function(r){return r.name_hidden;}),function(r){return [r.name,r.uni,r.email,r.verified_at?"Yes":"No",hideBtn(r)];});
   /* the open question, then what people typed for "Other" on the poll questions (private, never on the public page) */
@@ -712,9 +741,8 @@ function renderDiscord(){
   note.textContent=plural(DSC.members.length,"person","people")+" in "+plural(DSC.unis.length,"university channel","university channels")+(F.uni?"; showing "+(unis[0]?unis[0].uni:"this university"):"");
   table($("tDscUni"),["University","Channel","In the channel","Signed on the site","Organizers in it"],unis,function(u){var p=per[u.dom]||{n:0,signed:0,lead:0};
     return [u.uni,chanLink(u.channel,"#"+slug(u.uni)),num(p.n),num(p.signed),num(p.lead)+" of "+num(leads[u.dom]||0)];});
-  table($("tDscMem"),["Discord name","University","Email","Signed","Role","Introduction","Joined"],mem.slice(0,300),function(m){
-    var i=mk("span",m.intro?null:"mute",m.intro||"None");i.wide=true;
-    return [m.name,m.uni,m.email,m.signup?"Yes":"No",m.lead?"Organizer":"Member",i,day(m.joined)];});
+  table($("tDscMem"),["Discord name","University","Email","Signed","Role","Joined"],mem.slice(0,300),function(m){
+    return [hov(m.name,m.intro||""),m.uni,m.email,m.signup?"Yes":"No",m.lead?"Organizer":"Member",day(m.joined)];});
   $("waitNote").textContent=DSC.waiting.length?plural(DSC.waiting.length,"person","people"):"";
   table($("tDscWait"),["Discord name","University","Email they typed","Introduction","Asked"],DSC.waiting,function(w){
     var i=mk("span",null,w.intro);i.wide=true;return [w.name,w.uni,w.email,i,day(w.asked)];});
@@ -805,15 +833,10 @@ function removeBtn(r){var b=mk("button","btn small","Remove"),armed=false,t;
     clearTimeout(t);b.disabled=true;sb.rpc(C.dev?"dev_admin_remove_organizer":"admin_remove_organizer",{p_id:r.id}).then(function(o){
       if(!o.error)r.spread=r.spread.filter(function(k){return k!=="lead";});render();});});
   return b;}
-function capOf(dom){return CAPS&&dom in CAPS?CAPS[dom]:CAPS?CAPS["*"]:5;}
 function setAccepting(dom,on,btn){var m=$("capMsg2");btn.disabled=true;m.textContent="Saving";
   sb.rpc(C.dev?"dev_admin_set_accepting":"admin_set_accepting",{p_dom:dom,p_accepting:on}).then(function(o){
     if(o.error||!o.data){btn.disabled=false;m.textContent=/not_admin/.test((o.error||{}).message||"")?"Your sign-in has expired. Reload and ask for a new link.":"That didn't save. Try again.";return;}
     CLOSED=o.data;m.textContent="Saved.";render();});}
-function saveCap(dom,val){var m=$(dom==="*"?"capMsg":"capMsg2");m.textContent="Saving";
-  sb.rpc(C.dev?"dev_admin_set_cap":"admin_set_cap",{p_dom:dom,p_cap:val}).then(function(o){
-    if(o.error||!o.data){m.textContent=/not_admin/.test((o.error||{}).message||"")?"Your sign-in has expired. Reload and ask for a new link.":"That didn't save. Try again.";return;}
-    CAPS=o.data;m.textContent="Saved.";renderCaps();});}
 /* faculty and staff who signed up to be notified when the letter is released: everyone, with their email. Nothing about them is public. */
 var SUPS=null;
 function loadSups(){sb.rpc(C.dev?"dev_admin_supporters":"admin_supporters").then(function(o){SUPS=o.error?null:o.data||[];renderSups();},function(){SUPS=null;renderSups();});}
@@ -827,22 +850,18 @@ function renderSups(){var box=$("supAdmin"),note=$("supNote");clear(box);
     row.appendChild(who);box.appendChild(row);});
   if(!SUPS.length)box.appendChild(mk("p","mute","Nobody yet."));}
 function renderCaps(){
-  var list=$("capList"),add=$("capAdd"),all=$("capAll"),note=$("orgNote");
-  if(!CAPS){all.disabled=true;add.hidden=true;clear(list);$("capMsg2").textContent="Limits aren't available yet: the database change has not been applied.";return;}
-  all.disabled=false;if(document.activeElement!==all)all.value=CAPS["*"];if(/^Limits aren't/.test($("capMsg2").textContent))$("capMsg2").textContent="";add.hidden=!!F.uni;
+  var list=$("capList"),add=$("capAdd"),note=$("orgNote");
   var n={},nm={};ROWS.forEach(function(r){nm[r.dom]=r.uni;if(isLead(r))n[r.dom]=(n[r.dom]||0)+1;});
-  /* listed: universities that are full or one short of it, and any with a number of their own. The rest are in the menu below. */
-  var doms=Object.keys(nm).filter(function(d){if(F.uni)return d===F.uni;return d in CAPS||SHOWN[d]||CLOSED.indexOf(d)>-1||(n[d]||0)>=capOf(d)-1&&n[d];}).sort(function(a,b){return (n[b]||0)-(n[a]||0)||nm[a].localeCompare(nm[b]);});
-  var full=Object.keys(nm).filter(function(d){return (n[d]||0)>=capOf(d);}).length,shut=CLOSED.filter(function(d){return nm[d];}).length,tot=Object.keys(n).reduce(function(a,d){return a+n[d];},0);
-  note.textContent=num(tot)+" at "+plural(Object.keys(n).length,"university","universities")+", "+num(full)+" full"+(shut?", "+num(shut)+" switched off":"");
-  clear(list);if(doms.length){var hd=mk("div","caprow caphead lab");["University","Limit","Organizers","Taking new ones"].forEach(function(t){hd.appendChild(mk("span",null,t));});list.appendChild(hd);}
-  doms.forEach(function(d){var row=mk("div","caprow"),inp=mk("input"),c=n[d]||0,cap=capOf(d),shutd=CLOSED.indexOf(d)>-1,st=mk("span","st"+(c>=cap?" full":""),num(c)+" of "+num(cap)+(c>=cap?", full":"")),tg=mk("button","toggle");
+  /* listed: universities that are switched off, and any picked from the menu below */
+  var doms=Object.keys(nm).filter(function(d){if(F.uni)return d===F.uni;return SHOWN[d]||CLOSED.indexOf(d)>-1;}).sort(function(a,b){return (n[b]||0)-(n[a]||0)||nm[a].localeCompare(nm[b]);});
+  var shut=CLOSED.filter(function(d){return nm[d];}).length,tot=Object.keys(n).reduce(function(a,d){return a+n[d];},0);
+  note.textContent=num(tot)+" at "+plural(Object.keys(n).length,"university","universities")+(shut?", "+num(shut)+" switched off":"");
+  clear(list);if(doms.length){var hd=mk("div","caprow caphead lab");["University","Organizers","Taking new ones"].forEach(function(t){hd.appendChild(mk("span",null,t));});list.appendChild(hd);}
+  doms.forEach(function(d){var row=mk("div","caprow"),c=n[d]||0,shutd=CLOSED.indexOf(d)>-1,st=mk("span","st",num(c)),tg=mk("button","toggle");
     tg.type="button";tg.setAttribute("aria-pressed",String(!shutd));tg.appendChild(mk("i"));tg.appendChild(document.createTextNode(shutd?"Not accepting":"Accepting"));tg.setAttribute("aria-label",(shutd?"Not accepting":"Accepting")+" organizers at "+nm[d]);
     tg.addEventListener("click",function(){setAccepting(d,shutd,tg);});
-    inp.type="number";inp.min=0;inp.max=1000;inp.placeholder=String(CAPS["*"]);inp.value=d in CAPS?CAPS[d]:"";inp.setAttribute("aria-label","Limit for "+nm[d]);inp.title="Leave empty to use the overall number";
-    inp.addEventListener("change",function(){var v=inp.value.trim();if(v!==""&&!/^\d{1,4}$/.test(v)){inp.value=d in CAPS?CAPS[d]:"";return;}saveCap(d,v===""?null:+v);});
-    row.appendChild(mk("span",null,nm[d]));row.appendChild(inp);row.appendChild(st);row.appendChild(tg);list.appendChild(row);});
-  /* any other university can be given its own number too */
+    row.appendChild(mk("span",null,nm[d]));row.appendChild(st);row.appendChild(tg);list.appendChild(row);});
+  /* any other university can be switched off too */
   clear(add);add.hidden=!!F.uni;var o0=mk("option",null,"Show another university");o0.value="";add.appendChild(o0);
   Object.keys(nm).filter(function(d){return doms.indexOf(d)<0;}).sort(function(a,b){return nm[a].localeCompare(nm[b]);}).forEach(function(d){var o=mk("option",null,nm[d]+(n[d]?" ("+plural(n[d],"organizer","organizers")+")":""));o.value=d;add.appendChild(o);});
 }
@@ -852,7 +871,7 @@ function renderSug(){
   var note=$("sugNote"),t=$("tSug");$("chSugOpen").setAttribute("aria-pressed",String(SUGOPEN));
   if(!SUGS){note.textContent="Not available yet: the database change for suggestions has not been applied.";clear(t);return;}
   var open=SUGS.filter(function(g){return !g.done;}).length,named=SUGS.filter(function(g){return g.email;}).length;
-  paintReviewN();note.textContent=SUGS.length?num(SUGS.length)+" in all, "+num(open)+" to look at, "+num(named)+" with a name":"None yet";
+  note.textContent=SUGS.length?num(SUGS.length)+" in all, "+num(open)+" to look at, "+num(named)+" with a name":"None yet";
   table(t,["Received","Suggestion","From","University",""],SUGS.filter(function(g){return !SUGOPEN||!g.done;}),function(g){
     var body=mk("span",null,g.body);body.wide=true;
     var b=mk("button","btn small",g.done?"Reopen":"Mark done");
@@ -861,6 +880,46 @@ function renderSug(){
     return [fmtWhen(g.at),body,who,g.email?g.uni:"",b];});
 }
 function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").then(function(o){SUGS=o.error?null:o.data||[];renderSug();},function(){SUGS=null;renderSug();});}
+/* ---------- site visits: counted per network address (a salted hash, never the address itself) ---------- */
+var VIS=null;
+var TZN={"America/New_York":"Eastern","America/Detroit":"Eastern","America/Indiana/Indianapolis":"Eastern","America/Kentucky/Louisville":"Eastern","America/Chicago":"Central",
+  "America/Denver":"Mountain","America/Phoenix":"Mountain (Arizona)","America/Boise":"Mountain","America/Los_Angeles":"Pacific","America/Anchorage":"Alaska","Pacific/Honolulu":"Hawaii","America/Puerto_Rico":"Puerto Rico"};
+var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copied link"};
+function renderVisits(){
+  var f=$("visFacts");clear(f);
+  if(!VIS){$("visNote").textContent=VIS===false?"Not available yet: the database change for visits has not been applied.":"Loading";["visDays","visFrom","visDevice","visTz"].forEach(function(id){clear($(id));});table($("tVisitors"),["Visitor"],[],null);return;}
+  var v=VIS.visits,now=Date.now()/1000,d1=now-86400,d7=now-7*86400,d14=now-14*86400;
+  $("visNote").textContent=VIS.since?"since "+fmtDay(VIS.since)+"; filters above don't apply":"none yet";
+  function fact(l,val){var x=mk("div");x.appendChild(mk("span","lab",l));x.appendChild(mk("span",null,val));f.appendChild(x);}
+  function uniq(a){var m={};a.forEach(function(e){m[e[1]]=1;});return Object.keys(m).length;}
+  var w7=v.filter(function(e){return e[0]>d7;}),per={};
+  v.forEach(function(e){var p=per[e[1]]||(per[e[1]]={id:e[1],n:0,first:e[0],last:e[0],dev:{},tz:"",signed:false,from:""});p.n++;p.last=e[0];if(e[4])p.dev[e[4]]=1;if(e[3])p.tz=e[3];if(e[9])p.signed=true;if(!p.from)p.from=e[5]||(e[6]?"personal link":e[7]?"?l="+e[7]:"");});
+  var people=Object.keys(per).map(function(k){return per[k];}),back=people.filter(function(p){return p.n>1;}).length;
+  var su7=ROWS.filter(function(r){return Date.parse(r.created_at)/1000>d7;}).length,u7=uniq(w7);
+  var hrs={};v.forEach(function(e){var h=+new Date(e[0]*1000).toLocaleString("en-US",{timeZone:"America/New_York",hour:"numeric",hour12:false})%24;hrs[h]=(hrs[h]||0)+1;});
+  var peak=Object.keys(hrs).sort(function(a,b){return hrs[b]-hrs[a];})[0];
+  function hr(h){h=+h;return (h%12||12)+(h<12?" am":" pm");}
+  fact("Visits",num(v.filter(function(e){return e[0]>d1;}).length)+" today, "+num(w7.length)+" in 7 days, "+num(v.length)+" in all");
+  fact("Different visitors",num(uniq(v.filter(function(e){return e[0]>d1;})))+" today, "+num(u7)+" in 7 days, "+num(people.length)+" in all");
+  fact("Came back at least once",people.length?num(back)+" of "+num(people.length)+" ("+Math.round(back/people.length*100)+"%)":"Nobody yet");
+  fact("Sign-ups per visitor, past 7 days",u7?num(su7)+" sign-ups from "+num(u7)+" visitors ("+Math.round(su7/u7*100)+"%)":"No visitors yet");
+  fact("Visits from people already signed up",v.length?num(v.filter(function(e){return e[9];}).length)+" ("+Math.round(v.filter(function(e){return e[9];}).length/v.length*100)+"%)":"None yet");
+  fact("Busiest hour (Eastern)",peak!=null?hr(peak)+" to "+hr((+peak+1)%24)+", "+plural(hrs[peak],"visit","visits"):"Not enough yet");
+  /* per day: visits, with different visitors beside them */
+  var dl=[];for(var k=0;k<14;k++){var a=now-(k+1)*86400,b=now-k*86400,dv=v.filter(function(e){return e[0]>a&&e[0]<=b;});dl.push([k?fmtDay(b*1000):"Past 24 hours",dv.length,uniq(dv)]);}
+  var top=Math.max.apply(null,dl.map(function(p){return p[1];}))||1,box=$("visDays");clear(box);
+  if(!v.filter(function(e){return e[0]>d14;}).length)box.appendChild(mk("p","mute","Nothing yet."));
+  else dl.forEach(function(p){var r=mk("div","row");r.appendChild(mk("span",null,p[0]));r.appendChild(mk("span",null,num(p[1])+" visits, "+num(p[2])+" people"));
+    var i=mk("i"),u=mk("u");u.style.width=p[1]/top*100+"%";i.appendChild(u);r.appendChild(i);box.appendChild(r);});
+  /* where from: the referring site, else the link they came through, else typed in or a link with no referrer */
+  bars($("visFrom"),count(v,function(e){return e[5]?e[5].replace(/^(l|lm|m)\./,""):e[6]?"Someone's personal link"+(VSRC[e[8]]?" ("+VSRC[e[8]]+")":""):e[7]?"Tracked link ?l="+e[7]:"Typed in, bookmark or app";}),v.length||1,10);
+  bars($("visDevice"),count(v,function(e){return e[4]?e[4][0].toUpperCase()+e[4].slice(1):"Not known";}),v.length||1);
+  bars($("visTz"),count(v,function(e){return TZN[e[3]]||(e[2]&&e[2]!=="US"?"Outside the U.S. ("+e[2]+")":e[3]||"Not known");}),v.length||1,8);
+  people.sort(function(a,b){return b.n-a.n||b.last-a.last;});
+  function when(t){return new Date(t*1000).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
+  table($("tVisitors"),["Visitor","Visits","First visit","Last visit","Device","Time zone","First came from","Signed up"],people.filter(function(p){return p.n>1;}).slice(0,15),function(p){
+    return [p.id,num(p.n),when(p.first),when(p.last),Object.keys(p.dev).join(", "),TZN[p.tz]||p.tz,p.from||"Direct",p.signed?"Yes":""];});
+}
 function start(session){
   if(!C.dev&&Date.now()/1000-signedInAt(session)>MAXAGE){sb.auth.signOut().then(function(){$("signin").hidden=false;$("msg").textContent="Your sign-in has expired. Ask for a new link.";});return;}
   $("who").textContent=session.user.email;$("btnOut").hidden=false;
@@ -904,11 +963,10 @@ function start(session){
     /* preview: sets a flag in this browser that the public page reads, then opens that page. It is switched off from the banner there. */
     $("lnkPreview").addEventListener("click",function(){try{localStorage.setItem("off_preview","sample");}catch(x){}});
     $("lnkPreviewLive").addEventListener("click",function(){try{localStorage.setItem("off_preview","live");}catch(x){}});
-    sb.rpc(C.dev?"dev_admin_caps":"admin_caps").then(function(o){CAPS=o.error?null:o.data;renderCaps();},function(){CAPS=null;renderCaps();});
-    $("capAll").addEventListener("change",function(){var v=this.value.trim();if(!/^\d{1,4}$/.test(v)){this.value=CAPS?CAPS["*"]:5;return;}saveCap("*",+v);});
     $("capAdd").addEventListener("change",function(){var d=this.value;if(d){SHOWN[d]=1;renderCaps();}});
     sb.rpc(C.dev?"dev_admin_closed":"admin_closed").then(function(o){if(!o.error&&o.data){CLOSED=o.data;renderCaps();}},function(){});
     loadSups();loadSug();$("chSugOpen").addEventListener("click",function(){SUGOPEN=!SUGOPEN;renderSug();});
+    sb.rpc(C.dev?"dev_admin_visits":"admin_visits").then(function(o){VIS=o.error||!o.data?false:o.data;renderVisits();},function(){VIS=false;renderVisits();});
     /* sharing counts load separately, so the page still opens if they are missing */
     sb.rpc(C.dev?"dev_admin_events":"admin_events").then(function(e){if(e.error||!e.data)return;EV=e.data;EV.ok=true;render();});
   });
