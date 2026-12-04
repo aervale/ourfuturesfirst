@@ -329,6 +329,10 @@ that makes it true.
 - 2026-12-03 David: the campus-channel post no longer says "so there are N of you now" (it went stale as people
   joined), and the quoted intro sits right under the "just joined" line with no blank line. Bot v16. The 18 existing
   campus posts were edited to match; editing an intro also tidies an old-style post.
+- 2026-12-04 David: no limit on campus organizers per university any more (was 5, MIT 15). The admin switch that
+  stops a university taking new organizers stays (Universities tab, "Taking new ones"). Migration `no_organizer_cap`;
+  the sign-up page no longer greys out "full" universities, and the admin page lost the limit inputs. The
+  `organizer_caps` table and `admin_caps`/`admin_set_cap` are still in the database, unused.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
