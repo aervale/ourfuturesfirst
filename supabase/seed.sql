@@ -260,7 +260,7 @@ create or replace function public.dev_admin_visits() returns jsonb language sql 
   select jsonb_build_object(
     'since', (select min(at) from visits),
     'visits', coalesce((select jsonb_agg(jsonb_build_array(extract(epoch from v.at)::bigint, encode(substring(v.h from 1 for 4), 'hex'),
-        v.country, v.tz, v.device, v.referrer, v.ref, v.link, v.src, v.signed) order by v.at)
+        v.country, v.tz, v.device, v.referrer, v.ref, v.link, v.src, v.signed, v.region, v.city, v.lat, v.lon) order by v.at)
       from (select * from visits where at > now() - interval '90 days' order by at desc limit 50000) v), '[]'::jsonb));
 $$;
 grant execute on function public.dev_admin_visits() to anon, authenticated;
@@ -276,3 +276,15 @@ select now() - (power(random(), 1.6) * interval '21 days'),
        (array['','','t','w','e'])[1 + floor(random() * 5)::int],
        random() < .2
 from generate_series(1, 1500);
+-- a made-up place for each U.S. visit (migration visit_location), weighted toward big college towns; the rest stay blank
+with p(city, region, lat, lon, w) as (values
+  ('Cambridge','Massachusetts',42.4,-71.1,9),('Boston','Massachusetts',42.4,-71.1,6),('New York','New York',40.7,-74.0,8),
+  ('Palo Alto','California',37.4,-122.1,5),('Berkeley','California',37.9,-122.3,4),('Los Angeles','California',34.1,-118.2,5),
+  ('Chicago','Illinois',41.9,-87.6,4),('Pittsburgh','Pennsylvania',40.4,-80.0,3),('Philadelphia','Pennsylvania',40.0,-75.2,3),
+  ('Ann Arbor','Michigan',42.3,-83.7,3),('Austin','Texas',30.3,-97.7,3),('Seattle','Washington',47.6,-122.3,3),
+  ('Atlanta','Georgia',33.7,-84.4,2),('Princeton','New Jersey',40.4,-74.7,2),('New Haven','Connecticut',41.3,-72.9,2),
+  ('Durham','North Carolina',36.0,-78.9,2),('Madison','Wisconsin',43.1,-89.4,2),('Bloomington','Indiana',39.2,-86.5,1),
+  ('Boulder','Colorado',40.0,-105.3,1),('Honolulu','Hawaii',21.3,-157.9,1)),
+picks as (select v.id, (select city from p cross join lateral generate_series(1, w) order by random() + v.id * 0 limit 1) city
+          from visits v where v.country = 'US' and random() < .8)
+update visits v set city = p.city, region = p.region, lat = p.lat, lon = p.lon from picks join p using (city) where v.id = picks.id;

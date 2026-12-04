@@ -352,6 +352,13 @@ that makes it true.
 - 2026-12-04 David: Discord user ayans1 was let in by hand to NYU (Member + NYU roles) with no email and no intro.
   That made the NYU campus (role, #nyu channel, saved in `discord_unis`), so later NYU joiners land there as usual.
   They are not in `discord_members` (it needs an email), so Discord counts leave them out and "Edit my intro" won't work for them.
+- 2026-12-04 David (on `next`, not live yet): admin tabs are Overview, Sharing, Analytics, Universities, People,
+  Settings. Sharing: "Top personal links" (ranked; direct, downstream, opens, buttons), the share-button counts, and
+  "Links we hand out". Analytics: a U.S. map of where visitors are, top places, countries, then Visits. The
+  confirmation-rate-by-university table is gone. Visits now keep an approximate place: the page asks `/geo`
+  (functions/_middleware.js, Cloudflare's `request.cf`) and passes city, state and a point rounded to 0.1° to
+  `log_visit` (migration `visit_location`). The About page's Analytics paragraph says so. The admin map's outline is
+  `assets/usmap.js`, copied from index.html's MAP_LAND/MAP_EDGE.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.

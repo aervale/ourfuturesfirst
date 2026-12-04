@@ -83,8 +83,19 @@ button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:6px;backgr
   });
 }
 
+// Roughly where a visitor is, as Cloudflare works it out from their IP address: country, state, city and a point
+// rounded to one decimal place (about 10 km). The page passes it on with its visit (log_visit), for the admin map.
+function geo(request) {
+  const cf = request.cf || {};
+  const round = (x) => (x == null || x === "" || isNaN(+x) ? null : Math.round(+x * 10) / 10);
+  return new Response(JSON.stringify({
+    country: cf.country || "", region: cf.region || "", city: cf.city || "", lat: round(cf.latitude), lon: round(cf.longitude),
+  }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+}
+
 export async function onRequest(ctx) {
   const { request } = ctx;
+  if (new URL(request.url).pathname === "/geo") return geo(request);
   if (!siteFile(new URL(request.url).pathname)) return notFound();
   if (!GATED || OPEN.has(new URL(request.url).pathname)) return ctx.next();
   const c = cookieOf(request);
