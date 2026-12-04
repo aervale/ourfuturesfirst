@@ -709,12 +709,15 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 
 .about{max-width:calc(66ch + 56px);padding:56px 28px 80px}
 #letter{max-width:1200px;--lin:36px} /* the same width as the rest of the main page, so the edges line up */
-html #letter{padding-top:0;padding-bottom:48px}
+html #letter{padding-top:0;padding-bottom:48px;container-type:inline-size} /* the letter's width is worked out from this column's width (cqw) */
 @media (max-width:560px){#letter p.lintro{font-size:.9375rem}}
 /* everything else in this section lines up with the text at the top of the page */
 /* the letter: at most 660px of text, centred, with the quote marks the same distance (--lin) outside it at every size;
    on narrow screens the marks sit at the page's edges and the text is pulled in by that same distance */
 html #letter .draft{max-width:calc(660px + 2 * var(--lin));margin-left:auto;margin-right:auto;padding:0 var(--lin)}
+html #letter .draft{box-sizing:border-box;width:auto;max-width:none;text-align:justify;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal;--gut:clamp(0px,calc((100cqw - 340px) * .06),var(--lin));--side:clamp(0px,calc((100cqw - 340px) * .25 - var(--gut)),calc(15cqw - var(--gut)));margin-left:var(--side);margin-right:var(--side);padding-left:var(--gut);padding-right:var(--gut)}
+html #letter .draft::before{margin-left:calc(-1 * var(--gut))}html #letter .draft::after{margin-right:calc(-1 * var(--gut))}
+/* the letter narrows smoothly as the screen widens, with no jump at any width: full width of the text column on a phone, shrinking steadily as the column widens until the words are 70% of it (a column of 850px or more); the quote marks' gutter grows in the same way and counts toward the 15% each side. Justified so both edges line up: whole words only, the gaps between words stretch to fill each line. */
 .voice:has(+#letter){padding-bottom:0}.voice.voice2{padding-top:0}
 .about h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:var(--hx);text-transform:var(--hc);margin-bottom:32px}
 .about h2{font-size:1.4rem;font-weight:var(--hw);margin:36px 0 10px;scroll-margin-top:80px}
@@ -783,8 +786,8 @@ html #letter .draft{max-width:calc(660px + 2 * var(--lin));margin-left:auto;marg
 #letter p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
-#letter p.lintro{margin:0 0 28px;max-width:none;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page: lined up with it and across the full width */
-#letter p.lupd{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
+#letter p.lintro{margin:0 0 44px;max-width:none;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page: lined up with it and across the full width */
+#letter p.lupd{margin:32px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
 #suggest{margin:0 0 32px;padding-left:0;padding-right:0;text-align:left} /* signed-up people only: above the sharing, as wide as the rest of the page */
 #suggest textarea{min-height:64px}
 .suggest h2{margin:0 0 8px}
@@ -924,14 +927,6 @@ body.withcount .dcount{display:block}
 .signcue svg{width:13px;height:13px;transition:transform .3s var(--ease)}
 .signcue.up svg{transform:rotate(180deg)} /* the button is above: the arrow points up */
 .signcue.gone{opacity:0;transform:translate(-50%,14px);pointer-events:none}
-.igcue{display:none}
-@media (max-width:560px){
-  .igcue{display:flex}
-  /* once confirmed: the same pill, in Instagram's colours, takes you down to the story sharing */
-  .igcue{background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);gap:8px;animation:none}
-  .igcue svg.ig{width:15px;height:15px}
-  .igcue.up svg.arr{transform:rotate(180deg)}
-}
 @keyframes cuein{from{opacity:0;transform:translate(-50%,14px)}}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(2px)}}
 @media (max-width:520px){.themebtn{width:34px;height:34px;left:12px;bottom:12px}}
@@ -1010,7 +1005,6 @@ body.withcount .dcount{display:block}
       </div>
       <p class="sub sub2 formnote-m">Sign up to be notified once we release our official statement. Leave your university email and feedback below.</p>
     </div>
-    <button type="button" class="signcue igcue gone" id="igCue"><svg class="ig" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 1.8c2.8 0 3.1 0 4.2.1 2.8.1 4.1 1.5 4.2 4.2.1 1.1.1 1.4.1 4.2v3.4c0 2.8 0 3.1-.1 4.2-.1 2.7-1.4 4.1-4.2 4.2-1.1.1-1.4.1-4.2.1s-3.1 0-4.2-.1c-2.8-.1-4.1-1.5-4.2-4.2C3.5 16.6 3.5 16.3 3.5 13.5v-3.4c0-2.8 0-3.1.1-4.2C3.7 3.3 5.1 2 7.8 1.9 8.9 1.8 9.2 1.8 12 1.8Z"/></svg><span>Share to Instagram</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Sign below</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
@@ -1025,7 +1019,7 @@ body.withcount .dcount{display:block}
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
     <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who expresses their interest can have a say in the contents of the letter we release. As your answers come in, we will update the text accordingly.</p>
-    <blockquote class="draft">At academic institutions, we have long been taught to prize the enterprise of thought. Today, that enterprise is being automated at an accelerating rate by systems even their builders have warned could threaten human survival. We believe superintelligence must be independently tested and demonstrably safe before the race goes further, a condition no one country can guarantee alone. We ask the U.S. government to strengthen its channel of communication with China and through it to build toward an internationally coordinated pace for the development of superintelligence. <span class="last">We refuse to gamble the human future on an unsafe technological race, so we ask our leaders to put our futures first.</span></blockquote>
+    <blockquote class="draft">As students, we’ve spent years investing in our education and preparing for the future ahead. But now, AI systems are improving themselves, threatening to replace our education and even extinguish the human future. We demand the U.S. government coordinate with China to pace AI development by preventing AI from accelerating its own development. We will not gamble our futures on an unsafe technological race. We urge the government to put our futures first.</blockquote>
     <p class="lupd"><span class="lab">Last updated December 2, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a></p>
   </section>
   <div class="wrap voice voice2">
@@ -1906,14 +1900,6 @@ function fold(el,open){
   function check(){var r=btn.getBoundingClientRect(),off=!btn.hidden&&!signed()&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
     $("signCueText").textContent=r.bottom<0?"Sign above":"Sign below";cue.classList.toggle("up",r.bottom<0);cue.classList.toggle("gone",!off);}
   window.paintCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();
-/* phones, once confirmed: a pill that takes you to the Instagram story sharing, shown while it is off screen */
-(function(){var cue=$("igCue");document.body.appendChild(cue);
-  function target(){return $("storyFan");}
-  cue.addEventListener("click",function(){var t=target();if(t)t.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
-  function check(){var t=target(),show=false,up=false;
-    if(t&&!$("helpHere").hidden&&!document.body.classList.contains("nosharing")&&t.offsetParent){var r=t.getBoundingClientRect();up=r.bottom<0;show=r.top>innerHeight||up;}
-    cue.classList.toggle("up",up);cue.classList.toggle("gone",!show||!!$("signDlg").open||fbOn());}
-  window.paintIgCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);setTimeout(check,600);})();
 function toTop(){setTimeout(function(){var d=$("signDlg");if(d.open)d.scrollTo({top:0,behavior:CALM?"auto":"smooth"});},60);}
 /* the sign-up popup: closes with the close button, a click outside it, or Escape. What was typed stays in the form. */
 function signed(){return !!S.token;}
@@ -1980,7 +1966,7 @@ function paintVoice(){var on=signed(),inline=on&&!!S.verified&&!S.reveal;
   $("helpSub").textContent=said;$("countedTop").textContent=said;
   $("helpTop").hidden=!(inline&&S.thanking);
   $("countedTop").hidden=!inline;$("countedTop").style.visibility=S.thanking?"hidden":"";
-  if(window.paintCue)paintCue();if(window.paintIgCue)setTimeout(paintIgCue,50);if(window.fitFirst)fitFirst();}
+  if(window.paintCue)paintCue();if(window.fitFirst)fitFirst();}
 /* just confirmed from the emailed link: "You're in" and "You're counted for X." show for a moment; then the thanks
    fades, the counted line flies up above the People and Universities counts, and the help rises into the space */
 function thankYou(){

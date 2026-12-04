@@ -270,6 +270,10 @@ that makes it true.
 - 2026-12-01 April: the thank-you popup shows all the sharing (link, inviting, stories and tiles, organizing, Discord)
   under "Thank you! You're counted for X."; closing it still glides those pieces onto the page. For confirmed visitors the
   first screen ends before "Help us spread the word" (`fitFirst`). No Instagram icon in the top bar any more.
+- 2026-12-03 April: new letter text ("As students, we've spent years investing in our education…put our futures first.").
+  The letter's width follows its column smoothly (container query units on `#letter`): full width on phones, narrowing
+  to 70% of the column once it is 850px or wider, no breakpoint. Justified with no hyphenation (whole words, stretched
+  spaces). A little more space above and below it. The Instagram pill shown on phones after confirming is removed.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
