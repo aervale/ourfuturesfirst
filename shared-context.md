@@ -352,7 +352,7 @@ that makes it true.
 - 2026-12-04 David: Discord user ayans1 was let in by hand to NYU (Member + NYU roles) with no email and no intro.
   That made the NYU campus (role, #nyu channel, saved in `discord_unis`), so later NYU joiners land there as usual.
   They are not in `discord_members` (it needs an email), so Discord counts leave them out and "Edit my intro" won't work for them.
-- 2026-12-04 David (on `next`, not live yet): admin tabs are Overview, Sharing, Analytics, Universities, People,
+- 2026-12-04 David (live 2026-12-04): admin tabs are Overview, Sharing, Analytics, Universities, People,
   Settings. Sharing: "Top personal links" (ranked; direct, downstream, opens, buttons), the share-button counts, and
   "Links we hand out". Analytics: a U.S. map of where visitors are, top places, countries, then Visits. The
   confirmation-rate-by-university table is gone. Visits now keep an approximate place: the page asks `/geo`
