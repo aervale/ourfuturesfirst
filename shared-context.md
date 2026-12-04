@@ -345,6 +345,9 @@ that makes it true.
   downstream, across K universities." (gold N; "Nobody has joined from your link yet." at zero). Numbers come from
   `entry_json` (`invited`, `downstream`, `chain`; confirmed sign-ups only) and refresh every 30 s. Hidden with the
   Sharing switch. No milestones or progress bar on purpose (David: too gamey). The old sky picture stays on `reach-graphic`.
+- 2026-12-04 David: Discord user ayans1 was let in by hand to NYU (Member + NYU roles) with no email and no intro.
+  That made the NYU campus (role, #nyu channel, saved in `discord_unis`), so later NYU joiners land there as usual.
+  They are not in `discord_members` (it needs an email), so Discord counts leave them out and "Edit my intro" won't work for them.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
