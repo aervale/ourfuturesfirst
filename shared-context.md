@@ -270,6 +270,14 @@ that makes it true.
 - 2026-12-01 April: the thank-you popup shows all the sharing (link, inviting, stories and tiles, organizing, Discord)
   under "Thank you! You're counted for X."; closing it still glides those pieces onto the page. For confirmed visitors the
   first screen ends before "Help us spread the word" (`fitFirst`). No Instagram icon in the top bar any more.
+- 2026-12-03 David: site visits are counted (migration `site_visits`, live). The page calls `log_visit` once per
+  browser session (not for admins or previews); the database keeps a salted HMAC of the IP (salt in `visit_salt`,
+  never in the repo), country, time zone, device, referring host, link and whether the browser has a sign-up. Repeat
+  visits from one address within 30 minutes count once. The About page's Analytics section says so.
+- 2026-12-03 David: the admin page has four tabs: Overview (now with Visits and Letter suggestions), Universities
+  (organizers' Discord intros and Discord members' intros show on hover, not as a column), People (all sign-ups,
+  held names, Discord waiting list, written answers) and Settings. "To review" is gone. Nothing scrolls sideways:
+  tables wrap, and below 760px (1100px for tables with 8+ columns) each row stacks with its column names.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;

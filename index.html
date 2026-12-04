@@ -1311,6 +1311,7 @@ body.withcount .dcount{display:block}
     <h2 id="cookies">Analytics and advertising cookies</h2>
     <p>We use no cookies for analytics or advertising, and no pixels that follow you to other websites. We do not build profiles of visitors, and we do not sell or share information for advertising.</p>
     <p>We do count two things about sharing, so we can see how the letter spreads. When someone opens a personal share link, we record that the link was opened and, if the link says so, whether it was sent by text, WhatsApp, Threads or email. When you press Copy or one of the share buttons on your own confirmation page, we record which button. Each record is tied to the share link, not to the person who opened it: we keep no cookie, no IP address and no device details with it.</p>
+    <p>We also count visits to the site, so we can see how many people come and how they find it. When the page opens we record the time, a scrambled code made from your IP address, your time zone, whether you're on a phone, tablet or computer, the website that sent you, the link you came through, and whether this browser has already signed up. We never store the IP address itself, and the scrambled code can't be turned back into it; it only tells us when the same network comes back.</p>
     <p>What your browser does keep is only what the site needs to work: a code that lets you reopen your own entry, the code of the share link you arrived through, and, after you open the link in our email, a sign-in for that confirmation. The spam check from Cloudflare may set a cookie of its own while it confirms you are not a bot. Because nothing here is optional, there is no cookie banner to accept.</p>
     <h2>Do Not Track</h2>
     <p>We do not track you across other websites, so this site behaves the same way whatever your browser's Do Not Track setting is.</p>
@@ -2151,6 +2152,13 @@ var REF="";try{var rm=/[?&]r=([a-z0-9]{8})\b/.exec(location.search);if(rm)localS
 var LINK="";try{var lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(location.search);if(lm){localStorage.setItem("off_link",lm[1]);
   if(S.live&&!NOTRACK&&sessionStorage.getItem("off_lopen")!==lm[1]){sessionStorage.setItem("off_lopen",lm[1]);sb.rpc("open_link",{p_slug:lm[1]}).then(function(){},function(){});}}
   LINK=localStorage.getItem("off_link")||"";}catch(x){}
+/* one visit, for the admin page's Visits section. Nothing that identifies the visitor is sent: the database reads the
+   address from the request and keeps only a salted hash of it (supabase/migrations/*_site_visits.sql) */
+(function(){if(!S.live||NOTRACK)return;try{if(sessionStorage.getItem("off_visit"))return;sessionStorage.setItem("off_visit","1");}catch(x){}
+  var q=location.search,rm=/[?&]r=([a-z0-9]{8})\b/.exec(q),sm=/[?&]s=([a-z])\b/.exec(q),lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(q),tz="",signed=false;
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(x){}try{signed=!!localStorage.getItem("off_token");}catch(x){}
+  var dev=matchMedia("(pointer:coarse)").matches?(Math.min(screen.width,screen.height)>=600?"tablet":"phone"):"computer";
+  try{sb.rpc("log_visit",{p_tz:tz,p_device:dev,p_referrer:document.referrer||"",p_ref:rm?rm[1]:"",p_link:lm?lm[1]:"",p_src:sm?sm[1]:"",p_signed:signed}).then(function(){},function(){});}catch(x){}})();
 /* spam check: a Cloudflare Turnstile token goes with every request for an emailed link */
 var capId=null,capWait=null;
 function captcha(){
