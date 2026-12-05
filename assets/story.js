@@ -102,9 +102,9 @@
         try { c.letterSpacing = "0px"; } catch (e) {}
         c.textAlign = "center"; size = 300;
         do { size -= 6; c.font = "500 " + size + "px " + HEAD; } while (size > 120 && Math.max(c.measureText("Our Futures").width, c.measureText("First").width) > W - 170);
-        y = 740; c.fillText("Our Futures", W / 2, y);
+        y = 740; c.fillStyle = GOLD; c.fillText("Our Futures", W / 2, y); /* the title in gold */
         y += size * .9; c.fillText("First", W / 2, y);
-        y += 160; c.font = "400 46px " + SANS;
+        y += 160; c.fillStyle = INK; c.font = "400 46px " + SANS;
         wrap(c, "As the generation that will live with the consequences of superintelligence the longest, we call for the government to put our futures first.", 800)
           .forEach(function (line) { c.fillText(line, W / 2, y); y += 64; });
         c.textAlign = "left";
