@@ -295,6 +295,21 @@ that makes it true.
   dropped in the merge in favour of David's (4c9f3a7).
 - 2026-12-05 April: two migrations had the same version (20261205010000: David's `no_other_answers` and my
   `faculty_endorse`); mine is renamed to 20261205210000.
+- 2026-12-05 April: the floating pill reads "Express your interest" (arrow down, or up once past the button) with
+  10px corners; the letter is two paragraphs, split at "We demand".
+- 2026-12-05 April: results redesign. `assets/design/results-tuner.js` now loads for everyone and redraws the results
+  in the design in its `DEF`: each poll question as a ring, three across; the who charts as one stacked bar with the
+  number of people. It works on the cards the page draws (the page's own stacked bars are hidden, not removed).
+  With `?restune` it also shows a panel (like `?design` and `?cdtune`) for trying other looks: which questions show
+  and their order, per row, drawing style, colours (site, ramps, Coolors, pasted) and the who charts; "Copy settings"
+  gives text to hand to Claude, who edits `DEF`. Results colours (`--c1` to `--c9`, dark theme) are a muted navy, red,
+  orange, gold, cream plus sage, rose, umber, stone. The "Undergraduates and graduate students only" label is gone
+  (the questions are still asked only of them).
+- 2026-12-05 April: Instagram story image is the "editorial" design in `assets/story.js`: small capitals near the
+  four corners, "Our Futures First" large and centred, then "As the generation that will live with the consequences of
+  superintelligence the longest, we call for the government to put our futures first." No "I signed" and no number:
+  the letter isn't out. Other designs remain for `tools/story.html?design=center|poster|left`. The corner labels sit
+  inside the areas Instagram covers with its own controls; move them in if people report the address is hidden.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
