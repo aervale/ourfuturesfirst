@@ -363,7 +363,7 @@ that makes it true.
   only the sign-up popup fills the screen. They also never show the "more below" fade. Before, Sign in's "Check your
   email" on a phone was a full-screen black box with its last line faded out. Pitfall: a modal dialog needs
   `height:fit-content`, not `auto`, or it stretches to the full screen.
-- 2026-12-04 David: Sign in on the main page emails a 6-digit code, not a link, in its own email ("Your sign-in
+- 2026-12-04 David (live 2026-12-04): Sign in on the main page emails a 6-digit code, not a link, in its own email ("Your sign-in
   code"). send-code with `signin: true` calls send_signin_code (service role only); the page trades address and code
   with signin_with_code for the entry (and its edit token). 30 minutes, 5 tries, one code per 30 s, limits shared
   with the confirmation email. An unknown address gets the same answers as a known one. A right code also confirms an
