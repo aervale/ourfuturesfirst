@@ -820,8 +820,10 @@ html #letter .draft::before{margin-left:calc(-1 * var(--gut))}html #letter .draf
 #letter p.lupd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
 /* computers: 40px between the countdown and the letter, 50px between the letter and the grey text under it */
 @media (min-width:921px){html #letter{margin-top:-56px}#letter p.lintro{margin-top:50px}}
-#suggest{margin:0 0 32px;padding-left:0;padding-right:0;text-align:left} /* signed-up people only: above the sharing, as wide as the rest of the page */
-#suggest{display:none!important} /* April, 2026-12-05: the "Suggest a change" box is off the page. Its markup and code stay, so removing this line brings it back. */
+#suggest{margin:16px 0 0;padding-left:0;padding-right:0;border-left:0;text-align:left;max-width:680px} /* under the letter: opens from "Suggest a change" beside "Why can't I sign the letter now?" */
+#suggest[hidden]{display:none}
+#letter .lupd .link{font:inherit;text-transform:none;letter-spacing:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer}
+#letter #suggest textarea{margin-top:8px}
 #suggest textarea{min-height:64px}
 .suggest h2{margin:0 0 8px}
 #suggest p.hint{font-size:.875rem;margin-top:0}
@@ -1054,7 +1056,13 @@ body.withcount .dcount{display:block}
   <section class="wrap about" id="letter">
     <blockquote class="draft">As students, we’ve spent years investing in our education and preparing for the future ahead. But now, AI systems are improving themselves, threatening to replace our education and even extinguish the human future.<span class="lp"></span>We demand the U.S. government coordinate with China to pace AI development by preventing AI from accelerating its own development. We will not gamble our futures on an unsafe technological race. We urge the government to put our futures first.</blockquote>
     <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who expresses their interest can have a say in the contents of the letter we release. As your answers come in, we will update the text accordingly.</p>
-    <p class="lupd"><span class="lab">Last updated December 2, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a></p>
+    <p class="lupd"><span class="lab">Last updated December 2, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a> <button type="button" class="link" id="btnSugOpen" aria-expanded="false" aria-controls="suggest">Suggest a change</button></p>
+    <!-- suggestions on the wording: opens under the line above when "Suggest a change" is pressed; anyone can send one, always anonymous -->
+    <div class="card suggest" id="suggest" hidden>
+      <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
+      <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
+      <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
+    </div>
   </section>
   <div class="wrap voice voice2">
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
@@ -1067,14 +1075,7 @@ body.withcount .dcount{display:block}
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">You're in</h2><p class="muted" id="helpSub"></p></div>
-      <!-- suggestions on the wording, once signed up, above the sharing: always anonymous -->
-      <div class="card suggest" id="suggest">
-        <h2>Suggest a change</h2>
-        <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
-        <textarea id="inSuggest" aria-label="Your suggestion" maxlength="2000" placeholder="What would you change and why?"></textarea>
-        <p class="sugrow"><button type="button" class="btn" id="btnSuggest" disabled>Send suggestion</button><span class="hint" id="sugMsg" role="status"></span></p>
-      </div>
-      <div id="helpSlot"></div>
+            <div id="helpSlot"></div>
       <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your sign-up</button></p>
     </section></div>
   <div class="wrap" id="confirmBox" hidden><div class="confirmbox"><p>Press the button to confirm your university email and count your answers.</p><button type="button" class="btn" id="btnConfirm">Confirm my email</button></div></div>
@@ -1918,6 +1919,7 @@ var SUG={busy:false};
 function paintSuggest(){
   $("btnSuggest").disabled=SUG.busy||$("inSuggest").value.trim().length<3;
 }
+$("btnSugOpen").addEventListener("click",function(){var b=$("suggest"),open=b.hidden;b.hidden=!open;this.setAttribute("aria-expanded",String(open));if(open)setTimeout(function(){$("inSuggest").focus({preventScroll:true});},60);});
 $("inSuggest").addEventListener("input",function(){var m=$("sugMsg");if(m.classList.contains("ok")){m.textContent="";m.classList.remove("ok");}paintSuggest();});
 $("btnSuggest").addEventListener("click",function(){var box=$("inSuggest"),m=$("sugMsg"),text=box.value.trim(),named=false;
   if(text.length<3||SUG.busy)return;m.classList.remove("ok");

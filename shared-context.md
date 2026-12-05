@@ -310,8 +310,9 @@ that makes it true.
   superintelligence the longest, we call for the government to put our futures first." No "I signed" and no number:
   the letter isn't out. Other designs remain for `tools/story.html?design=center|poster|left`. The corner labels sit
   inside the areas Instagram covers with its own controls; move them in if people report the address is hidden.
-- 2026-12-05 April: the "Suggest a change" box (signed-up people, above the sharing) is hidden with one CSS line
-  (`#suggest{display:none!important}`); the markup, code and the admin's Letter suggestions list are untouched.
+- 2026-12-05 April: "Suggest a change" is a link beside "Why can't I sign the letter now?"
+  under the letter; pressing it opens the suggestion box there. Anyone can send one, signed up or not (the function
+  always took anonymous suggestions). It is no longer above the sharing.
   Results colours: the red is the site's accent (#9E1A1A) and the blue is #274E62.
 
 ## Pitfalls
