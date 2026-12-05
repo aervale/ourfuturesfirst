@@ -329,6 +329,14 @@ that makes it true.
   joined the server, not only those who verified and wrote an intro (`discord_members`). `discord_counts` total stays
   as the fallback, and the larger of the two shows. The server count includes the bot. The university number is
   still verified members only (Discord can't tell us universities). On 12-05: 97 in the server, 52 verified.
+- 2026-12-05 April: university names are one style, the short name people say, following aisafetyseeding.org
+  (`20261205230000_uni_names.sql`, live): "UC Santa Barbara", "UC Irvine", "UVA", "Ohio State", "NC State", "BYU",
+  "Rutgers"... about 75 well-known universities; the other ~2,300 keep the directory name. "University of X" stays
+  in full (no "UMich"), UIUC stays. `cmc.edu` is Claremont McKenna (the directory had another college). To rename
+  one more, update `uni_domains.name` and the copies of the name (`uni` on signups, signups_unconfirmed, supporters,
+  links, removals, discord_members, discord_requests, discord_unis), as the migration does; all matching is by
+  domain. Discord roles and channels made before this keep their old names (Georgetown, Rutgers, UC Irvine,
+  UC Santa Barbara, UMass Boston) until someone renames them in Discord.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
