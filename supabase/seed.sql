@@ -122,6 +122,15 @@ create or replace function public.dev_last_code(p_token uuid) returns text langu
   order by d.at desc limit 1;
 $$;
 grant execute on function public.dev_last_code(uuid) to anon, authenticated;
+-- the same for sign-in codes (deliver_signin_code), shown in the sign-in box (dev_last_signin_code)
+create or replace function public.deliver_signin_code(p_to text, p_code text) returns boolean
+language sql security definer set search_path = public as $$
+  insert into dev_mail (to_addr, code) values (p_to, p_code) returning true;
+$$;
+create or replace function public.dev_last_signin_code(p_email text) returns text language sql stable security definer set search_path = public as $$
+  select d.code from dev_mail d where d.to_addr is not distinct from mail_to(lower(trim(p_email))) order by d.at desc limit 1;
+$$;
+grant execute on function public.dev_last_signin_code(text) to anon, authenticated;
 insert into suggestions (at, body, signup_id, done) values
   (now() - interval '3 days',  'Say "advanced AI" instead of "superintelligence" in the first mention. Half my lab would stop reading at that word.', (select id from signups where verified_at is not null order by created_at limit 1), true),
   (now() - interval '2 days',  'The last sentence asks two different groups for one thing. Split it: one ask of the government, one of the companies.', null, false),

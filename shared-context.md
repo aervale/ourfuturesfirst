@@ -363,6 +363,11 @@ that makes it true.
   only the sign-up popup fills the screen. They also never show the "more below" fade. Before, Sign in's "Check your
   email" on a phone was a full-screen black box with its last line faded out. Pitfall: a modal dialog needs
   `height:fit-content`, not `auto`, or it stretches to the full screen.
+- 2026-12-04 David: Sign in on the main page emails a 6-digit code, not a link, in its own email ("Your sign-in
+  code"). send-code with `signin: true` calls send_signin_code (service role only); the page trades address and code
+  with signin_with_code for the entry (and its edit token). 30 minutes, 5 tries, one code per 30 s, limits shared
+  with the confirmation email. An unknown address gets the same answers as a known one. A right code also confirms an
+  unconfirmed sign-up. Test addresses work too (mail_to sends to the test inbox). Admin sign-in is still a link.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
@@ -372,8 +377,8 @@ that makes it true.
 ## Open
 
 - 2026-11-30 David: paste `supabase/templates/signin.html` into the Supabase dashboard (Authentication > Emails >
-  Magic Link), subject "Your sign-in link for Our Futures First". Until then, signing in from another browser (and
-  admin sign-in) sends the old confirmation wording.
+  Magic Link), subject "Your sign-in link for Our Futures First". For now, only admin sign-in still uses that email
+  (the main page's Sign in sends a code since 2026-12-04), so until then admin sign-in gets the old wording.
 
 - Should joining Discord need a confirmed sign-up on the site? Today any U.S. university email gets in, and
   people who have not signed are pointed to the site.

@@ -925,10 +925,12 @@ body.withcount .dcount{display:block}
 .confirmbox p{font-size:17px}
 .codebox{margin:18px 0 6px;text-align:center} /* centred in the card */
 .codebox .lab{display:block;margin-bottom:8px}
-#inCode{display:block;margin:0 auto;width:100%;max-width:280px;font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:.42em;text-align:center;padding:14px 10px 14px 22px}
+#inCode,#inPin{display:block;margin:0 auto;width:100%;max-width:280px;font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:.42em;text-align:center;padding:14px 10px 14px 22px}
 #codeMsg{margin-top:10px}
 #btnPaste{margin-top:12px;color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--line2)}
-#codeMsg.bad{color:var(--accent)}
+#codeMsg.bad,#inPinMsg.bad{color:var(--accent)}
+#inPinMsg{margin-top:10px}#inPinMsg:empty{display:none}
+#inPinBox{margin:0}#inPinBox .resend{justify-content:center}
 #btnConfirm{font-size:15px;padding:20px 38px;min-width:240px}
 @media (max-width:560px){#btnConfirm{width:100%}}
 .themebtn{position:fixed;left:16px;bottom:16px;z-index:20;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:border-color .2s}
@@ -1198,12 +1200,19 @@ body.withcount .dcount{display:block}
     <dialog class="signdlg mini" id="inDlg" aria-labelledby="inHead">
       <button type="button" class="dx" id="inX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="inHead">Sign in</h2>
-        <p class="muted" id="inSub">Type the university email you signed up with. We'll send a link that opens your sign-up here, so you can see who joined through you and change your answers.</p></header>
+        <p class="muted" id="inSub">Type the university email you signed up with. We'll email you a 6-digit code that opens your sign-up here, so you can see who joined through you and change your answers.</p></header>
       <form id="inForm" class="stack" novalidate>
         <div class="field"><label class="lab" for="inAddr">University email</label><input type="email" id="inAddr" autocomplete="email" maxlength="160" placeholder="you@university.edu" required></div>
-        <button type="submit" class="btn" id="inSend">Email me a link</button>
+        <button type="submit" class="btn" id="inSend">Email me a code</button>
         <p class="hint" id="inMsg" role="status"></p>
       </form>
+      <!-- the code from the sign-in email; the sixth digit sends it (signin_with_code) -->
+      <div class="codebox" id="inPinBox" hidden>
+        <label class="lab" for="inPin">Sign-in code</label>
+        <input type="text" id="inPin" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" aria-describedby="inPinMsg">
+        <p class="hint" id="inPinMsg" role="status"></p>
+        <p class="resend"><button type="button" class="link" id="inAgain">Send a new code</button><button type="button" class="link" id="inOther">Use a different email</button></p>
+      </div>
     </dialog>
 
     <aside class="card who" id="widget">
@@ -2050,7 +2059,7 @@ function thankYou(){
    The link goes to the address only if it has a sign-up (no account is ever made here), but the answer on screen is the
    same either way, so the box can't be used to find out who has signed. The browser that asked remembers it for an hour,
    so the link signs in straight away there; anywhere else (a mail scanner included) there's a button to press first. */
-var IN={busy:false};
+var IN={busy:false,email:"",checking:false,sub:$("inSub").textContent};
 function openSignin(){var d=$("inDlg");closeVoice();$("inMsg").textContent="";$("inSend").disabled=false;
   if(!$("inAddr").value)$("inAddr").value=$("inEmail").value.trim();
   if(d.showModal)d.showModal();else d.setAttribute("open","");setTimeout(function(){$("inAddr").focus();},80);}
@@ -2060,21 +2069,40 @@ $("btnSignin2").addEventListener("click",openSignin);
 $("inX").addEventListener("click",closeSignin);
 $("inDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=this.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSignin();});
+/* signing in: the address gets a 6-digit code (send-code, then send_signin_code), and the code opens the sign-up
+   (signin_with_code). The answer is the same whether or not the address has a sign-up. */
+function sendSignin(email){var m=$("inPinBox").hidden?$("inMsg"):$("inPinMsg");
+  IN.busy=true;$("inSend").disabled=true;m.classList.remove("bad");m.textContent="Sending";
+  captcha().then(function(cap){
+    return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({signin:true,email:email,captcha:cap})})
+      .then(function(res){return res.json().catch(function(){return {error:"send"};});});
+  }).then(function(d){IN.busy=false;$("inSend").disabled=false;var err=(d&&d.error)||"";
+      if(err){m.classList.add("bad");m.textContent=err==="slow_down"?"You just asked for a code. Wait a minute and try again.":"That didn't send. Check your connection and try again.";return;}
+      var again=!$("inPinBox").hidden;IN.email=email;
+      $("inHead").textContent="Check your email";
+      $("inSub").textContent="If "+email+" has a sign-up, a 6-digit code is on its way from contact@ourfuturesfirst.org. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
+      $("inForm").hidden=true;$("inPinBox").hidden=false;$("inPin").value="";
+      $("inMsg").textContent="";m=$("inPinMsg");m.classList.remove("bad");m.textContent=again?"A new code is on its way.":"";
+      setTimeout(function(){$("inPin").focus();},80);
+      if(CFG.dev)sb.rpc("dev_last_signin_code",{p_email:email}).then(function(r){if(r.data)$("inPinMsg").textContent="Local test mode: your code is "+r.data+".";});},
+    function(){IN.busy=false;$("inSend").disabled=false;m.classList.add("bad");m.textContent="That didn't send. Check your connection and try again.";});}
 $("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("inMsg"),email=$("inAddr").value.trim().toLowerCase();
   if(IN.busy)return;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="That doesn't look like an email address.";$("inAddr").focus();return;}
   if(!S.live){m.textContent="Preview mode: no email is sent.";return;}
-  IN.busy=true;$("inSend").disabled=true;m.textContent="Sending";
-  (TESTMAIL.test(email)?testLink(email,true):captcha().then(function(t){return sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false,emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});}))
-    .then(function(r){IN.busy=false;var err=r&&r.error;
-      if(err&&(err.status===429||/rate|seconds/i.test(err.message||""))){$("inSend").disabled=false;m.textContent="You just asked for a link. Wait a minute and try again.";return;}
-      /* no sign-up for this address shows the same message as a sent link */
-      if(err&&!/signup|not found|not allowed/i.test(err.message||"")){$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";return;}
-      try{localStorage.setItem("off_asked",String(Date.now()));}catch(x){}
-      $("inHead").textContent="Check your email";
-      $("inSub").textContent="If "+email+" has a sign-up, a link is on its way from contact@ourfuturesfirst.org. Open it in this browser. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
-      $("inForm").hidden=true;},
-      function(){IN.busy=false;$("inSend").disabled=false;m.textContent="That didn't send. Check your connection and try again.";});});
+  sendSignin(email);});
+$("inAgain").addEventListener("click",function(){if(!IN.busy&&IN.email)sendSignin(IN.email);});
+$("inOther").addEventListener("click",function(){$("inPinBox").hidden=true;$("inForm").hidden=false;$("inMsg").textContent="";$("inPinMsg").textContent="";
+  $("inHead").textContent="Sign in";$("inSub").textContent=IN.sub;$("inAddr").focus();});
+$("inPin").addEventListener("input",function(){var el=this,v=el.value.replace(/\D/g,"").slice(0,6),m=$("inPinMsg");el.value=v;
+  if(v.length<6||IN.checking||!IN.email)return;IN.checking=true;m.classList.remove("bad");m.textContent="Checking";
+  sb.rpc("signin_with_code",{p_email:IN.email,p_code:v}).then(function(r){IN.checking=false;var d=r.data||{},e=r.error?(/slow_down/.test(r.error.message||"")?"slow":"x"):d.error;
+    if(!e&&d.entry){m.textContent="";el.value="";closeSignin();applyEntry(d.entry);loadBoard();
+      setTimeout(function(){$("helpHere").scrollIntoView({block:"start",behavior:CALM?"auto":"smooth"});},300);return;}
+    m.classList.add("bad");el.select();
+    m.textContent=e==="wrong"?"That code isn't right.":e==="expired"?"That code has expired. Press Send a new code.":
+      e==="too_many"?"Too many tries. Press Send a new code.":e==="slow"?"Too many tries from this browser. Wait a while and try again.":"That didn't go through. Check your connection and try again.";
+  },function(){IN.checking=false;m.classList.add("bad");m.textContent="That didn't go through. Check your connection and try again.";});});
 function fitFirst(){} /* nothing is pushed below the first screen any more; kept so the calls to it still work */
 /* on the main page, until you have scrolled about a third of the way past the headline, the top bar shows no countdown */
 function paintAtTop(){var c=$("countdown"),on=!$("viewInterest").hidden&&!c.hidden,r=on?c.getBoundingClientRect():null,

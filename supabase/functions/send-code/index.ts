@@ -1,4 +1,4 @@
-// The six-digit confirmation code: the page sends the sign-up's edit token and a Cloudflare Turnstile answer here.
+// The six-digit confirmation code (and the sign-in code, with `signin: true`): the page sends the sign-up's edit token and a Cloudflare Turnstile answer here.
 // The answer is checked with Cloudflare first (so bots are stopped before any email goes out), and only then is the
 // database asked to make and email the code (send_confirm_code, which only this function may call).
 // Called by the page with its publishable key, so JWT checks are off ([functions.send-code] in config.toml).
@@ -8,6 +8,7 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const TURNSTILE_SECRET = Deno.env.get('TURNSTILE_SECRET') ?? '';
 const SITES = /^(https:\/\/ourfuturesfirst\.org|http:\/\/(localhost|127\.0\.0\.1):[0-9]{2,5})$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 Deno.serve(async request => {
 	const origin = request.headers.get('origin') ?? '';
@@ -23,7 +24,10 @@ Deno.serve(async request => {
 	const input = await request.json().catch(() => ({}));
 	const token = String(input.token ?? '');
 	const captcha = String(input.captcha ?? '');
-	if (!UUID.test(token) || !captcha) return answer(400, { error: 'bad_request' });
+	// `signin: true`: a sign-in code for an email address (send_signin_code) rather than a confirmation code for a token
+	const email = String(input.email ?? '').trim().toLowerCase();
+	if (input.signin ? !EMAIL.test(email) : !UUID.test(token)) return answer(400, { error: 'bad_request' });
+	if (!captcha) return answer(400, { error: 'bad_request' });
 
 	// the bot check: Cloudflare says whether this answer is real, fresh and unused
 	const form = new FormData();
@@ -42,10 +46,11 @@ Deno.serve(async request => {
 	}
 
 	// `support: true`: the token is a faculty or staff supporter's (send_support_code), not a sign-up's
-	const sent = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${input.support ? 'send_support_code' : 'send_confirm_code'}`, {
+	const rpc = input.signin ? 'send_signin_code' : input.support ? 'send_support_code' : 'send_confirm_code';
+	const sent = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpc}`, {
 		method: 'POST',
 		headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}`, 'content-type': 'application/json' },
-		body: JSON.stringify({ p_token: token })
+		body: JSON.stringify(input.signin ? { p_email: email } : { p_token: token })
 	});
 	const out = sent.ok ? await sent.json().catch(() => null) : null;
 	if (!out) return answer(500, { error: 'send' });
