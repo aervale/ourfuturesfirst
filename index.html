@@ -29,8 +29,8 @@
   --bg:#0C0C0E; --card:#111113; --inset:rgba(236,234,224,.035); --ink:#ECEAE0; --mute:rgba(236,234,224,.62); --faint:rgba(236,234,224,.36);
   --line:rgba(236,234,224,.08); --line2:rgba(236,234,224,.16); --hover:rgba(236,234,224,.07);
   --pop:#1B1B20; --field:color-mix(in srgb,var(--ink) 6%,var(--bg)); --field-on:color-mix(in srgb,var(--ink) 10%,var(--bg)); --accent:#9E1A1A; --on-accent:#ECEAE0; --tint:rgba(158,26,26,.24); --star:#D3993C;
-  /* results colours (April, 2026-12-05): a muted take on navy, red, orange, gold and cream, with sage, dusty rose, umber and stone as the off colours */
-  --c1:#2F5D73; --c2:#B5443A; --c3:#D08A3E; --c4:#E3C177; --c5:#E6DFC4; --c6:#6F8F86; --c7:#C98F86; --c8:#8A5A2B; --c9:#A9A08C; --c-other:#2C2C2F;
+  /* results colours (April, 2026-12-05): a muted take on navy, the site's own red (--accent), orange, gold and cream, with sage, dusty rose, umber and stone as the off colours */
+  --c1:#274E62; --c2:#9E1A1A; --c3:#D08A3E; --c4:#E3C177; --c5:#E6DFC4; --c6:#6F8F86; --c7:#C98F86; --c8:#8A5A2B; --c9:#A9A08C; --c-other:#2C2C2F;
   --con1:#FFFFFF; --con2:#FFFFFF; --con3:#141416; --con4:#141416;
   --head:"Tenor Sans",Georgia,serif; --hw:500; --hx:400; --hs:100%; --hc:none; --sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:6px; --rc:10px; --ease:cubic-bezier(.2,.7,.2,1);
@@ -821,6 +821,7 @@ html #letter .draft::before{margin-left:calc(-1 * var(--gut))}html #letter .draf
 /* computers: 40px between the countdown and the letter, 50px between the letter and the grey text under it */
 @media (min-width:921px){html #letter{margin-top:-56px}#letter p.lintro{margin-top:50px}}
 #suggest{margin:0 0 32px;padding-left:0;padding-right:0;text-align:left} /* signed-up people only: above the sharing, as wide as the rest of the page */
+#suggest{display:none!important} /* April, 2026-12-05: the "Suggest a change" box is off the page. Its markup and code stay, so removing this line brings it back. */
 #suggest textarea{min-height:64px}
 .suggest h2{margin:0 0 8px}
 #suggest p.hint{font-size:.875rem;margin-top:0}

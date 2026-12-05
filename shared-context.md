@@ -310,6 +310,9 @@ that makes it true.
   superintelligence the longest, we call for the government to put our futures first." No "I signed" and no number:
   the letter isn't out. Other designs remain for `tools/story.html?design=center|poster|left`. The corner labels sit
   inside the areas Instagram covers with its own controls; move them in if people report the address is hidden.
+- 2026-12-05 April: the "Suggest a change" box (signed-up people, above the sharing) is hidden with one CSS line
+  (`#suggest{display:none!important}`); the markup, code and the admin's Letter suggestions list are untouched.
+  Results colours: the red is the site's accent (#9E1A1A) and the blue is #274E62.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
