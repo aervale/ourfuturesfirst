@@ -2252,7 +2252,7 @@ function sparkle(el){if(CALM)return;var r=el.getBoundingClientRect();
     st.style.left=(r.left+r.width/2)+"px";st.style.top=(r.top+r.height/2)+"px";
     st.style.setProperty("--x",Math.cos(a)*d+"px");st.style.setProperty("--y",Math.sin(a)*d+"px");st.style.setProperty("--s",(.5+Math.random()*.7).toFixed(2));st.style.animationDelay=(i%3*40)+"ms";
     document.body.appendChild(st);setTimeout(function(n){n.remove();},1100,st);}}
-function copy(note,from){var url=shareUrl(),m=$("copyMsg"),b=$("btnCopy");$("myLink").select();
+function copy(note,from){var url=shareUrl("c"),m=$("copyMsg"),b=$("btnCopy");$("myLink").select();
   try{navigator.clipboard.writeText(url).then(function(){m.textContent=note;sparkle(from||b);var tr=$("myLink").parentNode;tr.classList.remove("copied");void tr.offsetWidth;tr.classList.add("copied");
     b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";},2200);},function(){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";});}catch(x){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";}}
 $("btnCopy").addEventListener("click",function(){copy("Link copied. Paste it anywhere.");track("copy",S.ref);});

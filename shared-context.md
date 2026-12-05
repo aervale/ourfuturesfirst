@@ -377,6 +377,10 @@ that makes it true.
   still counts, so the Share button's own tap stays free for the share sheet). Tags only help if someone on the team
   reposts tagged stories from the account. The link copied for stories (and the window's Copy link) ends in `&s=i`, so
   opens from stories count as Instagram on the admin Sharing and Analytics tabs (migration `instagram_link_source`).
+- 2026-12-05 David: every share button now tags its link: Copy `s=c` (new), Text `t`, WhatsApp `w`, Threads `h`,
+  Instagram `i`, phone share sheet `n`, invitation email `e` (migration `copy_link_source`). Only a link copied by hand
+  from the box is untagged. Admin Sharing tab: one "By channel" table (shares, opens, opens per share) and a 14-day
+  column chart replace the three bar cards; Analytics' visits per day is the same column chart.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.

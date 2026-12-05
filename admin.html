@@ -187,6 +187,18 @@ input:focus{outline:0;background:var(--field-on)}
 .row span:nth-child(2){font-family:var(--mono);font-size:13px;color:var(--mute)}
 .row i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line)}
 .row i u{display:block;height:100%;border-radius:2px;background:var(--ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+/* a day-by-day column chart (oldest on the left); the hovered day's numbers show in the line under it */
+.cols{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:6px}
+.cols span{flex:1;display:flex;align-items:flex-end;height:100%;border-radius:3px;cursor:default}
+.cols span i{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--line2);transition:background .15s}
+.cols span:last-child i{background:var(--ink)}
+.cols span:hover i{background:var(--star)}
+.colx{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.colnote{margin:12px 0 0;font-size:.9rem;color:var(--mute)}.colnote b{color:var(--ink);font-weight:600}
+.grid.chan{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media (max-width:900px){.grid.chan{grid-template-columns:1fr}}
+.chant td:not(:first-child),.chant th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.chant th:last-child,.chant td:last-child{padding-right:0}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0 0 10px}
 .legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle;background:var(--ink)}
 .legend i.o{background:var(--accent)}
@@ -354,9 +366,9 @@ td{overflow-wrap:break-word}
 
   <h2>Sharing <small id="shareNote"></small></h2>
   <div class="card facts" id="shareFacts"></div>
-  <div class="grid three" style="margin-top:16px">
-    <div class="card"><h3>Share buttons pressed</h3><div id="byButton"></div></div>
-    <div class="card"><h3>How opened links were sent</h3><div id="bySource"></div></div>
+  <div class="grid chan" style="margin-top:16px">
+    <div class="card"><h3>By channel <span class="mute" style="font-weight:400">shares are button presses, or invitation emails sent</span></h3><table id="tChan" class="chant"></table>
+      <p class="mute" style="margin:10px 0 0;font-size:.85rem">Copy link and Instagram links are tagged from Dec 5, 2026; their opens before that are under Not tagged.</p></div>
     <div class="card"><h3>Links opened per day <span class="mute" style="font-weight:400">last 14 days</span></h3><div id="byOpenDay"></div></div>
   </div>
 
@@ -384,7 +396,7 @@ td{overflow-wrap:break-word}
   <h2>Visits <small id="visNote"></small></h2>
   <div class="card facts" id="visFacts"></div>
   <div class="grid three" style="margin-top:16px">
-    <div class="card"><h3>Visits per day <span class="mute" style="font-weight:400">last 14 days</span></h3><div id="visDays"></div></div>
+    <div class="card"><h3>Visits per day <span class="mute" style="font-weight:400">last 14 days, point at a day</span></h3><div id="visDays"></div></div>
     <div class="card"><h3>Where they came from</h3><div id="visFrom"></div></div>
     <div class="card"><h3>Device</h3><div id="visDevice"></div><h3 style="margin-top:22px">Time zone</h3><div id="visTz"></div></div>
   </div>
@@ -496,8 +508,17 @@ var RLAB={"an undergraduate":"Undergraduates","a graduate student":"Graduate stu
 var QS={feel:"How do you feel about where AI is headed?",plans:"Has AI changed your plans?",job:"When can AI do an entry-level job in your field?",
   control:"Humans lose meaningful control in your lifetime?",risk:"Which worries you more?",say:"How much say do people like you have?"};
 var HELP={lists:"Email dorm, class or club lists",chats:"Share with friends and group chats",email:"Email friends an invitation",lead:"Help organize"};
-var BTN={copy:"Copy link",text:"Text",whatsapp:"WhatsApp",threads:"Threads",instagram:"Instagram",share:"Phone share sheet"},
-    SRC={"":"Copied link, or not known",text:"Text",whatsapp:"WhatsApp",threads:"Threads",instagram:"Instagram",email:"Invitation email",share:"Phone share sheet"};
+/* the channels in one table: the button pressed (an event's kind) and the s= tag an opened link carried (its src) */
+var CHAN=[["copy","copy","Copy link"],["text","text","Text"],["whatsapp","whatsapp","WhatsApp"],["threads","threads","Threads"],["instagram","instagram","Instagram"],["share","share","Phone share sheet"],[null,"email","Invitation email"]];
+/* columns, one per day (pairs [label, value, note]), newest last; the line under them says the hovered day */
+function cols(el,pairs,sum){clear(el);var tot=pairs.reduce(function(a,p){return a+p[1];},0);if(!tot){el.appendChild(mk("p","mute","Nothing yet."));return;}
+  var top=Math.max.apply(null,pairs.map(function(p){return p[1];}))||1,best=pairs.reduce(function(a,p){return p[1]>a[1]?p:a;}),box=mk("div","cols"),note=mk("p","colnote");
+  function say(p){clear(note);note.appendChild(mk("b",null,p[0]));note.appendChild(document.createTextNode(": "+(p[2]||num(p[1]))));}
+  function rest(){clear(note);note.appendChild(document.createTextNode(sum(tot)+". Busiest: "));note.appendChild(mk("b",null,best[0]));note.appendChild(document.createTextNode(", "+num(best[1])+"."));}
+  pairs.forEach(function(p){var s=mk("span"),i=mk("i");i.style.height=Math.max(2,p[1]/top*100)+"%";s.title=p[0]+": "+(p[2]||num(p[1]));s.appendChild(i);
+    s.addEventListener("mouseenter",function(){say(p);});s.addEventListener("mouseleave",rest);box.appendChild(s);});
+  var x=mk("div","colx");x.appendChild(mk("span",null,pairs[0][0]));x.appendChild(mk("span",null,pairs[pairs.length-1][0]));
+  el.appendChild(box);el.appendChild(x);el.appendChild(note);rest();}
 var NS="http://www.w3.org/2000/svg",DAY=864e5;
 function num(n){return n.toLocaleString("en-US");}
 function plural(n,one,many){return num(n)+" "+(n===1?one:many);}
@@ -687,10 +708,15 @@ function render(){
   sfact("Sign-ups that came from a link",num(via)+(nOpen?", one for every "+(via?(nOpen/via).toFixed(1):"0")+" opens":""));
   sfact("Share buttons pressed",num(nPress)+(owners?", by "+num(Object.keys(pressers).length)+" people ("+Math.round(Object.keys(pressers).length/owners*100)+"% of sign-ups)":""));
   sfact("Invitation emails",num(inv.length)+" addresses entered, "+num(sent)+" sent");
-  bars($("byButton"),count(evs.filter(function(e){return e[1]!=="open";}),function(e){return BTN[e[1]]||e[1];}),nPress||1);
-  bars($("bySource"),count(evs.filter(function(e){return e[1]==="open";}),function(e){return SRC[e[3]]||e[3];}),nOpen||1);
-  var dl=[];for(var k=0;k<14;k++){var dk=new Date(now-k*DAY).toISOString().slice(0,10);dl.push([fmtDay(dk+"T12:00:00Z"),days[dk]||0]);}
-  var dTot=dl.reduce(function(a,p){return a+p[1];},0);bars($("byOpenDay"),dTot?dl:[],dTot||1,14);
+  /* by channel: shares (presses, or invitation emails sent) beside the opens of links tagged with that channel */
+  var pk={},ok={};evs.forEach(function(e){if(e[1]==="open")ok[e[3]]=(ok[e[3]]||0)+1;else pk[e[1]]=(pk[e[1]]||0)+1;});
+  var ch=CHAN.map(function(c){return {n:c[2],s:c[0]?pk[c[0]]||0:sent,o:ok[c[1]]||0};}).filter(function(c){return c.s||c.o;})
+    .sort(function(a,b){return b.o-a.o||b.s-a.s;});
+  if(ok[""])ch.push({n:"Not tagged",s:null,o:ok[""],note:"Copied by hand from the link box, or a link shared before its button was tagged"});
+  table($("tChan"),["Channel","Shares","Opens","Opens per share"],ch,function(c){
+    return [c.note?hov(c.n,c.note):c.n,c.s==null?"":num(c.s),num(c.o),c.s&&c.o?(c.o/c.s<.1?"under 0.1":(c.o/c.s).toFixed(1)):""];});
+  var dl=[];for(var k=13;k>=0;k--){var dk=new Date(now-k*DAY).toISOString().slice(0,10);dl.push([fmtDay(dk+"T12:00:00Z"),days[dk]||0]);}
+  cols($("byOpenDay"),dl,function(t){return plural(t,"link opened","links opened")+" in 14 days";});
 
   var refs=Object.keys(byRef).filter(function(k){return kids[k]||opens[k];}).map(function(k){return {r:byRef[k],direct:(kids[k]||[]).length,down:down(k,{}),opens:opens[k]||0,press:presses[k]||0};}).filter(function(x){return !F.uni||x.r.dom===F.uni;})
     .sort(function(a,b){return b.down-a.down||b.direct-a.direct||b.opens-a.opens;});
@@ -906,7 +932,7 @@ function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").the
 var VIS=null;
 var TZN={"America/New_York":"Eastern","America/Detroit":"Eastern","America/Indiana/Indianapolis":"Eastern","America/Kentucky/Louisville":"Eastern","America/Chicago":"Central",
   "America/Denver":"Mountain","America/Phoenix":"Mountain (Arizona)","America/Boise":"Mountain","America/Los_Angeles":"Pacific","America/Anchorage":"Alaska","Pacific/Honolulu":"Hawaii","America/Puerto_Rico":"Puerto Rico"};
-var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copied link"};
+var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copy link"};
 /* ---------- where visitors are: the place Cloudflare gives each visit (migration visit_location), on the site's U.S. map ---------- */
 /* d3.geoAlbersUsa().scale(1300).translate([487.5,305]), the projection the site map was drawn with */
 var albersUsa=(function(){var R=Math.PI/180;
@@ -936,7 +962,7 @@ function renderVisits(){
   var f=$("visFacts");clear(f);
   if(!VIS){$("visNote").textContent=VIS===false?"Not available yet: the database change for visits has not been applied.":"Loading";["visDays","visFrom","visDevice","visTz","geoPlaces","geoCountries"].forEach(function(id){clear($(id));});table($("tVisitors"),["Visitor"],[],null);return;}
   renderGeo(VIS.visits);
-  var v=VIS.visits,now=Date.now()/1000,d1=now-86400,d7=now-7*86400,d14=now-14*86400;
+  var v=VIS.visits,now=Date.now()/1000,d1=now-86400,d7=now-7*86400;
   $("visNote").textContent=VIS.since?"since "+fmtDay(VIS.since)+"; filters above don't apply":"none yet";
   function fact(l,val){var x=mk("div");x.appendChild(mk("span","lab",l));x.appendChild(mk("span",null,val));f.appendChild(x);}
   function uniq(a){var m={};a.forEach(function(e){m[e[1]]=1;});return Object.keys(m).length;}
@@ -954,11 +980,8 @@ function renderVisits(){
   fact("Visits from people already signed up",v.length?num(v.filter(function(e){return e[9];}).length)+" ("+Math.round(v.filter(function(e){return e[9];}).length/v.length*100)+"%)":"None yet");
   fact("Busiest hour (Eastern)",peak!=null?hr(peak)+" to "+hr((+peak+1)%24)+", "+plural(hrs[peak],"visit","visits"):"Not enough yet");
   /* per day: visits, with different visitors beside them */
-  var dl=[];for(var k=0;k<14;k++){var a=now-(k+1)*86400,b=now-k*86400,dv=v.filter(function(e){return e[0]>a&&e[0]<=b;});dl.push([k?fmtDay(b*1000):"Past 24 hours",dv.length,uniq(dv)]);}
-  var top=Math.max.apply(null,dl.map(function(p){return p[1];}))||1,box=$("visDays");clear(box);
-  if(!v.filter(function(e){return e[0]>d14;}).length)box.appendChild(mk("p","mute","Nothing yet."));
-  else dl.forEach(function(p){var r=mk("div","row");r.appendChild(mk("span",null,p[0]));r.appendChild(mk("span",null,num(p[1])+" visits, "+num(p[2])+" people"));
-    var i=mk("i"),u=mk("u");u.style.width=p[1]/top*100+"%";i.appendChild(u);r.appendChild(i);box.appendChild(r);});
+  var dl=[];for(var k=13;k>=0;k--){var a=now-(k+1)*86400,b=now-k*86400,dv=v.filter(function(e){return e[0]>a&&e[0]<=b;});dl.push([k?fmtDay(b*1000):"Past 24 hours",dv.length,plural(dv.length,"visit","visits")+", "+plural(uniq(dv),"person","people")]);}
+  cols($("visDays"),dl,function(t){return plural(t,"visit","visits")+" in 14 days";});
   /* where from: the referring site, else the link they came through, else typed in or a link with no referrer */
   bars($("visFrom"),count(v,function(e){return e[5]?e[5].replace(/^(l|lm|m)\./,""):e[6]?"Someone's personal link"+(VSRC[e[8]]?" ("+VSRC[e[8]]+")":""):e[7]?"Tracked link ?l="+e[7]:"Typed in, bookmark or app";}),v.length||1,10);
   bars($("visDevice"),count(v,function(e){return e[4]?e[4][0].toUpperCase()+e[4].slice(1):"Not known";}),v.length||1);
