@@ -280,6 +280,21 @@ that makes it true.
   The letter's width follows its column smoothly (container query units on `#letter`): full width on phones, narrowing
   to 70% of the column once it is 850px or wider, no breakpoint. Justified with no hyphenation (whole words, stretched
   spaces). A little more space above and below it. The Instagram pill shown on phones after confirming is removed.
+- 2026-12-05 April: faculty and staff endorse the letter and are listed publicly, replacing "get notified" (David's
+  12-01 entry). The line reads "Faculty or staff? Endorse us", beside "Already signed up? Sign in". The form asks name,
+  email, title and department. Checked in two steps: email code, then an admin looks them up by hand and approves
+  (Admin > Settings > Faculty and staff). Only approved entries show, in a "Faculty and staff" card above People and
+  Universities, hidden while there are none. Migration `faculty_endorse` (live 2026-12-05). The `faculty` switch is
+  still OFF on live, so none of this shows yet. Open: David moved away from endorsing a draft on 12-01; talk before
+  switching it on.
+- 2026-12-05 April: invitations record which box they came from. `invites.src` is `form` ("Anyone else who'd be
+  interested?", sent at confirmation), `box` ("email your friends") or empty (older rows). Migration `invite_source`
+  (live 2026-12-05); `send_invites` takes a fourth argument `p_src` with a default, so old pages keep working.
+- 2026-12-05 April: the letter's intro line and "Last updated" sit below the letter; on computers 40px from the
+  countdown to the letter and 50px from the letter to that text. My Instagram story steps and link auto-copy were
+  dropped in the merge in favour of David's (4c9f3a7).
+- 2026-12-05 April: two migrations had the same version (20261205010000: David's `no_other_answers` and my
+  `faculty_endorse`); mine is renamed to 20261205210000.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
