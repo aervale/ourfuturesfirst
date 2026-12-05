@@ -372,6 +372,10 @@ that makes it true.
   they can answer again by editing their sign-up. A trigger (`signups_no_other`, migration `no_other_answers`) strips
   "Other" and `<question>_other` from anything saved, so an old open page can't bring it back. The admin page's
   written answers and the CSV no longer have Other columns.
+- 2026-12-05 David (live 2026-12-05): the Instagram story window has three steps: share or save, add a link sticker
+  and paste your link, tag @ourfuturesfirst. Pressing Instagram copies the personal link right away (while the tap
+  still counts, so the Share button's own tap stays free for the share sheet). Tags only help if someone on the team
+  reposts tagged stories from the account.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
