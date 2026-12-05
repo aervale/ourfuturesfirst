@@ -137,9 +137,7 @@ that makes it true.
   sign-up, 10 a day, 8 an hour per address (test addresses exempt), 600 an hour in all; 5 wrong tries spend a code.
   Live needs the function deployed (verify JWT off) with the secret `TURNSTILE_SECRET` (the Turnstile secret key);
   locally `supabase/functions/.env` holds Cloudflare's always-pass test secret.
-- 2026-11-30 April: every poll question has "Other", with a box to say what. The words are saved as
-  `<question>_other` in the answers, shown on the admin page and CSV, and never public (`board()` skips those keys,
-  migration `other_answers_private`). Headline "Show your interest / in our student-written / open letter on pacing AI",
+- 2026-11-30 April: every poll question has "Other", with a box to say what. (Removed 2026-12-05, see below.) Headline "Show your interest / in our student-written / open letter on pacing AI",
   button "I'm interested"; Prata for page titles, Tenor Sans for headings, accent #9E1A1A.
 - 2026-11-30 April: the poll questions are optional (no star; Next skips one; "Count me in" works at any time). Name,
   university email and role are still required.
@@ -368,6 +366,11 @@ that makes it true.
   with signin_with_code for the entry (and its edit token). 30 minutes, 5 tries, one code per 30 s, limits shared
   with the confirmation email. An unknown address gets the same answers as a known one. A right code also confirms an
   unconfirmed sign-up. Test addresses work too (mail_to sends to the test inbox). Admin sign-in is still a link.
+- 2026-12-05 David (live 2026-12-05): the poll has no "Other" answer any more; each question has four. The 5 people who
+  had picked it lost just that answer (the question is unanswered for them) and the 3 typed comments were deleted;
+  they can answer again by editing their sign-up. A trigger (`signups_no_other`, migration `no_other_answers`) strips
+  "Other" and `<question>_other` from anything saved, so an old open page can't bring it back. The admin page's
+  written answers and the CSV no longer have Other columns.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.

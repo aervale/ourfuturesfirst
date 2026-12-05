@@ -707,9 +707,8 @@ function render(){
   else up.textContent="Pick one to manage its organizers and links on their own.";
   renderCaps();
   table($("tHidden"),["Name","University","Email","Confirmed",""],rows.filter(function(r){return r.name_hidden;}),function(r){return [r.name,r.uni,r.email,r.verified_at?"Yes":"No",hideBtn(r)];});
-  /* the open question, then what people typed for "Other" on the poll questions (private, never on the public page) */
-  var written=[];rows.forEach(function(r){if(r.concern)written.push({t:r.concern,q:"What concerns you most",r:r});
-    Object.keys(QS).forEach(function(k){var t=r.answers&&r.answers[k+"_other"];if(t)written.push({t:t,q:"Other: "+QS[k],r:r});});});
+  /* the open question (private, never on the public page) */
+  var written=[];rows.forEach(function(r){if(r.concern)written.push({t:r.concern,q:"What concerns you most",r:r});});
   table($("tConcern"),["Answer","Question","University","Role"],written,function(w){var s=mk("span",null,w.t);s.wide=true;return [s,w.q,w.r.uni,w.r.role];});
 
   var q=$("inSearch").value.trim().toLowerCase(),hit=rows.filter(function(r){return !q||(r.name+" "+r.email+" "+r.uni).toLowerCase().indexOf(q)>-1;});
@@ -776,9 +775,9 @@ function renderDiscord(){
 
 /* cells that start with = + - @ are prefixed so a spreadsheet does not run them as formulas */
 function csv(){
-  var cols=["name","show_name","name_hidden","email","uni","dom","role","year","title","major","show_info","spread","ref","ref_by","verified_at","created_at","concern"].concat(Object.keys(QS)).concat(Object.keys(QS).map(function(k){return k+"_other";}));
+  var cols=["name","show_name","name_hidden","email","uni","dom","role","year","title","major","show_info","spread","ref","ref_by","verified_at","created_at","concern"].concat(Object.keys(QS));
   function cell(v){v=v==null?"":Array.isArray(v)?v.join(" "):String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
-  var out=[cols.join(",")].concat(ROWS.map(function(r){return cols.map(function(c){return cell(QS[c]||/_other$/.test(c)?(r.answers||{})[c]:r[c]);}).join(",");}));
+  var out=[cols.join(",")].concat(ROWS.map(function(r){return cols.map(function(c){return cell(QS[c]?(r.answers||{})[c]:r[c]);}).join(",");}));
   var a=mk("a");a.href=URL.createObjectURL(new Blob([out.join("\n")],{type:"text/csv"}));a.download="sign-ups-"+new Date().toISOString().slice(0,10)+".csv";a.click();
 }
 
