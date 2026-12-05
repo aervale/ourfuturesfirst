@@ -57,8 +57,6 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px} /* und
 .muted{color:var(--mute)}
 .req{color:var(--accent);font-weight:700}
 /* the required star on the small field labels is drawn large, so the required fields stand out at a glance */
-.othertext{display:block;width:100%;margin-top:10px} /* "Other": what they'd say instead */
-.othertext[hidden]{display:none}
 .lab .req{font-size:1.9em;line-height:0;vertical-align:-.32em;margin-left:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fade{animation:fade .45s var(--ease) both}
@@ -700,9 +698,14 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .mylink{margin:16px 0 22px}
 .mylink .lab{display:block;margin-bottom:6px}
 .mylink .hint:empty{display:none}
-/* your reach: one line under the personal link (David, 2026-12-04) */
-.reach{margin:12px 0 0;font-size:.9375rem;color:var(--mute)}
-.reach b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* your reach under the personal link, centred: a big gold number for who joined from your link, then the rest
+   on one line (David, 2026-12-05) */
+.reach{margin:18px 0 0;text-align:center;color:var(--mute)}
+.reach .top{display:flex;justify-content:center;align-items:baseline;gap:12px}
+.reach .top b{font-family:var(--head);font-weight:400;font-size:3.25rem;line-height:1;letter-spacing:-.03em}
+.reach .top span{font-size:1.125rem;color:var(--ink)}
+.reach p{margin:10px 0 0;font-size:1rem}
+.reach b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .reach b.gold{color:var(--star)}
 .reach.bump b.gold{animation:rbump .7s var(--ease)}
 @keyframes rbump{40%{color:var(--ink)}}
@@ -1150,7 +1153,7 @@ body.withcount .dcount{display:block}
               <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
               <p class="hint" id="copyMsg" role="status"></p>
               <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
-              <p class="reach" id="reach" title="Total downstream: everyone who joined from your link, and everyone who joined from theirs"></p>
+              <div class="reach" id="reach" title="Total downstream: everyone who joined from your link, and everyone who joined from theirs"></div>
             </div>
             <!-- the right column on computers: inviting friends, then the two share previews -->
           <div class="sidecol">
@@ -1380,8 +1383,8 @@ body.withcount .dcount{display:block}
   <ol>
     <li id="stepShare"><span><b>Share</b> it and pick Instagram, then Story.</span></li>
     <li id="stepSave" hidden><span><b>Save</b> the image, then open Instagram and add it to your story.</span></li>
-    <li><span id="stepLink">Add a <b>link sticker</b> and paste your link (press Copy link below first), so friends can sign too.</span></li>
-    <li><span><b>Tag @ourfuturesfirst</b> so we can reshare your story.</span></li>
+    <li><span>Add a <b>link sticker</b> and paste your link, so friends can sign too. We copied it for you.</span></li>
+    <li><span>Tag <b>@ourfuturesfirst</b> so we can share your story.</span></li>
   </ol>
   <div class="acts"><button type="button" class="btn wide" id="storyShare">Share to Instagram</button><a class="btn ghost" id="storySave" download="our-futures-first-story.png">Save image</a><button type="button" class="btn ghost" id="storyCopy">Copy link</button></div>
 </dialog>
@@ -1409,12 +1412,12 @@ var CALM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)"
 
 /* ---------- content ---------- */
 var Q=[
- {id:"feel",s:"Feeling",q:"When you think about where AI is headed, how do you feel?",o:["Mostly excited","A mix of both","Mostly worried","Haven't thought about it","Other"]},
- {id:"plans",s:"Plans",q:"Has AI changed what you plan to study or do after you graduate?",o:["Yes, I changed my plans","I am reconsidering","No","Not sure yet","Other"],stu:1},
- {id:"job",s:"Jobs",q:"When do you think AI will be able to do most of an entry-level job in your field?",o:["It already can","Before I graduate","Within ten years","Later, or never","Other"],stu:1},
- {id:"control",s:"Control",q:"How likely is it that humans lose meaningful control of advanced AI in your lifetime?",o:["Very likely","Somewhat likely","Not very likely","Not at all likely","Other"]},
- {id:"risk",s:"Worry",q:"Which worries you more about AI?",o:["Misuse of AI","Loss of control over AI","Both equally","Neither","Other"]},
- {id:"say",s:"Say",q:"How much say do people your age have in how AI is developed?",o:["A lot","Some","Very little","None","Other"],stu:1}
+ {id:"feel",s:"Feeling",q:"When you think about where AI is headed, how do you feel?",o:["Mostly excited","A mix of both","Mostly worried","Haven't thought about it"]},
+ {id:"plans",s:"Plans",q:"Has AI changed what you plan to study or do after you graduate?",o:["Yes, I changed my plans","I am reconsidering","No","Not sure yet"],stu:1},
+ {id:"job",s:"Jobs",q:"When do you think AI will be able to do most of an entry-level job in your field?",o:["It already can","Before I graduate","Within ten years","Later, or never"],stu:1},
+ {id:"control",s:"Control",q:"How likely is it that humans lose meaningful control of advanced AI in your lifetime?",o:["Very likely","Somewhat likely","Not very likely","Not at all likely"]},
+ {id:"risk",s:"Worry",q:"Which worries you more about AI?",o:["Misuse of AI","Loss of control over AI","Both equally","Neither"]},
+ {id:"say",s:"Say",q:"How much say do people your age have in how AI is developed?",o:["A lot","Some","Very little","None"],stu:1}
 ];
 /* stu: asked of undergraduates and graduate students only. Postdocs, faculty and staff skip these. */
 var SPREAD=[
@@ -1479,7 +1482,7 @@ function spreadList(){return SPREAD.filter(function(s){return S.spread[s.id];}).
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".opt");if(!b)return;
   setTimeout(function(){if(b.getAttribute("aria-pressed")!=="true")return;b.classList.add("just");clearTimeout(b._j);b._j=setTimeout(function(){b.classList.remove("just");},650);},0);});
 function flash(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
-function pick(q,o){S.answers[q.id]=o;$("err").textContent="";if(q.other)q.other.hidden=o!=="Other";
+function pick(q,o){S.answers[q.id]=o;$("err").textContent="";
   Object.keys(optBtns[q.id]).forEach(function(k){optBtns[q.id][k].setAttribute("aria-pressed",String(k===o));});updateResults();renderNav();}
 function buildForm(){
   var stage=$("stage"),dots=$("dots");
@@ -1490,16 +1493,11 @@ function buildForm(){
     var os=mk("div","opts");optBtns[q.id]={};
     q.o.forEach(function(o,oi){var b=mk("button","opt");b.type="button";b.setAttribute("aria-pressed","false");
       b.appendChild(mk("span","key","ABCDE".charAt(oi)));b.appendChild(mk("span",null,o));b.appendChild(mk("span","opct"));optBtns[q.id][o]=b;
-      /* "Other" opens a box to say what, and waits there; every other answer moves on by itself */
+      /* an answer moves on by itself */
       b.addEventListener("click",function(){if(busy)return;pick(q,o);
-        if(o==="Other"){setTimeout(function(){q.other.focus();},60);return;}
         setTimeout(function(){go(step(qi,1));},CALM?0:600);});
       os.appendChild(b);});
-    sl.appendChild(os);
-    var ot=mk("input","othertext");ot.type="text";ot.maxLength=140;ot.placeholder="Tell us in a few words";ot.setAttribute("aria-label","Your other answer");ot.hidden=true;
-    ot.addEventListener("input",function(){S.answers[q.id+"_other"]=ot.value;renderNav();});
-    ot.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go(step(qi,1));}});
-    q.other=ot;sl.appendChild(ot);add(sl);
+    sl.appendChild(os);add(sl);
   });
   TEXTQ.forEach(function(t){
     var sl=mk("section","slide"),h=mk("h2"),lab=mk("label",null,t.q);lab.htmlFor=t.id;h.appendChild(lab);sl.appendChild(h);
@@ -1770,8 +1768,8 @@ function buildResults(){
     var card=mk("div","card rcard"),head=mk("div");head.appendChild(mk("h3",null,q.q));card.appendChild(head);
     if(q.stu)head.appendChild(mk("p","only","Undergraduates and graduate students only"));
     var bar=mk("div","sbar"),lg=mk("ul","legend");bar.setAttribute("role","img");R[q.id]={bar:bar,rows:{}};
-    q.o.forEach(function(o,i){var li=mk("li"),sw=mk("i"),pc=mk("b"),sg=mk("div"),col=o==="Other"?"var(--c-other)":PIE[i];sw.style.background=col;li.appendChild(sw);li.appendChild(mk("span","nm",o));li.appendChild(pc);lg.appendChild(li);
-      sg.style.background=col;sg.style.color=INK_ON[i]||"var(--ink)";bar.appendChild(sg); /* "Other" is always the grey of the other charts' "Other" */
+    q.o.forEach(function(o,i){var li=mk("li"),sw=mk("i"),pc=mk("b"),sg=mk("div"),col=PIE[i];sw.style.background=col;li.appendChild(sw);li.appendChild(mk("span","nm",o));li.appendChild(pc);lg.appendChild(li);
+      sg.style.background=col;sg.style.color=INK_ON[i]||"var(--ink)";bar.appendChild(sg);
       [sg,li].forEach(function(el){el.addEventListener("mouseenter",function(){li.classList.add("hot");sg.classList.add("on");});
         el.addEventListener("mouseleave",function(){li.classList.remove("hot");sg.classList.remove("on");});});
       R[q.id].rows[o]={li:li,pc:pc,sg:sg};});
@@ -1937,9 +1935,10 @@ var REACHWAS=-1;
 function paintReach(){var box=$("reach");if(!box)return;
   var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
   clear(box);
-  if(!d){box.textContent="Nobody has joined from your link yet.";REACHWAS=d;return;}
-  function b(x,c){box.appendChild(mk("b",c||null,num(x)));}function tx(x){box.appendChild(document.createTextNode(x));}
-  b(d,"gold");tx(" joined from your link, ");b(t);tx(" total downstream"+(n>1?", across "+num(n)+" universities.":"."));
+  var top=mk("div","top"),line=mk("p");top.appendChild(mk("b","gold",num(d)));top.appendChild(mk("span",null,"joined from your link"));
+  line.appendChild(mk("b",null,num(t)));line.appendChild(document.createTextNode(" total downstream, across "));
+  line.appendChild(mk("b",null,num(n)));line.appendChild(document.createTextNode(n===1?" university.":" universities."));
+  box.appendChild(top);box.appendChild(line);
   if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
   REACHWAS=d;}
 /* the form folds away once submitted; Edit my answers brings it back */
@@ -2276,7 +2275,7 @@ function sparkle(el){if(CALM)return;var r=el.getBoundingClientRect();
     st.style.left=(r.left+r.width/2)+"px";st.style.top=(r.top+r.height/2)+"px";
     st.style.setProperty("--x",Math.cos(a)*d+"px");st.style.setProperty("--y",Math.sin(a)*d+"px");st.style.setProperty("--s",(.5+Math.random()*.7).toFixed(2));st.style.animationDelay=(i%3*40)+"ms";
     document.body.appendChild(st);setTimeout(function(n){n.remove();},1100,st);}}
-function copy(note,from){var url=shareUrl(),m=$("copyMsg"),b=$("btnCopy");$("myLink").select();
+function copy(note,from){var url=shareUrl("c"),m=$("copyMsg"),b=$("btnCopy");$("myLink").select();
   try{navigator.clipboard.writeText(url).then(function(){m.textContent=note;sparkle(from||b);var tr=$("myLink").parentNode;tr.classList.remove("copied");void tr.offsetWidth;tr.classList.add("copied");
     b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";},2200);},function(){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";});}catch(x){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";}}
 $("btnCopy").addEventListener("click",function(){copy("Link copied. Paste it anywhere.");track("copy",S.ref);});
@@ -2362,15 +2361,11 @@ function paintPick(){var box=$("storyPick");
     box.appendChild(t);});
   Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===STORY.k));});}
 $("story").addEventListener("click",function(ev){if(ev.target===this)this.close();});
-/* Share and Save also copy the personal link, in the same tap, so it is ready to paste into Instagram's link sticker.
-   Where the browser refuses (no clipboard, or not allowed), the step falls back to "press Copy link below first". */
-function storyCopyLink(stay){var b=$("storyCopy"),st=$("stepLink");
-  function ok(){b.textContent="Link copied";st.innerHTML="Add a <b>link sticker</b> and paste your link (already copied), so friends can sign too.";if(!stay)setTimeout(function(){b.textContent="Copy link";},2500);}
-  try{navigator.clipboard.writeText(shareUrl()).then(ok,function(){});}catch(x){}}
-$("storyShare").addEventListener("click",function(){storyCopyLink(true);var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:[f]}).catch(function(){});});
-$("storySave").addEventListener("click",function(){storyCopyLink(true);});
-$("storyCopy").addEventListener("click",function(){storyCopyLink(false);});
+$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:[f]}).catch(function(){});});
+$("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl("i")).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
 $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.ref);
+  /* their link goes on the clipboard now, while the tap still counts, ready to paste into the story's link sticker */
+  if(S.verified&&S.token)try{navigator.clipboard.writeText(shareUrl("i")).catch(function(){});}catch(x){}
   if(!S.verified||!S.token||!window.storyImage){copy("Link copied. Paste it into your story or a DM.",b);return;}
   b.disabled=true;Promise.resolve(STORY.wait||prepStory()).then(function(){return drawStory();}).then(function(bl){b.disabled=false;
     if(bl)showStory(bl);else copy("Link copied. Paste it into your story or a DM.",b);});});
@@ -2379,8 +2374,7 @@ $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.
 var FAIL={busy:"A lot of people are signing up from your network right now. Please try again in a few minutes.",not_university:NOTUS,mail:"Your answers are saved, but we couldn't send the email. Wait a minute and try again.",save:"That didn't save. Check your connection and try again.",
   already:"You've already signed up with this address. Use Sign in above to see your sign-up."};
 function formRow(){return {name:$("inName").value.trim(),show_name:S.show,show_info:S.info,major:$("inMajor").value.trim(),role:S.role,year:S.year,title:S.role==="faculty"||S.role==="staff"?$("inTitle").value.trim():"",
-  answers:Q.reduce(function(a,q,k){if(asked(k)&&S.answers[q.id]){a[q.id]=S.answers[q.id];
-    var t=(S.answers[q.id+"_other"]||"").trim();if(S.answers[q.id]==="Other"&&t)a[q.id+"_other"]=t.slice(0,140);}return a;},{}),concern:$("inConcern").value.trim(),spread:spreadList(),ref_by:REF};}
+  answers:Q.reduce(function(a,q,k){if(asked(k)&&S.answers[q.id])a[q.id]=S.answers[q.id];return a;},{}),concern:$("inConcern").value.trim(),spread:spreadList(),ref_by:REF};}
 /* first submit: stores the entry, then emails the confirmation link. Returns the university and an edit token. */
 function save(row){
   if(!S.live){var u=uniFromEmail(row.email);if(!u)return Promise.reject("not_university");
@@ -2472,8 +2466,7 @@ function applyEntry(c){
   $("inEmail").value=c.email;$("inName").value=c.name||"";$("inMajor").value=c.major||"";
   $("inConcern").value=c.concern||"";S.role=c.role||"";S.year=c.year||"";paintChips();
   S.show=c.show_name!==false;S.info=c.show_info!==false;$("inTitle").value=c.title||"";
-  Q.forEach(function(q){var a=c.answers&&c.answers[q.id];if(a&&optBtns[q.id][a])pick(q,a);
-    var t=(c.answers&&c.answers[q.id+"_other"])||"";S.answers[q.id+"_other"]=t;if(q.other)q.other.value=t;});
+  Q.forEach(function(q){var a=c.answers&&c.answers[q.id];if(a&&optBtns[q.id][a])pick(q,a);});
   S.spread={};(c.spread||[]).forEach(function(k){S.spread[k]=true;});
   Object.keys(spreadBtns).forEach(function(k){spreadBtns[k].setAttribute("aria-pressed",String(!!S.spread[k]));});
   try{if(!PREVIEW)localStorage.setItem("off_token",c.token);}catch(x){}

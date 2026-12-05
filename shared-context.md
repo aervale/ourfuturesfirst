@@ -137,9 +137,7 @@ that makes it true.
   sign-up, 10 a day, 8 an hour per address (test addresses exempt), 600 an hour in all; 5 wrong tries spend a code.
   Live needs the function deployed (verify JWT off) with the secret `TURNSTILE_SECRET` (the Turnstile secret key);
   locally `supabase/functions/.env` holds Cloudflare's always-pass test secret.
-- 2026-11-30 April: every poll question has "Other", with a box to say what. The words are saved as
-  `<question>_other` in the answers, shown on the admin page and CSV, and never public (`board()` skips those keys,
-  migration `other_answers_private`). Headline "Show your interest / in our student-written / open letter on pacing AI",
+- 2026-11-30 April: every poll question has "Other", with a box to say what. (Removed 2026-12-05, see below.) Headline "Show your interest / in our student-written / open letter on pacing AI",
   button "I'm interested"; Prata for page titles, Tenor Sans for headings, accent #9E1A1A.
 - 2026-11-30 April: the poll questions are optional (no star; Next skips one; "Count me in" works at any time). Name,
   university email and role are still required.
@@ -282,16 +280,21 @@ that makes it true.
   The letter's width follows its column smoothly (container query units on `#letter`): full width on phones, narrowing
   to 70% of the column once it is 850px or wider, no breakpoint. Justified with no hyphenation (whole words, stretched
   spaces). A little more space above and below it. The Instagram pill shown on phones after confirming is removed.
-- 2026-12-05 April (LOCAL ONLY, not committed, not on live): faculty and staff endorse the letter and are listed
-  publicly, replacing "get notified". The line reads "Faculty or staff? Endorse this letter"; the form asks name, email, title
-  and department. Checked in two steps: email code, then an admin looks them up by hand and approves
-  (Admin > Settings > Faculty and staff). Only approved
-  entries show, in a "Faculty and staff" card under People and Universities. Migration `faculty_endorse`
-  (20261205010000) is applied to the local database only. Open: David moved away from endorsing a draft on 12-01.
-- 2026-12-05 April (LOCAL ONLY, not committed, not on live): invitations record which box they came from.
-  `invites.src` is `form` ("Anyone else who'd be interested?", sent at confirmation), `box` ("email your friends") or
-  empty (older rows). Migration `invite_source` (20261205020000). Going live: apply the migration BEFORE deploying the
-  page, since the page sends a fourth argument (`p_src`) the old function does not accept; old pages keep working.
+- 2026-12-05 April: faculty and staff endorse the letter and are listed publicly, replacing "get notified" (David's
+  12-01 entry). The line reads "Faculty or staff? Endorse us", beside "Already signed up? Sign in". The form asks name,
+  email, title and department. Checked in two steps: email code, then an admin looks them up by hand and approves
+  (Admin > Settings > Faculty and staff). Only approved entries show, in a "Faculty and staff" card above People and
+  Universities, hidden while there are none. Migration `faculty_endorse` (live 2026-12-05). The `faculty` switch is
+  still OFF on live, so none of this shows yet. Open: David moved away from endorsing a draft on 12-01; talk before
+  switching it on.
+- 2026-12-05 April: invitations record which box they came from. `invites.src` is `form` ("Anyone else who'd be
+  interested?", sent at confirmation), `box` ("email your friends") or empty (older rows). Migration `invite_source`
+  (live 2026-12-05); `send_invites` takes a fourth argument `p_src` with a default, so old pages keep working.
+- 2026-12-05 April: the letter's intro line and "Last updated" sit below the letter; on computers 40px from the
+  countdown to the letter and 50px from the letter to that text. My Instagram story steps and link auto-copy were
+  dropped in the merge in favour of David's (4c9f3a7).
+- 2026-12-05 April: two migrations had the same version (20261205010000: David's `no_other_answers` and my
+  `faculty_endorse`); mine is renamed to 20261205210000.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
@@ -355,8 +358,9 @@ that makes it true.
   stops a university taking new organizers stays (Universities tab, "Taking new ones"). Migration `no_organizer_cap`;
   the sign-up page no longer greys out "full" universities, and the admin page lost the limit inputs. The
   `organizer_caps` table and `admin_caps`/`admin_set_cap` are still in the database, unused.
-- 2026-12-04 David: your reach is back as one line under the personal link: "N joined from your link, M total
-  downstream, across K universities." (gold N; "Nobody has joined from your link yet." at zero). Numbers come from
+- 2026-12-04 David (layout 2026-12-05): your reach is back under the personal link, centred: a big gold N with
+  "joined from your link" beside it, then "M total downstream, across K universities." Shown at zero too (0, 0, 0),
+  no "Nobody has joined" line. Numbers come from
   `entry_json` (`invited`, `downstream`, `chain`; confirmed sign-ups only) and refresh every 30 s. Hidden with the
   Sharing switch. No milestones or progress bar on purpose (David: too gamey). The old sky picture stays on `reach-graphic`.
 - 2026-12-04 David: Discord user ayans1 was let in by hand to NYU (Member + NYU roles) with no email and no intro.
@@ -378,6 +382,20 @@ that makes it true.
   with signin_with_code for the entry (and its edit token). 30 minutes, 5 tries, one code per 30 s, limits shared
   with the confirmation email. An unknown address gets the same answers as a known one. A right code also confirms an
   unconfirmed sign-up. Test addresses work too (mail_to sends to the test inbox). Admin sign-in is still a link.
+- 2026-12-05 David (live 2026-12-05): the poll has no "Other" answer any more; each question has four. The 5 people who
+  had picked it lost just that answer (the question is unanswered for them) and the 3 typed comments were deleted;
+  they can answer again by editing their sign-up. A trigger (`signups_no_other`, migration `no_other_answers`) strips
+  "Other" and `<question>_other` from anything saved, so an old open page can't bring it back. The admin page's
+  written answers and the CSV no longer have Other columns.
+- 2026-12-05 David (live 2026-12-05): the Instagram story window has three steps: share or save, add a link sticker
+  and paste your link, tag @ourfuturesfirst. Pressing Instagram copies the personal link right away (while the tap
+  still counts, so the Share button's own tap stays free for the share sheet). Tags only help if someone on the team
+  reposts tagged stories from the account. The link copied for stories (and the window's Copy link) ends in `&s=i`, so
+  opens from stories count as Instagram on the admin Sharing and Analytics tabs (migration `instagram_link_source`).
+- 2026-12-05 David: every share button now tags its link: Copy `s=c` (new), Text `t`, WhatsApp `w`, Threads `h`,
+  Instagram `i`, phone share sheet `n`, invitation email `e` (migration `copy_link_source`). Only a link copied by hand
+  from the box is untagged. Admin Sharing tab: one "By channel" table (shares, opens, opens per share) and a 14-day
+  column chart replace the three bar cards; Analytics' visits per day is the same column chart.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.

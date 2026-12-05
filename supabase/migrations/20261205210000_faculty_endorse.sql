@@ -5,7 +5,6 @@
 --   2. an admin looks the person up by hand (name, title, department, university) and approves the entry.
 -- Only approved entries are on the public list. Changing name, title or department after approval sends the entry
 -- back for review.
--- NOT YET APPLIED TO LIVE: local only until April says so.
 
 alter table public.supporters add column if not exists approved_at timestamptz;
 

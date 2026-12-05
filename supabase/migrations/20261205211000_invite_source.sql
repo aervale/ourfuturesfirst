@@ -3,7 +3,6 @@
 -- "email your friends" box in the sharing section. Both call send_invites; until now nothing told them apart.
 -- invites.src is 'form', 'box', or '' (unknown: everything before this change, and pages still open from before it).
 -- The functions gain a fourth argument with a default, so a page that sends three still works.
--- NOT YET APPLIED TO LIVE.
 
 alter table public.invites add column if not exists src text not null default '';
 
