@@ -44,6 +44,8 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-05 David: home page intro is David's own two paragraphs (index.html `.banner .sub`), with light bolding; the closing
+  "Sign up to be notified..." sentence sits in `.formnote` (desktop) and `.formnote-m` (phone, under the map): keep both the same.
 - 2026-12-05 David: #start-here text is David's own wording (in `messages.json` `start.body`); change it only with him.
   It is live (edited in place via the one-off `discord-preview` function, now retired again); the bot was not
   redeployed, since only `discord/setup.mjs` reads `start.body`.
