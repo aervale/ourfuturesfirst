@@ -359,6 +359,10 @@ that makes it true.
   (functions/_middleware.js, Cloudflare's `request.cf`) and passes city, state and a point rounded to 0.1° to
   `log_visit` (migration `visit_location`). The About page's Analytics paragraph says so. The admin map's outline is
   `assets/usmap.js`, copied from index.html's MAP_LAND/MAP_EDGE.
+- 2026-12-04 David: the short popups (Sign in, faculty "Get notified") stay a card sized to their text on phones;
+  only the sign-up popup fills the screen. They also never show the "more below" fade. Before, Sign in's "Check your
+  email" on a phone was a full-screen black box with its last line faded out. Pitfall: a modal dialog needs
+  `height:fit-content`, not `auto`, or it stretches to the full screen.
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.

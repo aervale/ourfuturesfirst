@@ -313,6 +313,10 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 .signdlg.atend::after{opacity:0}
 @media (max-width:560px){.signdlg::after{margin:-64px -18px 0}}
 @media (max-width:560px){.signdlg{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;border:0;padding:30px 18px 24px}}
+/* the short boxes (sign in, faculty "Get notified") stay a card sized to what's in them, even on phones: full screen
+   they were mostly empty, and the "more below" fade sat over their last line (David, 2026-12-04) */
+.signdlg.mini::after{display:none}
+@media (max-width:560px){.signdlg.mini{width:calc(100vw - 24px);height:fit-content;max-height:calc(100dvh - 24px);border:1px solid var(--line2);border-radius:16px;padding:30px 20px 26px}}
 @media (prefers-reduced-motion:reduce){.signdlg[open]{animation:none}.bigvoice{transition:none}}
 .stack{display:grid;gap:14px}
 .card h2{font-size:clamp(1.35rem,2.1vw,1.7rem);font-weight:var(--hw);margin-bottom:14px}
