@@ -314,6 +314,10 @@ that makes it true.
   under the letter; pressing it opens the suggestion box there. Anyone can send one, signed up or not (the function
   always took anonymous suggestions). It is no longer above the sharing.
   Results colours: the red is the site's accent (#9E1A1A) and the blue is #274E62.
+- 2026-12-05 April: the About page opens with "Our plan" (`#plan`): interest from Dec 3, launch Dec 7 at 3pm ET (the
+  timeline now sits here, after the second paragraph), then media coverage and further initiatives, ending with the
+  Discord link. "What happens on launch day?" is removed (it promised a public comment on a signature, signing
+  without the interest form, and an email the day before).
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
