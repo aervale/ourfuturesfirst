@@ -273,7 +273,7 @@ async function welcomeText(userId: string, firstName = ''): Promise<string> {
 			downstream: Math.max(mine.downstream ?? 0, mine.invited ?? 0), chain: Object.keys(mine.chain ?? {}).length
 		})
 		: fill(W.noLink, { site: M.site });
-	return fill(W.body, { name: firstName ? ` ${firstName}` : '', reach }).slice(0, 2000);
+	return fill(W.body, { name: firstName ? ` ${firstName}` : '', reach, templates: W.templates }).slice(0, 2000);
 }
 /** Sent once someone is placed; a closed DM or a failed lookup never holds up joining. */
 const welcome = (userId: string, firstName = '') =>

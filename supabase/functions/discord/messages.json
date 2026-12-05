@@ -44,7 +44,7 @@
   "requestGone": "Someone already handled this request, or a newer one replaced it.",
   "teamOnly": "Only the core team can approve or decline requests.",
   "declinedDm": "The core team couldn't confirm the email you entered in the Our Futures First server, so we didn't add you. If that's a mistake, email us at contact@ourfuturesfirst.org.",
-  "placed": "You're in{name}! Your campus chat is {campus} for **{uni}**, where {people}.\n\n**A few things to do first**\n1. Your intro is up in {introductions} and {campus}, so say hi to the others there.\n2. Send your personal link from {site} to a few people at {uni}.\n3. Keep an eye on {announcements} for launch day.",
+  "placed": "You're in{name}! Your campus chat is {campus} for **{uni}**, where {people}.\n\n**A few things to do first**\n1. Your intro is up in {introductions} and {campus}, so say hi to the others there. You can change it anytime with **Edit my intro** under it.\n2. Send your personal link from {site} to a few people at {uni}.\n3. Keep an eye on {announcements} for launch day.",
   "notSigned": "\n\nOne more thing: we couldn't find a confirmed sign-up for this email. Add your voice at {site} so you're counted.",
   "campusFirst": "{user} is the first one here from **{uni}**! Everyone else who joins from {uni} will land in this channel too.",
   "campusJoined": "{user} just joined from **{uni}**.",
@@ -66,8 +66,8 @@
     "short_organizer_intro": "Since you're joining as an organizer, tell everyone a bit more (at least 100 characters) about who you are and what you'd like to do. Press **Start again** to try again."
   },
   "introLabel": "Introduce yourself",
-  "introPlaceholder": "Who you are, what you study, why you want to help. Everyone in the server can see this.",
-  "introPlaceholderLead": "Who you are, what you study, what you'd like to do as an organizer (100+ characters).",
+  "introPlaceholder": "Who you are, what you study, why you want to help. Everyone can see it, and you can edit it later.",
+  "introPlaceholderLead": "Who you are, what you study, what you'd do as an organizer (100+ characters). You can edit it later.",
   "introPost": "{user} from **{uni}**\n{intro}",
   "requestIntro": "Their intro:",
   "resourcesPin": "**Links and resources**\n\n- Sign up at {site}, where you'll also find your personal link to share.\n- Read the latest draft of the letter at {site}/#letter, and tell us what you'd change in {general}.\n- To bring people in, share your personal link or this server's invite: {invite}\n- Stuck, or need the core team? Open a ticket in {tickets}.\n\nThe core team will post flyers, talking points and how-tos here as they're ready. Reply to any of them in a thread.",
@@ -94,8 +94,9 @@
     "log": "{user} edited their intro.\n\n**Before**\n{old}\n\n**After**\n{new}"
   },
   "welcome": {
-    "body": "Hey{name}, thanks for joining!\n\n{reach}\n\nEvery new name makes the letter harder to ignore, so please share your link with your friends and communities!",
+    "body": "Hey{name}, we're excited to have you!\n\n{reach}\n\nEvery new name makes the letter harder to ignore, so please share your link with your friends and communities! [This doc](<{templates}>) has some template messages you can take inspiration from. If you write your own, we'd love it if you could add them to this shared doc as inspiration for others.",
     "reach": "Your personal link is <{url}>. So far **{invited}** joined from it, **{downstream}** total downstream (them plus everyone who joined from their links), across **{chain}** universities.",
-    "noLink": "Sign up at <{site}> to get your own personal link, and you'll be able to see how far it spreads."
+    "noLink": "Sign up at <{site}> to get your own personal link, and you'll be able to see how far it spreads.",
+    "templates": "https://docs.google.com/document/d/13NFWGpQ8jtSf6iGWVUpRNHM01awcvUNfCmX0dmmhB6M/edit?usp=sharing"
   }
 }

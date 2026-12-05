@@ -190,7 +190,7 @@ await channel(N.announcements, 0, {
 const WEEK = 10080;
 // #introductions: the bot posts each newcomer's introduction; everyone else answers in a thread under it.
 const introductions = await channel(N.introductions, 0, {
-	parent_id: community.id, topic: 'Introductions, posted by the bot when people join. Say hi in a thread.', rate_limit_per_user: 60, default_auto_archive_duration: WEEK,
+	parent_id: community.id, topic: 'Introductions, posted by the bot when people join. Say hi in a thread. Press Edit my intro under yours to change it.', rate_limit_per_user: 60, default_auto_archive_duration: WEEK,
 	permission_overwrites: [deny(guildId, P.SEND), allow(team.id, P.SEND), botHere]
 });
 const general = await channel(N.general, 0, { parent_id: community.id, rate_limit_per_user: 5, default_auto_archive_duration: WEEK });

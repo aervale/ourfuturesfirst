@@ -439,13 +439,16 @@ that makes it true.
   Instagram `i`, phone share sheet `n`, invitation email `e` (migration `copy_link_source`). Only a link copied by hand
   from the box is untagged. Admin Sharing tab: one "By channel" table (shares, opens, opens per share) and a 14-day
   column chart replace the three bar cards; Analytics' visits per day is the same column chart.
-- 2026-12-05 David (live 2026-12-05, bot v17): once someone is in the Discord (their code, or a core team Approve), the
+- 2026-12-05 David (live 2026-12-05, bot v20): once someone is in the Discord (their code, or a core team Approve), the
   bot DMs them their personal link `?r=<ref>` with its reach (joined from it, total downstream, universities;
   `entry_json`, same as under the link on the site), when their Discord email has a confirmed sign-up, then "Every
   new name makes the letter harder to ignore, so please share your link with your friends and communities!" No
-  sign-up: it points them to the site instead. No site-wide totals in it (David). Words in messages.json `welcome`.
+  sign-up: it points them to the site instead. No site-wide totals in it (David). It ends with David's line linking his
+  shared template messages Google Doc (`welcome.templates`), asking people to add their own. Words in messages.json `welcome`.
   Pitfall: the bot is an interactions endpoint with no gateway connection, so it never hears the moment someone
   joins the server; the DM goes out when they finish joining (verified), which is also when we know who they are.
+- 2026-12-05 David (bot v20): the intro box's hint and the "You're in!" message say you can edit your intro later
+  (Edit my intro). The #introductions topic in setup.mjs says so too (goes up when setup.mjs next runs).
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
