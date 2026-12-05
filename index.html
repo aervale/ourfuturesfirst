@@ -1935,13 +1935,18 @@ $("btnSuggest").addEventListener("click",function(){var box=$("inSuggest"),m=$("
   sb.rpc("submit_suggestion",{p_body:text,p_token:named?S.token:null}).then(function(r){done(r.error?(r.error.message||"x"):"");},function(){done("x");});});
 
 /* under "Join our Discord" once signed up: how many from your university are there (from 5) and how many in all (from 20).
-   The database withholds smaller numbers. Sample data shows made-up ones. */
-var DPROOF={dom:null,uni:0,total:0};
+   The database withholds smaller numbers. Sample data shows made-up ones. "In all" is everyone in the server, from
+   Discord's own count, including people who never verified or wrote an intro (David, 2026-12-05); the database's count
+   of verified members is the fallback if Discord doesn't answer. */
+var DPROOF={dom:null,uni:0,total:0,server:0,asked:false};
 function paintDproof(){var u=S.mine,el=$("dProof");if(!el)return;
   if(u&&u.dom&&DPROOF.dom!==u.dom){DPROOF.dom=u.dom;
     if(S.live)sb.rpc("discord_counts",{p_dom:u.dom}).then(function(r){if(!r.error&&r.data){DPROOF.uni=+r.data.uni||0;DPROOF.total=+r.data.total||0;paintDproof();}},function(){});
     else{DPROOF.uni=7;DPROOF.total=46;}}
-  var n=DPROOF.uni>=5?DPROOF.uni:0,t=DPROOF.total>=20?DPROOF.total:0,name=(u&&u.name)||"your university";
+  if(S.live&&u&&!DPROOF.asked){DPROOF.asked=true;
+    fetch("https://discord.com/api/v10/invites/NqcenEuMFR?with_counts=true").then(function(r){return r.json();})
+      .then(function(j){DPROOF.server=+j.approximate_member_count||0;paintDproof();},function(){});}
+  var all=Math.max(DPROOF.total,DPROOF.server),n=DPROOF.uni>=5?DPROOF.uni:0,t=all>=20?all:0,name=(u&&u.name)||"your university";
   el.hidden=!(n||t);if(el.hidden)return;clear(el);
   function b(x){el.appendChild(mk("b",null,x));}function tx(x){el.appendChild(document.createTextNode(x));}
   if(n){b(num(n)+" people from "+name);tx(" are already there"+(t?", and ":"."));}

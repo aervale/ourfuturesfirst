@@ -319,6 +319,11 @@ that makes it true.
   timeline now sits here, after the second paragraph), then media coverage and further initiatives, ending with the
   Discord link. "What happens on launch day?" is removed (it promised a public comment on a signature, signing
   without the interest form, and an email the day before).
+- 2026-12-05 David: the Discord line after signing up ("N people from <university> are already there, and M in
+  all") takes M from Discord's own server count (invite API `approximate_member_count`), so it includes everyone who
+  joined the server, not only those who verified and wrote an intro (`discord_members`). `discord_counts` total stays
+  as the fallback, and the larger of the two shows. The server count includes the bot. The university number is
+  still verified members only (Discord can't tell us universities). On 12-05: 97 in the server, 52 verified.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
