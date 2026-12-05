@@ -689,9 +689,14 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .mylink{margin:16px 0 22px}
 .mylink .lab{display:block;margin-bottom:6px}
 .mylink .hint:empty{display:none}
-/* your reach: one line under the personal link (David, 2026-12-04) */
-.reach{margin:12px 0 0;font-size:.9375rem;color:var(--mute)}
-.reach b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* your reach under the personal link, centred: a big gold number for who joined from your link, then the rest
+   on one line (David, 2026-12-05) */
+.reach{margin:18px 0 0;text-align:center;color:var(--mute)}
+.reach .top{display:flex;justify-content:center;align-items:baseline;gap:12px}
+.reach .top b{font-family:var(--head);font-weight:400;font-size:3.25rem;line-height:1;letter-spacing:-.03em}
+.reach .top span{font-size:1.125rem;color:var(--ink)}
+.reach p{margin:10px 0 0;font-size:1rem}
+.reach b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .reach b.gold{color:var(--star)}
 .reach.bump b.gold{animation:rbump .7s var(--ease)}
 @keyframes rbump{40%{color:var(--ink)}}
@@ -1135,7 +1140,7 @@ body.withcount .dcount{display:block}
               <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
               <p class="hint" id="copyMsg" role="status"></p>
               <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
-              <p class="reach" id="reach" title="Total downstream: everyone who joined from your link, and everyone who joined from theirs"></p>
+              <div class="reach" id="reach" title="Total downstream: everyone who joined from your link, and everyone who joined from theirs"></div>
             </div>
             <!-- the right column on computers: inviting friends, then the two share previews -->
           <div class="sidecol">
@@ -1906,9 +1911,10 @@ var REACHWAS=-1;
 function paintReach(){var box=$("reach");if(!box)return;
   var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
   clear(box);
-  if(!d){box.textContent="Nobody has joined from your link yet.";REACHWAS=d;return;}
-  function b(x,c){box.appendChild(mk("b",c||null,num(x)));}function tx(x){box.appendChild(document.createTextNode(x));}
-  b(d,"gold");tx(" joined from your link, ");b(t);tx(" total downstream"+(n>1?", across "+num(n)+" universities.":"."));
+  var top=mk("div","top"),line=mk("p");top.appendChild(mk("b","gold",num(d)));top.appendChild(mk("span",null,"joined from your link"));
+  line.appendChild(mk("b",null,num(t)));line.appendChild(document.createTextNode(" total downstream, across "));
+  line.appendChild(mk("b",null,num(n)));line.appendChild(document.createTextNode(n===1?" university.":" universities."));
+  box.appendChild(top);box.appendChild(line);
   if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
   REACHWAS=d;}
 /* the form folds away once submitted; Edit my answers brings it back */

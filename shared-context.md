@@ -343,8 +343,9 @@ that makes it true.
   stops a university taking new organizers stays (Universities tab, "Taking new ones"). Migration `no_organizer_cap`;
   the sign-up page no longer greys out "full" universities, and the admin page lost the limit inputs. The
   `organizer_caps` table and `admin_caps`/`admin_set_cap` are still in the database, unused.
-- 2026-12-04 David: your reach is back as one line under the personal link: "N joined from your link, M total
-  downstream, across K universities." (gold N; "Nobody has joined from your link yet." at zero). Numbers come from
+- 2026-12-04 David (layout 2026-12-05): your reach is back under the personal link, centred: a big gold N with
+  "joined from your link" beside it, then "M total downstream, across K universities." Shown at zero too (0, 0, 0),
+  no "Nobody has joined" line. Numbers come from
   `entry_json` (`invited`, `downstream`, `chain`; confirmed sign-ups only) and refresh every 30 s. Hidden with the
   Sharing switch. No milestones or progress bar on purpose (David: too gamey). The old sky picture stays on `reach-graphic`.
 - 2026-12-04 David: Discord user ayans1 was let in by hand to NYU (Member + NYU roles) with no email and no intro.
