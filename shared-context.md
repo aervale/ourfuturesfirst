@@ -280,6 +280,7 @@ that makes it true.
   The letter's width follows its column smoothly (container query units on `#letter`): full width on phones, narrowing
   to 70% of the column once it is 850px or wider, no breakpoint. Justified with no hyphenation (whole words, stretched
   spaces). A little more space above and below it. The Instagram pill shown on phones after confirming is removed.
+- 2026-12-05 April: letter text replaced again ("As students, we've spent years planning for the future ahead…We must put our futures first."); it no longer names China. Still two paragraphs, split at "We demand". "Last updated" under the letter now says December 5.
 - 2026-12-05 April: faculty and staff endorse the letter and are listed publicly, replacing "get notified" (David's
   12-01 entry). The line reads "Faculty or staff? Endorse us", beside "Already signed up? Sign in". The form asks name,
   email, title and department. Checked in two steps: email code, then an admin looks them up by hand and approves
