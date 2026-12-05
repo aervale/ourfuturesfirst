@@ -44,6 +44,9 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-05 David: #start-here text is David's own wording (in `messages.json` `start.body`); change it only with him.
+  It is live (edited in place via the one-off `discord-preview` function, now retired again); the bot was not
+  redeployed, since only `discord/setup.mjs` reads `start.body`.
 - 2026-11-29 April: the password gate is off (`GATED = false` in `functions/_middleware.js`); the middleware still
   serves only the site's own files. Cloudflare Access, if on, is set in the Cloudflare dashboard, not here.
   Page switches on live are all off except Discord.
