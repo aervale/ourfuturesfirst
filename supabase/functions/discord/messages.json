@@ -92,5 +92,10 @@
     "shortLead": "Since you joined as an organizer, your intro needs at least 100 characters. Press **Edit my intro** to try again.",
     "notMember": "We couldn't find you as a member here. Open a ticket in #tickets and the core team will sort it out.",
     "log": "{user} edited their intro.\n\n**Before**\n{old}\n\n**After**\n{new}"
+  },
+  "welcome": {
+    "body": "Hey{name}, thanks for joining!\n\n{reach}\n\nEvery new name makes the letter harder to ignore, so please share your link with your friends and communities!",
+    "reach": "Your personal link is <{url}>. So far **{invited}** joined from it, **{downstream}** total downstream (them plus everyone who joined from their links), across **{chain}** universities.",
+    "noLink": "Sign up at <{site}> to get your own personal link, and you'll be able to see how far it spreads."
   }
 }

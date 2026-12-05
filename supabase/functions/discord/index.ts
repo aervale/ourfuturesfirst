@@ -12,6 +12,8 @@
 // request goes to #mod-log with Approve and Decline buttons, and a core team member's Approve places
 // them the same way (discord_request, discord_decide).
 //
+// Once someone is in (either way), the bot DMs them their personal link and its reach (welcome).
+//
 // "Open a ticket" in #tickets opens a private thread between that person and the core team (openTicket).
 //
 // Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
@@ -246,6 +248,37 @@ async function settle(guild: string, bot: string, userId: string, result: Json, 
 	return { ok: true, text: fill(M.placed, values) + (result.signed ? '' : fill(M.notSigned, values)), channel: spot.channel };
 }
 
+// ---------- Welcome DM: your link and its reach ----------
+const rest = async (path: string): Promise<any> => {
+	const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}` } });
+	if (!response.ok) throw new Error(`${path.split('?')[0]}: ${response.status} ${(await response.text()).slice(0, 300)}`);
+	return response.json();
+};
+/**
+ * The words of the welcome DM: when this Discord account's email has a confirmed sign-up, their personal link and
+ * its reach (entry_json, the same numbers as under the personal link on the site); otherwise a pointer to the site.
+ * No site-wide totals, on purpose (David, 2026-12-05).
+ */
+async function welcomeText(userId: string, firstName = ''): Promise<string> {
+	let mine: Json | null = null;
+	const [member] = await rest(`discord_members?select=email&discord_id=eq.${encodeURIComponent(userId)}`).catch(() => []);
+	if (member?.email) {
+		const [row] = await rest(`signups?select=edit_token&verified_at=not.is.null&email=eq.${encodeURIComponent(member.email)}`).catch(() => []);
+		if (row?.edit_token) mine = await rpc('get_interest', { p_token: row.edit_token }).catch(() => null);
+	}
+	const W = M.welcome;
+	const reach = mine?.ref
+		? fill(W.reach, {
+			url: `${M.site}/?r=${mine.ref}`, invited: mine.invited ?? 0,
+			downstream: Math.max(mine.downstream ?? 0, mine.invited ?? 0), chain: Object.keys(mine.chain ?? {}).length
+		})
+		: fill(W.noLink, { site: M.site });
+	return fill(W.body, { name: firstName ? ` ${firstName}` : '', reach }).slice(0, 2000);
+}
+/** Sent once someone is placed; a closed DM or a failed lookup never holds up joining. */
+const welcome = (userId: string, firstName = '') =>
+	welcomeText(userId, firstName).then(text => dm(userId, text)).catch(error => console.error(error));
+
 /** Runs after the code form is submitted: check the code, hand out roles, say what to do next. */
 async function place(interaction: Json): Promise<Json> {
 	const user = interaction.member?.user ?? interaction.user;
@@ -255,6 +288,7 @@ async function place(interaction: Json): Promise<Json> {
 		return { content: problem(result.error), components: again };
 	}
 	const done = await settle(interaction.guild_id, interaction.application_id, user.id, result, !!result.team);
+	if (done.ok) await welcome(user.id, result.first_name);
 	return { content: done.text, components: [] };
 }
 
@@ -318,6 +352,7 @@ async function decide(interaction: Json, requestId: string, approve: boolean): P
 		const done = await settle(guild, bot, result.discord_id, result);
 		if (!done.ok) return stamp(fill(M.approvedStuck, { by: who }));
 		await dm(result.discord_id, done.text);
+		await welcome(result.discord_id, result.first_name);
 		return stamp(fill(M.approved, { by: who, campus: `<#${done.channel}>` }));
 	} catch (error) {
 		console.error(error);
