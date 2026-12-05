@@ -335,8 +335,8 @@ that makes it true.
   in full (no "UMich"), UIUC stays. `cmc.edu` is Claremont McKenna (the directory had another college). To rename
   one more, update `uni_domains.name` and the copies of the name (`uni` on signups, signups_unconfirmed, supporters,
   links, removals, discord_members, discord_requests, discord_unis), as the migration does; all matching is by
-  domain. Discord roles and channels made before this keep their old names (Georgetown, Rutgers, UC Irvine,
-  UC Santa Barbara, UMass Boston) until someone renames them in Discord.
+  domain. The five Discord campuses made before this (Georgetown, Rutgers, UC Irvine, UC Santa Barbara,
+  UMass Boston) had their role, channel and channel topic renamed by hand through the bot the same day.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
