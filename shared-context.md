@@ -302,8 +302,8 @@ that makes it true.
   number of people. It works on the cards the page draws (the page's own stacked bars are hidden, not removed).
   With `?restune` it also shows a panel (like `?design` and `?cdtune`) for trying other looks: which questions show
   and their order, per row, drawing style, colours (site, ramps, Coolors, pasted) and the who charts; "Copy settings"
-  gives text to hand to Claude, who edits `DEF`. Results colours (`--c1` to `--c9`, dark theme) are a muted navy, red,
-  orange, gold, cream plus sage, rose, umber, stone. The "Undergraduates and graduate students only" label is gone
+  gives text to hand to Claude, who edits `DEF`. Results colours (`--c1` to `--c9`, dark theme) run deep red, red,
+  orange, yellow, cream (Coolors "Warm Autumn Glow" plus a deep red), then umber, rose, navy, stone as off colours. The "Undergraduates and graduate students only" label is gone
   (the questions are still asked only of them).
 - 2026-12-05 April: Instagram story image is the "editorial" design in `assets/story.js`: small capitals near the
   four corners, "Our Futures First" large and centred, then "As the generation that will live with the consequences of
