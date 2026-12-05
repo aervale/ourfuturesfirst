@@ -282,6 +282,16 @@ that makes it true.
   The letter's width follows its column smoothly (container query units on `#letter`): full width on phones, narrowing
   to 70% of the column once it is 850px or wider, no breakpoint. Justified with no hyphenation (whole words, stretched
   spaces). A little more space above and below it. The Instagram pill shown on phones after confirming is removed.
+- 2026-12-05 April (LOCAL ONLY, not committed, not on live): faculty and staff endorse the letter and are listed
+  publicly, replacing "get notified". The line reads "Faculty or staff? Endorse this letter"; the form asks name, email, title
+  and department. Checked in two steps: email code, then an admin looks them up by hand and approves
+  (Admin > Settings > Faculty and staff). Only approved
+  entries show, in a "Faculty and staff" card under People and Universities. Migration `faculty_endorse`
+  (20261205010000) is applied to the local database only. Open: David moved away from endorsing a draft on 12-01.
+- 2026-12-05 April (LOCAL ONLY, not committed, not on live): invitations record which box they came from.
+  `invites.src` is `form` ("Anyone else who'd be interested?", sent at confirmation), `box` ("email your friends") or
+  empty (older rows). Migration `invite_source` (20261205020000). Going live: apply the migration BEFORE deploying the
+  page, since the page sends a fourth argument (`p_src`) the old function does not accept; old pages keep working.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;

@@ -127,10 +127,12 @@ input:focus{outline:0;background:var(--field-on)}
 .caprow .toggle{padding:2px 0}
 .caphead{color:var(--mute)}
 @media (max-width:620px){.caprow{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px}.caphead{display:none}}
-/* faculty and staff who signed up to be notified when the letter is released: one row each */
+/* faculty and staff who endorse the letter: one row each, with an Approve button */
 .suprow{padding:10px 0;border-top:1px solid var(--line)}
 .suprow:first-child{border-top:0}
 .suprow .small{font-size:.8125rem;margin-top:2px}
+.suprow{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}.suprow>div:first-child{min-width:0;flex:1 1 320px}
+.suprow a{word-break:break-all}.suprow .ok{color:#2E7D4F}.suprow .warn{color:var(--accent)}.suph{margin:18px 0 4px}
 .caps select{font:inherit;color:var(--ink);background:var(--field);border:0;border-radius:var(--r);padding:8px 10px;max-width:100%;margin-top:6px}
 #swMsg.unsaved{color:var(--accent-ink);font-weight:600}
 .swsave .btn{padding:6px 14px}
@@ -456,7 +458,7 @@ td{overflow-wrap:break-word}
       <button class="toggle" id="swDiscord" aria-pressed="false" disabled><i></i>Discord link</button>
       <button class="toggle" id="swDiscordCount" aria-pressed="false" disabled><i></i>Discord member count</button>
       <button class="toggle" id="swCountdown" aria-pressed="false" disabled><i></i>Countdown to the letter release</button>
-      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty and staff: get notified</button>
+      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty and staff: endorse the letter</button>
       <button class="toggle" id="swFeedback" aria-pressed="false" disabled><i></i>Feedback stage (sharing paused)</button>
     </div>
     <p class="swsave"><button class="btn main" id="btnSwSave" disabled>Save</button><button class="btn" id="btnSwUndo" hidden>Discard changes</button><span class="mute" id="swMsg" role="status"></span></p>
@@ -860,17 +862,25 @@ function setAccepting(dom,on,btn){var m=$("capMsg2");btn.disabled=true;m.textCon
   sb.rpc(C.dev?"dev_admin_set_accepting":"admin_set_accepting",{p_dom:dom,p_accepting:on}).then(function(o){
     if(o.error||!o.data){btn.disabled=false;m.textContent=/not_admin/.test((o.error||{}).message||"")?"Your sign-in has expired. Reload and ask for a new link.":"That didn't save. Try again.";return;}
     CLOSED=o.data;m.textContent="Saved.";render();});}
-/* faculty and staff who signed up to be notified when the letter is released: everyone, with their email. Nothing about them is public. */
+/* faculty and staff who endorse the letter: everyone, with their email. An entry is on the public list only
+   after its email is confirmed AND an admin has looked the person up and pressed Approve. */
 var SUPS=null;
 function loadSups(){sb.rpc(C.dev?"dev_admin_supporters":"admin_supporters").then(function(o){SUPS=o.error?null:o.data||[];renderSups();},function(){SUPS=null;renderSups();});}
+function setSupApproved(p,on,btn){btn.disabled=true;sb.rpc(C.dev?"dev_admin_set_supporter_approved":"admin_set_supporter_approved",{p_id:p.id,p_approved:on}).then(function(o){
+  if(o.error||!o.data){btn.disabled=false;btn.textContent="Didn't save. Try again";return;}loadSups();},function(){btn.disabled=false;});}
 function renderSups(){var box=$("supAdmin"),note=$("supNote");clear(box);
   if(!SUPS){note.textContent="Not available yet: the database change for faculty and staff has not been applied.";return;}
-  var shown=SUPS.filter(function(p){return p.verified_at;}).length,waiting=SUPS.filter(function(p){return !p.verified_at;}).length;
-  note.textContent=num(shown)+" confirmed"+(waiting?", "+num(waiting)+" waiting to enter their code":"")+". They signed up to be notified when the letter is released. None of this is shown on the site; the line under the big button shows while \u201CFaculty and staff: get notified\u201D is on.";
-  SUPS.forEach(function(p){var row=mk("div","suprow"),who=mk("div");
-    who.appendChild(mk("b",null,p.name));who.appendChild(mk("span","mute"," "+[p.title,p.department,p.uni].filter(Boolean).join(", ")));
-    who.appendChild(mk("div","mute small",p.email+(p.verified_at?"":" (no code entered yet)")));
-    row.appendChild(who);box.appendChild(row);});
+  var todo=SUPS.filter(function(p){return p.verified_at&&!p.approved_at;}),ok=SUPS.filter(function(p){return p.verified_at&&p.approved_at;}),wait=SUPS.filter(function(p){return !p.verified_at;});
+  note.textContent=num(ok.length)+" on the public list, "+num(todo.length)+" to check"+(wait.length?", "+num(wait.length)+" waiting to enter their code":"")+". Look each person up on their university\u2019s website, make sure the name, title and department match, then approve. The line under the big button and the public list show while \u201CFaculty and staff: endorse the letter\u201D is on.";
+  function group(label,list,act){if(!list.length)return;box.appendChild(mk("p","lab suph",label));
+    list.forEach(function(p){var row=mk("div","suprow"),who=mk("div");
+      who.appendChild(mk("b",null,p.name));who.appendChild(mk("span","mute"," "+[p.title,p.department,p.uni].filter(Boolean).join(", ")));
+      who.appendChild(mk("div","mute small",p.email));
+      row.appendChild(who);
+      if(act){var b=mk("button","btn"+(act==="approve"?" main":""),act==="approve"?"Approve":"Take off the list");b.type="button";
+        b.addEventListener("click",function(){setSupApproved(p,act==="approve",b);});row.appendChild(b);}
+      box.appendChild(row);});}
+  group("To check",todo,"approve");group("On the public list",ok,"remove");group("Waiting to enter their code",wait,null);
   if(!SUPS.length)box.appendChild(mk("p","mute","Nobody yet."));}
 function renderCaps(){
   var list=$("capList"),add=$("capAdd"),note=$("orgNote");

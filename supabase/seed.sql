@@ -255,9 +255,14 @@ grant execute on function public.dev_confirm_support(uuid) to anon, authenticate
 -- Local test mode: the admin page's faculty and staff list without signing in (like the other dev_admin_* functions).
 create or replace function public.dev_admin_supporters() returns jsonb language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object('id', id, 'email', email, 'name', name, 'title', title, 'department', department,
-    'uni', uni, 'dom', dom, 'statement', statement, 'verified_at', verified_at, 'created_at', created_at, 'hidden', hidden) order by created_at desc), '[]'::jsonb)
+    'uni', uni, 'dom', dom, 'verified_at', verified_at,
+    'approved_at', approved_at, 'created_at', created_at, 'hidden', hidden) order by created_at desc), '[]'::jsonb)
   from supporters;
 $$;
+create or replace function public.dev_admin_set_supporter_approved(p_id uuid, p_approved boolean) returns boolean language sql security definer set search_path = public as $$
+  update supporters set approved_at = case when p_approved then coalesce(approved_at, now()) end where id = p_id and verified_at is not null returning true;
+$$;
+grant execute on function public.dev_admin_set_supporter_approved(uuid, boolean) to anon, authenticated;
 create or replace function public.dev_admin_set_supporter_hidden(p_id uuid, p_hidden boolean) returns boolean language sql security definer set search_path = public as $$
   update supporters set hidden = p_hidden where id = p_id returning true;
 $$;

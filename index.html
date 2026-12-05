@@ -296,6 +296,7 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 .signdlg.mini #inMsg{margin-top:12px;text-align:center}
 .signdlg.mini #inMsg:empty{display:none}
 .signinline,.signinalt{margin:12px 0 0;color:var(--mute);font-size:.9375rem;text-align:center}
+.signrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-top:12px}.signrow .signinline{margin:0}
 .signinline .link,.signinalt .link{margin-left:6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
 .signinline .link:hover,.signinalt .link:hover{text-decoration-color:var(--ink)}
 .signinnote{margin:14px 0 0;max-width:46ch;color:var(--mute);font-size:.9375rem;text-align:center}
@@ -566,6 +567,14 @@ textarea{display:block;min-height:150px;resize:none}
 .list .lead:hover::after,.list .lead:focus::after{opacity:1}
 .list li:nth-last-child(-n+2) .lead::after{top:auto;bottom:calc(100% + 8px)}
 .list .empty,.bars .empty{color:var(--mute)}
+/* faculty and staff who endorse the letter: a card like People and Universities, above them (shown only when there is at least one); the same rows, in two columns on computers */
+.supporters.card{border-left:0;padding-left:0;margin-bottom:24px}
+.supporters .lab{margin:14px 0 2px}
+.suplist{max-height:none;overflow:visible;columns:2;column-gap:56px}
+.suplist li{break-inside:avoid}
+.suplist .info{white-space:normal}
+@media (max-width:760px){.suplist{columns:1}}
+.nolist .supporters{display:none}
 #supDlg .codein{display:block;margin:0 auto;width:100%;max-width:280px;font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:.42em;text-align:center;padding:14px 10px 14px 22px}
 #supDlg #supSend,#supDlg #supClose{width:100%;justify-content:center;margin-top:6px}
 #supDlg #supMsg:empty,#supDlg #supCodeMsg:empty{display:none}
@@ -797,8 +806,10 @@ html #letter .draft::before{margin-left:calc(-1 * var(--gut))}html #letter .draf
 #letter p:not(.lab){font-size:16.5px}
 /* the suggestion box on the Letter page */
 .suggest,.suggest:hover{margin:36px 0 32px;border-left:0;padding-left:0} /* no accent bar */
-#letter p.lintro{margin:0 0 44px;max-width:none;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page: lined up with it and across the full width */
-#letter p.lupd{margin:32px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
+#letter p.lintro{margin:36px 0 10px;max-width:none;font-size:1rem;color:var(--mute)} /* like the grey text at the top of the page: lined up with it and across the full width */
+#letter p.lupd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:.875rem}#letter .lupd .lab{font-size:10px} /* lined up with the page text, "Why can't I sign" beside it */
+/* computers: 40px between the countdown and the letter, 50px between the letter and the grey text under it */
+@media (min-width:921px){html #letter{margin-top:-56px}#letter p.lintro{margin-top:50px}}
 #suggest{margin:0 0 32px;padding-left:0;padding-right:0;text-align:left} /* signed-up people only: above the sharing, as wide as the rest of the page */
 #suggest textarea{min-height:64px}
 .suggest h2{margin:0 0 8px}
@@ -971,8 +982,7 @@ body.withcount .dcount{display:block}
   /* the counts under the map: each centred in its half of the map's width */
   .hero>.tally{text-align:center}
   .hero>.tally .stat .recent{justify-content:center}
-  .voice .signinline{margin-top:14px}
-  .voice #supportLine{margin-top:6px}
+  .voice .signrow{margin-top:14px}
   .cols{padding-top:32px;padding-bottom:96px}
   .results{padding:72px 0 104px}
   .results h2{margin-bottom:40px}
@@ -1031,15 +1041,18 @@ body.withcount .dcount{display:block}
   </div>
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
-    <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who expresses their interest can have a say in the contents of the letter we release. As your answers come in, we will update the text accordingly.</p>
     <blockquote class="draft">As students, we’ve spent years investing in our education and preparing for the future ahead. But now, AI systems are improving themselves, threatening to replace our education and even extinguish the human future. We demand the U.S. government coordinate with China to pace AI development by preventing AI from accelerating its own development. We will not gamble our futures on an unsafe technological race. We urge the government to put our futures first.</blockquote>
+    <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who expresses their interest can have a say in the contents of the letter we release. As your answers come in, we will update the text accordingly.</p>
     <p class="lupd"><span class="lab">Last updated December 2, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a></p>
   </section>
   <div class="wrap voice voice2">
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
-    <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
+    <!-- "Already signed up? Sign in" and "Faculty or staff? Endorse us" side by side; they wrap onto two lines on a narrow phone -->
+    <div class="signrow">
+      <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
+      <p class="signinline" id="supportLine" hidden>Faculty or staff? <button type="button" class="link" id="btnSupport">Endorse us</button></p>
+    </div>
     <p class="signinnote" id="signinNote" role="status" hidden></p>
-    <p class="signinline" id="supportLine" hidden>Faculty or staff? <button type="button" class="link" id="btnSupport">Get notified when it's released</button></p>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">You're in</h2><p class="muted" id="helpSub"></p></div>
@@ -1173,18 +1186,19 @@ body.withcount .dcount{display:block}
     </dialog>
 
     <!-- signing in from another browser: we email a link that brings the sign-up back here -->
-    <!-- faculty and staff: sign up to be notified when the letter is released (switch "faculty"). Name, title, department
-         and university email, confirmed with a six-digit code; seen only on the admin page. -->
+    <!-- faculty and staff: endorse the letter (switch "faculty"). Name, title, department and university email
+         (no link asked). The email is confirmed with a six-digit code, then an admin looks them up by hand and approves;
+         only then are they on the public list (#supporters). -->
     <dialog class="signdlg mini" id="supDlg" aria-labelledby="supHead">
       <button type="button" class="dx" id="supX" aria-label="Close">&times;</button>
-      <header class="signtop"><p class="lab">Our Futures First</p><h2 id="supHead">Get notified</h2>
-        <p class="muted" id="supSub">For faculty and staff at U.S. universities. Sign up and we'll email you when the letter is released.</p></header>
+      <header class="signtop"><p class="lab">Our Futures First</p><h2 id="supHead">Endorse us</h2>
+        <p class="muted" id="supSub">For faculty and staff at U.S. universities. Add your name to the public list of faculty and staff who endorse the students' letter.</p></header>
       <form id="supForm" class="stack" novalidate>
         <div class="field"><label class="lab" for="supName">Name <span class="req">*</span></label><input type="text" id="supName" autocomplete="name" maxlength="120" required></div>
         <div class="field"><label class="lab" for="supEmail">University email <span class="req">*</span></label><input type="email" id="supEmail" autocomplete="email" maxlength="160" placeholder="you@university.edu" required></div>
         <div class="field"><label class="lab" for="supTitle">Title <span class="req">*</span></label><input type="text" id="supTitle" autocomplete="organization-title" maxlength="120" placeholder="Professor of Physics" required></div>
         <div class="field"><label class="lab" for="supDept">Department</label><input type="text" id="supDept" maxlength="120" placeholder="Department of Physics"></div>
-        <p class="hint">We'll only use this to email you about the letter.</p>
+        <p class="hint">Your name, title, department and university are shown publicly once we've checked.</p>
         <button type="submit" class="btn" id="supSend">Send me a code</button>
         <p class="hint" id="supMsg" role="status"></p>
       </form>
@@ -1215,6 +1229,14 @@ body.withcount .dcount{display:block}
       </div>
     </dialog>
 
+    <!-- faculty and staff who endorse the letter (switch "faculty"): the same rows as People, two columns on computers. Above People; hidden while nobody is approved.
+         Only entries an admin has checked and approved are here. -->
+    <section class="card who supporters" id="supporters" hidden>
+      <h3 class="colh">Faculty and staff</h3>
+      <p class="lab" id="supCount"></p>
+      <ul class="list suplist" id="supList"></ul>
+    </section>
+
     <aside class="card who" id="widget">
       <div class="seg" role="tablist">
         <button type="button" role="tab" id="segPeople" aria-selected="true">People</button>
@@ -1229,6 +1251,7 @@ body.withcount .dcount{display:block}
       </div>
       <div id="pUnis"><h3 class="colh">Universities</h3><ol class="bars" id="uniList"></ol></div>
     </aside>
+
 
   </div>
 
@@ -1357,7 +1380,8 @@ body.withcount .dcount{display:block}
   <ol>
     <li id="stepShare"><span><b>Share</b> it and pick Instagram, then Story.</span></li>
     <li id="stepSave" hidden><span><b>Save</b> the image, then open Instagram and add it to your story.</span></li>
-    <li><span>Add a <b>link sticker</b> with your link, so friends can sign too.</span></li>
+    <li><span id="stepLink">Add a <b>link sticker</b> and paste your link (press Copy link below first), so friends can sign too.</span></li>
+    <li><span><b>Tag @ourfuturesfirst</b> so we can reshare your story.</span></li>
   </ol>
   <div class="acts"><button type="button" class="btn wide" id="storyShare">Share to Instagram</button><a class="btn ghost" id="storySave" download="our-futures-first-story.png">Save image</a><button type="button" class="btn ghost" id="storyCopy">Copy link</button></div>
 </dialog>
@@ -1545,7 +1569,7 @@ function go(i){
   },140);
 }
 /* who is answering: role, and year for undergraduates */
-var ROLES=["an undergraduate","a graduate student","a postdoc"] /* faculty and staff sign up to be notified instead (supDlg) */,YEARS=["Freshman","Sophomore","Junior","Senior"];
+var ROLES=["an undergraduate","a graduate student","a postdoc"] /* faculty and staff endorse the letter instead (supDlg) */,YEARS=["Freshman","Sophomore","Junior","Senior"];
 /* in-page dropdown: a button and a list, with arrow keys, Enter and Escape */
 function dropdown(btn,items,get,set){
   var menu=btn.nextElementSibling,on=-1;
@@ -2273,7 +2297,7 @@ $("btnInvite").addEventListener("click",function(){var m=$("inviteMsg"),box=$("i
   if(!S.verified){m.textContent="Confirm your own email first, then you can invite friends.";return;}
   if(!S.live){m.textContent="Preview mode: nothing is sent.";return;}
   m.textContent="Sending";
-  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED}).then(function(r){
+  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED,p_src:"box"}).then(function(r){
     if(r.error){m.textContent=/slow_down/.test(r.error.message)?"Too many invitations for now. Please try again in an hour.":FAIL.save;return;}
     var d=r.data,sent=d.sent||[],skip=d.skipped_emails||[],over=d.over||[],out=[];box.value="";
     S.invitesSent=d.total;paintInvLeft();
@@ -2338,8 +2362,14 @@ function paintPick(){var box=$("storyPick");
     box.appendChild(t);});
   Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===STORY.k));});}
 $("story").addEventListener("click",function(ev){if(ev.target===this)this.close();});
-$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:[f]}).catch(function(){});});
-$("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl()).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
+/* Share and Save also copy the personal link, in the same tap, so it is ready to paste into Instagram's link sticker.
+   Where the browser refuses (no clipboard, or not allowed), the step falls back to "press Copy link below first". */
+function storyCopyLink(stay){var b=$("storyCopy"),st=$("stepLink");
+  function ok(){b.textContent="Link copied";st.innerHTML="Add a <b>link sticker</b> and paste your link (already copied), so friends can sign too.";if(!stay)setTimeout(function(){b.textContent="Copy link";},2500);}
+  try{navigator.clipboard.writeText(shareUrl()).then(ok,function(){});}catch(x){}}
+$("storyShare").addEventListener("click",function(){storyCopyLink(true);var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:[f]}).catch(function(){});});
+$("storySave").addEventListener("click",function(){storyCopyLink(true);});
+$("storyCopy").addEventListener("click",function(){storyCopyLink(false);});
 $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.ref);
   if(!S.verified||!S.token||!window.storyImage){copy("Link copied. Paste it into your story or a DM.",b);return;}
   b.disabled=true;Promise.resolve(STORY.wait||prepStory()).then(function(){return drawStory();}).then(function(bl){b.disabled=false;
@@ -2453,7 +2483,7 @@ function applyEntry(c){
 function sendPending(){var list=null;try{list=JSON.parse(localStorage.getItem("off_pinv")||"null");}catch(x){}
   if(!list||!list.length||!S.verified||!S.live||!S.token||fbOn())return;
   try{localStorage.removeItem("off_pinv");}catch(x){}
-  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED}).then(function(r){if(r.error||!r.data)return;
+  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED,p_src:"form"}).then(function(r){if(r.error||!r.data)return;
     var sent=r.data.sent||[],m=$("inviteMsg");S.invitesSent=r.data.total;paintInvLeft();
     if(sent.length){m.textContent="Sent! Invitations are on their way to "+andList(sent)+".";m.classList.add("ok");}},function(){});}
 
@@ -2528,15 +2558,30 @@ function paintDcount(){var on=!!S.show3.discord_count&&S.show3.discord!==false;
   document.querySelectorAll("a.dbtn").forEach(function(a){if(a.closest("#dscAfter"))return;var c=a.nextElementSibling;
     if(!c||!c.classList.contains("dcount")){c=mk("span","dcount");a.parentNode.insertBefore(c,a.nextSibling);}
     c.textContent=DCOUNT===1?"1 person is already there":num(DCOUNT)+" people are already there";});}
-/* ---------- faculty and staff: show support instead of signing (switch "faculty") ---------- */
-var SUP={token:null,busy:false,email:"",done:false};
+/* ---------- faculty and staff: endorse the letter instead of signing (switch "faculty") ---------- */
+var SUP={list:null,token:null,busy:false,email:"",done:false};
 function supOn(){return !!S.show3.faculty;}
-function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token;} /* not for someone already signed up as a student */
+/* the public list: only people an admin has approved. Preview mode shows made-up ones. */
+function loadSupporters(){if(!supOn()){SUP.list=null;return;}
+  if(!S.live){SUP.list={total:3,unis:3,people:[
+    {name:"Ruth Okafor",title:"Professor of Computer Science",department:"",uni:"Stanford"},
+    {name:"Daniel Weiss",title:"Associate Professor of Philosophy",department:"Department of Philosophy",uni:"MIT"},
+    {name:"Maria Alvarez",title:"Lab Manager",department:"Department of Chemistry",uni:"UC Berkeley"}]};drawSupporters();return;}
+  sb.rpc("supporters_list").then(function(r){if(!r.error){SUP.list=r.data;drawSupporters();}},function(){});}
+function drawSupporters(){var on=supOn(),L=SUP.list,box=$("supporters"),ul=$("supList");
+  box.hidden=!(on&&L&&L.total>0);if(box.hidden)return;
+  $("supCount").textContent=num(L.total)+(L.total===1?" endorsement":" endorsements")+" from "+num(L.unis)+(L.unis===1?" university":" universities")+" (each confirmed by core team)";
+  clear(ul);L.people.forEach(function(p){var li=mk("li"),who=mk("div","who1");who.appendChild(mk("span",null,p.name));
+    who.appendChild(mk("span","info",[p.title,p.department].filter(Boolean).join(", ")));li.appendChild(who);li.appendChild(mk("span","u",p.uni));
+    if(p.uni&&typeof lights==="function")lights(li,p.uni);ul.appendChild(li);});}
+var SUPWAS=null;
+function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token; /* not for someone already signed up as a student */
+  if(SUPWAS!==supOn()||(supOn()&&!SUP.list)){SUPWAS=supOn();loadSupporters();}drawSupporters();}
 function supStep(step){if(step==="done")SUP.done=true;$("supForm").hidden=step!=="form";$("supCode").hidden=step!=="code";$("supDone").hidden=step!=="done";
-  $("supHead").textContent=step==="code"?"Check your email":step==="done"?"You're on the list":"Get notified";
+  $("supHead").textContent=step==="code"?"Check your email":step==="done"?"Thank you!":"Endorse us";
   $("supSub").textContent=step==="code"?"We sent a 6-digit code to "+SUP.email+" from contact@ourfuturesfirst.org. It can take a minute or two, and university mail filters sometimes put it in Junk."
-    :step==="done"?"We'll email you at "+SUP.email+" when the letter is released."
-    :"For faculty and staff at U.S. universities. Sign up and we\'ll email you when the letter is released.";
+    :step==="done"?(SUP.approved?"You're on the list of faculty and staff who endorse the letter.":"Your email is confirmed. We check each endorsement before listing it, usually within a day or two.")
+    :"For faculty and staff at U.S. universities. Add your name to the public list of faculty and staff who endorse the students\' letter.";
   if(step==="code")setTimeout(function(){$("supCodeIn").focus();},80);}
 function openSupport(){var d=$("supDlg");closeVoice();$("supMsg").textContent="";supStep(SUP.done?"done":SUP.token&&SUP.email?"code":"form");
   if(d.showModal)d.showModal();else d.setAttribute("open","");if(!SUP.token&&!SUP.done)setTimeout(function(){$("supName").focus();},80);}
@@ -2565,7 +2610,7 @@ $("supForm").addEventListener("submit",function(e){e.preventDefault();var m=$("s
   SUP.busy=true;$("supSend").disabled=true;m.textContent="Sending";
   function done(code){SUP.busy=false;$("supSend").disabled=false;if(code){supFail(m,code);return;}m.textContent="";SUP.email=row.email;supStep("code");}
   sb.rpc("support_start",{p:row}).then(function(r){var d=r.data||{};if(r.error||d.error){done(r.error?"x":d.error);return;}SUP.token=d.token;
-    if(d.verified){SUP.email=row.email;m.textContent="";supStep("done");SUP.busy=false;$("supSend").disabled=false;return;}
+    SUP.approved=!!d.approved;if(d.verified){SUP.email=row.email;m.textContent="";supStep("done");SUP.busy=false;$("supSend").disabled=false;return;}
     /* local test mode: no bot check or email here, so confirm straight away (dev_confirm_support exists only locally) */
     if(CFG.dev){sb.rpc("dev_confirm_support",{p_token:d.token}).then(function(){SUP.busy=false;$("supSend").disabled=false;m.textContent="";SUP.email=row.email;supStep("done");});return;}
     sendSupportCode().then(function(o){done(o&&o.error?o.error:"");},function(){done("x");});},function(){done("x");});});
@@ -2574,7 +2619,7 @@ $("supResend").addEventListener("click",function(){var m=$("supCodeMsg");m.class
 $("supCodeIn").addEventListener("input",function(){var el=this,v=el.value.replace(/\D/g,"").slice(0,6),m=$("supCodeMsg");el.value=v;
   if(v.length<6||SUP.busy||!SUP.token)return;SUP.busy=true;m.classList.remove("bad");m.textContent="Checking";
   sb.rpc("confirm_support",{p_token:SUP.token,p_code:v}).then(function(r){SUP.busy=false;var d=r.data||{},e=r.error?"x":d.error;
-    if(!e&&d.supporter){m.textContent="";el.value="";supStep("done");return;}
+    if(!e&&d.supporter){SUP.approved=!!d.supporter.approved;m.textContent="";el.value="";supStep("done");return;}
     m.classList.add("bad");el.select();
     m.textContent=e==="wrong"?"That code isn't right."+(d.left>0?" "+d.left+(d.left===1?" try":" tries")+" left.":" Press Send it again for a new one."):
       e==="expired"?"That code has expired. Press Send it again for a new one.":
