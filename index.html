@@ -2339,10 +2339,10 @@ function paintPick(){var box=$("storyPick");
   Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===STORY.k));});}
 $("story").addEventListener("click",function(ev){if(ev.target===this)this.close();});
 $("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:[f]}).catch(function(){});});
-$("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl()).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
+$("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl("i")).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
 $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.ref);
   /* their link goes on the clipboard now, while the tap still counts, ready to paste into the story's link sticker */
-  if(S.verified&&S.token)try{navigator.clipboard.writeText(shareUrl()).catch(function(){});}catch(x){}
+  if(S.verified&&S.token)try{navigator.clipboard.writeText(shareUrl("i")).catch(function(){});}catch(x){}
   if(!S.verified||!S.token||!window.storyImage){copy("Link copied. Paste it into your story or a DM.",b);return;}
   b.disabled=true;Promise.resolve(STORY.wait||prepStory()).then(function(){return drawStory();}).then(function(bl){b.disabled=false;
     if(bl)showStory(bl);else copy("Link copied. Paste it into your story or a DM.",b);});});

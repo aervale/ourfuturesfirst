@@ -375,7 +375,8 @@ that makes it true.
 - 2026-12-05 David (live 2026-12-05): the Instagram story window has three steps: share or save, add a link sticker
   and paste your link, tag @ourfuturesfirst. Pressing Instagram copies the personal link right away (while the tap
   still counts, so the Share button's own tap stays free for the share sheet). Tags only help if someone on the team
-  reposts tagged stories from the account.
+  reposts tagged stories from the account. The link copied for stories (and the window's Copy link) ends in `&s=i`, so
+  opens from stories count as Instagram on the admin Sharing and Analytics tabs (migration `instagram_link_source`).
 - **Organizers write at least 100 characters** when joining Discord (`discord_start`, error
   `short_organizer_intro`, and the form's own minimum); everyone else 20 (2026-11-28, David).
 - **Admin emails live only in the database** (`admins`, `discord_team`), never in the repo.
