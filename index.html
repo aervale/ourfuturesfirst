@@ -708,6 +708,11 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .reach p{margin:10px 0 0;font-size:1rem}
 .reach b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .reach b.gold{color:var(--star)}
+/* "total downstream" is underlined: hover (computers) or tap shows what it counts, in the same box as the "?" tips */
+.reach .dwrap{display:inline}
+.reach .dterm{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--faint);text-underline-offset:4px;transition:text-decoration-color .15s}
+.reach .dterm:hover,.reach .dterm[aria-expanded="true"]{text-decoration-color:var(--mute)}
+.reach .qtip{left:50%;top:calc(100% + 8px);width:280px;max-width:none;margin-left:-140px;text-align:left} /* centred under the whole block (.reach is the box it sits in) */
 .reach.bump b.gold{animation:rbump .7s var(--ease)}
 @keyframes rbump{40%{color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.reach.bump b.gold{animation:none}}
@@ -1155,7 +1160,7 @@ body.withcount .dcount{display:block}
               <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
               <p class="hint" id="copyMsg" role="status"></p>
               <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
-              <div class="reach" id="reach" title="Total downstream: everyone who joined from your link, and everyone who joined from theirs"></div>
+              <div class="reach" id="reach"></div>
             </div>
             <!-- the right column on computers: inviting friends, then the two share previews -->
           <div class="sidecol">
@@ -1941,11 +1946,25 @@ function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)retu
   sb.rpc("get_interest",{p_token:S.token}).then(function(r){var c=r.data;if(r.error||!c)return;S.invited=c.invited||0;S.invitesSent=c.invites||0;S.downstream=c.downstream||0;S.chain=c.chain||{};paintReach();},function(){});}
 /* one line under the personal link: who joined from it, everyone downstream, how many universities. Only confirmed sign-ups count (entry_json). */
 var REACHWAS=-1;
+/* what "total downstream" counts; stays open across the 30-second refresh */
+var DOWNTIP="Everyone who joined from your link, plus everyone who joined from their links, and so on down the line.",DOWNOPEN=false;
+(function(){var box=$("reach");if(!box)return;
+  function show(on){DOWNOPEN=on;var t=box.querySelector(".dterm"),n=$("downNote");if(!t||!n)return;n.hidden=!on;t.setAttribute("aria-expanded",String(on));}
+  var hover=!!(window.matchMedia&&window.matchMedia("(hover:hover)").matches);
+  if(hover){
+    box.addEventListener("mouseover",function(e){if(e.target.closest(".dwrap"))show(true);});
+    box.addEventListener("mouseout",function(e){var w=e.target.closest(".dwrap");if(w&&!w.contains(e.relatedTarget))show(false);});}
+  box.addEventListener("click",function(e){if(e.target.closest(".dterm"))show(hover||!DOWNOPEN);});
+  document.addEventListener("click",function(e){if(DOWNOPEN&&!e.target.closest("#reach .dwrap"))show(false);});
+  box.addEventListener("keydown",function(e){if(e.key==="Escape"&&DOWNOPEN){show(false);var t=box.querySelector(".dterm");if(t)t.focus();}});})();
 function paintReach(){var box=$("reach");if(!box)return;
   var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
   clear(box);
   var top=mk("div","top"),line=mk("p");top.appendChild(mk("b","gold",num(d)));top.appendChild(mk("span",null,"joined from your link"));
-  line.appendChild(mk("b",null,num(t)));line.appendChild(document.createTextNode(" total downstream, across "));
+  var w=mk("span","dwrap"),term=mk("button","dterm","total downstream"),tip=mk("span","qtip",DOWNTIP);
+  term.type="button";term.setAttribute("aria-controls","downNote");term.setAttribute("aria-expanded",String(DOWNOPEN));
+  tip.id="downNote";tip.setAttribute("role","tooltip");tip.hidden=!DOWNOPEN;w.appendChild(term);w.appendChild(tip);
+  line.appendChild(mk("b",null,num(t)));line.appendChild(document.createTextNode(" "));line.appendChild(w);line.appendChild(document.createTextNode(", across "));
   line.appendChild(mk("b",null,num(n)));line.appendChild(document.createTextNode(n===1?" university.":" universities."));
   box.appendChild(top);box.appendChild(line);
   if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}

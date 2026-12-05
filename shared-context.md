@@ -375,7 +375,8 @@ that makes it true.
   `organizer_caps` table and `admin_caps`/`admin_set_cap` are still in the database, unused.
 - 2026-12-04 David (layout 2026-12-05): your reach is back under the personal link, centred: a big gold N with
   "joined from your link" beside it, then "M total downstream, across K universities." Shown at zero too (0, 0, 0),
-  no "Nobody has joined" line. Numbers come from
+  no "Nobody has joined" line. "total downstream" is dotted-underlined: hover (computers) or tap shows what it
+  counts (DOWNTIP in index.html). Numbers come from
   `entry_json` (`invited`, `downstream`, `chain`; confirmed sign-ups only) and refresh every 30 s. Hidden with the
   Sharing switch. No milestones or progress bar on purpose (David: too gamey). The old sky picture stays on `reach-graphic`.
 - 2026-12-04 David: Discord user ayans1 was let in by hand to NYU (Member + NYU roles) with no email and no intro.
