@@ -331,8 +331,9 @@ that makes it true.
   orange, yellow, cream (Coolors "Warm Autumn Glow" plus a deep red), then umber, rose, navy, stone as off colours. The "Undergraduates and graduate students only" label is gone
   (the questions are still asked only of them).
 - 2026-12-05 April: Instagram story image is the "editorial" design in `assets/story.js`: small capitals near the
-  four corners, "Our Futures First" large and centred, then "As the generation that will live with the consequences of
-  superintelligence the longest, we call for the government to put our futures first." No "I signed" and no number:
+  four corners, "Our Futures First" large and centred, then (David, 2026-12-06) "AI companies are racing to build
+  superintelligence. As the generation that will live with the consequences the longest, we call for our government to
+  put our futures first." No "I signed" and no number:
   the letter isn't out. Other designs remain for `tools/story.html?design=center|poster|left`. The corner labels sit
   inside the areas Instagram covers with its own controls; move them in if people report the address is hidden.
 - 2026-12-05 April: "Suggest a change" is a link beside "Why can't I sign the letter now?"
@@ -479,6 +480,12 @@ that makes it true.
   still counts, so the Share button's own tap stays free for the share sheet). Tags only help if someone on the team
   reposts tagged stories from the account. The link copied for stories (and the window's Copy link) ends in `&s=i`, so
   opens from stories count as Instagram on the admin Sharing and Analytics tabs (migration `instagram_link_source`).
+- 2026-12-06 David: the third Instagram story choice (was the paper background with one gold line) is now a two-slide
+  story from David's mockups: cream paper over a watercolour dawn (`assets/story-bg-dawn-1/2.jpg`, the mockups with the
+  words taken out), slide 1 "We deserve a say in our future.", slide 2 what we are plus the signer's own reason (a box, "Why you joined", in
+  the story window, our wording by default, kept in the browser as `off_story_quote`, max 240 characters). No link on the
+  picture: the space under the reason is for Instagram's link sticker. Share sends both PNGs to the share sheet; whether
+  Instagram takes two at once from it is untested on a real phone. Preview `tools/story.html?k=2&slide=2&quote=...`.
 - 2026-12-05 David: every share button now tags its link: Copy `s=c` (new), Text `t`, WhatsApp `w`, Threads `h`,
   Instagram `i`, phone share sheet `n`, invitation email `e` (migration `copy_link_source`). Only a link copied by hand
   from the box is untagged. Admin Sharing tab: one "By channel" table (shares, opens, opens per share) and a 14-day
