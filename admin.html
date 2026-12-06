@@ -372,7 +372,6 @@ td{overflow-wrap:break-word}
     <div class="dd" id="ddUni"></div>
     <div class="dd" id="ddRole"></div>
     <span class="grow"></span>
-    <button class="toggle" id="chTest" aria-pressed="false" hidden><i></i><span id="chTestText">Test sign-ups</span></button>
     <button class="toggle" id="chConfirmed" aria-pressed="true"><i></i>Confirmed only</button>
   </div>
   <div class="card chart">
@@ -607,8 +606,8 @@ function hideBtn(r){var b=mk("button","btn small",r.name_hidden?"Show name":"Hid
 /* rows under the current filters. noUni: ignore the university filter. all: include unconfirmed. */
 var ALLROWS=[];
 function isTest(r){return /^(david|april)\.test$/.test(r.dom||"");}
-function setRows(){var n=ALLROWS.filter(isTest).length;ROWS=F.test?ALLROWS:ALLROWS.filter(function(r){return !isTest(r);});
-  $("chTest").hidden=!n;$("chTest").setAttribute("aria-pressed",String(!!F.test));$("chTestText").textContent="Test sign-ups ("+n+")";}
+/* test sign-ups never show on the admin page (David, 2026-12-06) */
+function setRows(){ROWS=ALLROWS.filter(function(r){return !isTest(r);});}
 function scope(o){o=o||{};return ROWS.filter(function(r){return (!F.role||r.role===F.role)&&(o.noUni||!F.uni||r.dom===F.uni)&&(o.all||!F.confirmed||r.verified_at);});}
 
 /* ---------- dropdown filters ---------- */
@@ -1252,7 +1251,6 @@ function start(session){
   });
 }
 $("chConfirmed").addEventListener("click",function(){F.confirmed=!F.confirmed;render();});
-$("chTest").addEventListener("click",function(){F.test=!F.test;setRows();render();});
 $("tabTotal").addEventListener("click",function(){F.mode="total";plot();});
 $("tabDay").addEventListener("click",function(){F.mode="day";plot();});
 RANGES.forEach(function(rg){var b=mk("button",null,rg.lab);b.type="button";b.dataset.k=rg.k;b.title=rg.span?"Sign-ups in "+rg.last:"Since the first sign-up";
