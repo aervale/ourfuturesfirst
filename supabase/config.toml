@@ -347,6 +347,10 @@ verify_jwt = false
 [functions.resend-webhook]
 verify_jwt = false
 
+# University milestone posts. The database calls it with an empty body; it only posts what's waiting in uni_milestones.
+[functions.discord-milestones]
+verify_jwt = false
+
 [functions.test-link]
 verify_jwt = false
 

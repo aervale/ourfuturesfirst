@@ -93,6 +93,7 @@
     "notMember": "We couldn't find you as a member here. Open a ticket in #tickets and the core team will sort it out.",
     "log": "{user} edited their intro.\n\n**Before**\n{old}\n\n**After**\n{new}"
   },
+  "dmOff": "Got it, we won't send you these anymore.",
   "welcome": {
     "body": "Hey{name}, we're excited to have you!\n\n{reach}\n\nEvery new name makes the letter harder to ignore, so please share your link with your friends and communities! [This doc](<{templates}>) has some template messages you can take inspiration from. If you write your own, we'd love it if you could add them to this shared doc as inspiration for others.",
     "reach": "Your personal link is <{url}>. So far **{invited}** joined from it, **{downstream}** total downstream (them plus everyone who joined from their links), across **{chain}** universities.",

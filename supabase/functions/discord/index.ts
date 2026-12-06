@@ -14,6 +14,8 @@
 //
 // Once someone is in (either way), the bot DMs them their personal link and its reach (welcome).
 //
+// The "Turn off these messages" button under the milestone DMs (discord-milestones function) works in DMs too (dm-off).
+//
 // "Open a ticket" in #tickets opens a private thread between that person and the core team (openTicket).
 //
 // Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
@@ -269,7 +271,7 @@ async function welcomeText(userId: string, firstName = ''): Promise<string> {
 	const W = M.welcome;
 	const reach = mine?.ref
 		? fill(W.reach, {
-			url: `${M.site}/?r=${mine.ref}`, invited: mine.invited ?? 0,
+			url: `${M.site}/?r=${mine.ref}&s=d`, invited: mine.invited ?? 0, // s=d: opened from a Discord DM
 			downstream: Math.max(mine.downstream ?? 0, mine.invited ?? 0), chain: Object.keys(mine.chain ?? {}).length
 		})
 		: fill(W.noLink, { site: M.site });
@@ -452,6 +454,17 @@ async function answer(request: Request): Promise<Response> {
 	if (interaction.type === 1) return Response.json({ type: 1 }); // Discord checking the address works
 	const id: string = interaction.data?.custom_id ?? '';
 	const user = interaction.member?.user ?? interaction.user;
+	// "Turn off these messages" under a milestone DM (discord-milestones function): pressed in a DM, so no server.
+	if (interaction.type === 3 && id === 'dm-off' && user?.id) {
+		try {
+			await rpc('discord_dm_optout', { p_discord_id: user.id });
+		} catch (error) {
+			console.error(error);
+			return reply({ content: problem('other') });
+		}
+		const was = String(interaction.message?.content ?? '');
+		return Response.json({ type: 7, data: { content: `${was}\n\n-# ${M.dmOff}`.slice(0, 2000), components: [], allowed_mentions: { parse: [] } } });
+	}
 	if (!interaction.guild_id || !user?.id) return reply({ content: 'This only works inside the Our Futures First server.' });
 
 	try {

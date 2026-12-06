@@ -511,7 +511,7 @@ var QS={feel:"How do you feel about where AI is headed?",plans:"Has AI changed y
   control:"Humans lose meaningful control in your lifetime?",risk:"Which worries you more?",say:"How much say do people like you have?"};
 var HELP={lists:"Email dorm, class or club lists",chats:"Share with friends and group chats",email:"Email friends an invitation",lead:"Help organize"};
 /* the channels in one table: the button pressed (an event's kind) and the s= tag an opened link carried (its src) */
-var CHAN=[["copy","copy","Copy link"],["text","text","Text"],["whatsapp","whatsapp","WhatsApp"],["threads","threads","Threads"],["instagram","instagram","Instagram"],["share","share","Phone share sheet"],[null,"email","Invitation email"]];
+var CHAN=[["copy","copy","Copy link"],["text","text","Text"],["whatsapp","whatsapp","WhatsApp"],["threads","threads","Threads"],["instagram","instagram","Instagram"],["share","share","Phone share sheet"],[null,"email","Invitation email"],[null,"discord","Discord DM"]];
 /* columns, one per day (pairs [label, value, note]), newest last; the line under them says the hovered day */
 function cols(el,pairs,sum){clear(el);var tot=pairs.reduce(function(a,p){return a+p[1];},0);if(!tot){el.appendChild(mk("p","mute","Nothing yet."));return;}
   var top=Math.max.apply(null,pairs.map(function(p){return p[1];}))||1,best=pairs.reduce(function(a,p){return p[1]>a[1]?p:a;}),box=mk("div","cols"),note=mk("p","colnote");
@@ -942,7 +942,7 @@ function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").the
 var VIS=null;
 var TZN={"America/New_York":"Eastern","America/Detroit":"Eastern","America/Indiana/Indianapolis":"Eastern","America/Kentucky/Louisville":"Eastern","America/Chicago":"Central",
   "America/Denver":"Mountain","America/Phoenix":"Mountain (Arizona)","America/Boise":"Mountain","America/Los_Angeles":"Pacific","America/Anchorage":"Alaska","Pacific/Honolulu":"Hawaii","America/Puerto_Rico":"Puerto Rico"};
-var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copy link"};
+var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copy link",d:"Discord DM"};
 /* ---------- where visitors are: the place Cloudflare gives each visit (migration visit_location), on the site's U.S. map ---------- */
 /* d3.geoAlbersUsa().scale(1300).translate([487.5,305]), the projection the site map was drawn with */
 var albersUsa=(function(){var R=Math.PI/180;

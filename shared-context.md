@@ -324,6 +324,20 @@ that makes it true.
   timeline now sits here, after the second paragraph), then media coverage and further initiatives, ending with the
   Discord link. "What happens on launch day?" is removed (it promised a public comment on a signature, signing
   without the interest form, and an email the day before).
+- 2026-12-06 David (live 12-06): links the bot sends in DMs (welcome DM, later milestone DMs) carry `s=d`, shown as
+  "Discord DM" in the admin Sharing tab (`log_event` maps it, in migration `uni_milestones`).
+- 2026-12-05 David: #updates (threads only, like #introductions; bot can add reactions there) is where the bot
+  posts updates (David: the one-time campus kickoff has no exclamation marks; the regular posts do). Made and first used live 2026-12-05 6 PM ET ("**106** new people in the last 24 hours!"). No bot reactions there (David).
+- 2026-12-06 David (live 12-06): milestones at 5, 10, 20, 50, 100, 200, 500, 1000, ...
+  confirmed sign-ups per university (by domain, test addresses never) post "X just hit N people!" in #updates and David's text plus a top-3 "Top sharers" list (same university / at other universities; a Discord mention if they joined it, even if anonymous
+  on the site; otherwise first name, and only if they show their name publicly) in the campus channel, pinging @everyone there (campus posts only; #updates never pings). A link whose downstream crosses the same thresholds gets its owner a DM
+  (verified Discord members only) with a "Turn off these messages" button (`dm-off`, handled by the discord bot even in DMs;
+  stored in `discord_dm_optouts`). Every personal DM ends "Thank you again for your time and energy!" "First sign-up from X! We've now reached N universities." in #updates for a new university;
+  "N new people and M new universities in the last 24 hours!" (no top sharers in #updates for now) at 12 PM, 6 PM, 12 AM ET
+  (pg_cron hourly, New York hour checked). Rows in `uni_milestones`, `link_milestones`, `recaps`; a trigger on
+  `signups` pokes the `discord-milestones` function (verify JWT off, empty body; posts only what `claim_updates()`
+  hands it). Thresholds crossed before go-live are recorded as skipped and never posted
+  anywhere: no #updates, campus or DM backfill (David).
 - 2026-12-05 David: the Discord line after signing up ("N people from <university> are already there, and M in
   all") takes M from Discord's own server count (invite API `approximate_member_count`), so it includes everyone who
   joined the server, not only those who verified and wrote an intro (`discord_members`). `discord_counts` total stays

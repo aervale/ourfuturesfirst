@@ -193,6 +193,12 @@ const introductions = await channel(N.introductions, 0, {
 	parent_id: community.id, topic: 'Introductions, posted by the bot when people join. Say hi in a thread. Press Edit my intro under yours to change it.', rate_limit_per_user: 60, default_auto_archive_duration: WEEK,
 	permission_overwrites: [deny(guildId, P.SEND), allow(team.id, P.SEND), botHere]
 });
+// #updates: the bot posts university milestones and the people-in-the-last-24-hours count (discord-milestones
+// function, which also makes this channel itself, copying #introductions, if it is missing); replies go in threads.
+await channel('updates', 0, {
+	parent_id: community.id, topic: 'Milestones and new sign-ups, posted by the bot. Reply in a thread.', default_auto_archive_duration: WEEK,
+	permission_overwrites: [deny(guildId, P.SEND), allow(team.id, P.SEND), { ...botHere, allow: String(BigInt(BOT_HERE) | P.ADD_REACTIONS) }]
+});
 const general = await channel(N.general, 0, { parent_id: community.id, rate_limit_per_user: 5, default_auto_archive_duration: WEEK });
 // #resources: the core team posts; everyone else reads and replies in threads.
 const resources = await channel(N.resources, 0, {
