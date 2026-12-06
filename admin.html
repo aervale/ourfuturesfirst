@@ -583,6 +583,12 @@ function cols(el,pairs,sum){clear(el);var tot=pairs.reduce(function(a,p){return 
 var NS="http://www.w3.org/2000/svg",DAY=864e5;
 function num(n){return n.toLocaleString("en-US");}
 function plural(n,one,many){return num(n)+" "+(n===1?one:many);}
+/* Days are counted in Eastern time (America/New_York) wherever the page puts things under a calendar day, so a day here
+   is the same day the team sees on its calendar, not the UTC day (which starts at 7pm or 8pm Eastern the evening before).
+   etKey gives "2026-12-05"; etDay gives a whole number that goes up by one each Eastern day. (April, 2026-12-05) */
+var ETF=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+function etKey(ms){return ETF.format(new Date(ms));}
+function etDay(ms){return Math.round(Date.parse(etKey(ms)+"T00:00:00Z")/864e5);}
 function fmtDay(t){return new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric"});}
 function isLead(r){return r.spread.indexOf("lead")>-1;}
 function uniName(){var n="";ROWS.some(function(r){if(r.dom===F.uni){n=r.uni;return true;}});return n;}
@@ -783,7 +789,7 @@ function render(){
   function down(ref,seen){var n=0;(kids[ref]||[]).forEach(function(c){if(seen[c.ref])return;seen[c.ref]=1;n+=1+down(c.ref,seen);});return n;}
   /* sharing counts: link opens and share-button presses, for links owned by people at the selected university */
   var evs=EV.events.filter(function(e){var o=byRef[e[2]];return o&&(!F.uni||o.dom===F.uni);}),opens={},presses={},pressers={},nOpen=0,nPress=0,days={};
-  var oby={};evs.forEach(function(e){if(e[1]==="open"){nOpen++;opens[e[2]]=(opens[e[2]]||0)+1;if(e[3]){var m=oby[e[2]]||(oby[e[2]]={});m[e[3]]=(m[e[3]]||0)+1;}var d=new Date(e[0]*1000).toISOString().slice(0,10);days[d]=(days[d]||0)+1;}
+  var oby={};evs.forEach(function(e){if(e[1]==="open"){nOpen++;opens[e[2]]=(opens[e[2]]||0)+1;if(e[3]){var m=oby[e[2]]||(oby[e[2]]={});m[e[3]]=(m[e[3]]||0)+1;}var d=etKey(e[0]*1000);days[d]=(days[d]||0)+1;}
     else{nPress++;presses[e[2]]=(presses[e[2]]||0)+1;pressers[e[2]]=1;}});
   var inv=EV.invites.filter(function(i){var o=byRef[i[1]];return o&&(!F.uni||o.dom===F.uni);}),sent=inv.filter(function(i){return i[2];}).length,
       via=pool.filter(function(r){return r.ref_by&&byRef[r.ref_by]&&(!F.uni||byRef[r.ref_by].dom===F.uni);}).length,
@@ -801,7 +807,7 @@ function render(){
   if(ok[""])ch.push({n:"Not tagged",s:null,o:ok[""],note:"Copied by hand from the link box, or a link shared before its button was tagged"});
   table($("tChan"),["Channel","Shares","Opens","Opens per share"],ch,function(c){
     return [c.note?hov(c.n,c.note):c.n,c.s==null?"":num(c.s),num(c.o),c.s&&c.o?(c.o/c.s<.1?"under 0.1":(c.o/c.s).toFixed(1)):""];});
-  var dl=[];for(var k=13;k>=0;k--){var dk=new Date(now-k*DAY).toISOString().slice(0,10);dl.push([fmtDay(dk+"T12:00:00Z"),days[dk]||0]);}
+  var dl=[];for(var k=13;k>=0;k--){var dk=new Date((etDay(now)-k)*DAY).toISOString().slice(0,10);dl.push([fmtDay(dk+"T12:00:00Z"),days[dk]||0]);}
   cols($("byOpenDay"),dl,function(t){return plural(t,"link opened","links opened")+" in 14 days";});
 
   var refs=Object.keys(byRef).filter(function(k){return kids[k]||opens[k];}).map(function(k){return {r:byRef[k],direct:(kids[k]||[]).length,down:down(k,{}),opens:opens[k]||0,press:presses[k]||0};}).filter(function(x){return !F.uni||x.r.dom===F.uni;})
@@ -891,7 +897,7 @@ function csv(){
   var cols=["name","show_name","name_hidden","email","uni","dom","role","year","title","major","show_info","spread","ref","ref_by","verified_at","created_at","concern"].concat(Object.keys(QS));
   function cell(v){v=v==null?"":Array.isArray(v)?v.join(" "):String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
   var out=[cols.join(",")].concat(ROWS.map(function(r){return cols.map(function(c){return cell(QS[c]?(r.answers||{})[c]:r[c]);}).join(",");}));
-  var a=mk("a");a.href=URL.createObjectURL(new Blob([out.join("\n")],{type:"text/csv"}));a.download="sign-ups-"+new Date().toISOString().slice(0,10)+".csv";a.click();
+  var a=mk("a");a.href=URL.createObjectURL(new Blob([out.join("\n")],{type:"text/csv"}));a.download="sign-ups-"+etKey(Date.now())+".csv";a.click();
 }
 
 /* the database only accepts a sign-in made by emailed link within the last 30 days; say so here instead of failing oddly */
@@ -1025,7 +1031,7 @@ function renderSug(){
 function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").then(function(o){SUGS=o.error?null:o.data||[];renderSug();},function(){SUGS=null;renderSug();});}
 
 /* ---------- Sources: every way in, with its new visitors, sign-ups, conversion and reach ----------
-   Visits (admin_visits) know how each visit arrived. Sign-ups (admin_sources) know it from Dec 6 on, when the public
+   Visits (admin_visits) know how each visit arrived. Sign-ups (admin_sources) know it from late on Dec 5 (Eastern) on, when the public
    page started sending the first source it saw; older sign-ups carry a best guess or nothing. */
 var SRC=null,SOPEN={},SALL=false;
 var SRCN={c:"Copy link",t:"Text message",w:"WhatsApp",h:"Threads",i:"Instagram story",n:"Phone share sheet",e:"Invitation email",d:"Discord DM"};
@@ -1045,11 +1051,11 @@ var SKNOWN={page:1,visit:1,link:1};
 function renderSources(){
   var el=$("srcList");if(!el)return;clear(el);clear($("srcFacts"));
   if(!VIS||!ROWS.length){$("srcNote").textContent=VIS===false?"Visits aren't available":"Loading";return;}
-  var now=Date.now()/1000,d14=Math.floor(now/86400)-13,pool=scope({noUni:true}),kids={},byRef={},S={};
+  var now=Date.now()/1000,d14=etDay(now*1000)-13,pool=scope({noUni:true}),kids={},byRef={},S={};
   ROWS.forEach(function(r){byRef[r.ref]=r;});pool.forEach(function(r){if(r.ref_by&&byRef[r.ref_by])(kids[r.ref_by]||(kids[r.ref_by]=[])).push(r);});
   function down(ref,seen){var n=0;(kids[ref]||[]).forEach(function(c){if(seen[c.ref])return;seen[c.ref]=1;n+=1+down(c.ref,seen);});return n;}
   function get(a){return S[a[0]]||(S[a[0]]={k:a[0],n:a[1],kind:a[2],note:a[3],visits:0,people:0,peopleT:0,su:0,exact:0,guess:0,suT:0,down:0,all:0,conf:0,shares:null,vd:[],sd:[]});}
-  function bump(arr,t){var i=Math.floor(t/86400)-d14;if(i>=0&&i<14)arr[i]=(arr[i]||0)+1;}
+  function bump(arr,t){var i=etDay(t*1000)-d14;if(i>=0&&i<14)arr[i]=(arr[i]||0)+1;}
   /* when sign-ups started saying where they came from: the first one that did */
   var TRK=null;if(SRC)pool.forEach(function(r){var x=SRC[r.id];if(x&&(x[5]==="page"||x[5]==="visit")){var c=Date.parse(r.created_at)/1000;if(TRK==null||c<TRK)TRK=c;}});
   /* visitors: each person counted once, under the first way they arrived with a source (as a sign-up is) */
@@ -1058,12 +1064,12 @@ function renderSources(){
   Object.keys(first).forEach(function(h){var p=first[h],o=get(p.a);o.people++;bump(o.vd,p.t);if(TRK!=null&&p.t>=TRK)o.peopleT++;});
   /* sign-ups */
   var known=0,guessed=0;pool.forEach(function(r){var x=SRC&&SRC[r.id],a,c=Date.parse(r.created_at)/1000;
-    if(!x||!x[5])a=["unknown","Not recorded","Before Dec 6","Signed up before sign-ups recorded where they came from, with no link or invitation to go on"];
+    if(!x||!x[5])a=["unknown","Not recorded","Before late Dec 5","Signed up before sign-ups recorded where they came from, with no link or invitation to go on"];
     else a=x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);
     var o=get(a);o.su++;bump(o.sd,c);o.down+=down(r.ref,{});
     if(x&&SKNOWN[x[5]]){o.exact++;known++;if(TRK!=null&&c>=TRK)o.suT++;}else if(x&&x[5]){o.guess++;guessed++;}});
   /* confirmed share: over every sign-up, whatever the Confirmed filter says */
-  function keyOf(r){var x=SRC&&SRC[r.id];return !x||!x[5]?["unknown","Not recorded","Before Dec 6",""]:x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);}
+  function keyOf(r){var x=SRC&&SRC[r.id];return !x||!x[5]?["unknown","Not recorded","Before late Dec 5",""]:x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);}
   scope({noUni:true,all:true}).forEach(function(r){var o=get(keyOf(r));o.all++;if(r.verified_at)o.conf++;});
   /* shares: share-button presses for each tagged channel, and invitation emails sent */
   var PK={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n"};
@@ -1080,7 +1086,7 @@ function renderSources(){
       far=real.filter(function(o){return o.su>=3;}).sort(function(a,b){return (b.su+b.down)/b.su-(a.su+a.down)/a.su;})[0];
   fact("Sign-ups with a known source",num(known+guessed)+" of "+num(pool.length)+(!guessed?"":!known?", all estimated":", "+num(guessed)+" estimated"));
   fact("Most sign-ups",most&&most.su?most.n+", "+num(most.su):"None yet");
-  fact("Best conversion",best?best.n+", "+pct(conv(best))+" of "+plural(best.peopleT,"new visitor","new visitors"):TRK==null?"From Dec 6, once sign-ups record their source":"Needs 10 new visitors from one source");
+  fact("Best conversion",best?best.n+", "+pct(conv(best))+" of "+plural(best.peopleT,"new visitor","new visitors"):TRK==null?"From late on Dec 5, once sign-ups record their source":"Needs 10 new visitors from one source");
   fact("Most reach per sign-up",far?far.n+", "+((far.su+far.down)/far.su).toFixed(1)+" people each":"Needs 3 sign-ups from one source");
   $("srcNote").textContent=plural(real.length,"source","sources")+", "+plural(Object.keys(first).length,"new visitor","new visitors")+" in 90 days"+(F.uni?" (all universities)":"");
 
@@ -1116,9 +1122,9 @@ function renderSources(){
     v("","Shares",o.shares==null?"":num(o.shares),o.k==="s:e"?"Invitation emails sent":"Times someone pressed this share button");
     v("","Visitors",o.k==="unknown"?"":num(o.people),plural(o.visits,"visit","visits")+" in all, including people already signed up");
     var su=mk("span");su.appendChild(document.createTextNode(num(o.su)));if(o.guess&&o.k!=="unknown")su.appendChild(mk("span","q",o.guess===o.su?" est.":" ("+num(o.guess)+" est.)"));
-    v("big","Sign-ups",su,o.guess?num(o.exact)+" recorded, "+num(o.guess)+" best guess from before Dec 6":"");
+    v("big","Sign-ups",su,o.guess?num(o.exact)+" recorded, "+num(o.guess)+" best guess from before late Dec 5":"");
     v("","Confirmed",o.all?Math.round(o.conf/o.all*100)+"%":"",num(o.conf)+" of "+plural(o.all,"sign-up","sign-ups")+" entered their emailed code");
-    var c=conv(o);v("cv","Conversion",o.k==="unknown"?"":pct(c),c==null?"Counted from Dec 6, when sign-ups started recording their source":num(o.suT)+" of "+plural(o.peopleT,"new visitor","new visitors")+" since then signed up");
+    var c=conv(o);v("cv","Conversion",o.k==="unknown"?"":pct(c),c==null?"Counted from late on Dec 5, when sign-ups started recording their source":num(o.suT)+" of "+plural(o.peopleT,"new visitor","new visitors")+" since then signed up");
     v("","Reach",o.k==="unknown"?"":num(o.su+o.down),num(o.su)+" sign-ups, plus "+num(o.down)+" who joined through their links and onward");
     var sp=mk("span","spark");for(var i=0;i<14;i++){var n=o.sd[i]||0,bar=mk("i",n?"on":null);bar.style.height=(n?Math.max(12,n/(topD||1)*100):4)+"%";sp.appendChild(bar);}b.appendChild(sp);
     b.addEventListener("click",function(){SOPEN[o.k]=!SOPEN[o.k];renderSources();});
@@ -1133,7 +1139,7 @@ function renderSources(){
   });
   if(small){var mb=mk("button","btn small more",SALL?"Show fewer sources":"Show "+plural(small,"smaller source","smaller sources"));mb.type="button";
     mb.addEventListener("click",function(){SALL=!SALL;renderSources();});el.appendChild(mb);}
-  $("srcFoot").textContent="Visitors are people not yet signed up, each counted once under the first way they arrived with a source. Sign-ups record that same first source from Dec 6 on; “est.” marks best guesses for earlier sign-ups (the last tagged opening of the link they joined through, or an invitation sent to them). Conversion is sign-ups over new visitors from Dec 6. Shares are share-button presses, or invitation emails sent. Confirmed is the share of all their sign-ups who entered the emailed code. Reach adds everyone who later joined through those people's links. Tap a row for its last 14 days.";
+  $("srcFoot").textContent="Visitors are people not yet signed up, each counted once under the first way they arrived with a source. Sign-ups record that same first source from late on Dec 5 on; “est.” marks best guesses for earlier sign-ups (the last tagged opening of the link they joined through, or an invitation sent to them). Conversion is sign-ups over new visitors from then on. Days are counted in Eastern time. Shares are share-button presses, or invitation emails sent. Confirmed is the share of all their sign-ups who entered the emailed code. Reach adds everyone who later joined through those people's links. Tap a row for its last 14 days.";
 }
 /* ---------- site visits: counted per network address (a salted hash, never the address itself) ---------- */
 var VIS=null;

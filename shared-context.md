@@ -374,6 +374,10 @@ that makes it true.
   Decision Making" into "Artificial Intelligence", "Computer Science and Engineering" into "Computer Science"
   (`20261206031000_major_groups.sql`, live; board() otherwise unchanged). People's own entries keep their major.
   To fold another pair, add a line to `major_group()`.
+- 2026-12-05 April: admin counts calendar days in Eastern time, not UTC (`etKey`/`etDay` in `admin.html`): link
+  opens per day, the Sources 14-day columns and the CSV file name. Before, anything after 7pm Eastern was filed under
+  the next day. Wording that said "Dec 6" for when sign-ups began recording their source now says "late on Dec 5".
+  The sign-ups chart still uses the viewer's own time zone, and the visits list is rolling 24-hour windows.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
