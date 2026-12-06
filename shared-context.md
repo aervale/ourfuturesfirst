@@ -583,3 +583,5 @@ that makes it true.
   have a say in the future. If you’re concerned too, read the letter and add your name!" and the second slide's
   sentence is "Our Futures First is a student-led open letter calling for a safe pace for AI development." (no
   "international agreement"), in `story-set.js`, `story.js` and the preview pages.
+- 2026-12-06 David: front-page intro now says "launches on Wednesday, December 9th at 3pm EST", and the line under it
+  (desktop and phone copies) is "Sign up to join our network, and we'll notify you once the letter releases!"
