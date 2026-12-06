@@ -44,6 +44,12 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-06 David: the admin Overview sign-ups chart has stock-chart range buttons 1H, 6H, 24H, 5D, All (All = the old
+  chart, the default). "Per day" becomes per 5 min / 15 min / hour / 3 hours to match; Total over a short range starts its
+  axis near the range's first value so the climb shows, and the note beside it says "+n in the last ...". The choice is
+  kept in localStorage `off_range`. No 1M yet: the site is younger than a month, so it would equal All.
+- 2026-12-06 David: test sign-ups (`N@david.test`, `N@april.test`) never show on the admin page; the "Test sign-ups"
+  toggle is gone. The rows are still in the database.
 - 2026-12-06 David: the scrolling universities banner (`.ticker`, switch `ticker`, on since 12-06) is smaller on phones
   (560px and under: 11px type, tighter spacing). Computers keep 15px.
 - 2026-12-06 David: the admin page doesn't show the Breakdown (role, year, majors, offered to help) or Poll answers sections (hidden in admin.html, still computed).
@@ -184,8 +190,8 @@ that makes it true.
 - 2026-11-30 David (on `next`): test addresses `0@david.test` to `999@april.test` sign up like anyone (university "Test
   University (David)" / "(April)"), but never count toward anything public: totals, map, people list, poll results,
   recent sign-ups, Discord counts (`is_test_dom()`, used in `board()` and the rest). Share links still count for them.
-  Their story number is the real count before them plus themselves. The admin page leaves them out unless
-  "Test sign-ups (N)" is switched on. Their emails (confirmation, sign-in, Discord codes, invitations) go to the
+  Their story number is the real count before them plus themselves. The admin page always leaves them out
+  (the "Test sign-ups (N)" toggle was removed 2026-12-06). Their emails (confirmation, sign-in, Discord codes, invitations) go to the
   domain's inbox in `test_inboxes`; confirmation and sign-in go through the `test-link` function (verify JWT off),
   never Supabase's own email. On live, fill `test_inboxes` by hand (two rows; the addresses are private, not in git).
   Joining Discord with one makes a "Test University" campus channel and posts the intro in #introductions.
