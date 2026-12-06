@@ -173,7 +173,7 @@ D.push({ name: "Type wall", draw: function () {
 
 var MAPS = {}, BOARD = { unis: [] };
 var data = Promise.all([fetch("../index.html").then(function (r) { return r.text(); }).then(function (t) { MAPS.land = /MAP_LAND="([^"]+)"/.exec(t)[1]; MAPS.edge = /MAP_EDGE="([^"]+)"/.exec(t)[1]; }),
-  fetch("../assets/sample-board.json").then(function (r) { return r.json(); }).then(function (b) { BOARD = b; })]);
+  fetch(new URLSearchParams(location.search).get("live") ? "live-board.json" : "../assets/sample-board.json").then(function (r) { return r.json(); }).then(function (b) { BOARD = b; })]);
 var fonts = Promise.all(["700 100px \"EB Garamond\"", "italic 500 100px \"EB Garamond\"", "500 40px \"Nunito Sans\"", "700 40px \"Nunito Sans\""].map(function (f) { return document.fonts.load(f); }));
 var only = q.get("d");
 window.DONE = Promise.all([fonts, data]).then(function () {
