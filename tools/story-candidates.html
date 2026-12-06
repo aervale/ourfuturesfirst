@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Ten candidate Instagram story designs (2026-12-06), drawn on canvas like assets/story.js. Serve the repo and open
+     /tools/story-candidates.html (all) or ?d=3 (one design). Options: &reason= &name= &uni= &theme=cream|rust|dark|slate -->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Nunito+Sans:wght@400..800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#222}img{display:block;width:1080px;height:1920px}</style>
+</head><body>
+<script>
+var W = 1080, H = 1920, X0 = 108, X1 = 972,
+  HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif',
+  CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", GOLD = "#D9A04A", DARK = "#11141A", LIGHT = "#F2ECDF";
+var q = new URLSearchParams(location.search);
+var OPT = {
+  reason: q.get("reason") || "I signed up because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!",
+  name: q.get("name") || "", uni: q.get("uni") || "MIT", theme: q.get("theme") || "cream"
+};
+function pic(f) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "../assets/" + f; }); }
+function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
+function sp(c, px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+/* fit: largest size (step 2) at which text wraps into width and its lines fit maxH */
+function fit(c, t, font, w, maxH, lh, big, small) { var s = big, L; do { c.font = font.replace("#", s); L = wrap(c, t, w); if (L.length * s * lh <= maxH) break; s -= 2; } while (s > small); return { s: s, lines: L }; }
+function lines(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }
+function grain(c, a) { var g = c.getImageData(0, 0, W, H), d = g.data; for (var i = 0; i < d.length; i += 4) { var n = (Math.random() - .5) * a; d[i] += n; d[i + 1] += n; d[i + 2] += n; } c.putImageData(g, 0, 0); }
+function header(c, num, col, line) {
+  c.fillStyle = col; c.font = "700 28px " + SANS; sp(c, 5); c.textAlign = "left"; c.fillText("OUR FUTURES FIRST", X0, 302);
+  if (num) { c.textAlign = "right"; c.fillText(num, X1 + 5, 302); }
+  sp(c, 0); c.textAlign = "left"; c.fillStyle = line; c.fillRect(X0, 328, X1 - X0, 2);
+}
+function footer(c, col, text) { c.fillStyle = col; c.font = "700 28px " + SANS; sp(c, 5); c.textAlign = "left"; c.fillText(text || "OURFUTURESFIRST.ORG", X0, 1600); sp(c, 0); }
+function next(c, col) { c.fillStyle = col; c.font = "700 30px " + SANS; sp(c, 4); c.textAlign = "right"; c.fillText("NEXT", X1 - 64, 1600); sp(c, 0);
+  c.strokeStyle = col; c.lineWidth = 4; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(X1 - 32, 1590); c.lineTo(X1, 1590); c.moveTo(X1 - 12, 1578); c.lineTo(X1, 1590); c.lineTo(X1 - 12, 1602); c.stroke(); c.textAlign = "left"; }
+function bar(c, x, y, w, h, col) { c.fillStyle = col || RUST; c.beginPath(); c.roundRect(x, y, w, h, Math.min(w, h) / 2); c.fill(); }
+function canvas(bg, fill) { var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d"); c.fillStyle = fill || CREAM; c.fillRect(0, 0, W, H); if (bg) c.drawImage(bg, 0, 0, W, H); c.textBaseline = "alphabetic"; return [cv, c]; }
+var WHAT = "is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+function whatPara(c, y, size, col, boldCol) { var x = X0, lh = Math.round(size * 1.45);
+  [["Our", 1], ["Futures", 1], ["First", 1]].concat(WHAT.split(" ").map(function (w) { return [w, 0]; })).forEach(function (w) {
+    c.font = (w[1] ? "700 " : "500 ") + size + "px " + SANS; var ww = c.measureText(w[0]).width; c.font = "500 " + size + "px " + SANS; var s = c.measureText(" ").width;
+    if (x > X0 && x + ww > X1) { x = X0; y += lh; } c.font = (w[1] ? "700 " : "500 ") + size + "px " + SANS; c.fillStyle = w[1] ? boldCol : col; c.fillText(w[0], x, y); x += ww + s; });
+  return y + lh; }
+function quoteBlock(c, y, maxY, col, barCol, big) { var qx = X0 + 40, f = fit(c, OPT.reason, "500 #px " + SANS, X1 - qx, maxY - y, 1.45, big || 56, 34);
+  c.fillStyle = col; var top = y + f.s; var end = lines(c, f.lines, qx, top, Math.round(f.s * 1.45));
+  bar(c, X0, top - f.s * .9, 8, (f.lines.length - 1) * Math.round(f.s * 1.45) + f.s * 1.2, barCol); return end; }
+
+var D = [];
+/* 1. Say, two slides: the mockup with larger type */
+D.push({ name: "1 · Say (2 slides, larger type)", bg: ["story-bg-dawn-1.jpg", "story-bg-dawn-2.jpg"], draw: function (b) {
+  var A = canvas(b[0]), c = A[1]; header(c, "01 / 02", MUTE, "rgba(23,21,18,.16)");
+  c.fillStyle = INK; c.font = "700 164px " + HEAD; lines(c, ["We deserve", "a say in", "our future."], X0 - 6, 560, 146);
+  bar(c, X0, 912, 110, 10); c.fillStyle = INK; c.font = "500 56px " + SANS; lines(c, wrap(c, "AI companies are racing to build superintelligence and gambling with our lives.", X1 - X0), X0, 1040, 82); next(c, "#3E3A33");
+  var B = canvas(b[1]), d = B[1]; header(d, "02 / 02", MUTE, "rgba(23,21,18,.16)");
+  var y = whatPara(d, 470, 56, INK, INK); quoteBlock(d, y + 70, 1380, "#26231F", RUST, 60);
+  return [A[0], B[0]]; } });
+/* 2. Dawn poster: one slide */
+D.push({ name: "2 · Dawn poster (1 slide)", bg: ["story-bg-dawn-1.jpg"], draw: function (b) {
+  var A = canvas(b[0]), c = A[1]; header(c, "", MUTE, "rgba(23,21,18,.16)");
+  c.fillStyle = INK; c.font = "800 190px " + HEAD; lines(c, ["We", "deserve", "a say."], X0 - 8, 600, 168);
+  bar(c, X0, 980, 110, 10); c.fillStyle = INK; c.font = "500 56px " + SANS; lines(c, wrap(c, "AI companies are racing to build superintelligence. Students want a say in how fast.", X1 - X0), X0, 1100, 82);
+  footer(c, "#3E3A33", "ADD YOUR NAME · OURFUTURESFIRST.ORG"); return [A[0]]; } });
+/* 3. Your reason: a big pull quote (customizable: reason, name, university) */
+D.push({ name: "3 · Your reason (1 slide, custom)", bg: ["story-bg-dawn-top.jpg"], draw: function (b) {
+  var A = canvas(b[0]), c = A[1];
+  c.fillStyle = RUST; c.font = "700 300px " + HEAD; c.fillText("“", X0 - 20, 880);
+  var f = fit(c, OPT.reason, "italic 500 #px " + HEAD, X1 - X0, 560, 1.22, 92, 54); c.fillStyle = INK;
+  var y = lines(c, f.lines, X0, 940, Math.round(f.s * 1.22));
+  var who = [OPT.name, OPT.uni].filter(Boolean).join(", "); c.font = "700 34px " + SANS; c.fillStyle = MUTE; sp(c, 3);
+  if (who) c.fillText("— " + who.toUpperCase(), X0, y + 40); sp(c, 0);
+  c.fillStyle = INK; c.font = "700 30px " + SANS; sp(c, 5); c.fillText("WHY I JOINED OUR FUTURES FIRST", X0, 1600); sp(c, 0); return [A[0]]; } });
+/* 4. University: their university large (customizable: university, defaults from their sign-up) */
+D.push({ name: "4 · Your university (1 slide, custom)", bg: ["story-bg-dusk.jpg"], fill: DARK, draw: function (b) {
+  var A = canvas(b[0], DARK), c = A[1]; header(c, "", "rgba(242,236,223,.7)", "rgba(242,236,223,.18)");
+  c.fillStyle = LIGHT; c.font = "500 64px " + SANS; c.fillText("Students at", X0, 560);
+  var f = fit(c, OPT.uni, "700 #px " + HEAD, X1 - X0, 420, .95, 240, 90); c.fillStyle = GOLD; var y = lines(c, f.lines, X0 - 6, 560 + f.s * .95, Math.round(f.s * .95));
+  c.fillStyle = LIGHT; c.font = "500 64px " + SANS; lines(c, wrap(c, "want a say in how fast AI is built.", X1 - X0), X0, y + 30, 90);
+  footer(c, "rgba(242,236,223,.8)", "ADD YOUR NAME · OURFUTURESFIRST.ORG"); return [A[0]]; } });
+/* 5. Fill in the blank (customizable: the ending) */
+D.push({ name: "5 · Fill in the blank (1 slide, custom)", bg: [], draw: function (b) {
+  var A = canvas(null, CREAM), c = A[1]; grain(c, 10); header(c, "", MUTE, "rgba(23,21,18,.16)");
+  c.fillStyle = INK; c.font = "700 140px " + HEAD; var y = lines(c, ["I want a", "say in AI", "because…"], X0 - 6, 560, 130);
+  var reason = OPT.reason.replace(/^I signed up because\s*/i, ""); reason = reason.charAt(0).toUpperCase() + reason.slice(1);
+  var f = fit(c, reason, "italic 500 #px " + HEAD, X1 - X0, 1520 - y - 40, 1.3, 78, 46), lh = Math.round(f.s * 1.3);
+  y += 60; c.fillStyle = "rgba(23,21,18,.22)"; for (var i = 0; i < Math.max(f.lines.length, 3); i++) c.fillRect(X0, y + i * lh + 18, X1 - X0, 2);
+  c.fillStyle = RUST; lines(c, f.lines, X0, y, lh); footer(c, "#3E3A33", "ADD YOURS · OURFUTURESFIRST.ORG"); return [A[0]]; } });
+/* 6. Question, two slides: dark question, cream answer */
+D.push({ name: "6 · Question (2 slides)", bg: ["story-bg-dusk.jpg", "story-bg-dawn-2.jpg"], draw: function (b) {
+  var A = canvas(b[0], DARK), c = A[1]; header(c, "01 / 02", "rgba(242,236,223,.7)", "rgba(242,236,223,.18)");
+  c.fillStyle = LIGHT; c.font = "700 150px " + HEAD; lines(c, ["Who decides", "how fast AI", "gets built?"], X0 - 6, 600, 140); next(c, "rgba(242,236,223,.85)");
+  var B = canvas(b[1]), d = B[1]; header(d, "02 / 02", MUTE, "rgba(23,21,18,.16)");
+  d.fillStyle = INK; d.font = "700 120px " + HEAD; lines(d, ["It should", "include us."], X0 - 6, 520, 116);
+  var y = whatPara(d, 760, 50, INK, INK); quoteBlock(d, y + 50, 1400, "#26231F", RUST, 52); return [A[0], B[0]]; } });
+/* 7. Three slides: hook, problem, ask + your reason */
+D.push({ name: "7 · Three slides", bg: ["story-bg-dawn-1.jpg", "", "story-bg-dawn-2.jpg"], draw: function (b) {
+  var out = [];
+  var A = canvas(b[0]), c = A[1]; header(c, "01 / 03", MUTE, "rgba(23,21,18,.16)");
+  c.fillStyle = INK; c.font = "700 170px " + HEAD; lines(c, ["We deserve", "a say in", "our future."], X0 - 6, 600, 152); next(c, "#3E3A33"); out.push(A[0]);
+  var B = canvas(null, CREAM), d = B[1]; grain(d, 10); header(d, "02 / 03", MUTE, "rgba(23,21,18,.16)");
+  d.fillStyle = RUST; d.font = "700 30px " + SANS; sp(d, 5); d.fillText("THE PROBLEM", X0, 500); sp(d, 0);
+  d.fillStyle = INK; d.font = "700 104px " + HEAD; var y = lines(d, wrap(d, "AI companies are racing to build superintelligence.", X1 - X0), X0 - 4, 640, 104);
+  d.font = "500 54px " + SANS; d.fillStyle = "#2B2823"; lines(d, wrap(d, "They’re gambling with the future of the generation that will live with it longest.", X1 - X0), X0, y + 60, 80); next(d, "#3E3A33"); out.push(B[0]);
+  var C = canvas(b[2]), e = C[1]; header(e, "03 / 03", MUTE, "rgba(23,21,18,.16)");
+  e.fillStyle = RUST; e.font = "700 30px " + SANS; sp(e, 5); e.fillText("WHAT WE’RE ASKING", X0, 500); sp(e, 0);
+  e.fillStyle = INK; e.font = "700 84px " + HEAD; y = lines(e, wrap(e, "An international agreement on a safe pace for AI.", X1 - X0), X0 - 4, 620, 90);
+  quoteBlock(e, y + 60, 1400, "#26231F", RUST, 52); out.push(C[0]); return out; } });
+/* 8. Big type: name stacked huge (customizable: colour theme) */
+var THEMES = { cream: [CREAM, INK, RUST], rust: ["#B9502C", "#FBF3E6", "#FFD9A8"], dark: [DARK, LIGHT, GOLD], slate: ["#5E6B7A", "#F5F0E4", "#F2B880"] };
+D.push({ name: "8 · Big type (1 slide, colour themes)", bg: [], draw: function (b) {
+  var t = THEMES[OPT.theme] || THEMES.cream, A = canvas(null, t[0]), c = A[1]; grain(c, 12);
+  c.fillStyle = t[1]; c.font = "800 268px " + HEAD; lines(c, ["Our", "futures"], X0 - 14, 640, 236); c.fillStyle = t[2]; c.fillText("first.", X0 - 14, 640 + 472);
+  c.fillStyle = t[1]; c.font = "500 56px " + SANS; lines(c, wrap(c, "Students asking for a safe pace for AI development.", X1 - X0), X0, 1290, 80);
+  footer(c, t[1], "ADD YOUR NAME · OURFUTURESFIRST.ORG"); return [A[0]]; } });
+/* 9. Dusk: the mockup's first slide at night, in the site's own dark and gold */
+D.push({ name: "9 · Dusk (1 slide)", bg: ["story-bg-dusk.jpg"], draw: function (b) {
+  var A = canvas(b[0], DARK), c = A[1]; header(c, "", "rgba(242,236,223,.7)", "rgba(242,236,223,.18)");
+  c.fillStyle = LIGHT; c.font = "700 164px " + HEAD; lines(c, ["We deserve", "a say in"], X0 - 6, 560, 146); c.fillStyle = GOLD; c.fillText("our future.", X0 - 6, 852);
+  bar(c, X0, 912, 110, 10, GOLD); c.fillStyle = LIGHT; c.font = "500 56px " + SANS; lines(c, wrap(c, "AI companies are racing to build superintelligence and gambling with our lives.", X1 - X0), X0, 1040, 82);
+  footer(c, "rgba(242,236,223,.85)", "ADD YOUR NAME · OURFUTURESFIRST.ORG"); return [A[0]]; } });
+/* 10. Wash: full watercolour, centred */
+D.push({ name: "10 · Wash (1 slide)", bg: ["story-bg-wash.jpg"], draw: function (b) {
+  var A = canvas(b[0]), c = A[1]; c.textAlign = "center";
+  c.fillStyle = INK; c.font = "700 30px " + SANS; sp(c, 6); c.fillText("OUR FUTURES FIRST", W / 2, 330); sp(c, 0);
+  c.font = "700 150px " + HEAD; lines(c, ["AI is moving", "fast."], W / 2, 640, 140);
+  c.font = "italic 500 150px " + HEAD; c.fillText("We want a say.", W / 2, 960);
+  c.font = "600 54px " + SANS; c.fillStyle = "#1E1B17"; lines(c, wrap(c, "A student open letter for a safe pace for AI development.", 820), W / 2, 1140, 78);
+  c.font = "700 30px " + SANS; sp(c, 6); c.fillText("OURFUTURESFIRST.ORG", W / 2, 1600); sp(c, 0); c.textAlign = "left"; return [A[0]]; } });
+
+var fonts = document.fonts ? Promise.all(["700 100px \"EB Garamond\"", "800 100px \"EB Garamond\"", "italic 500 100px \"EB Garamond\"", "500 40px \"Nunito Sans\"", "600 40px \"Nunito Sans\"", "700 40px \"Nunito Sans\""].map(function (f) { return document.fonts.load(f); })) : Promise.resolve();
+var only = q.get("d");
+window.DONE = fonts.then(function () {
+  return D.reduce(function (p, d, i) { if (only && +only !== i + 1) return p;
+    return p.then(function () { return Promise.all(d.bg.map(function (f) { return f ? pic(f) : null; })); })
+      .then(function (b) { d.draw(b).forEach(function (cv, k) { var im = new Image(); im.src = cv.toDataURL("image/png"); im.title = d.name; im.dataset.d = i + 1; im.dataset.s = k + 1; document.body.appendChild(im); }); }); }, Promise.resolve());
+}).then(function () { return true; });
+</script>
+</body></html>
