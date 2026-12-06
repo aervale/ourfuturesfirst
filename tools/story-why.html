@@ -9,7 +9,7 @@
 var W = 1080, H = 1920, X0 = 108, X1 = 972, HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif';
 var q = new URLSearchParams(location.search), LIGHT = !!q.get("light");
 var ACC = q.get("acc") || (LIGHT ? "#24345A" : "#E2B565"), INK = q.get("ink") || (LIGHT ? "#1E1A16" : "#F4EEDF");
-var REASON = q.get("reason") || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+var REASON = q.get("reason") || "I joined because I want humans to remain in control of our future. If you’re concerned too, read the letter and add your name!";
 var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
 function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
 function put(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }

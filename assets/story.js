@@ -46,7 +46,7 @@
      then the signer's own reason, beside a rust bar. No link on the picture: the space under the reason is left for
      Instagram's own link sticker. storySlides(quote, base) resolves to [slide 1, slide 2] as PNG Blobs; an empty quote
      uses STORY_QUOTE. Preview: tools/story.html?k=2 (and &slide=2, &quote=...). */
-  var QUOTE = window.STORY_QUOTE = "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = "I joined because I want humans to remain in control of our future. If you’re concerned too, read the letter and add your name!";
   var PAPER_INK = "#171512", PAPER_MUTE = "#5F5A51", RUST = "#C2552F", X0 = 108, X1 = 972;
   window.STORY_QUOTE_MAX = 240;
   window.storySlides = function (quote, base) {

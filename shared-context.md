@@ -483,6 +483,8 @@ that makes it true.
   the story window, our wording by default, kept in the browser as `off_story_quote`, max 240 characters). No link on the
   picture: the space under the reason is for Instagram's link sticker. Share sends both PNGs to the share sheet; whether
   Instagram takes two at once from it is untested on a real phone. Preview `tools/story.html?k=2&slide=2&quote=...`.
+- 2026-12-06 David: default "Why I joined" wording is "I joined because I want humans to remain in control of our future. If
+  you’re concerned too, read the letter and add your name!" (`STORY_QUOTE` in `assets/story.js`).
 - 2026-12-05 David: every share button now tags its link: Copy `s=c` (new), Text `t`, WhatsApp `w`, Threads `h`,
   Instagram `i`, phone share sheet `n`, invitation email `e` (migration `copy_link_source`). Only a link copied by hand
   from the box is untagged. Admin Sharing tab: one "By channel" table (shares, opens, opens per share) and a 14-day
