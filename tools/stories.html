@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Contact sheet of the two-slide Instagram stories (April, 2026-12-06), every slide drawn by the real code and shown
+     small: the five the site offers (assets/story-set.js), a dark Dawn dust kept only here, and the ones not on the
+     site (Eclipse, Campuses; Hourglass, Ribbons and Dawn from assets/story.js). All through tools/story.html.
+     Click a slide to open it full size. ?reason=... shows your own words on every second slide. -->
+<html lang="en"><head><meta charset="utf-8"><title>Story gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,500&family=Nunito+Sans:wght@400..800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#171822;color:#ddd;font:15px "Nunito Sans",system-ui,sans-serif}
+main{padding:24px 34px 40px;max-width:1460px}
+h2{margin:26px 0 6px;color:#D3993C;font:700 22px "Nunito Sans",system-ui,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:34px}
+.set p{margin:0 0 8px;letter-spacing:.04em}
+.set div{display:flex;gap:9px}
+.set img,.set i{display:block;width:226px;height:402px;background:#0c0c10;cursor:zoom-in}
+iframe{position:absolute;left:-9999px;top:0;width:1080px;height:1920px;border:0}
+.foot{margin-top:26px;color:#aaa}
+</style></head><body><main id="m"></main>
+<script>
+var W = 1080, H = 1920, X0 = 108, X1 = 972, HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif';
+var QR = new URLSearchParams(location.search).get("reason"), REASON = QR || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+/* load one of the preview pages out of sight and hand back its pictures once they are drawn */
+function grab(url, n) { return new Promise(function (done) { var f = document.createElement("iframe"); f.src = url; document.body.appendChild(f);
+  var t = setInterval(function () { var d = f.contentDocument, im = d ? Array.prototype.slice.call(d.images) : [];
+    if (im.length >= n && im.every(function (i) { return i.complete && i.naturalWidth; })) { clearInterval(t); done(im.slice(0, n)); } }, 250); }); }
+function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
+function put(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }
+/* slide 2 for a one-slide story, as tools/story-why.html draws it: slide 1 blurred and veiled, the reason beside an accent bar */
+function why(img, light, acc, sans) { /* sans: the reason in the bold sans of the eclipse story, so both its slides share a face */ var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var e = cv.getContext("2d");
+  var ACC = acc || (light ? "#24345A" : "#D3993C"), INK = light ? "#1E1A16" : "#F4EEDF", LAB = light ? "#A8731C" : "#D3993C"; /* the small labels are one gold everywhere */
+  e.filter = "blur(46px)"; e.drawImage(img, -120, -120, W + 240, H + 240); e.filter = "none";
+  e.fillStyle = light ? "rgba(248,243,233,.6)" : "rgba(8,10,20,.55)"; e.fillRect(0, 0, W, H);
+  e.fillStyle = LAB; e.font = "700 30px " + SANS; try { e.letterSpacing = "5px"; } catch (x) {} e.fillText("WHY I JOINED", X0, 300); try { e.letterSpacing = "0px"; } catch (x) {}
+  var s = sans ? 70 : 86, L; do { e.font = (sans ? "700 " + s + "px " + SANS : "500 " + s + "px " + HEAD); L = wrap(e, REASON, X1 - X0 - 44); if (L.length * s * 1.2 <= 700) break; s -= 2; } while (s > 50);
+  var lh = Math.round(s * 1.2); e.fillStyle = INK; var y = put(e, L, X0 + 44, 470, lh);
+  e.fillStyle = ACC; e.fillRect(X0, 470 - s * .82, 9, (L.length - 1) * lh + s * 1.08);
+  e.fillStyle = INK; e.globalAlpha = .85; e.font = "500 44px " + SANS; put(e, wrap(e, WHAT, X1 - X0), X0, y + 70, 64); e.globalAlpha = 1;
+  return cv.toDataURL("image/png"); }
+/* ?reason=your own words puts them on every second slide (the preview pages take &reason=, the site story &quote=) */
+var V = "&v=" + Date.now() + (QR ? "&quote=" + encodeURIComponent(QR) : "");
+var SETS = [
+  { h: "On the site now (the five choices in the Instagram window)" },
+  { name: "Map, light", from: ["story.html?k=0", 2] },
+  { name: "Map, dark", from: ["story.html?k=1", 2] },
+  { name: "Dawn dust", from: ["story.html?k=2", 2] },
+  { name: "7  Night quad", from: ["story.html?k=3", 2] },
+  { name: "8  Misty quad", from: ["story.html?k=4", 2] },
+  { h: "Kept here only" },
+  { name: "Dawn dust, dark", from: ["story.html?id=dawn-dust-dark", 2] },
+  { h: "Not on the site" },
+  { name: "Eclipse", from: ["story.html?id=eclipse", 2] },
+  { name: "9  Campuses", from: ["story.html?id=campuses", 2] },
+  { name: "Hourglass", from: ["story.html?old=1&k=0&next=1", 1], why: 1 },
+  { name: "Ribbons", from: ["story.html?old=1&k=1&next=1", 1], why: 1 },
+  { name: "Dawn", from: ["story.html?old=1&k=2", 2] }
+];
+var m = document.getElementById("m"), row = null, left = 0;
+function show(box, src, title) { var i = new Image(); i.src = src; i.title = title; i.onclick = function () { window.open(src); }; box.appendChild(i); }
+document.fonts.load("500 80px \"EB Garamond\"").then(function () { return document.fonts.load("700 30px \"Nunito Sans\""); }).then(function () {
+  SETS.forEach(function (st) {
+    if (st.h) { var h = document.createElement("h2"); h.textContent = st.h; m.appendChild(h); row = document.createElement("div"); row.className = "row"; m.appendChild(row); return; }
+    var set = document.createElement("div"), p = document.createElement("p"), d = document.createElement("div"); set.className = "set"; p.textContent = st.name;
+    set.appendChild(p); set.appendChild(d); row.appendChild(set); left++;
+    var got = grab(st.from[0] + V, st.from[1]);
+    got.then(function (im) { im.forEach(function (x, k) { show(d, x.src, st.name + ", slide " + (k + 1)); });
+      if (st.why) show(d, why(im[0], st.light, st.acc, st.sans), st.name + ", slide 2");
+      if (!--left) document.title = "ready"; });
+  });
+  var f = document.createElement("p"); f.className = "foot"; f.textContent = "Second slide is optional on every story: the person can turn it off or write their own reason."; m.appendChild(f);
+});
+</script></body></html>

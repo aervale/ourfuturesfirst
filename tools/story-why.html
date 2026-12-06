@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Optional slide 2 ("Why I joined") for any one-slide story: slide 1 blurred and washed behind the person's reason.
+     ?src=<slide 1 image>&light=1&acc=%23hex&ink=%23hex&reason=... -->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,500&family=Nunito+Sans:wght@400..800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#222}img{display:block;width:1080px;height:1920px}</style>
+</head><body>
+<script>
+var W = 1080, H = 1920, X0 = 108, X1 = 972, HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif';
+var q = new URLSearchParams(location.search), LIGHT = !!q.get("light");
+var ACC = q.get("acc") || (LIGHT ? "#24345A" : "#E2B565"), INK = q.get("ink") || (LIGHT ? "#1E1A16" : "#F4EEDF");
+var REASON = q.get("reason") || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
+function put(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }
+var fonts = Promise.all(["500 80px \"EB Garamond\"", "700 200px \"EB Garamond\"", "500 40px \"Nunito Sans\"", "700 26px \"Nunito Sans\""].map(function (f) { return document.fonts.load(f); }));
+window.DONE = fonts.then(function () { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.src = q.get("src"); }); }).then(function (img) {
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var e = cv.getContext("2d");
+  var BL = +(q.get("blur") || 46), Y0 = +(q.get("y0") || 0), Y1 = +(q.get("y1") || img.height);
+  e.filter = "blur(" + BL + "px)"; e.drawImage(img, 0, Y0, img.width, Y1 - Y0, -120, -120, W + 240, H + 240); e.filter = "none";
+  e.fillStyle = LIGHT ? "rgba(248,243,233," + (q.get("veil") || ".6") + ")" : "rgba(8,10,20," + (q.get("veil") || ".55") + ")"; e.fillRect(0, 0, W, H);
+  e.fillStyle = LIGHT ? "#A8731C" : "#D3993C"; /* April: the small labels are one gold everywhere */ e.font = "700 30px " + SANS; try { e.letterSpacing = "5px"; } catch (x) {} e.fillText("WHY I JOINED", X0, 300); try { e.letterSpacing = "0px"; } catch (x) {}
+  /* April, 2026-12-06: the person's own words sit beside an accent bar (no quotation mark, no rule under them) */
+  var s = 86, L; do { e.font = "500 " + s + "px " + HEAD; L = wrap(e, REASON, X1 - X0 - 44); if (L.length * s * 1.2 <= 700) break; s -= 2; } while (s > 50);
+  var lh = Math.round(s * 1.2); e.fillStyle = INK; var y = put(e, L, X0 + 44, 470, lh);
+  e.fillStyle = ACC; e.fillRect(X0, 470 - s * .82, 9, (L.length - 1) * lh + s * 1.08);
+  e.fillStyle = INK; e.globalAlpha = .85; e.font = "500 44px " + SANS; put(e, wrap(e, WHAT, X1 - X0), X0, y + 70, 64); e.globalAlpha = 1;
+  var im = new Image(); im.src = cv.toDataURL("image/png"); document.body.appendChild(im); return true;
+});
+</script></body></html>

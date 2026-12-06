@@ -1,0 +1,222 @@
+/* The Instagram stories the site offers (April, 2026-12-06): five two-slide stories chosen from David's previews
+   (tools/story-stardust.html, tools/story-gen.html): Map (light), Map (dark), Dawn dust, Night quad, Misty quad.
+   Eclipse, Campuses and a dark Dawn dust are drawn here too, by id, for tools/stories.html only.
+   Slide 1 is the story; slide 2 is "Why I joined" with the signer's own words beside an accent bar (the box in the
+   story window, kept in the browser as off_story_quote; our wording when empty). Loaded after assets/story.js, whose
+   three older stories stay reachable as storyImageOld / storySlidesOld (previews only).
+     storySlides(quote, base, k, board) resolves to [slide 1, slide 2] as JPEG Blobs. k is a number (the place in
+       STORY_BACKGROUNDS) or an id ("eclipse", "campuses", "dawn-dust-dark" are not offered on the site).
+       board is { unis: [{x, y, n}], land, edge } for the map (the site's live board and its map outline).
+     storyImage(n, k, base, opt) resolves to slide 1 only.
+   The small labels "OUR FUTURES FIRST" and "WHY I JOINED" are one gold everywhere: STORY_LABEL.dark on dark slides,
+   STORY_LABEL.light (the same gold, deeper so it reads on cream) on light ones.
+   Browsers keep this file for 4 hours: after changing it, bump ?v= on its <script> tag in index.html. */
+(function () {
+  var W = 1080, H = 1920, X0 = 108, X1 = 972,
+      HEAD = '"EB Garamond", Garamond, Georgia, serif', SANS = '"Nunito Sans", system-ui, -apple-system, sans-serif',
+      PRATA = '"Prata", Georgia, serif', CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", LIGHT = "#F2ECDF",
+      LABEL = "#D3993C", LABEL_LIGHT = "#A8731C";
+  window.STORY_LABEL = { dark: LABEL, light: LABEL_LIGHT };
+  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+  window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
+  var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+
+  var SET = [
+    { id: "map-light", name: "Map, light", color: "#F5F0E4", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
+    { id: "map-dark", name: "Map, dark", color: "#0D0E12", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
+    { id: "dawn-dust", name: "Dawn dust", file: "story-bg-dawn-1.jpg", slides: 2, alt: "We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives." },
+    { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "Put our futures first. Students asking for a safe pace on AI." },
+    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "There’s still time to set a safe pace. A student-led open letter on AI." }
+  ];
+
+  /* ---- small helpers (as in David's preview pages) ---- */
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { return (r() + r() + r() + r() - 2) / 2; }
+  function picture(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
+  function sp(c, px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+  function lines(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }
+  function centre(c, L, y, lh) { c.textAlign = "center"; L.forEach(function (l) { c.fillText(l, W / 2, y); y += lh; }); c.textAlign = "left"; return y; }
+  function caps(c, t, x, y, col, size, align) { c.fillStyle = col; c.font = "700 " + (size || 26) + "px " + SANS; sp(c, 5); c.textAlign = align || "left"; c.fillText(t, x, y); sp(c, 0); c.textAlign = "left"; }
+  function fit(c, t, font, w, maxH, lh, big, small) { var s = big, L; do { c.font = font.replace("#", s); L = wrap(c, t, w); if (L.length * s * lh <= maxH && L.every(function (l) { return c.measureText(l).width <= w; })) break; s -= 2; } while (s > small); return { s: s, lines: L }; }
+  function canvas(fill, img) { var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d"); if (fill) { c.fillStyle = fill; c.fillRect(0, 0, W, H); } if (img) c.drawImage(img, 0, 0, W, H); c.textBaseline = "alphabetic"; return [cv, c]; }
+  function grain(c, a) { var g = c.getImageData(0, 0, W, H), d = g.data, r = rng(7); for (var i = 0; i < d.length; i += 4) { var n = (r() - .5) * a; d[i] += n; d[i + 1] += n; d[i + 2] += n; } c.putImageData(g, 0, 0); }
+  /* one grain of dust: most tiny and faint, a few larger with a soft glow; drawn additively */
+  var DUST = ["#FFE7B0", "#F3C979", "#D9A04A", "#FFF4DA", "#E8B25E"];
+  function grainOf(c, r, x, y, scale, alpha) { var z = Math.pow(r(), 3.2), s = (.5 + z * 3.2) * (scale || 1), a = (.25 + r() * .75) * (alpha == null ? 1 : alpha);
+    c.globalAlpha = a; c.fillStyle = DUST[(r() * DUST.length) | 0];
+    if (s > 2.2) { var g = c.createRadialGradient(x, y, 0, x, y, s * 4); g.addColorStop(0, "rgba(255,226,160,.55)"); g.addColorStop(1, "rgba(255,226,160,0)"); c.fillStyle = g; c.fillRect(x - s * 4, y - s * 4, s * 8, s * 8); c.fillStyle = "#FFF1CF"; }
+    c.beginPath(); c.arc(x, y, s, 0, 6.283); c.fill(); }
+  function begin(c) { c.save(); c.globalCompositeOperation = "lighter"; }
+  function end(c) { c.restore(); c.globalAlpha = 1; }
+  function field(c, r, n, x0, y0, x1, y1, scale, alpha) { begin(c); for (var i = 0; i < n; i++) grainOf(c, r, x0 + r() * (x1 - x0), y0 + r() * (y1 - y0), scale, alpha); end(c); }
+  /* "NEXT" and an arrow at the right of every first slide */
+  function nextTag(c, col, y) { y = y || 1592; c.save(); c.shadowBlur = 0; c.shadowColor = "transparent"; c.globalAlpha = 1; c.fillStyle = col; c.font = "600 28px " + SANS; sp(c, 4); c.textAlign = "right"; c.fillText("NEXT", X1 - 64, y); sp(c, 0);
+    c.strokeStyle = col; c.lineWidth = 3.5; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(X1 - 30, y - 10); c.lineTo(X1, y - 10); c.moveTo(X1 - 11, y - 21); c.lineTo(X1, y - 10); c.lineTo(X1 - 11, y + 1); c.stroke(); c.restore(); }
+  /* slide 1 out of focus under a veil: the ground for slide 2 of the one-picture stories */
+  function blurred(src, light) { var B = canvas(light ? "#F5F0E4" : "#0A0B10"), e = B[1]; e.filter = "blur(46px)"; e.drawImage(src, -120, -120, W + 240, H + 240); e.filter = "none";
+    e.fillStyle = light ? "rgba(248,243,233,.6)" : "rgba(8,10,20,.55)"; e.fillRect(0, 0, W, H); return B; }
+  /* slide 2's words: the label, the signer's reason beside an accent bar, then what the letter is. The bottom stays clear for Instagram's link sticker. */
+  function why(e, quote, o) {
+    caps(e, "WHY I JOINED", X0, 300, o.label, 30);
+    var f = fit(e, quote, "500 #px " + HEAD, X1 - X0 - 44, 700, 1.2, 86, 44), lh = Math.round(f.s * 1.2); e.fillStyle = o.ink;
+    var y = lines(e, f.lines, X0 + 44, 470, lh);
+    e.fillStyle = o.bar; e.fillRect(X0, 470 - f.s * .82, 9, (f.lines.length - 1) * lh + f.s * 1.08);
+    e.fillStyle = o.ink; e.globalAlpha = .85; e.font = "500 44px " + SANS; lines(e, wrap(e, WHAT, X1 - X0), X0, y + 70, 64); e.globalAlpha = 1;
+  }
+
+  /* ---- Dawn dust: cream paper over a watercolour dawn, gold dust rising from it. dark: the same at night. ---- */
+  function dawnDust(quote, base, dark) {
+    return Promise.all([picture(base + "story-bg-dawn-1.jpg"), picture(base + "story-bg-dawn-2.jpg")]).then(function (b) {
+      var ink = dark ? LIGHT : INK, soft = dark ? "rgba(242,236,223,.9)" : "#26231F", mute = dark ? "rgba(242,236,223,.62)" : MUTE,
+          label = dark ? LABEL : LABEL_LIGHT, bar = dark ? LABEL : RUST, rule = dark ? "rgba(242,236,223,.2)" : "rgba(23,21,18,.16)";
+      function ground(img, seed, n, reach) {
+        var A = canvas(dark ? "#0D0E12" : CREAM), c = A[1], r = rng(seed), i, x, y;
+        if (img && !dark) c.drawImage(img, 0, 0, W, H);
+        if (img && dark) { /* the dawn kept low on the horizon: the picture dimmed, and night laid over its upper part */
+          c.filter = "brightness(.62) saturate(1.25)"; c.drawImage(img, 0, 0, W, H); c.filter = "none";
+          var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(11,12,17,1)"); g.addColorStop(.52, "rgba(11,12,17,.97)"); g.addColorStop(.74, "rgba(13,13,17,.62)"); g.addColorStop(1, "rgba(16,12,10,.3)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+          field(c, r, 420, 0, 0, W, 1100, .5, .28); }
+        begin(c); for (i = 0; i < n; i++) { x = r() * W; y = H - Math.pow(r(), 2.2) * reach; grainOf(c, r, x, y, dark ? .8 : .7, dark ? .95 : .8); } end(c);
+        if (!dark) { c.save(); c.globalCompositeOperation = "multiply"; for (i = 0; i < 900; i++) { x = r() * W; y = 1350 - Math.pow(r(), 2.5) * 260; c.globalAlpha = .15 + r() * .3; c.fillStyle = "#C98A3A"; c.beginPath(); c.arc(x, y, .5 + Math.pow(r(), 4) * 1.6, 0, 6.283); c.fill(); } c.restore(); c.globalAlpha = 1; }
+        return A;
+      }
+      function header(c, num) { caps(c, "OUR FUTURES FIRST", X0, 300, label); caps(c, "0" + num + " / 02", X1 + 5, 300, mute, 26, "right"); c.fillStyle = rule; c.fillRect(X0, 327, X1 - X0, 2); }
+      var A = ground(b[0], 53, dark ? 6500 : 5000, dark ? 660 : 760), c = A[1]; header(c, 1);
+      c.fillStyle = ink; c.font = "700 164px " + HEAD; lines(c, ["We deserve", "a say in", "our future."], X0 - 6, 560, 146);
+      c.fillStyle = bar; c.fillRect(X0, 912, 110, 10); c.fillStyle = ink; c.font = "500 56px " + SANS;
+      lines(c, wrap(c, "AI companies are racing to build superintelligence and gambling with our lives.", X1 - X0), X0, 1040, 82);
+      nextTag(c, dark ? LIGHT : "#3E3A33");
+      var B = ground(b[1], 54, dark ? 5000 : 3500, dark ? 620 : 520), d = B[1]; header(d, 2);
+      d.fillStyle = ink; d.font = "700 56px " + SANS; d.fillText("Our Futures First", X0, 480); var w0 = d.measureText("Our Futures First ").width; d.font = "500 56px " + SANS;
+      var L = wrap(d, "is a student-led open letter calling for an international agreement on a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
+      var y = lines(d, wrap(d, L.slice(1).join(" "), X1 - X0), X0, 562, 82);
+      var f = fit(d, quote, "500 #px " + SANS, X1 - X0 - 40, 1360 - y - 80, 1.45, 60, 34); d.fillStyle = soft; var top = y + 80 + f.s, lh = Math.round(f.s * 1.45);
+      lines(d, f.lines, X0 + 40, top, lh); d.fillStyle = bar; d.fillRect(X0, top - f.s * .9, 8, (f.lines.length - 1) * lh + f.s * 1.2);
+      return [A[0], B[0]];
+    });
+  }
+
+  /* ---- a night picture with the words in its quiet upper half (Misty quad, Campuses) ---- */
+  function photo(d, quote, base) {
+    return Promise.all([picture(base + "story-night-" + d.f + ".jpg"), picture(base + "story-night-" + d.f + "b.jpg")]).then(function (b) {
+      var A = canvas("#0B0D16", b[0]), c = A[1], g = c.createLinearGradient(0, 0, 0, 1150);
+      g.addColorStop(0, d.veil.replace("A", ".55")); g.addColorStop(.6, d.veil.replace("A", ".35")); g.addColorStop(1, d.veil.replace("A", "0")); c.fillStyle = g; c.fillRect(0, 0, W, 1150);
+      caps(c, "OUR FUTURES FIRST", X0, 300, LABEL);
+      c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 24; c.fillStyle = "#F4EEDF"; c.font = d.prata ? "400 " + d.size + "px " + PRATA : "700 " + d.size + "px " + HEAD;
+      var y = d.top; d.head.forEach(function (h) { c.fillText(h, X0, y); y += d.size * (d.prata ? 1.12 : .95); });
+      c.font = "600 50px " + SANS; lines(c, wrap(c, d.sub, X1 - X0), X0, y + 60, 70); c.shadowColor = "transparent"; c.shadowBlur = 0;
+      nextTag(c, "#F4EEDF");
+      var B = canvas("#0B0D16", b[1] || b[0]), e = B[1]; e.fillStyle = d.veil.replace("A", ".62"); e.fillRect(0, 0, W, H);
+      why(e, quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
+      return [A[0], B[0]];
+    });
+  }
+  var NIGHT = { f: 7, prata: 1, veil: "rgba(8,12,30,A)", head: ["Put our", "futures first."], size: 124, top: 560, sub: "Students asking for a safe pace on\u00a0AI." },
+      MISTY = { f: 9, veil: "rgba(30,40,70,A)", head: ["There’s still", "time to set", "a safe pace."], size: 140, top: 540, sub: "A student-led open letter on AI." },
+      CAMPUSES = { f: 10, veil: "rgba(8,12,30,A)", head: ["Students across", "the country", "want a say."], size: 130, top: 540, sub: "One open letter for a safe pace on AI." };
+
+  /* ---- the site's own map on paper, a star per university sized by sign-ups ---- */
+  function usMap(c, top, board, light) {
+    if (!board || !board.land) return;
+    var sc = 1.08, ox = (W - 945 * sc) / 2 - 16 * sc, oy = top - 8 * sc, ink = light ? "23,21,18" : "236,234,224";
+    c.save(); c.setTransform(sc, 0, 0, sc, ox, oy); c.lineJoin = "round";
+    var land = new Path2D(board.land); c.fillStyle = "rgba(" + ink + (light ? ",.045)" : ",.05)"); c.fill(land); c.strokeStyle = "rgba(" + ink + (light ? ",.38)" : ",.24)"); c.lineWidth = 1.1 / sc; c.stroke(land);
+    if (board.edge) { c.strokeStyle = "rgba(" + ink + (light ? ",.13)" : ",.09)"); c.stroke(new Path2D(board.edge)); }
+    var unis = (board.unis || []).filter(function (u) { return u.x != null; }).sort(function (a, b) { return b.n - a.n; }), most = unis.length ? unis[0].n : 1;
+    var STAR = new Path2D("M0 -30L3.81 -7.82L11.5 -11.5L7.82 -3.81L30 0L7.82 3.81L11.5 11.5L3.81 7.82L0 30L-3.81 7.82L-11.5 11.5L-7.82 3.81L-30 0L-7.82 -3.81L-11.5 -11.5L-3.81 -7.82Z"),
+      FACET = new Path2D("M0 0L0 -30L3.81 -7.82ZM0 0L11.5 -11.5L7.82 -3.81ZM0 0L30 0L7.82 3.81ZM0 0L11.5 11.5L3.81 7.82ZM0 0L0 30L-3.81 7.82ZM0 0L-11.5 11.5L-7.82 3.81ZM0 0L-30 0L-7.82 -3.81ZM0 0L-11.5 -11.5L-3.81 -7.82Z"),
+      LIT = new Path2D("M0 0L-3.81 -7.82L0 -30ZM0 0L3.81 -7.82L11.5 -11.5ZM0 0L7.82 -3.81L30 0ZM0 0L7.82 3.81L11.5 11.5ZM0 0L3.81 7.82L0 30ZM0 0L-3.81 7.82L-11.5 11.5ZM0 0L-7.82 3.81L-30 0ZM0 0L-7.82 -3.81L-11.5 -11.5Z");
+    unis.forEach(function (u) { var rad = 5 + 17 * Math.sqrt(u.n / most), R = rad * 1.5, k = R / 30;
+      c.save(); c.translate(u.x, u.y); c.scale(k, k);
+      var g = c.createLinearGradient(-30, -30, 30, 30); g.addColorStop(0, "#FFF8E1"); g.addColorStop(.25, "#F6D27A"); g.addColorStop(.5, "#DDA23F"); g.addColorStop(.78, "#A8681E"); g.addColorStop(1, "#5E3A0E");
+      c.shadowColor = light ? "rgba(168,104,30,.35)" : "rgba(246,210,122,.5)"; c.shadowBlur = 2.4 * sc * 2; c.fillStyle = g; c.fill(STAR); c.shadowColor = "transparent";
+      c.strokeStyle = "rgba(42,23,3,.55)"; c.lineWidth = .6 / k / sc * 2; c.stroke(STAR);
+      c.globalAlpha = .5; c.fillStyle = "#3B2205"; c.fill(FACET); c.globalAlpha = .22; c.fillStyle = "#FFF6DC"; c.fill(LIT); c.globalAlpha = 1; c.restore(); });
+    c.restore();
+  }
+  function map(quote, base, board, light) {
+    var A = canvas(light ? CREAM : "#0D0E12"), c = A[1], g = c.createLinearGradient(0, 0, 0, H), ink = light ? INK : LIGHT;
+    if (light) { g.addColorStop(0, "#F7F2E7"); g.addColorStop(1, "#F1E9DA"); c.fillStyle = g; c.fillRect(0, 0, W, H); grain(c, 9); }
+    else { /* night sky: near-black, a faint warm haze low down, a little dust */
+      g.addColorStop(0, "#0B0D13"); g.addColorStop(.6, "#0E0E12"); g.addColorStop(1, "#16110D"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      var hz = c.createRadialGradient(W / 2, 1400, 0, W / 2, 1400, 900); hz.addColorStop(0, "rgba(201,120,52,.22)"); hz.addColorStop(1, "rgba(201,120,52,0)"); c.fillStyle = hz; c.fillRect(0, 0, W, H);
+      field(c, rng(23), 500, 0, 0, W, H, .5, .25); }
+    caps(c, "OUR FUTURES FIRST", W / 2, 300, light ? LABEL_LIGHT : LABEL, 26, "center");
+    var L = ["Students everywhere", "are adding", "their voice."], s = 124;
+    do { c.font = "700 " + s + "px " + HEAD; s -= 2; } while (Math.max.apply(null, L.map(function (l) { return c.measureText(l).width; })) > 880 && s > 70);
+    c.fillStyle = ink; centre(c, L, 480, (s + 2) * 1.02);
+    usMap(c, 810, board, light);
+    c.fillStyle = light ? "#2B2823" : LIGHT; c.font = "500 56px " + SANS; centre(c, ["One letter for a safe pace for AI."], 1530, 78);
+    caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1600, light ? "#3E3A33" : "rgba(242,236,223,.8)", 26, "center"); nextTag(c, light ? "#3E3A33" : LIGHT, 1700);
+    var B = blurred(A[0], light); why(B[1], quote, light ? { label: LABEL_LIGHT, bar: "#24345A", ink: "#1E1A16" } : { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
+    return Promise.resolve([A[0], B[0]]);
+  }
+
+  /* ---- Eclipse, laid out after April's Canva poster: the eclipse high up with a bead of light, the name large under
+     it, three facts with small icons, one line at the bottom left. The corona and the low clouds are dust. ---- */
+  function eclipse(quote) {
+    var A = canvas("#07070A"), c = A[1], r = rng(37), i, a, d, g;
+    g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#07070A"); g.addColorStop(.55, "#0C0A0A"); g.addColorStop(1, "#140C07"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    field(c, r, 520, 0, 0, W, 1000, .5, .22);
+    var cx = W / 2, cy = 610, R = 285, fa = -.14, fx = cx + Math.cos(fa) * R, fy = cy + Math.sin(fa) * R;
+    begin(c);
+    g = c.createRadialGradient(cx, cy, R * .92, cx, cy, R * 2.2); g.addColorStop(0, "rgba(255,170,80,.5)"); g.addColorStop(.16, "rgba(240,130,50,.26)"); g.addColorStop(.5, "rgba(200,90,30,.09)"); g.addColorStop(1, "rgba(200,90,30,0)"); c.fillStyle = g; c.fillRect(0, 0, W, 1300);
+    for (i = 0; i < 90000; i++) { a = r() * 6.283; var side = .55 + .45 * Math.cos(a - fa), flare = 1 + .7 * Math.pow(Math.abs(Math.sin(a * 3 + 1.3)), 6) + .45 * Math.pow(Math.abs(Math.sin(a * 7 + .4)), 12);
+      d = R + Math.abs(gauss(r)) * 78 * flare * (.45 + side) * (r() < .08 ? 3.2 : 1);
+      grainOf(c, r, cx + Math.cos(a) * d, cy + Math.sin(a) * d, .52, Math.max(0, 1 - (d - R) / (250 * flare)) * (.3 + .7 * side)); }
+    c.globalAlpha = .9; c.strokeStyle = "rgba(255,216,156,.9)"; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R + 1, 0, 6.283); c.stroke();
+    c.globalAlpha = .35; c.lineWidth = 12; c.strokeStyle = "rgba(255,170,90,.6)"; c.beginPath(); c.arc(cx, cy, R + 5, 0, 6.283); c.stroke(); c.globalAlpha = 1;
+    for (i = 0; i < 18; i++) { a = fa + i / 18 * 6.283 + (r() - .5) * .25; var len = 110 + r() * 260, ex = fx + Math.cos(a) * len, ey = fy + Math.sin(a) * len;
+      g = c.createLinearGradient(fx, fy, ex, ey); g.addColorStop(0, "rgba(255,236,196,.75)"); g.addColorStop(1, "rgba(255,200,130,0)"); c.strokeStyle = g; c.lineWidth = 1.5 + r() * 4; c.lineCap = "round"; c.beginPath(); c.moveTo(fx, fy); c.lineTo(ex, ey); c.stroke(); }
+    g = c.createRadialGradient(fx, fy, 0, fx, fy, 190); g.addColorStop(0, "rgba(255,250,236,1)"); g.addColorStop(.1, "rgba(255,228,170,.9)"); g.addColorStop(.38, "rgba(255,170,80,.32)"); g.addColorStop(1, "rgba(255,150,60,0)"); c.fillStyle = g; c.fillRect(fx - 190, fy - 190, 380, 380);
+    end(c);
+    c.fillStyle = "#050506"; c.beginPath(); c.arc(cx, cy, R - 2, 0, 6.283); c.fill();
+    begin(c); g = c.createRadialGradient(fx + 16, fy, 0, fx + 16, fy, 40); g.addColorStop(0, "rgba(255,252,240,1)"); g.addColorStop(.4, "rgba(255,226,170,.6)"); g.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = g; c.fillRect(fx - 26, fy - 42, 84, 84);
+    g = c.createRadialGradient(W / 2, 1560, 0, W / 2, 1560, 980); g.addColorStop(0, "rgba(214,116,42,.34)"); g.addColorStop(1, "rgba(214,116,42,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (i = 0; i < 30; i++) { var x0 = r() * W, y0 = 1040 + Math.pow(r(), .8) * 740, cw = 130 + r() * 230, ch = 44 + r() * 90, n = 1600 + r() * 1800 | 0;
+      for (var k = 0; k < n; k++) { var gx = gauss(r), gy = gauss(r); grainOf(c, r, x0 + gx * cw, y0 + gy * ch - Math.abs(gx) * ch * .5 + Math.abs(gy) * ch * .6, .5, .3); } }
+    end(c);
+    g = c.createLinearGradient(0, 980, 0, H); g.addColorStop(0, "rgba(5,5,6,0)"); g.addColorStop(.35, "rgba(5,5,6,.5)"); g.addColorStop(1, "rgba(5,5,6,.78)"); c.fillStyle = g; c.fillRect(0, 980, W, H - 980);
+    caps(c, "OUR FUTURES FIRST", W / 2, 236, LABEL, 32, "center");
+    c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 30; c.fillStyle = "#FFFFFF"; var s = 240;
+    do { s -= 2; c.font = "700 " + s + "px " + HEAD; } while (c.measureText("Our Futures").width > 900);
+    centre(c, ["Our Futures", "First"], 1110, Math.round(s * .92)); c.shadowBlur = 0; c.shadowColor = "transparent";
+    var COLS = [[216, "9 DECEMBER", "2026", "cal"], [540, "LETTER OUT", "3 PM ET", "clock"], [864, "CAMPUSES", "NATIONWIDE", "pin"]], y = 1368;
+    c.fillStyle = "rgba(211,153,60,.8)"; c.fillRect(377, y - 8, 2, 176); c.fillRect(701, y - 8, 2, 176);
+    COLS.forEach(function (o) { var x = o[0]; c.strokeStyle = "#FFFFFF"; c.fillStyle = "#FFFFFF"; c.lineWidth = 4.5; c.lineJoin = "round"; c.lineCap = "round"; c.beginPath();
+      if (o[3] === "cal") { c.roundRect(x - 26, y + 6, 52, 46, 7); c.moveTo(x - 26, y + 21); c.lineTo(x + 26, y + 21); c.moveTo(x - 13, y - 2); c.lineTo(x - 13, y + 10); c.moveTo(x + 13, y - 2); c.lineTo(x + 13, y + 10); c.stroke();
+        [-13, 0, 13].forEach(function (dx) { [31, 42].forEach(function (dy) { c.fillRect(x + dx - 3, y + dy - 3, 6, 6); }); }); }
+      else if (o[3] === "clock") { c.arc(x, y + 27, 27, 0, 6.283); c.moveTo(x, y + 11); c.lineTo(x, y + 28); c.lineTo(x + 12, y + 28); c.stroke(); }
+      else { c.moveTo(x, y + 58); c.bezierCurveTo(x - 30, y + 28, x - 22, y - 2, x, y - 2); c.bezierCurveTo(x + 22, y - 2, x + 30, y + 28, x, y + 58); c.stroke(); c.beginPath(); c.arc(x, y + 20, 8, 0, 6.283); c.stroke(); }
+      c.textAlign = "center"; c.font = "700 31px " + SANS; sp(c, 1); c.fillText(o[1], x, y + 112); c.font = "500 31px " + SANS; c.fillText(o[2], x, y + 154); sp(c, 0); c.textAlign = "left"; });
+    c.fillStyle = "#FFFFFF"; c.font = "500 46px " + SANS; sp(c, 1); lines(c, ["A STUDENT OPEN LETTER FOR A SAFE", "PACE ON AI"], X0, 1626, 62); sp(c, 0);
+    nextTag(c, "#FFFFFF", 1690);
+    var B = blurred(A[0], false); why(B[1], quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
+    return Promise.resolve([A[0], B[0]]);
+  }
+
+  var DRAW = {
+    "dawn-dust": function (q, base) { return dawnDust(q, base, false); },
+    "dawn-dust-dark": function (q, base) { return dawnDust(q, base, true); },
+    "misty-quad": function (q, base) { return photo(MISTY, q, base); },
+    "map-light": function (q, base, board) { return map(q, base, board, true); },
+    "map-dark": function (q, base, board) { return map(q, base, board, false); },
+    "night-quad": function (q, base) { return photo(NIGHT, q, base); },
+    "eclipse": eclipse,
+    "campuses": function (q, base) { return photo(CAMPUSES, q, base); }
+  };
+  function fonts() { return document.fonts ? Promise.all(['700 120px "EB Garamond"', '500 80px "EB Garamond"', '500 44px "Nunito Sans"', '600 44px "Nunito Sans"', '700 26px "Nunito Sans"', '400 100px Prata']
+    .map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve(); }
+
+  window.storyImageOld = window.storyImage; window.storySlidesOld = window.storySlides;
+  window.STORY_BACKGROUNDS = SET;
+  window.storySlides = function (quote, base, k, board) {
+    quote = String(quote == null ? "" : quote).replace(/\s+/g, " ").trim().slice(0, window.STORY_QUOTE_MAX) || QUOTE;
+    var id = typeof k === "string" ? k : SET[(((k || 0) % SET.length) + SET.length) % SET.length].id;
+    return fonts().then(function () { return (DRAW[id] || DRAW["map-light"])(quote, base || "assets/", board); }).then(function (two) {
+      /* JPEG, not PNG: a photograph takes seconds to pack as PNG (and comes out at 4 MB), which made the slides lag behind the typing */
+      return Promise.all(two.map(function (cv) { return new Promise(function (done) { cv.toBlob(done, "image/jpeg", .93); }); })); });
+  };
+  window.storyImage = function (n, k, base, opt) { return window.storySlides(null, base, k, opt && opt.board).then(function (two) { return two[0]; }); };
+})();

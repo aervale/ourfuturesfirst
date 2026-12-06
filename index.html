@@ -397,6 +397,16 @@ textarea{display:block;min-height:150px;resize:none}
 #story .frame::before{content:"";position:absolute;inset:-18%;background:radial-gradient(closest-side,color-mix(in srgb,var(--star) 38%,transparent),transparent);filter:blur(10px);opacity:.75;pointer-events:none}
 #story img{position:relative;display:block;width:100%;border-radius:10px;border:1px solid var(--line2);transform:rotate(-3deg);box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 #story .frame:hover img{transform:rotate(0) scale(1.03)}
+/* the two-slide story (David, 2026-12-06): both slides side by side, and a box to write your own reason */
+#story .frame.two{width:78%;max-width:300px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#story .frame.two img+img{transform:rotate(3deg)}
+#story .frame:not(.two) #storyImg2{display:none}
+#story .why{display:grid;gap:6px;margin:-6px 0 18px}
+#story .why textarea{width:100%;box-sizing:border-box;min-height:92px;resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.45}
+#story .why textarea:focus{outline:none;border-color:var(--star)}
+#story .why .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#story .why .row button{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+#story .why .hint{font-size:12px;color:var(--faint)}
 #story .pick{display:flex;justify-content:center;gap:10px;margin:-6px 0 20px}
 #story .pick button{width:40px;height:71px;padding:0;border-radius:7px;border:1px solid var(--line2);background:#0C0C0E center/cover no-repeat;cursor:pointer;opacity:.6;transition:opacity .2s,transform .2s,box-shadow .2s}
 #story .pick button:hover{opacity:.9}
@@ -521,6 +531,8 @@ textarea{display:block;min-height:150px;resize:none}
 .fan button{position:absolute;left:50%;top:10px;width:150px;aspect-ratio:9/16;margin-left:-75px;padding:0;border:1px solid var(--line2);border-radius:9px;
   background:#0C0C0E center/cover no-repeat;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .3s,border-color .3s}
 .fan button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.fan button:not([aria-pressed="true"]) .n2{display:none}
+.fan button .n2{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:9px;background:rgba(12,12,14,.72);color:#ECEAE0;font-size:10px;font-weight:600;letter-spacing:.06em}
 .fan button[aria-pressed="true"]{z-index:2;border-color:var(--star);box-shadow:0 0 0 2px color-mix(in srgb,var(--star) 45%,transparent),0 16px 34px rgba(0,0,0,.6)}
 .igbtn{width:100%;color:#fff;border:0;background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)}
 .igbtn:hover{filter:brightness(1.08)}
@@ -1412,10 +1424,16 @@ body.withcount .dcount{display:block}
 <dialog id="story" aria-label="Your Instagram story">
   <button type="button" class="x" id="storyX" aria-label="Close">&times;</button>
   <span class="lab">Instagram</span>
-  <div class="frame"><img id="storyImg" alt="Our Futures First. As the generation that will live with the consequences of superintelligence the longest, we call for the government to put our futures first. Add your voice: ourfuturesfirst.org"></div>
+  <div class="frame"><img id="storyImg" alt="Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first. Add your voice: ourfuturesfirst.org"><img id="storyImg2" alt=""></div>
   <div class="pick" id="storyPick" role="group" aria-label="Background"></div>
+  <div class="why" id="storyWhy" hidden>
+    <label class="lab" for="storyQuote">Why you joined</label>
+    <textarea id="storyQuote" maxlength="240" rows="3"></textarea>
+    <div class="row"><span class="hint">Shown on the second slide.</span><button type="button" id="storyQuoteReset">Use our wording</button></div>
+  </div>
   <ol>
     <li id="stepShare"><span><b>Share</b> it and pick Instagram, then Story.</span></li>
+    <li id="stepShare2" hidden><span><b>Share</b> both slides and pick Instagram, then Story. If Instagram isn't offered, save them and add both to your story from your photos.</span></li>
     <li id="stepSave" hidden><span><b>Save</b> the image, then open Instagram and add it to your story.</span></li>
     <li><span>Add a <b>link sticker</b> and paste your link, so friends can sign too. We copied it for you.</span></li>
     <li><span>Tag <b>@ourfuturesfirst</b> so we can share your story.</span></li>
@@ -1432,7 +1450,8 @@ body.withcount .dcount{display:block}
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="assets/story.js?v=17"></script>
+<script src="assets/story.js?v=21"></script>
+<script src="assets/story-set.js?v=2"></script>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/poster.js?v=5"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
@@ -2398,37 +2417,60 @@ $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAt
 /* Instagram: once confirmed, a story image with their signer number (assets/story.js). It is made ahead, as soon
    as they are confirmed. A window shows it with the steps; its Share button opens the phone's share sheet
    (Instagram, then Story), and Save image works everywhere. Before confirming, the link is copied as before. */
-/* k: which background (assets/story.js has three); each person starts on a random one and can switch in the window */
-var STORY={token:null,num:null,k:Math.floor(Math.random()*3),blobs:{},blob:null,wait:null};
+/* k: which background (assets/story.js has three: hourglass, ribbons, the two-slide story); each person starts on a random one and can switch in the window */
+/* the two-slide story (David, 2026-12-06) keeps both slides as [slide 1, slide 2] in blobs[k], drawn with the person's own
+   reason (STORY.quote, kept in this browser; empty means our wording) */
+var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[1,2,3]).length)),blobs:{},blob:null,wait:null,quote:""};
+try{STORY.quote=localStorage.getItem("off_story_quote")||"";}catch(x){}
+/* what the map story needs: the live board's universities and the map outline (April, 2026-12-06) */
+function storyBoard(){var B=null;try{B=board();}catch(x){}return {unis:(B&&B.unis)||[],land:MAP_LAND,edge:MAP_EDGE};}
+function isSlides(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&b.slides);}
+function firstSlide(b){return Array.isArray(b)?b[0]:b;}
 function drawStory(k){if(k==null)k=STORY.k;if(STORY.blobs[k])return Promise.resolve(STORY.blobs[k]);
-  return storyImage(STORY.num,k).then(function(b){STORY.blobs[k]=b;paintFan();return b;});}
+  var q=STORY.quote;
+  return (isSlides(k)?storySlides(q,null,k,storyBoard()):storyImage(STORY.num,k)).then(function(b){if(!isSlides(k)||q===STORY.quote)STORY.blobs[k]=b;paintFan();return b;});}
 /* the fan beside "Share to Instagram": all three backgrounds as finished stories once confirmed (plain backgrounds
    before), the chosen one in front; a tap brings another to the front */
 var FAN_URL={};
 function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks.length;if(!box||!n)return;
   if(!box.childNodes.length)bks.forEach(function(bk,i){var t=mk("button");t.type="button";t.setAttribute("aria-label","Story background "+(i+1));
-    t.style.backgroundImage="url(assets/"+bk.file+")";t.appendChild(mk("img"));t.lastChild.alt="";t.lastChild.hidden=true;
+    if(bk.file)t.style.backgroundImage="url(assets/"+bk.file+")";else t.style.backgroundColor=bk.color||"#0C0C0E";t.appendChild(mk("img"));t.lastChild.alt="";t.lastChild.hidden=true;
+    if(bk.slides){var n2=mk("span");n2.className="n2";n2.textContent="2 slides";t.appendChild(n2);}
     t.addEventListener("click",function(){STORY.k=i;STORY.blob=STORY.blobs[i]||null;paintFan();if(STORY.token)drawStory(i).then(function(b){if(STORY.k===i)STORY.blob=b;},function(){});});
     box.appendChild(t);});
   Array.prototype.forEach.call(box.childNodes,function(t,i){
-    var b=STORY.blobs[i],im=t.firstChild;
+    var b=firstSlide(STORY.blobs[i]),im=t.firstChild;
     if(b&&FAN_URL[i]!==b){FAN_URL[i]=b;im.src=URL.createObjectURL(b);}im.hidden=!b;
     /* the chosen one in the middle, the others either side, tilted out like a hand of cards */
-    var pos=((i-STORY.k)%n+n+1)%n-1;
-    t.style.transform="translateX("+pos*100+"px) rotate("+pos*9+"deg) translateY("+(pos?14:0)+"px)";
+    /* April, 2026-12-06: five stories now, so two sit each side of the chosen one, the outer pair further back */
+    var pos=((i-STORY.k)%n+n)%n;if(pos>n/2)pos-=n;var far=Math.abs(pos);
+    t.style.transform="translateX("+pos*(n>3?62:100)+"px) rotate("+pos*(n>3?7:9)+"deg) translateY("+far*14+"px) scale("+(1-far*.06)+")";t.style.zIndex=String(3-far);
     t.setAttribute("aria-pressed",String(i===STORY.k));});}
 function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};
   var n=S.live?sb.rpc("signer_number",{p_token:S.token}).then(function(r){return r.error?null:r.data;},function(){return null;}):Promise.resolve(null);
   STORY.wait=n.then(function(k){STORY.num=k;return drawStory();}).then(function(b){STORY.blob=b;
     (window.STORY_BACKGROUNDS||[]).forEach(function(x,i){drawStory(i).catch(function(){});});return b;},function(){return null;});return STORY.wait;}
-function paintStory(b){var url=URL.createObjectURL(b);STORY.blob=b;$("storyImg").src=url;$("storySave").href=url;}
-function storyFile(b){try{return new File([b],"our-futures-first-story.png",{type:"image/png"});}catch(x){return null;}}
-function canShareFile(f){try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}));}catch(x){return false;}}
+var STORY_URLS=[];
+function paintStory(b){var two=Array.isArray(b),list=two?b:[b];STORY_URLS.forEach(function(u){URL.revokeObjectURL(u);});
+  STORY_URLS=list.map(function(x){return URL.createObjectURL(x);});STORY.blob=b;
+  $("storyImg").src=STORY_URLS[0];$("storySave").href=STORY_URLS[0];
+  if(two)$("storyImg2").src=STORY_URLS[1];
+  var bk=(window.STORY_BACKGROUNDS||[])[STORY.k]||{};
+  $("storyImg").alt=two?"Slide 1: "+(bk.alt||"Our Futures First."):"Our Futures First.";
+  $("storyImg2").alt=two?"Slide 2: Why I joined. "+(STORY.quote||window.STORY_QUOTE||"")+" Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.":"";
+  $("story").querySelector(".frame").classList.toggle("two",two);$("storyWhy").hidden=!two;
+  $("storySave").textContent=two?"Save images":"Save image";$("storySave").download=(two?"our-futures-first-story-1":"our-futures-first-story")+storyExt(list[0]);
+  var share=canShareFile(storyFile(b));$("stepShare").hidden=!share||two;$("stepShare2").hidden=!share||!two;}
+/* every slide as a PNG file: one for a single story, two for the two-slide one */
+function storyExt(x){return x&&x.type==="image/jpeg"?".jpg":".png";}
+function storyFile(b){if(!b)return null;try{return (Array.isArray(b)?b:[b]).map(function(x,i,a){return new File([x],"our-futures-first-story"+(a.length>1?"-"+(i+1):"")+storyExt(x),{type:x.type||"image/png"});});}catch(x){return null;}}
+function canShareFile(f){try{return !!(f&&navigator.canShare&&navigator.canShare({files:f}));}catch(x){return false;}}
 function showStory(b){var d=$("story"),f=storyFile(b);
-  var share=canShareFile(f);paintStory(b);paintPick();$("storyShare").hidden=!share;
-  $("stepShare").hidden=!share;$("stepSave").hidden=share;
+  var share=canShareFile(f);$("storyQuote").value=STORY.quote||window.STORY_QUOTE||"";paintStory(b);paintPick();$("storyShare").hidden=!share;
+  $("stepSave").hidden=share;
   /* a phone browser without a share sheet would save a downloaded file to Files, where Instagram can't see it: say how to put it in Photos */
-  if(!share&&matchMedia("(pointer:coarse)").matches)$("stepSave").firstChild.innerHTML="<b>Press and hold</b> the image, choose Save to Photos, then add it to your Instagram story.";$("storySave").classList.toggle("ghost",share);$("storySave").classList.toggle("wide",!share);$("storyCopy").classList.toggle("wide",!share);
+  var two=Array.isArray(b);$("stepSave").firstChild.innerHTML=two?"<b>Save</b> both images, then open Instagram and add them to your story.":"<b>Save</b> the image, then open Instagram and add it to your story.";
+  if(!share&&matchMedia("(pointer:coarse)").matches)$("stepSave").firstChild.innerHTML=two?"<b>Press and hold</b> each slide, choose Save to Photos, then add both to your Instagram story.":"<b>Press and hold</b> the image, choose Save to Photos, then add it to your Instagram story.";$("storySave").classList.toggle("ghost",share);$("storySave").classList.toggle("wide",!share);$("storyCopy").classList.toggle("wide",!share);
   if(d.showModal)d.showModal();else d.setAttribute("open","");}
 $("storyX").addEventListener("click",function(){$("story").close();});
 /* Campus poster (April, 2026-12-06): a confirmed signer picks one of two designs (assets/poster.js) and downloads or
@@ -2466,13 +2508,27 @@ $("shPoster").addEventListener("click",function(){var b=this;if(!S.mine||!window
 /* the background picker: one small tile per background; the chosen one is what Share, Save image and the preview use */
 function paintPick(){var box=$("storyPick");
   if(!box.childNodes.length)(window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){
-    var t=mk("button");t.type="button";t.setAttribute("aria-label","Background "+(i+1));t.style.backgroundImage="url(assets/"+bk.file+")";
+    var t=mk("button");t.type="button";t.setAttribute("aria-label",bk.name||("Background "+(i+1)));if(bk.file)t.style.backgroundImage="url(assets/"+bk.file+")";else t.style.backgroundColor=bk.color||"#0C0C0E";
     t.addEventListener("click",function(){if(STORY.k===i)return;STORY.k=i;paintPick();paintFan();
       drawStory().then(function(bl){if(STORY.k===i)paintStory(bl);},function(){});});
     box.appendChild(t);});
-  Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===STORY.k));});}
+  /* each tile shows its own finished first slide once it is drawn */
+  Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===STORY.k));
+    var b=firstSlide(STORY.blobs[i]);if(b&&t._b!==b){t._b=b;t.style.backgroundImage="url("+URL.createObjectURL(b)+")";}});}
 $("story").addEventListener("click",function(ev){if(ev.target===this)this.close();});
-$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:[f]}).catch(function(){});});
+$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:f}).catch(function(){});});
+/* Save images for the two-slide story: the link saves slide 1 itself, then slide 2 follows */
+$("storySave").addEventListener("click",function(){if(!Array.isArray(STORY.blob)||STORY_URLS.length<2)return;
+  var u=STORY_URLS[1];
+  setTimeout(function(){var a=mk("a");a.href=u;a.download="our-futures-first-story-2"+storyExt(STORY.blob[1]);document.body.appendChild(a);a.click();a.remove();},400);});
+/* their own reason for the second slide: redrawn a moment after they stop typing */
+var QUOTE_T=null;
+function setQuote(v){v=v.replace(/\s+/g," ").trim();if(v===(window.STORY_QUOTE||""))v="";if(v===STORY.quote)return;
+  STORY.quote=v;try{if(v)localStorage.setItem("off_story_quote",v);else localStorage.removeItem("off_story_quote");}catch(x){}
+  (window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){if(bk.slides)delete STORY.blobs[i];});
+  if(isSlides(STORY.k)){var k=STORY.k;drawStory(k).then(function(bl){if(STORY.k===k&&STORY.quote===v)paintStory(bl);},function(){});}}
+$("storyQuote").addEventListener("input",function(){var t=this;clearTimeout(QUOTE_T);QUOTE_T=setTimeout(function(){setQuote(t.value);},450);});
+$("storyQuoteReset").addEventListener("click",function(){clearTimeout(QUOTE_T);$("storyQuote").value=window.STORY_QUOTE||"";setQuote("");});
 $("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl("i")).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
 $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.ref);
   /* their link goes on the clipboard now, while the tap still counts, ready to paste into the story's link sticker */

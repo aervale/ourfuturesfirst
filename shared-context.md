@@ -535,3 +535,28 @@ that makes it true.
   little after the push; if the database can't be asked, the page works out the same link itself.
   Open: the gold poster says December 9, 3PM ET while the site's countdown `RELEASE` is
   December 7, 3pm ET.
+- 2026-12-06 April (pushed 2026-12-06): story previews, on top of David's branch `story-options-v3` (merged into main with this work). April's changes, for David to keep
+  when merging: (1) headlines are one colour and weight, no gold or italic words (`voiceHead` in
+  `tools/story-stardust.html`, the heads in `tools/story-gen.html`); (2) left-aligned: Compass star, Misty quad and
+  Campuses in `story-gen.html`, and the site's own Hourglass and Ribbons stories (`assets/story.js`, "editorial");
+  (3) the "Why I joined" slide has an accent bar beside the reason, no quotation mark and no rule under it
+  (`story-gen.html`, `story-why.html`); (4) Eclipse in `story-stardust.html` is redrawn after April's Canva poster
+  (eclipse high up with a bead of light, "Our Futures First" in EB Garamond, three facts with icons, one line bottom
+  left; denser corona dust and dust clouds; no Canva picture used). `tools/stories.html` is a contact sheet that loads
+  those pages and shows every slide small. Also (5) every first slide has a "NEXT" arrow (`nextTag` in
+  `story-gen.html` and `story-stardust.html`; `opt.next` in `story.js`, used only by previews through
+  `tools/story.html?next=1`), and (6) the eclipse uses the site's story faces on both slides (EB Garamond title, Nunito Sans small type).
+  Times are 3 PM ET everywhere (April): the eclipse's facts say "9 December 2026 / Letter out 3 PM ET / Campuses
+  nationwide", and `assets/poster.js` paints a "3" over the Canva picture's "4PM". Open: these say December 9 while
+  the site countdown is December 7, 3pm ET.
+- 2026-12-06 April (pushed 2026-12-06): the Instagram window offers five two-slide stories, April's choice from
+  David's previews: Map light, Map dark, Dawn dust, Night quad, Misty quad (`assets/story-set.js`, loaded after
+  `assets/story.js`; `STORY_BACKGROUNDS` is now these five). David's two-slide window from `story-options-v3` is merged
+  into `index.html` by hand (the "Why you joined" box, `off_story_quote`, both slides shared or saved), and every story
+  uses it: slide 2 is "Why I joined" with the signer's words beside an accent bar. The map stories draw the live board
+  (`storyBoard()`). Slides are JPEG now (a photo took 3 s to pack as PNG and came out at 4 MB). The three earlier
+  stories stay as `storyImageOld` / `storySlidesOld` for previews. The small labels "OUR FUTURES FIRST" and "WHY I
+  JOINED" are one gold everywhere: #D3993C on dark slides, #A8731C on cream. `tools/stories.html` shows the five, a
+  dark Dawn dust kept only there (`?id=dawn-dust-dark`), and the ones not on the site (Eclipse, Campuses, Hourglass,
+  Ribbons, Dawn); `tools/story.html?k=0..4` or `?id=` draws any of them full size. The drawing code for these stories
+  now lives twice (David's preview pages and `story-set.js`): change `story-set.js` for the site.

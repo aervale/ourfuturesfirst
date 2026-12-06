@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Round 5 of Instagram story candidates (2026-12-06): two slides each on new pictures made with OpenAI's image model
+     (assets/story-night-N.jpg, second set, on the site's night-and-gold look; -Nb is the same picture blurred, for slide 2). Slide 2 is always "Why I joined" with the
+     person's own reason, and leaves the bottom free for Instagram's link sticker. Open /tools/story-gen.html (all) or
+     ?d=3; &reason= tries another reason. -->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Nunito+Sans:wght@400..800&family=Prata&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#222}img{display:block;width:1080px;height:1920px}</style>
+</head><body>
+<script>
+var W = 1080, H = 1920, X0 = 108, X1 = 972,
+  HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif', PRATA = '"Prata", Georgia, serif';
+var q = new URLSearchParams(location.search);
+var REASON = q.get("reason") || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+function pic(f) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "../assets/" + f; }); }
+function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
+function sp(c, px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+function fit(c, t, font, w, maxH, lh, big, small) { var s = big, L; do { c.font = font.replace("#", s); L = wrap(c, t, w); if (L.length * s * lh <= maxH && L.every(function (l) { return c.measureText(l).width <= w; })) break; s -= 2; } while (s > small); return { s: s, lines: L }; }
+/* draw lines at x (or centred when align is "center"); returns the y after the last */
+function put(c, L, x, y, lh, align) { c.textAlign = align || "left"; L.forEach(function (l) { c.fillText(l, align === "center" ? W / 2 : x, y); y += lh; }); c.textAlign = "left"; return y; }
+function caps(c, t, y, col, align, size) { c.fillStyle = col; c.font = "700 " + (size || 26) + "px " + SANS; sp(c, 5); c.textAlign = align || "left"; c.fillText(t, align === "center" ? W / 2 : X0, y); sp(c, 0); c.textAlign = "left"; }
+function canvas(bg) { var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d"); if (bg) c.drawImage(bg, 0, 0, W, H); c.textBaseline = "alphabetic"; return [cv, c]; }
+function veil(c, col, y0, y1) { var g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, col.replace("A", ".55")); g.addColorStop(.6, col.replace("A", ".35")); g.addColorStop(1, col.replace("A", "0")); c.fillStyle = g; c.fillRect(0, 0, W, y1); }
+
+/* "NEXT" and an arrow at the right, on every first slide (April, 2026-12-06), as the Dawn story has it */
+function nextTag(c, col, y) { y = y || 1592; c.save(); c.shadowBlur = 0; c.shadowColor = "transparent"; c.globalAlpha = 1; c.fillStyle = col; c.font = "600 28px " + SANS; sp(c, 4); c.textAlign = "right"; c.fillText("NEXT", X1 - 64, y); sp(c, 0);
+  c.strokeStyle = col; c.lineWidth = 3.5; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(X1 - 30, y - 10); c.lineTo(X1, y - 10); c.moveTo(X1 - 11, y - 21); c.lineTo(X1, y - 10); c.lineTo(X1 - 11, y + 1); c.stroke(); c.restore(); }
+/* each design: picture, colours, and how slide 1's words sit. t: light words on dark (true) or dark on light */
+var D = [
+  { n: "Hilltop", f: 1, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "left", font: HEAD,
+    head: [["We deserve", 0], ["a say in", 0], ["our future.", 1]], size: 150, top: 560, sub: "A student open letter for a safe pace on\u00a0AI." },
+  { n: "Caps", f: 2, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "center", font: HEAD,
+    head: [["The future", 0], ["we graduate into", 0], ["is being built now.", 1]], size: 112, top: 540, sub: "Students want a say in how fast." },
+  { n: "Clock tower", f: 3, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "center", font: PRATA,
+    head: [["AI is moving fast.", 0], ["We want a say", 0], ["in the pace.", 1]], size: 96, top: 520, sub: "A student-led open letter." },
+  { n: "Lights", f: 4, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "center", font: HEAD,
+    head: [["Every light", 0], ["is a student", 0], ["who joined.", 1]], size: 140, top: 540, sub: "One open letter for a safe pace on\u00a0AI." },
+  { n: "Library", f: 5, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "left", font: HEAD,
+    head: [["What we build", 0], ["now, we live", 0], ["with longest.", 1]], size: 132, top: 540, sub: "Students asking for an international agreement on a safe pace for AI." },
+  { n: "The letter", f: 6, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "left", font: HEAD,
+    head: [["I joined.", 1]], size: 230, top: 620, sub: "A student open letter asking for a safe pace on AI. Add your name too." },
+  { n: "Compass star", f: 7, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "left", font: PRATA,
+    head: [["Put our", 0], ["futures first.", 1]], size: 124, top: 560, sub: "Students asking for a safe pace on\u00a0AI." },
+  { n: "Misty quad", f: 9, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(30,40,70,A)", align: "left", font: HEAD,
+    head: [["There\u2019s still", 0], ["time to set", 0], ["a safe pace.", 1]], size: 140, top: 540, sub: "A student-led open letter on\u00a0AI." },
+  { n: "Campuses", f: 10, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "left", font: HEAD,
+    head: [["Students across", 0], ["the country", 0], ["want a say.", 1]], size: 130, top: 540, sub: "One open letter for a safe pace on\u00a0AI." }
+];
+var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+
+function slides(d, img, blur) {
+  /* slide 1: the picture, the words in its quiet upper half */
+  var A = canvas(img), c = A[1];
+  veil(c, d.veil || "rgba(250,246,238,A)", 0, 1150);
+  var al = d.align, x = al === "center" ? W / 2 : X0;
+  caps(c, "OUR FUTURES FIRST", 300, "#D3993C", al); /* April: the small labels are one gold everywhere */
+  if (d.dark) { c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 24; }
+  var y = d.top;
+  d.head.forEach(function (h) { c.fillStyle = d.ink; c.font = "700 " + d.size + "px " + d.font; /* April, 2026-12-06: the whole headline in one colour and weight, no gold italic line */
+    if (d.font === PRATA) c.font = "400 " + d.size + "px " + PRATA; put(c, [h[0]], X0, y, 0, al); y += d.size * (d.font === PRATA ? 1.12 : .95); });
+  c.fillStyle = d.ink; c.font = "600 50px " + SANS; put(c, wrap(c, d.sub, al === "center" ? 820 : X1 - X0), X0 - (al === "center" ? 0 : 0), y + 60, 70, al);
+  c.shadowColor = "transparent"; nextTag(c, d.ink);
+  /* slide 2: the same picture blurred and washed, "Why I joined" and their reason; the bottom stays clear for a link sticker */
+  var B = canvas(blur), e = B[1];
+  e.fillStyle = d.dark ? d.veil.replace("A", ".62") : "rgba(250,246,238,.72)"; e.fillRect(0, 0, W, H);
+  caps(e, "WHY I JOINED", 300, "#D3993C", "left", 30);
+  /* April, 2026-12-06: the person's own words sit beside an accent bar (no quotation mark, no rule under them) */
+  var f = fit(e, REASON, "500 #px " + HEAD, X1 - X0 - 44, 700, 1.2, 86, 50), lh = Math.round(f.s * 1.2); e.fillStyle = d.ink;
+  var yy = put(e, f.lines, X0 + 44, 470, lh);
+  e.fillStyle = d.acc; e.fillRect(X0, 470 - f.s * .82, 9, (f.lines.length - 1) * lh + f.s * 1.08);
+  e.fillStyle = d.ink; e.globalAlpha = .85; e.font = "500 44px " + SANS; put(e, wrap(e, WHAT, X1 - X0), X0, yy + 70, 64); e.globalAlpha = 1;
+  return [A[0], B[0]];
+}
+var fonts = Promise.all(["700 100px \"EB Garamond\"", "italic 500 100px \"EB Garamond\"", "400 100px Prata", "500 40px \"Nunito Sans\"", "600 40px \"Nunito Sans\"", "700 40px \"Nunito Sans\""].map(function (f) { return document.fonts.load(f); }));
+var only = q.get("d");
+window.DONE = fonts.then(function () {
+  return D.reduce(function (p, d, i) { if (only && +only !== i + 1) return p;
+    return p.then(function () { return Promise.all([pic("story-night-" + d.f + ".jpg"), pic("story-night-" + d.f + "b.jpg")]); })
+      .then(function (b) { slides(d, b[0], b[1]).forEach(function (cv, k) { var im = new Image(); im.src = cv.toDataURL("image/png"); im.dataset.d = i + 1; im.dataset.s = k + 1; document.body.appendChild(im); }); }); }, Promise.resolve());
+}).then(function () { return true; });
+</script>
+</body></html>

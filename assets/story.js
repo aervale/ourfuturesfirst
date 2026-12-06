@@ -16,7 +16,9 @@
   var BACKS = window.STORY_BACKGROUNDS = [
     { file: "story-bg-hourglass.jpg", top: 800, gap: 118, width: 590, hush: [330, 1000, 620], shade: 1320 },
     { file: "story-bg-ribbons.jpg", top: 900, shade: 700 },
-    { file: "story-bg-paper.jpg", top: 960, shade: 640 }
+    /* David, 2026-12-06: the two-slide story (cream paper, a watercolour dawn) took the paper background's place.
+       Its slides are drawn by storySlides below; storyImage draws only its first slide. */
+    { file: "story-bg-dawn-1.jpg", slides: 2 }
   ];
 
   function picture(src) {
@@ -38,9 +40,75 @@
   /* opt.design: "editorial" (the default), "center" (centred over the picture, "too quickly" ringed), "poster" (all gold, very
      large "our futures first"), "editorial" (corner labels, a large centred title) or "left" (the earlier one, beside the picture's subject). For "left" only: lines 1 puts "our futures first." on one line, 3 gives each word
      its own line; heavy is the weight of each word's first letter (the rest is 400). */
+
+  /* The two-slide story (David, 2026-12-06), on cream paper over a watercolour dawn (story-bg-dawn-1/2.jpg, his mockups
+     with the words taken out). Slide 1: "We deserve a say in our future." and why. Slide 2: what Our Futures First is,
+     then the signer's own reason, beside a rust bar. No link on the picture: the space under the reason is left for
+     Instagram's own link sticker. storySlides(quote, base) resolves to [slide 1, slide 2] as PNG Blobs; an empty quote
+     uses STORY_QUOTE. Preview: tools/story.html?k=2 (and &slide=2, &quote=...). */
+  var QUOTE = window.STORY_QUOTE = "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+  var PAPER_INK = "#171512", PAPER_MUTE = "#5F5A51", RUST = "#C2552F", X0 = 108, X1 = 972;
+  window.STORY_QUOTE_MAX = 240;
+  window.storySlides = function (quote, base) {
+    quote = String(quote == null ? "" : quote).replace(/\s+/g, " ").trim().slice(0, window.STORY_QUOTE_MAX) || QUOTE;
+    base = base || "assets/";
+    var fonts = document.fonts ? Promise.all([
+      document.fonts.load('700 120px "EB Garamond"'), document.fonts.load('400 44px "Nunito Sans"'),
+      document.fonts.load('600 44px "Nunito Sans"'), document.fonts.load('700 26px "Nunito Sans"')
+    ]).catch(function () {}) : Promise.resolve();
+    return Promise.all([fonts, picture(base + "story-bg-dawn-1.jpg"), picture(base + "story-bg-dawn-2.jpg")]).then(function (got) {
+      function slide(bg, num, draw) {
+        var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        var c = cv.getContext("2d"); c.textBaseline = "alphabetic";
+        c.fillStyle = "#F5F0E4"; c.fillRect(0, 0, W, H);
+        if (bg) c.drawImage(bg, 0, 0, W, H);
+        /* the header: name left, slide number right, a thin rule under them */
+        c.fillStyle = PAPER_MUTE; c.font = "600 26px " + SANS; try { c.letterSpacing = "5px"; } catch (e) {}
+        c.textAlign = "left"; c.fillStyle = "#A8731C"; c.fillText("OUR FUTURES FIRST", X0, 302); c.fillStyle = PAPER_MUTE; /* April: the small labels are one gold everywhere */
+        c.textAlign = "right"; c.fillText("0" + num + " / 02", X1 + 5, 302);
+        try { c.letterSpacing = "0px"; } catch (e) {}
+        c.textAlign = "left"; c.fillStyle = "rgba(23,21,18,.16)"; c.fillRect(X0, 327, X1 - X0, 2);
+        draw(c);
+        return new Promise(function (done) { cv.toBlob(done, "image/png"); });
+      }
+      var one = slide(got[1], 1, function (c) {
+        c.fillStyle = PAPER_INK; c.font = "700 132px " + HEAD;
+        var y = 556; ["We deserve", "a say in", "our future."].forEach(function (l) { c.fillText(l, X0 - 4, y); y += 120; });
+        c.fillStyle = RUST; c.beginPath(); c.roundRect(X0, 861, 96, 8, 4); c.fill();
+        c.fillStyle = PAPER_INK; c.font = "500 46px " + SANS; y = 976;
+        wrap(c, "AI companies are racing to build superintelligence and gambling with our lives.", 830).forEach(function (l) { c.fillText(l, X0, y); y += 70; });
+        c.fillStyle = "#3E3A33"; c.font = "600 28px " + SANS; try { c.letterSpacing = "4px"; } catch (e) {}
+        c.textAlign = "right"; c.fillText("NEXT", X1 - 64, 1592); try { c.letterSpacing = "0px"; } catch (e) {}
+        c.strokeStyle = "#3E3A33"; c.lineWidth = 3.5; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath();
+        c.moveTo(X1 - 30, 1582); c.lineTo(X1, 1582); c.moveTo(X1 - 11, 1571); c.lineTo(X1, 1582); c.lineTo(X1 - 11, 1593); c.stroke();
+      });
+      var two = slide(got[2], 2, function (c) {
+        /* "Our Futures First" in semibold, the rest regular, wrapped as one paragraph */
+        var size = 46, lh = 68, y = 482, x = X0, line = [];
+        var words = [["Our", 1], ["Futures", 1], ["First", 1]].concat("is a student-led open letter calling for an international agreement on a safe pace for AI development.".split(" ").map(function (w) { return [w, 0]; }));
+        function font(b) { c.font = (b ? "600 " : "400 ") + size + "px " + SANS; }
+        c.fillStyle = PAPER_INK;
+        words.forEach(function (w, i) {
+          font(w[1]); var ww = c.measureText(w[0]).width; font(0); var sp = c.measureText(" ").width;
+          if (x > X0 && x + ww > X0 + 840) { x = X0; y += lh; }
+          font(w[1]); c.fillText(w[0], x, y); x += ww + sp;
+        });
+        /* the signer's reason: as large as fits above the space kept for the link sticker (about y 1330) */
+        var qx = X0 + 35, top = y + 140, bottom = 1330, qs = 46, lines, qlh;
+        do { c.font = "400 " + qs + "px " + SANS; qlh = Math.round(qs * 1.48); lines = wrap(c, quote, X1 - qx);
+          if (top + (lines.length - 1) * qlh <= bottom) break; qs -= 2; } while (qs > 30);
+        c.fillStyle = "#26231F"; var qy = top;
+        lines.forEach(function (l) { c.fillText(l, qx, qy); qy += qlh; });
+        c.fillStyle = RUST; c.beginPath(); c.roundRect(X0, top - qs * .95, 7, (lines.length - 1) * qlh + qs * 1.25, 3.5); c.fill();
+      });
+      return Promise.all([one, two]);
+    });
+  };
+
   window.storyImage = function (n, k, base, opt) {
     opt = opt || {}; var LINES = opt.lines === 3 ? 3 : 1, HEAVY = opt.heavy || 500; /* April, 2026-12-05: one line, no heavier first letters */
     var back = BACKS[((k || 0) % BACKS.length + BACKS.length) % BACKS.length];
+    if (back.slides) return window.storySlides(null, base).then(function (two) { return two[0]; });
     var fonts = document.fonts ? Promise.all([
       document.fonts.load('500 200px "EB Garamond"'), document.fonts.load('400 60px "EB Garamond"'),
       document.fonts.load('800 200px "EB Garamond"'), document.fonts.load('700 200px "EB Garamond"'), document.fonts.load('600 200px "EB Garamond"'),
@@ -97,16 +165,22 @@
            First" large and centred in cream in the upper part, and the message in small type under it. */
         c.fillStyle = INK; c.font = "500 30px " + SANS; var EX = 56, EY = 130;
         function caps(text, x, yy, right) { c.textAlign = right ? "right" : "left"; try { c.letterSpacing = "2px"; } catch (e) {} c.fillText(text.toUpperCase(), x, yy); }
-        caps("Our Futures First", EX, EY); caps("Student open letter", W - EX, EY, true);
+        c.fillStyle = GOLD; caps("Our Futures First", EX, EY); c.fillStyle = INK; caps("Student open letter", W - EX, EY, true);
         caps("Add your voice", EX, H - EY + 22); caps("ourfuturesfirst.org", W - EX, H - EY + 22, true);
         try { c.letterSpacing = "0px"; } catch (e) {}
-        c.textAlign = "center"; size = 300;
+        /* April, 2026-12-06: the title and the message are left-aligned (they were centred) */
+        c.textAlign = "left"; size = 300; var LX = 108;
         do { size -= 6; c.font = "500 " + size + "px " + HEAD; } while (size > 120 && Math.max(c.measureText("Our Futures").width, c.measureText("First").width) > W - 170);
-        y = 740; c.fillStyle = GOLD; c.fillText("Our Futures", W / 2, y); /* the title in gold */
-        y += size * .9; c.fillText("First", W / 2, y);
+        y = 740; c.fillStyle = GOLD; c.fillText("Our Futures", LX - 8, y); /* the title in gold */
+        y += size * .9; c.fillText("First", LX - 8, y);
         y += 160; c.fillStyle = INK; c.font = "400 46px " + SANS;
-        wrap(c, "As the generation that will live with the consequences of superintelligence the longest, we call for the government to put our futures first.", 800)
-          .forEach(function (line) { c.fillText(line, W / 2, y); y += 64; });
+        wrap(c, "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first.", 800)
+          .forEach(function (line) { c.fillText(line, LX, y); y += 64; });
+        if (opt.next) { /* "NEXT" and an arrow, for when a second slide follows (April, 2026-12-06; previews only for now) */
+          c.save(); c.shadowBlur = 0; c.fillStyle = INK; c.strokeStyle = INK; c.font = "600 28px " + SANS; try { c.letterSpacing = "4px"; } catch (e) {}
+          c.textAlign = "right"; c.fillText("NEXT", 972 - 64, 1592); try { c.letterSpacing = "0px"; } catch (e) {}
+          c.lineWidth = 3.5; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath();
+          c.moveTo(972 - 30, 1582); c.lineTo(972, 1582); c.moveTo(972 - 11, 1571); c.lineTo(972, 1582); c.lineTo(972 - 11, 1593); c.stroke(); c.restore(); }
         c.textAlign = "left";
       } else if (DESIGN === "poster") {
         /* A poster (April, 2026-12-05): everything in gold. A name tag top left and the star top right; the message in
