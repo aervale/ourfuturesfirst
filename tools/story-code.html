@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Replacements for the AI-picture stories (David, 2026-12-06: "the bottom row looks like AI slop"). Drawn in code from
+     real data only (tools/live-board.json snapshot; on the site, the live board). ?d=1..3 -->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400..800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#222}img{display:block;width:1080px;height:1920px}</style>
+</head><body>
+<script>
+var W = 1080, H = 1920, X0 = 108, X1 = 972, HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif';
+var NAVY = "#0E1424", NAVY2 = "#141C33", CREAM = "#F4EEE1", INK = "#F2ECDF", GOLD = "#E0B060", DIM = "rgba(242,236,223,.62)";
+function sp(c, px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
+function caps(c, t, x, y, col, size, align) { c.fillStyle = col; c.font = "700 " + (size || 26) + "px " + SANS; sp(c, 5); c.textAlign = align || "left"; c.fillText(t, x, y); sp(c, 0); c.textAlign = "left"; }
+function canvas(fill) { var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d"); c.fillStyle = fill; c.fillRect(0, 0, W, H); return [cv, c]; }
+function navy(c) { var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0B1020"); g.addColorStop(1, "#151B30"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+var STAR = new Path2D("M0 -30L3.81 -7.82L11.5 -11.5L7.82 -3.81L30 0L7.82 3.81L11.5 11.5L3.81 7.82L0 30L-3.81 7.82L-11.5 11.5L-7.82 3.81L-30 0L-7.82 -3.81L-11.5 -11.5L-3.81 -7.82Z"),
+  FACET = new Path2D("M0 0L0 -30L3.81 -7.82ZM0 0L11.5 -11.5L7.82 -3.81ZM0 0L30 0L7.82 3.81ZM0 0L11.5 11.5L3.81 7.82ZM0 0L0 30L-3.81 7.82ZM0 0L-11.5 11.5L-7.82 3.81ZM0 0L-30 0L-7.82 -3.81ZM0 0L-11.5 -11.5L-3.81 -7.82Z");
+function star(c, x, y, R, col) { c.save(); c.translate(x, y); c.scale(R / 30, R / 30); c.fillStyle = col || GOLD; c.fill(STAR); c.globalAlpha = .28; c.fillStyle = "#3B2205"; c.fill(FACET); c.restore(); }
+function footer(c, col) { caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1640, col, 26, "center"); }
+
+/* 1. The count: two real numbers, nothing else */
+function count(B) {
+  var A = canvas(NAVY), c = A[1]; navy(c);
+  star(c, W / 2, 330, 34);
+  caps(c, "OUR FUTURES FIRST", W / 2, 430, DIM, 26, "center");
+  c.textAlign = "center"; c.fillStyle = INK;
+  c.font = "600 300px " + HEAD; c.fillText(String(B.total), W / 2, 800);
+  c.font = "500 54px " + SANS; c.fillStyle = DIM; c.fillText("students", W / 2, 880);
+  c.fillStyle = GOLD; c.fillRect(W / 2 - 60, 960, 120, 4);
+  c.fillStyle = INK; c.font = "600 300px " + HEAD; c.fillText(String(B.unis.length), W / 2, 1290);
+  c.font = "500 54px " + SANS; c.fillStyle = DIM; c.fillText("universities", W / 2, 1370);
+  c.fillStyle = INK; c.font = "italic 500 66px " + HEAD; c.fillText("and counting.", W / 2, 1500);
+  c.textAlign = "left"; footer(c, DIM); return A[0];
+}
+/* 2. Roll call: every university we've reached, by name, biggest first */
+function roll(B) {
+  var A = canvas(CREAM), c = A[1];
+  caps(c, "OUR FUTURES FIRST", X0, 250, "#6A6255", 26);
+  c.fillStyle = "#17140F"; c.font = "700 104px " + HEAD; c.fillText("Students from", X0 - 4, 390); c.fillText(B.unis.length + " universities", X0 - 4, 490);
+  c.fillStyle = "#24345A"; c.font = "italic 500 104px " + HEAD; c.fillText("want a say.", X0 - 4, 590);
+  var x = X0, y = 710, lh = 47, top = B.unis[0].n;
+  B.unis.forEach(function (u, i) {
+    var big = u.n >= 5; c.font = (big ? "600 " : "400 ") + "35px " + HEAD; var t = u.name, w = c.measureText(t).width, sepW = 34;
+    if (x + w > X1 && x > X0) { x = X0; y += lh; }
+    if (y > 1600) return;
+    c.fillStyle = big ? "#17140F" : "#6A6255"; c.fillText(t, x, y); x += w;
+    if (i < B.unis.length - 1) { star(c, x + sepW / 2, y - 12, 7, "#B88A3E"); x += sepW; }
+  });
+  caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", X0, 1700, "#6A6255", 26);
+  return A[0];
+}
+/* 3. The star: the site's compass star alone, large, with one line */
+function compass(B) {
+  var A = canvas(NAVY), c = A[1]; navy(c);
+  caps(c, "OUR FUTURES FIRST", W / 2, 300, DIM, 26, "center");
+  c.textAlign = "center"; c.fillStyle = INK; c.font = "700 120px " + HEAD; c.fillText("Put our", W / 2, 500);
+  c.fillStyle = GOLD; c.font = "italic 500 120px " + HEAD; c.fillText("futures first.", W / 2, 620); c.textAlign = "left";
+  var g = c.createLinearGradient(-30, -30, 30, 30); g.addColorStop(0, "#FFF3D2"); g.addColorStop(.35, "#E9BE68"); g.addColorStop(.7, "#B67C2C"); g.addColorStop(1, "#6E4512");
+  c.save(); c.translate(W / 2, 1040); c.scale(8, 8); c.fillStyle = g; c.fill(STAR); c.globalAlpha = .35; c.fillStyle = "#2E1A04"; c.fill(FACET); c.restore();
+  c.fillStyle = INK; c.font = "500 50px " + SANS; c.textAlign = "center"; c.fillText("A student open letter for a", W / 2, 1400); c.fillText("safe pace for AI.", W / 2, 1468); c.textAlign = "left";
+  footer(c, DIM); return A[0];
+}
+var q = new URLSearchParams(location.search), only = q.get("d");
+var fonts = Promise.all(["600 300px \"EB Garamond\"", "700 100px \"EB Garamond\"", "italic 500 100px \"EB Garamond\"", "400 38px \"EB Garamond\"", "500 40px \"Nunito Sans\"", "700 26px \"Nunito Sans\""].map(function (f) { return document.fonts.load(f); }));
+window.DONE = Promise.all([fonts, fetch("live-board.json").then(function (r) { return r.json(); })]).then(function (r) {
+  [count, roll, compass].forEach(function (f, i) { if (only && +only !== i + 1) return; var im = new Image(); im.src = f(r[1]).toDataURL("image/png"); im.dataset.d = i + 1; im.dataset.s = 1; document.body.appendChild(im); });
+  return true;
+});
+</script></body></html>
