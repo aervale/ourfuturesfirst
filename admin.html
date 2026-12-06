@@ -173,6 +173,11 @@ input:focus{outline:0;background:var(--field-on)}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .2s,border-color .2s}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.rng{display:flex;gap:2px}
+.rng button{background:none;border:1px solid transparent;border-radius:4px;padding:4px 8px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--mute);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.rng button:hover{color:var(--ink);background:var(--hover)}
+.rng button[aria-pressed="true"]{color:var(--ink);border-color:var(--line2);background:var(--hover)}
+#plotNote em{font-style:normal;color:var(--accent-ink)}
 #plot{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
 #plot text{font-family:var(--mono);font-size:12px;fill:var(--mute)}
 #plot .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 1s cubic-bezier(.3,.6,.2,1) both}
@@ -371,7 +376,7 @@ td{overflow-wrap:break-word}
     <button class="toggle" id="chConfirmed" aria-pressed="true"><i></i>Confirmed only</button>
   </div>
   <div class="card chart">
-    <div class="top"><div class="pick"><div class="tabs" role="tablist"><button role="tab" id="tabTotal" aria-selected="true">Total</button><button role="tab" id="tabDay" aria-selected="false">Per day</button></div></div><span class="lab" id="plotNote"></span></div>
+    <div class="top"><div class="pick"><div class="tabs" role="tablist"><button role="tab" id="tabTotal" aria-selected="true">Total</button><button role="tab" id="tabDay" aria-selected="false">Per day</button></div><div class="rng" id="rng" role="group" aria-label="Time range"></div></div><span class="lab" id="plotNote"></span></div>
     <svg id="plot" role="img" aria-label="Sign-ups over time"></svg>
     <div id="tip" hidden></div>
   </div>
@@ -559,7 +564,7 @@ if(!C.url){$("signin").hidden=false;$("msg").textContent="No backend is configur
 var sb=window.supabase.createClient(C.url,C.key);
 /* the Discord server (its id is public: it is in every invite link) and what the bot has recorded about it */
 var GUILD="1575762632462307399",DSC=null;
-var TAB="overview",TABS=["overview","sharing","analytics","universities","people","settings"],BIOS={},CLOSED=[],SHOWN={},SUGS=null,SUGOPEN=true,EV={events:[],invites:[],ok:false},ROWS=[],F={uni:"",role:"",confirmed:true,mode:"total",allUnis:false};
+var TAB="overview",TABS=["overview","sharing","analytics","universities","people","settings"],BIOS={},CLOSED=[],SHOWN={},SUGS=null,SUGOPEN=true,EV={events:[],invites:[],ok:false},ROWS=[],F={uni:"",role:"",confirmed:true,mode:"total",range:"all",allUnis:false};try{F.range=localStorage.getItem("off_range")||"all";}catch(x){}
 var ROLES=["an undergraduate","a graduate student","a postdoc","faculty","staff"],YEARS=["Freshman","Sophomore","Junior","Senior"];
 var RLAB={"an undergraduate":"Undergraduates","a graduate student":"Graduate students","a postdoc":"Postdocs","faculty":"Faculty","staff":"Staff"};
 var QS={feel:"How do you feel about where AI is headed?",plans:"Has AI changed your plans?",job:"When can AI do an entry-level job in your field?",
@@ -640,13 +645,30 @@ function paintFnote(){var n=$("fnote"),parts=[];if(F.uni&&TAB!=="universities")p
   var b=mk("button",null,"Clear filters");b.type="button";b.addEventListener("click",function(){F.uni="";F.role="";F.confirmed=true;if(paintRole)paintRole();render();});n.appendChild(b);}
 
 /* ---------- sign-ups over time: a smooth curve, read off continuously under the pointer ---------- */
-var SER=null,CUR=null;
+var SER=null,CUR=null,HR=36e5,MIN=6e4;
+/* time ranges, like a stock chart: how far back, and how long each "per" step is */
+var RANGES=[{k:"1h",lab:"1H",span:HR,step:5*MIN,per:"Per 5 min",that:"those 5 minutes",last:"the last hour"},
+  {k:"6h",lab:"6H",span:6*HR,step:15*MIN,per:"Per 15 min",that:"those 15 minutes",last:"the last 6 hours"},
+  {k:"24h",lab:"24H",span:DAY,step:HR,per:"Per hour",that:"that hour",last:"the last 24 hours"},
+  {k:"5d",lab:"5D",span:5*DAY,step:3*HR,per:"Per 3 hours",that:"those 3 hours",last:"the last 5 days"},
+  {k:"all",lab:"All",span:0,step:DAY,per:"Per day",that:"that day",last:"all"}];
+function rangeOf(){for(var i=0;i<RANGES.length;i++)if(RANGES[i].k===F.range)return RANGES[i];return RANGES[RANGES.length-1];}
+/* the start of the step that holds t, counted from local midnight */
+function floorStep(t,step){var d=new Date(t);d.setHours(0,0,0,0);var m=d.getTime();return step>=DAY?m:m+Math.floor((t-m)/step)*step;}
 function series(rows){
   var ts=rows.map(function(r){return Date.parse(r.created_at);}).sort(function(a,b){return a-b;});if(!ts.length)return null;
-  var d=new Date(ts[0]);d.setHours(0,0,0,0);var t=d.getTime(),days=[],i=0,cum=0,now=Date.now();
-  while(t<=now){var n=0;while(i<ts.length&&ts[i]<t+DAY){i++;n++;}cum+=n;days.push({t:t,n:n,cum:cum});t+=DAY;}
-  return {ts:ts,days:days,t0:days[0].t,t1:Math.max(now,days[0].t+DAY),now:now};
+  var rg=rangeOf(),now=Date.now(),step=rg.step,start=rg.span?floorStep(now-rg.span,step):floorStep(ts[0],DAY);
+  var t=start,days=[],i=0,cum=0;while(i<ts.length&&ts[i]<start){i++;cum++;}var base=cum;
+  while(t<=now){var nx=step>=DAY?(function(){var d=new Date(t);d.setDate(d.getDate()+1);return d.getTime();})():t+step,n=0;
+    while(i<ts.length&&ts[i]<nx){i++;n++;}cum+=n;days.push({t:t,e:nx,n:n,cum:cum});t=nx;}
+  return {ts:ts,days:days,t0:days[0].t,t1:Math.max(now,days[0].t+(rg.span?step:DAY)),now:now,base:base,rg:rg};
 }
+function bucketAt(t){var a=SER.days,k=a.length-1;while(k>0&&a[k].t>t)k--;return a[k];}
+/* axis labels: dates at midnight, clock times otherwise */
+function fmtTick(t){var d=new Date(t);if(SER.rg.step>=DAY||(!d.getHours()&&!d.getMinutes()))return fmtDay(t);
+  return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).replace(":00","");}
+function fmtSpan(b){var o={hour:"numeric",minute:"2-digit"},a=new Date(b.t),day=a.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+  if(SER.rg.step>=DAY)return day;return day+", "+a.toLocaleTimeString("en-US",o).replace(":00","")+" to "+new Date(b.e).toLocaleTimeString("en-US",o).replace(":00","");}
 function upTo(t){var a=SER.ts,lo=0,hi=a.length;while(lo<hi){var m=(lo+hi)>>1;if(a[m]<=t)lo=m+1;else hi=m;}return lo;}
 /* a curve through the points that never overshoots them */
 function spline(xs,ys){
@@ -662,44 +684,52 @@ function curve(){
   if(F.mode==="total"){var step=(SER.t1-SER.t0)/90,raw=[];for(k=0;k<=90;k++){xs.push(SER.t0+k*step);raw.push(upTo(SER.t0+k*step));}
     /* ease the steps a little; the ends stay exact */
     ys=raw.map(function(v,k){if(k===0||k===90)return v;var a=0,c=0;for(var j=Math.max(0,k-2);j<=Math.min(90,k+2);j++){a+=raw[j];c++;}return a/c;});}
-  else{SER.days.forEach(function(d){xs.push(Math.min(d.t+DAY/2,SER.now));ys.push(d.n);});if(xs.length>1&&xs[xs.length-1]<=xs[xs.length-2])xs[xs.length-1]=xs[xs.length-2]+1;
+  else{SER.days.forEach(function(d){xs.push(Math.min(d.t+(d.e-d.t)/2,SER.now));ys.push(d.n);});if(xs.length>1&&xs[xs.length-1]<=xs[xs.length-2])xs[xs.length-1]=xs[xs.length-2]+1;
     xs.unshift(SER.t0);ys.unshift(ys[0]);}
   var f=spline(xs,ys);return function(t){return Math.max(0,f(t));};
 }
-var L=50,R=14,T=14,B=28,W=1000,H=260,TOP=1;
+var L=50,R=14,T=14,B=28,W=1000,H=260,TOP=1,BOT=0;
 function sv(tag,at,text){var e=document.createElementNS(NS,tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});if(text!=null)e.textContent=text;$("plot").appendChild(e);return e;}
 function X(t){return L+(t-SER.t0)/(SER.t1-SER.t0)*(W-L-R);}
-function Y(n){return H-B-n/TOP*(H-T-B);}
+function Y(n){return H-B-(n-BOT)/(TOP-BOT)*(H-T-B);}
 function plot(){
   var p=$("plot");clear(p);$("tip").hidden=true;W=p.clientWidth||900;H=W<560?200:260;p.setAttribute("viewBox","0 0 "+W+" "+H);p.style.height=H+"px";
-  $("tabTotal").setAttribute("aria-selected",String(F.mode==="total"));$("tabDay").setAttribute("aria-selected",String(F.mode!=="total"));
+  var rg=rangeOf();$("tabTotal").setAttribute("aria-selected",String(F.mode==="total"));$("tabDay").setAttribute("aria-selected",String(F.mode!=="total"));$("tabDay").textContent=rg.per;
+  [].forEach.call($("rng").children,function(b){b.setAttribute("aria-pressed",String(b.dataset.k===rg.k));});
   if(!SER){sv("text",{x:W/2,y:H/2,"text-anchor":"middle"},"Nothing yet.");return;}
-  var max=F.mode==="total"?SER.ts.length:Math.max.apply(null,SER.days.map(function(d){return d.n;}))||1,
-      raw=max/3,pw=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),fr=raw/pw,st=Math.max(1,(fr<1.5?1:fr<3.5?2:fr<7.5?5:10)*pw);
-  TOP=max*1.06;CUR=curve();
-  for(var v=0;v<=TOP;v+=st){sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"currentColor","stroke-opacity":v?.08:.2});sv("text",{x:L-10,y:Y(v)+4,"text-anchor":"end"},num(v));}
+  /* totals over a short range start near the range's first value, as a stock chart does, so the climb shows */
+  var tot=F.mode==="total",lo=tot&&rg.span?SER.base:0,max=tot?SER.ts.length:Math.max.apply(null,SER.days.map(function(d){return d.n;}))||1,
+      rawSpan=Math.max(max-lo,tot&&rg.span?4:1),raw=rawSpan/3,pw=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),fr=raw/pw,st=Math.max(1,(fr<1.5?1:fr<3.5?2:fr<7.5?5:10)*pw);
+  BOT=lo?Math.max(0,Math.floor((lo-rawSpan*.06)/st)*st):0;TOP=Math.max(max,BOT+rawSpan)+rawSpan*.06;CUR=curve();
+  for(var v=BOT;v<=TOP;v+=st){sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"currentColor","stroke-opacity":v>BOT?.08:.2});sv("text",{x:L-10,y:Y(v)+4,"text-anchor":"end"},num(v));}
   var every=Math.max(1,Math.ceil(SER.days.length/Math.max(2,Math.floor((W-L-R)/84))));
-  SER.days.forEach(function(d,k){if(k%every===0&&X(d.t)<W-R-30)sv("text",{x:X(d.t),y:H-8,"text-anchor":k?"middle":"start"},fmtDay(d.t));});
+  /* labels on round clock times: the first of these gaps that leaves room for the text */
+  var gap=every*rg.step;if(rg.step<DAY){var g=[5,10,15,30,60,120,180,360,720,1440].map(function(m){return m*MIN;}).filter(function(m){return m>=gap&&m%rg.step===0;});gap=g.length?g[0]:gap;}
+  SER.days.forEach(function(d,k){var x=X(d.t),o=d.t-floorStep(d.t,DAY),on=rg.step>=DAY?k%every===0:gap>DAY?!o&&Math.round((d.t-floorStep(SER.t0,DAY))/DAY)%Math.ceil(gap/DAY)===0:o%gap===0;if(on&&x>=L&&x<W-R-30)sv("text",{x:x,y:H-8,"text-anchor":x-L<30?"start":"middle"},fmtTick(d.t));});
   var pts="",x0=L,x1=X(SER.now);for(var x=x0;x<=x1;x+=2){var t=SER.t0+(x-L)/(W-L-R)*(SER.t1-SER.t0);pts+=(pts?"L":"M")+x.toFixed(1)+","+Y(CUR(t)).toFixed(1);}
   pts+="L"+x1.toFixed(1)+","+Y(CUR(SER.now)).toFixed(1);
-  sv("path",{"class":"ar",d:pts+"L"+x1.toFixed(1)+","+Y(0)+"L"+x0+","+Y(0)+"Z"});sv("path",{"class":"ln",d:pts,pathLength:1});
+  sv("path",{"class":"ar",d:pts+"L"+x1.toFixed(1)+","+Y(BOT)+"L"+x0+","+Y(BOT)+"Z"});sv("path",{"class":"ln",d:pts,pathLength:1});
   sv("line",{id:"cross",y1:T,y2:H-B,stroke:"currentColor","stroke-opacity":.4,visibility:"hidden"});
   sv("circle",{id:"dot",r:5,fill:"#D9544D",stroke:"#111113","stroke-width":2.5,visibility:"hidden"});
 }
 function hover(e){
   if(!SER||!CUR)return;var pt=e.touches?e.touches[0]:e,p=$("plot"),b=p.getBoundingClientRect(),tip=$("tip"),
       t=Math.max(SER.t0,Math.min(SER.now,SER.t0+((pt.clientX-b.left)-L)/(W-L-R)*(SER.t1-SER.t0))),x=X(t),y=Y(CUR(t)),
-      d=SER.days[Math.min(SER.days.length-1,Math.floor((t-SER.t0)/DAY))],c=document.getElementById("cross"),o=document.getElementById("dot");
+      d=bucketAt(t),c=document.getElementById("cross"),o=document.getElementById("dot");
   c.setAttribute("x1",x);c.setAttribute("x2",x);c.setAttribute("visibility","visible");o.setAttribute("cx",x);o.setAttribute("cy",y);o.setAttribute("visibility","visible");
-  clear(tip);tip.appendChild(mk("b",null,new Date(d.t).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})));
+  clear(tip);tip.appendChild(mk("b",null,fmtSpan(d)));
   function line(n,text,hot){var l=mk("div");l.appendChild(mk(hot?"em":"span",null,num(n)));l.appendChild(document.createTextNode(text));tip.appendChild(l);}
-  var day=[d.n,d.n===1?" sign-up that day":" sign-ups that day"],tot=[upTo(t)," in total by then"];
+  var day=[d.n,(d.n===1?" sign-up ":" sign-ups ")+(SER.rg.that==="that day"?"that day":"in "+SER.rg.that)],tot=[upTo(t)," in total by then"];
   F.mode==="total"?(line(tot[0],tot[1],true),line(day[0],day[1])):(line(day[0],day[1],true),line(tot[0],tot[1]));
   var card=tip.parentNode.getBoundingClientRect(),was=tip.hidden;tip.hidden=false;var half=tip.offsetWidth/2+6;
   if(was)tip.style.transition="none";
   tip.style.left=Math.max(half,Math.min(card.width-half,b.left-card.left+x))+"px";tip.style.top=Math.max(tip.offsetHeight+18,b.top-card.top+y)+"px";
   if(was){void tip.offsetWidth;tip.style.transition="";}
 }
+/* beside the chart: how many came in the chosen range */
+function paintPlotNote(){var n=$("plotNote");clear(n);if(!SER)return;var rg=SER.rg,k=SER.ts.length-SER.base;
+  if(!rg.span){n.textContent="Hover for any day";return;}
+  n.appendChild(mk("em",null,(k?"+":"")+num(k)));n.appendChild(document.createTextNode(" in "+rg.last));}
 function unhover(){$("tip").hidden=true;["cross","dot"].forEach(function(id){var e=document.getElementById(id);if(e)e.setAttribute("visibility","hidden");});}
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(!$("dash").hidden)plot();},150);});
 
@@ -717,7 +747,7 @@ function render(){
   $("allNote").textContent=num(rows.length)+(F.confirmed?" confirmed":" in all")+", "+num(waiting)+" awaiting confirmation"+(F.confirmed?" and not counted":"");
   /* the chart follows the filters just above it */
   SER=series(rows);
-  $("plotNote").textContent="Hover for any day";plot();
+  paintPlotNote();plot();
 
   /* universities: ignores the university filter, so the list stays put while one is selected */
   var all=scope({noUni:true}),by={};all.forEach(function(r){var u=by[r.dom]||(by[r.dom]={dom:r.dom,name:r.uni,n:0,org:0,wk:0});u.n++;if(isLead(r))u.org++;if(Date.parse(r.created_at)>now-7*DAY)u.wk++;});
@@ -1225,6 +1255,8 @@ $("chConfirmed").addEventListener("click",function(){F.confirmed=!F.confirmed;re
 $("chTest").addEventListener("click",function(){F.test=!F.test;setRows();render();});
 $("tabTotal").addEventListener("click",function(){F.mode="total";plot();});
 $("tabDay").addEventListener("click",function(){F.mode="day";plot();});
+RANGES.forEach(function(rg){var b=mk("button",null,rg.lab);b.type="button";b.dataset.k=rg.k;b.title=rg.span?"Sign-ups in "+rg.last:"Since the first sign-up";
+  b.addEventListener("click",function(){F.range=rg.k;try{localStorage.setItem("off_range",rg.k);}catch(x){}SER=series(scope());paintPlotNote();plot();});$("rng").appendChild(b);});
 $("plot").addEventListener("mousemove",hover);$("plot").addEventListener("mouseleave",unhover);
 $("plot").addEventListener("touchstart",hover,{passive:true});$("plot").addEventListener("touchmove",hover,{passive:true});
 $("btnMore").addEventListener("click",function(){F.allUnis=!F.allUnis;render();});

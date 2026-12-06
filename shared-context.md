@@ -44,6 +44,10 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-06 David: the admin Overview sign-ups chart has stock-chart range buttons 1H, 6H, 24H, 5D, All (All = the old
+  chart, the default). "Per day" becomes per 5 min / 15 min / hour / 3 hours to match; Total over a short range starts its
+  axis near the range's first value so the climb shows, and the note beside it says "+n in the last ...". The choice is
+  kept in localStorage `off_range`. No 1M yet: the site is younger than a month, so it would equal All.
 - 2026-12-06 David: the scrolling universities banner (`.ticker`, switch `ticker`, on since 12-06) is smaller on phones
   (560px and under: 11px type, tighter spacing). Computers keep 15px.
 - 2026-12-06 David: the admin page doesn't show the Breakdown (role, year, majors, offered to help) or Poll answers sections (hidden in admin.html, still computed).
