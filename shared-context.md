@@ -573,3 +573,7 @@ that makes it true.
   migration `20261206230000_poster_source.sql` (log_event learns `p`/`poster`, so poster-tagged opens keep their
   channel and opening the poster window counts as a share) is needed only for the Sharing tab. April's `poster_link`
   function and the `Poster: <uni>` link rows stay in the database, unused by the page.
+- 2026-12-06 David: the letter release moves to Wednesday 2026-12-09, 3 PM ET (20:00 UTC). Changed on the site:
+  countdown `RELEASE`, its fallback text, and the About page's "Our plan" paragraph and timeline. This settles the
+  Dec 7 vs Dec 9 mismatch with April's posters and stories (they already say Dec 9). Still says Dec 7: older notes
+  above, and `tools/story-candidates.html` (an unused preview page).

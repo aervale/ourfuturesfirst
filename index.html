@@ -1079,7 +1079,7 @@ body.withcount .dcount{display:block}
   <div class="wrap voice" id="cdWrap">
     <!-- a framed timer: the date on top, the four figures, "Letter release" underneath (April, 2026-12-01) -->
     <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
-      <p class="cdwhen" id="cdWhen">Monday, Dec 7, 3 PM ET</p>
+      <p class="cdwhen" id="cdWhen">Wednesday, Dec 9, 3 PM ET</p>
       <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
       <p class="cdname">Official Letter Release</p>
     </div>
@@ -1328,11 +1328,11 @@ body.withcount .dcount{display:block}
     <h1>About</h1>
     <h2 id="plan">Our plan</h2>
     <p>Starting Dec 3, we&rsquo;ve been collecting initial interest while finalizing the wording of the letter.</p>
-    <p>On launch day, Dec 7 at 3pm ET, we&rsquo;ll release the letter and notify everyone that it&rsquo;s ready to sign. This is the most important day: we expect to greatly amplify our reach through a coordinated push, and we&rsquo;ll be relying on all of you to help make this happen! We hope to kick off cascades of sharing between friends and within communities.</p>
+    <p>On launch day, Dec 9 at 3pm ET, we&rsquo;ll release the letter and notify everyone that it&rsquo;s ready to sign. This is the most important day: we expect to greatly amplify our reach through a coordinated push, and we&rsquo;ll be relying on all of you to help make this happen! We hope to kick off cascades of sharing between friends and within communities.</p>
     <div class="vt" id="tline" aria-label="Timeline">
       <div class="vtc"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
       <div class="vts"><span class="vtn down" style="left:30%"><span class="lbl"><b>Spread interest</b></span></span><span class="vtn down lo" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
-      <div class="vtc"><div><span class="vtd">Dec 7<em>, 3 PM ET</em></span><b>Letter release</b></div></div>
+      <div class="vtc"><div><span class="vtd">Dec 9<em>, 3 PM ET</em></span><b>Letter release</b></div></div>
       <div class="vts end"><span class="vtn down last" style="left:42%"><span class="lbl"><b>Sign the letter</b></span></span></div>
     </div>
     <p>We may see signature count start following a slower trend a few days after letter release. Or, our joint efforts could lead to a more explosive social media presence, where we see runaway peer-to-peer sharing that brings in a large number of signatures. Either way, we plan to leave the letter open for some time and to continue outreach efforts.</p>
@@ -2689,9 +2689,9 @@ function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.fee
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
   document.body.classList.toggle("nodiscord",f.discord===false);paintDcount();paintCountdown();route();if(window.fitFirst)fitFirst();}
-/* the countdown to the letter's release: Monday December 7, 2026, 3 PM Eastern (EST, UTC-5). Gone once it has passed. */
-var RELEASE=Date.UTC(2026,11,7,20,0,0),cdTimer=null;
-/* the release time in the visitor's own time zone ("Monday, Dec 7, 1 PM PT"); Eastern if the browser can't say */
+/* the countdown to the letter's release: Wednesday December 9, 2026, 3 PM Eastern (EST, UTC-5; David moved it from Dec 7 on 2026-12-06). Gone once it has passed. */
+var RELEASE=Date.UTC(2026,11,9,20,0,0),cdTimer=null;
+/* the release time in the visitor's own time zone ("Wednesday, Dec 9, 12 PM PT"); Eastern if the browser can't say */
 (function(){try{var d=new Date(RELEASE),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York",
     o={timeZone:tz,weekday:"long",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"},f;
   try{f=new Intl.DateTimeFormat("en-US",Object.assign({timeZoneName:"shortGeneric"},o));}catch(x){f=new Intl.DateTimeFormat("en-US",Object.assign({timeZoneName:"short"},o));}
