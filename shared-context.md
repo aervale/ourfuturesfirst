@@ -360,6 +360,13 @@ that makes it true.
   links, removals, discord_members, discord_requests, discord_unis), as the migration does; all matching is by
   domain. The five Discord campuses made before this (Georgetown, Rutgers, UC Irvine, UC Santa Barbara,
   UMass Boston) had their role, channel and channel topic renamed by hand through the bot the same day.
+- 2026-12-06 April: UNLV students sign up with `@unlv.nevada.edu`; that domain now points at `unlv.edu` (named
+  "UNLV"), and the two sign-ups that sat under "Nevada System of Higher Education" (`nevada.edu`) were moved
+  (`20261206030000_unlv.sql`, live). Plain `nevada.edu` still resolves to the system name.
+- 2026-12-06 April: the results' field counts fold two pairs through `major_group()`: "Artificial Intelligence and
+  Decision Making" into "Artificial Intelligence", "Computer Science and Engineering" into "Computer Science"
+  (`20261206031000_major_groups.sql`, live; board() otherwise unchanged). People's own entries keep their major.
+  To fold another pair, add a line to `major_group()`.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
