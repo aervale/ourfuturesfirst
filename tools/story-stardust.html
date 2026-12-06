@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- Round 3 of Instagram story candidates (2026-12-06): gold stardust, drawn as particles on canvas so nothing is a
+     stock picture. Serve the repo and open /tools/story-stardust.html (all) or ?d=2. &reason= &uni= customise. -->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Nunito+Sans:wght@400..800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#222}img{display:block;width:1080px;height:1920px}</style>
+</head><body>
+<script src="../assets/usmap.js"></script>
+<script>
+var W = 1080, H = 1920, X0 = 108, X1 = 972,
+  HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif',
+  CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", GOLD = "#D9A04A", DARK = "#0D0E12", LIGHT = "#F2ECDF";
+var q = new URLSearchParams(location.search);
+var OPT = { reason: q.get("reason") || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!", uni: q.get("uni") || "MIT" };
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { return (r() + r() + r() + r() - 2) / 2; }
+function pic(f) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "../assets/" + f; }); }
+function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
+function sp(c, px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+function lines(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }
+function centre(c, L, y, lh) { c.textAlign = "center"; L.forEach(function (l) { c.fillText(l, W / 2, y); y += lh; }); c.textAlign = "left"; return y; }
+function caps(c, t, x, y, col, size, align) { c.fillStyle = col; c.font = "700 " + (size || 26) + "px " + SANS; sp(c, 5); c.textAlign = align || "left"; c.fillText(t, x, y); sp(c, 0); c.textAlign = "left"; }
+function fit(c, t, font, w, maxH, lh, big, small) { var s = big, L; do { c.font = font.replace("#", s); L = wrap(c, t, w); if (L.length * s * lh <= maxH && L.every(function (l) { return c.measureText(l).width <= w; })) break; s -= 2; } while (s > small); return { s: s, lines: L }; }
+function canvas(fill) { var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d"); c.fillStyle = fill || DARK; c.fillRect(0, 0, W, H); c.textBaseline = "alphabetic"; return [cv, c]; }
+function grain(c, a) { var g = c.getImageData(0, 0, W, H), d = g.data, r = rng(7); for (var i = 0; i < d.length; i += 4) { var n = (r() - .5) * a; d[i] += n; d[i + 1] += n; d[i + 2] += n; } c.putImageData(g, 0, 0); }
+/* night sky: near-black with a faint warm haze low down and a cool one high up */
+function sky(c, warmY) { var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0B0D13"); g.addColorStop(.6, "#0E0E12"); g.addColorStop(1, "#16110D"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  var h = c.createRadialGradient(W / 2, warmY || 1500, 0, W / 2, warmY || 1500, 900); h.addColorStop(0, "rgba(201,120,52,.22)"); h.addColorStop(1, "rgba(201,120,52,0)"); c.fillStyle = h; c.fillRect(0, 0, W, H); }
+/* one grain of dust: most tiny and faint, a few larger with a soft glow; drawn additively on dark */
+var DUST = ["#FFE7B0", "#F3C979", "#D9A04A", "#FFF4DA", "#E8B25E"];
+function grainOf(c, r, x, y, scale, alpha) { var z = Math.pow(r(), 3.2), s = (.5 + z * 3.2) * (scale || 1), a = (.25 + r() * .75) * (alpha == null ? 1 : alpha);
+  c.globalAlpha = a; c.fillStyle = DUST[(r() * DUST.length) | 0];
+  if (s > 2.2) { var g = c.createRadialGradient(x, y, 0, x, y, s * 4); g.addColorStop(0, "rgba(255,226,160,.55)"); g.addColorStop(1, "rgba(255,226,160,0)"); c.fillStyle = g; c.fillRect(x - s * 4, y - s * 4, s * 8, s * 8); c.fillStyle = "#FFF1CF"; }
+  c.beginPath(); c.arc(x, y, s, 0, 6.283); c.fill(); }
+function begin(c) { c.save(); c.globalCompositeOperation = "lighter"; }
+function end(c) { c.restore(); c.globalAlpha = 1; }
+/* a ribbon of dust along a cubic curve, thickest in the middle, frayed at the ends */
+function ribbon(c, r, p, n, width, scale) { begin(c);
+  for (var i = 0; i < n; i++) { var t = r(), u = 1 - t;
+    var x = u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6], y = u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7];
+    var w = width * (.35 + Math.sin(t * Math.PI)) , off = gauss(r) * w; grainOf(c, r, x + off * .4, y + off, scale, .4 + .6 * Math.sin(t * Math.PI)); }
+  end(c); }
+/* scattered field of faint dust over an area */
+function field(c, r, n, x0, y0, x1, y1, scale, alpha) { begin(c); for (var i = 0; i < n; i++) grainOf(c, r, x0 + r() * (x1 - x0), y0 + r() * (y1 - y0), scale, alpha); end(c); }
+/* text made of dust: sample the letters' pixels; past `from` (0..1 of the width) grains blow away to the right and up */
+function dustText(c, r, text, font, x, y, opt) { opt = opt || {}; var oc = document.createElement("canvas"); oc.width = W; oc.height = H; var o = oc.getContext("2d");
+  o.font = font; o.textBaseline = "alphabetic"; o.textAlign = opt.align || "left"; o.fillStyle = "#fff"; o.fillText(text, x, y);
+  var tw = o.measureText(text).width, left = (opt.align === "center" ? x - tw / 2 : x), d = o.getImageData(0, 0, W, H).data, step = opt.step || 2, from = opt.from == null ? 1 : opt.from;
+  begin(c);
+  for (var yy = 0; yy < H; yy += step) for (var xx = 0; xx < W; xx += step) { if (d[(yy * W + xx) * 4 + 3] < 128 || r() > (opt.keep || .55)) continue;
+    var f = (xx - left) / tw, blow = Math.max(0, (f - from) / (1 - from + 1e-6)), px = xx, py = yy;
+    if (blow > 0) { if (r() < blow * .55) continue; var k = Math.pow(blow, 1.6) * (180 + r() * 420); px += k; py -= k * (.35 + r() * .5) + gauss(r) * blow * 60; }
+    grainOf(c, r, px + gauss(r) * .8, py + gauss(r) * .8, opt.scale || .75, 1); }
+  end(c); }
+
+var D = [];
+/* A. "I joined." written in stardust that blows away to the right */
+D.push({ name: "I joined, in stardust", draw: function () {
+  var A = canvas(), c = A[1], r = rng(11); sky(c, 1700); field(c, r, 900, 0, 0, W, H, .6, .35);
+  caps(c, "OUR FUTURES FIRST", X0, 300, "rgba(242,236,223,.7)");
+  dustText(c, r, "I joined.", "700 240px " + HEAD, X0 - 10, 760, { from: .9, keep: .85, step: 2, scale: .62 });
+  c.fillStyle = LIGHT; c.font = "500 60px " + SANS; lines(c, ["A student-led open letter", "for a safe pace for AI."], X0, 930, 84);
+  var f = fit(c, OPT.reason.replace(/^I joined because\s*/i, "Because "), "italic 500 #px " + HEAD, X1 - X0, 330, 1.25, 66, 44);
+  c.fillStyle = GOLD; lines(c, f.lines, X0, 1200, Math.round(f.s * 1.25));
+  caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", X0, 1600, "rgba(242,236,223,.8)"); return [A[0]]; } });
+/* B. The country as a constellation: the U.S. drawn in dust, campuses as brighter stars joined by faint lines */
+D.push({ name: "Constellation", draw: function () {
+  var A = canvas(), c = A[1], r = rng(23); sky(c, 1400); field(c, r, 700, 0, 0, W, H, .55, .3);
+  caps(c, "OUR FUTURES FIRST", W / 2, 300, "rgba(242,236,223,.7)", 26, "center");
+  c.fillStyle = LIGHT; c.font = "700 128px " + HEAD; centre(c, ["Students", "everywhere"], 500, 124);
+  c.fillStyle = GOLD; c.font = "italic 500 128px " + HEAD; centre(c, ["want a say."], 748, 124);
+  var path = new Path2D(MAP_LAND), sc = .98, ox = W / 2 - 975 * sc / 2, oy = 800;
+  var oc = document.createElement("canvas").getContext("2d"); oc.canvas.width = W; oc.canvas.height = H;
+  oc.setTransform(sc, 0, 0, sc, ox, oy); oc.fill(path);
+  var d = oc.getImageData(0, 0, W, H).data, pts = [];
+  begin(c);
+  for (var i = 0; i < 90000; i++) { var x = r() * W, y = oy + r() * 640; if (d[((y | 0) * W + (x | 0)) * 4 + 3] < 128) continue; grainOf(c, r, x, y, .5, .5); }
+  end(c);
+  while (pts.length < 46) { var x2 = ox + 40 + r() * 900 * sc, y2 = oy + 30 + r() * 560; if (d[((y2 | 0) * W + (x2 | 0)) * 4 + 3] > 128) pts.push([x2, y2]); }
+  c.strokeStyle = "rgba(243,201,121,.22)"; c.lineWidth = 1.4;
+  pts.forEach(function (p, i) { var near = pts.map(function (q2, j) { return [Math.hypot(q2[0] - p[0], q2[1] - p[1]), j]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(1, 3);
+    near.forEach(function (n) { if (n[1] > i && n[0] < 150) { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(pts[n[1]][0], pts[n[1]][1]); c.stroke(); } }); });
+  begin(c); pts.forEach(function (p) { var g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], 16); g.addColorStop(0, "rgba(255,226,160,.55)"); g.addColorStop(1, "rgba(255,226,160,0)"); c.fillStyle = g; c.fillRect(p[0] - 16, p[1] - 16, 32, 32);
+    c.fillStyle = "#FFF4DA"; c.beginPath(); c.arc(p[0], p[1], 2.4, 0, 6.283); c.fill(); }); end(c);
+  c.fillStyle = LIGHT; c.font = "500 56px " + SANS; centre(c, ["One open letter asking for", "a safe pace for AI."], 1460, 78);
+  caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1600, "rgba(242,236,223,.8)", 26, "center"); return [A[0]]; } });
+/* C. Eclipse: a ring of dust like the sun's corona, the name inside */
+D.push({ name: "Eclipse", draw: function () {
+  var A = canvas(), c = A[1], r = rng(37); sky(c, 900); field(c, r, 600, 0, 0, W, H, .55, .3);
+  var cx = W / 2, cy = 860, R = 360; begin(c);
+  for (var i = 0; i < 52000; i++) { var a = r() * 6.283, flare = 1 + .5 * Math.pow(Math.abs(Math.sin(a * 3 + 1.3)), 6) + .35 * Math.pow(Math.abs(Math.sin(a * 7)), 12);
+    var d = R + Math.abs(gauss(r)) * 60 * flare * (r() < .1 ? 3 : 1); grainOf(c, r, cx + Math.cos(a) * d, cy + Math.sin(a) * d, .6, Math.max(0, 1 - (d - R) / (200 * flare))); }
+  var g = c.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.25); g.addColorStop(0, "rgba(255,210,140,.0)"); g.addColorStop(.25, "rgba(255,200,120,.22)"); g.addColorStop(1, "rgba(255,200,120,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  end(c); c.fillStyle = "#08090C"; c.beginPath(); c.arc(cx, cy, R - 4, 0, 6.283); c.fill();
+  caps(c, "OUR FUTURES FIRST", W / 2, 300, "rgba(242,236,223,.7)", 26, "center");
+  c.fillStyle = LIGHT; c.font = "700 120px " + HEAD; centre(c, ["Our futures"], 850, 110); c.fillStyle = GOLD; c.font = "italic 500 120px " + HEAD; centre(c, ["first."], 960, 110);
+  c.fillStyle = LIGHT; c.font = "500 56px " + SANS; centre(c, ["A student open letter for a", "safe pace for AI development."], 1380, 78);
+  caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1600, "rgba(242,236,223,.8)", 26, "center"); return [A[0]]; } });
+/* D. Hourglass: sand of stardust falling through a fine gold outline */
+D.push({ name: "Hourglass", draw: function () {
+  var A = canvas(), c = A[1], r = rng(41); sky(c, 1500); field(c, r, 600, 0, 0, W, H, .55, .3);
+  caps(c, "OUR FUTURES FIRST", X0, 300, "rgba(242,236,223,.7)");
+  c.fillStyle = LIGHT; c.font = "700 132px " + HEAD; lines(c, ["There’s still", "time to set"], X0 - 6, 500, 126); c.fillStyle = GOLD; c.font = "italic 500 132px " + HEAD; c.fillText("a safe pace.", X0 - 6, 752);
+  var cx = 760, top = 860, mid = 1150, bot = 1440, hw = 200;
+  function half(y) { var t = Math.abs(y - mid) / (mid - top); return 14 + (hw - 14) * Math.pow(t, 1.3); }
+  c.strokeStyle = "rgba(243,201,121,.75)"; c.lineWidth = 3; c.beginPath();
+  for (var y = top; y <= bot; y += 4) c.lineTo(cx - half(y), y); for (y = bot; y >= top; y -= 4) c.lineTo(cx + half(y), y); c.closePath(); c.stroke();
+  c.fillStyle = "rgba(243,201,121,.75)"; c.fillRect(cx - hw - 30, top - 12, (hw + 30) * 2, 6); c.fillRect(cx - hw - 30, bot + 6, (hw + 30) * 2, 6);
+  begin(c);
+  for (var i = 0; i < 9000; i++) { var yy = top + 120 + Math.pow(r(), .7) * (mid - top - 120), w2 = half(yy) - 8; grainOf(c, r, cx + (r() * 2 - 1) * w2, yy, .7, .9); }
+  for (i = 0; i < 1600; i++) { yy = mid + r() * (bot - mid - 20); grainOf(c, r, cx + gauss(r) * 3, yy, .6, .8); }
+  for (i = 0; i < 9000; i++) { var h2 = Math.pow(r(), 1.5) * 150, w3 = (1 - h2 / 150) * (half(bot - 10) - 10); grainOf(c, r, cx + (r() * 2 - 1) * w3, bot - 6 - h2 * r(), .7, .9); }
+  end(c);
+  c.fillStyle = LIGHT; c.font = "500 52px " + SANS; lines(c, ["Students are", "asking for an", "international", "agreement on", "the pace of AI."], X0, 960, 74);
+  caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", X0, 1600, "rgba(242,236,223,.8)"); return [A[0]]; } });
+/* E. Dawn dust, two slides: your mockup, with gold dust rising from the watercolour; slide 2 your reason */
+D.push({ name: "Dawn dust (2 slides)", bg: ["story-bg-dawn-1.jpg", "story-bg-dawn-2.jpg"], draw: function (b) {
+  var A = canvas(CREAM), c = A[1], r = rng(53); if (b[0]) c.drawImage(b[0], 0, 0, W, H);
+  begin(c); for (var i = 0; i < 5000; i++) { var x = r() * W, y = H - Math.pow(r(), 2.2) * 760; grainOf(c, r, x, y, .7, .8); } end(c);
+  c.save(); c.globalCompositeOperation = "multiply"; for (i = 0; i < 900; i++) { x = r() * W; y = 1350 - Math.pow(r(), 2.5) * 260; c.globalAlpha = .15 + r() * .3; c.fillStyle = "#C98A3A"; c.beginPath(); c.arc(x, y, .5 + Math.pow(r(), 4) * 1.6, 0, 6.283); c.fill(); } c.restore(); c.globalAlpha = 1;
+  caps(c, "OUR FUTURES FIRST", X0, 300, MUTE); caps(c, "01 / 02", X1 + 5, 300, MUTE, 26, "right"); c.fillStyle = "rgba(23,21,18,.16)"; c.fillRect(X0, 327, X1 - X0, 2);
+  c.fillStyle = INK; c.font = "700 164px " + HEAD; lines(c, ["We deserve", "a say in", "our future."], X0 - 6, 560, 146);
+  c.fillStyle = RUST; c.fillRect(X0, 912, 110, 10); c.fillStyle = INK; c.font = "500 56px " + SANS; lines(c, wrap(c, "AI companies are racing to build superintelligence and gambling with our lives.", X1 - X0), X0, 1040, 82);
+  var B = canvas(CREAM), d = B[1]; if (b[1]) d.drawImage(b[1], 0, 0, W, H); r = rng(54);
+  begin(d); for (i = 0; i < 3500; i++) grainOf(d, r, r() * W, H - Math.pow(r(), 2.2) * 520, .7, .8); end(d);
+  caps(d, "OUR FUTURES FIRST", X0, 300, MUTE); caps(d, "02 / 02", X1 + 5, 300, MUTE, 26, "right"); d.fillStyle = "rgba(23,21,18,.16)"; d.fillRect(X0, 327, X1 - X0, 2);
+  d.fillStyle = INK; d.font = "700 56px " + SANS; d.fillText("Our Futures First", X0, 480); var w0 = d.measureText("Our Futures First ").width; d.font = "500 56px " + SANS;
+  var L = wrap(d, "is a student-led open letter calling for an international agreement on a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
+  var y = lines(d, wrap(d, L.slice(1).join(" "), X1 - X0), X0, 562, 82);
+  var f = fit(d, OPT.reason, "500 #px " + SANS, X1 - X0 - 40, 1360 - y - 80, 1.45, 60, 36); d.fillStyle = "#26231F"; var top = y + 80 + f.s;
+  lines(d, f.lines, X0 + 40, top, Math.round(f.s * 1.45)); d.fillStyle = RUST; d.fillRect(X0, top - f.s * .9, 8, (f.lines.length - 1) * Math.round(f.s * 1.45) + f.s * 1.2);
+  return [A[0], B[0]]; } });
+/* F. Comet: their reason large, a trail of dust sweeping under it */
+D.push({ name: "Comet (custom reason)", draw: function () {
+  var A = canvas(), c = A[1], r = rng(67); sky(c, 1600); field(c, r, 700, 0, 0, W, H, .55, .3);
+  caps(c, "WHY I JOINED OUR FUTURES FIRST", X0, 300, GOLD);
+  var f = fit(c, OPT.reason, "500 #px " + HEAD, X1 - X0, 760, 1.18, 96, 56); c.fillStyle = LIGHT; var y = lines(c, f.lines, X0 - 4, 420 + f.s, Math.round(f.s * 1.18));
+  ribbon(c, r, [-60, y + 300, 300, y + 60, 700, y + 420, 1150, y + 140], 11000, 80, .65);
+  c.fillStyle = "rgba(242,236,223,.85)"; c.font = "500 50px " + SANS; c.fillText("Add your name too.", X0, 1530);
+  caps(c, "OURFUTURESFIRST.ORG", X0, 1600, "rgba(242,236,223,.8)"); return [A[0]]; } });
+
+var fonts = Promise.all(["700 100px \"EB Garamond\"", "italic 500 100px \"EB Garamond\"", "500 40px \"Nunito Sans\"", "700 40px \"Nunito Sans\""].map(function (f) { return document.fonts.load(f); }));
+var only = q.get("d");
+window.DONE = fonts.then(function () {
+  return D.reduce(function (p, d, i) { if (only && +only !== i + 1) return p;
+    return p.then(function () { return Promise.all((d.bg || []).map(pic)); })
+      .then(function (b) { d.draw(b).forEach(function (cv, k) { var im = new Image(); im.src = cv.toDataURL("image/png"); im.dataset.d = i + 1; im.dataset.s = k + 1; document.body.appendChild(im); }); }); }, Promise.resolve());
+}).then(function () { return true; });
+</script>
+</body></html>
