@@ -1421,7 +1421,8 @@ body.withcount .dcount{display:block}
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="assets/story.js?v=21"></script>
+<script src="assets/story.js?v=22"></script>
+<script src="assets/story-map.js?v=1"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
@@ -2387,13 +2388,19 @@ $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAt
 /* k: which background (assets/story.js has three: hourglass, ribbons, the two-slide story); each person starts on a random one and can switch in the window */
 /* the two-slide story (David, 2026-12-06) keeps both slides as [slide 1, slide 2] in blobs[k], drawn with the person's own
    reason (STORY.quote, kept in this browser; empty means our wording) */
-var STORY={token:null,num:null,k:Math.floor(Math.random()*3),blobs:{},blob:null,wait:null,quote:""};
+var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[]).length||3)),blobs:{},sigs:{},blob:null,wait:null,quote:""};
 try{STORY.quote=localStorage.getItem("off_story_quote")||"";}catch(x){}
 function isSlides(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&b.slides);}
 function firstSlide(b){return Array.isArray(b)?b[0]:b;}
-function drawStory(k){if(k==null)k=STORY.k;if(STORY.blobs[k])return Promise.resolve(STORY.blobs[k]);
+/* the map stories (David, 2026-12-06) are drawn from the board as it is now, and drawn again whenever the board has
+   changed since (a new university, or new sign-ups changing star sizes) */
+function mapOf(k){var b=(window.STORY_BACKGROUNDS||[])[k];return b&&b.map;}
+function mapSig(){return board().unis.map(function(u){return u.key+":"+u.n;}).join(",");}
+function drawStory(k){if(k==null)k=STORY.k;var m=mapOf(k),sig=m?mapSig():null;
+  if(STORY.blobs[k]&&(!m||STORY.sigs[k]===sig))return Promise.resolve(STORY.blobs[k]);
   var q=STORY.quote;
-  return (isSlides(k)?storySlides(q):storyImage(STORY.num,k)).then(function(b){if(!isSlides(k)||q===STORY.quote)STORY.blobs[k]=b;paintFan();return b;});}
+  var p=m&&window.storyMap?storyMap(m==="light",board().unis,MAP_LAND,MAP_EDGE):isSlides(k)?storySlides(q):storyImage(STORY.num,k);
+  return p.then(function(b){if(!isSlides(k)||q===STORY.quote){STORY.blobs[k]=b;if(m)STORY.sigs[k]=sig;}paintFan();return b;});}
 /* the fan beside "Share to Instagram": all three backgrounds as finished stories once confirmed (plain backgrounds
    before), the chosen one in front; a tap brings another to the front */
 var FAN_URL={};
@@ -2407,10 +2414,11 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
     var b=firstSlide(STORY.blobs[i]),im=t.firstChild;
     if(b&&FAN_URL[i]!==b){FAN_URL[i]=b;im.src=URL.createObjectURL(b);}im.hidden=!b;
     /* the chosen one in the middle, the others either side, tilted out like a hand of cards */
-    var pos=((i-STORY.k)%n+n+1)%n-1;
-    t.style.transform="translateX("+pos*100+"px) rotate("+pos*9+"deg) translateY("+(pos?14:0)+"px)";
+    var pos=((i-STORY.k)%n+n)%n;if(pos>n/2)pos-=n;var far=Math.abs(pos)>1; /* the next one each side shows, the rest tuck in behind them */
+    t.style.transform="translateX("+(far?Math.sign(pos)*130:pos*100)+"px) rotate("+(far?Math.sign(pos)*14:pos*9)+"deg) translateY("+(pos?(far?26:14):0)+"px)";
+    t.style.zIndex=pos?(far?0:1):2;
     t.setAttribute("aria-pressed",String(i===STORY.k));});}
-function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};
+function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};STORY.sigs={};
   var n=S.live?sb.rpc("signer_number",{p_token:S.token}).then(function(r){return r.error?null:r.data;},function(){return null;}):Promise.resolve(null);
   STORY.wait=n.then(function(k){STORY.num=k;return drawStory();}).then(function(b){STORY.blob=b;
     (window.STORY_BACKGROUNDS||[]).forEach(function(x,i){drawStory(i).catch(function(){});});return b;},function(){return null;});return STORY.wait;}

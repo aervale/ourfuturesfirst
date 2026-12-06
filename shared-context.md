@@ -527,3 +527,7 @@ that makes it true.
 - Which page switches are on at launch, and when the gate and Cloudflare Access come off.
 - The About page promises things not built yet (a public comment on your signature, signing without signing up
   first, an early-December email). Build them or soften the words.
+- 2026-12-06 David: the two map stories (dark, and on paper) are in the site's story choices (`assets/story-map.js`,
+  backgrounds 4 and 5 in `assets/story.js`). Each is drawn from `board()` when someone opens the story, and redrawn if
+  the board changed since (any university's count or a new one), so it always shows the latest map. The fan now shows
+  the chosen story with one either side and tucks the rest behind.
