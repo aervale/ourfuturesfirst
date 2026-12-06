@@ -486,8 +486,15 @@ that makes it true.
 - Should joining Discord need a confirmed sign-up on the site? Today any U.S. university email gets in, and
   people who have not signed are pointed to the site.
 - Core team list (`discord_team`) has one address. Add the others so their codes give them the Core team role.
-- If someone changes their organizer choice on the site after joining Discord, their role does not change.
-  Fine for the preview; a re-sync can come later.
+- 2026-12-06 David: switching Organizer/Member (live 12-06 02:40 UTC: bot `discord` v24, migration `discord_role_switch`). Someone already in who presses a Join
+  button in #start-here again gets "Switch to organizer" / "Switch to member" (plus "Use a different email" for the old
+  join form) instead of the form, so no intro is re-posted and no "just joined". Discord and the site's "I'd like to
+  help organize" stay in step both ways (migration `discord_role_switch`: triggers on `discord_members.lead` and
+  `signups.spread`; a site change pokes `.../functions/v1/discord/roles`, empty body, like the milestones poke). Joining
+  Discord now also sets the site's organize flag from the choice. Switching never changes whether their name is shown
+  on the site. No backfill.
+- Pitfall (2026-12-06): an RPC that runs `delete from x` with no WHERE fails through the REST API ("DELETE requires
+  a WHERE clause", pg-safeupdate) though it works in the SQL editor. Add `where id > 0` or similar.
 - Which page switches are on at launch, and when the gate and Cloudflare Access come off.
 - The About page promises things not built yet (a public comment on your signature, signing without signing up
   first, an early-December email). Build them or soften the words.

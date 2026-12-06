@@ -93,6 +93,15 @@
     "notMember": "We couldn't find you as a member here. Open a ticket in #tickets and the core team will sort it out.",
     "log": "{user} edited their intro.\n\n**Before**\n{old}\n\n**After**\n{new}"
   },
+  "roleSwitch": {
+    "isMember": "You're already in as a **member**. Want to help organize at your university instead?",
+    "isLead": "You're already in as an **organizer**. Want to switch to just following along as a member?",
+    "toLead": "Switch to organizer",
+    "toMember": "Switch to member",
+    "nowLead": "Done, you're an **organizer** now!",
+    "nowMember": "Done, you're a **member** now.",
+    "site": "We updated your sign-up on the site too."
+  },
   "dmOff": "Got it, we won't send you these anymore.",
   "welcome": {
     "body": "Hey{name}, we're excited to have you!\n\n{reach}\n\nEvery new name makes the letter harder to ignore, so please share your link with your friends and communities! [This doc](<{templates}>) has some template messages you can take inspiration from. If you write your own, we'd love it if you could add it to this shared doc as inspiration for others.",

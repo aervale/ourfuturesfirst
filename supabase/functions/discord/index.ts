@@ -16,6 +16,11 @@
 //
 // The "Turn off these messages" button under the milestone DMs (discord-milestones function) works in DMs too (dm-off).
 //
+// Someone already in who presses a Join button in #start-here again is offered "Switch to organizer" or "Switch to
+// member" (role:lead / role:member) instead of the join form, so their intro isn't posted again. Their sign-up on the
+// site follows (database trigger). The other way round, ticking or unticking "I'd like to help organize" on the site
+// pokes this function at .../discord/roles (no Discord signature, empty body) to give or take Organizer (syncRoles).
+//
 // "Open a ticket" in #tickets opens a private thread between that person and the core team (openTicket).
 //
 // Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
@@ -100,6 +105,11 @@ const leadOf = (id: string): boolean | null => (id.endsWith(':lead') ? true : id
 const tagOf = (lead: boolean | null) => (lead === true ? ':lead' : lead === false ? ':member' : '');
 /** The two ways in, as buttons: also offered again whenever someone has to start over. */
 const joinButtons = () => buttons(['join:lead', M.start.joinLead, 1], ['join:member', M.start.joinMember, 1]);
+/** For someone already in: switch to the other role, or start over with another email (the join form, as before). */
+const switchMessage = (lead: boolean, pressed: boolean | null) => ({
+	content: lead ? M.roleSwitch.isLead : M.roleSwitch.isMember,
+	components: buttons(lead ? ['role:member', M.roleSwitch.toMember, 1] : ['role:lead', M.roleSwitch.toLead, 1], ['rejoin' + tagOf(pressed ?? lead), M.otherEmail])
+});
 /** The email and the introduction, on one form. Opens filled in with what this account typed last time. */
 const emailModal = (lead: boolean, draft: Json = {}) =>
 	modal('email' + tagOf(lead), lead ? M.start.joinLead : M.start.joinMember,
@@ -403,6 +413,38 @@ async function editIntro(interaction: Json): Promise<Json> {
 	return { content: fill(M.introEdit.saved, { introductions: mention(channels, NAMES.introductions) }), components: [] };
 }
 
+// ---------- Switching between Organizer and Member ----------
+/** "Switch to organizer" / "Switch to member": the role here, and (database trigger) their sign-up on the site. */
+async function switchRole(interaction: Json, lead: boolean): Promise<Json> {
+	const guild: string = interaction.guild_id;
+	const user = interaction.member?.user ?? interaction.user;
+	const saved = await rpc('discord_set_lead', { p_discord_id: user.id, p_lead: lead });
+	if (saved.error) return { content: M.introEdit.notMember, components: [] };
+	const roles = await discord('GET', `/guilds/${guild}/roles`);
+	const organizer = roles.find((r: Json) => r.name === NAMES.organizer);
+	if (organizer) await discord(lead ? 'PUT' : 'DELETE', `/guilds/${guild}/members/${user.id}/roles/${organizer.id}`);
+	const S = M.roleSwitch;
+	return {
+		content: (lead ? S.nowLead : S.nowMember) + (saved.signed ? ` ${S.site}` : ''),
+		components: lead ? buttons(['guide', M.start.guide]) : []
+	};
+}
+
+/** The site's "I'd like to help organize" changed: bring the Organizer role in line for everyone waiting. */
+async function syncRoles(): Promise<Response> {
+	const waiting: Json[] = await rpc('discord_claim_roles', {});
+	if (!waiting.length) return Response.json({ done: 0 });
+	const guild = Deno.env.get('DISCORD_GUILD_ID') ?? (await discord('GET', '/users/@me/guilds'))[0]?.id;
+	const organizer = (await discord('GET', `/guilds/${guild}/roles`)).find((r: Json) => r.name === NAMES.organizer);
+	if (!organizer) throw new Error(`no ${NAMES.organizer} role`);
+	let done = 0;
+	for (const { discord_id, lead } of waiting) {
+		// someone who has left the server answers 404: nothing to do
+		await discord(lead ? 'PUT' : 'DELETE', `/guilds/${guild}/members/${discord_id}/roles/${organizer.id}`).then(() => done++, error => console.error(error));
+	}
+	return Response.json({ done });
+}
+
 // ---------- Tickets ----------
 /**
  * "Open a ticket" in #tickets: a private thread that only the sender and the core team can see. The sender is added by
@@ -447,6 +489,10 @@ Deno.serve(async request => {
 
 async function answer(request: Request): Promise<Response> {
 	if (request.method !== 'POST') return new Response('Our Futures First Discord bot', { status: 200 });
+	// The database's poke after a change on the site (signups_lead_to_discord). It carries nothing.
+	if (new URL(request.url).pathname.replace(/\/+$/, '').endsWith('/roles')) {
+		return syncRoles().catch(error => (console.error(error), new Response('failed', { status: 500 })));
+	}
 	const body = await request.text();
 	if (!(await fromDiscord(request, body))) return new Response('Bad signature', { status: 401 });
 	const interaction: Json = JSON.parse(body);
@@ -473,7 +519,15 @@ async function answer(request: Request): Promise<Response> {
 			// A form has to be the first answer, so it cannot wait long for last time's answers: after a second it opens empty.
 			// "Join as an organizer" / "Join as a member" open the form; a plain "join" (starting over) asks which first.
 			if (id === 'join') return reply({ content: M.start.which, components: joinButtons() });
-			if (id === 'join:lead' || id === 'join:member') return emailModal(id === 'join:lead', await within(1000, rpc('discord_draft', { p_discord_id: user.id }), {}));
+			// Already in: offer the switch instead of the form (nothing is posted again).
+			if (id === 'join:lead' || id === 'join:member') {
+				const [status, draft] = await within(1000, Promise.all([rpc('discord_status', { p_discord_id: user.id }), rpc('discord_draft', { p_discord_id: user.id })]), [{}, {}]);
+				if (status?.member) return reply(switchMessage(!!status.lead, id === 'join:lead'));
+				return emailModal(id === 'join:lead', draft);
+			}
+			// "Use a different email" under the switch: the join form, as before.
+			if (id === 'rejoin:lead' || id === 'rejoin:member') return emailModal(id === 'rejoin:lead', await within(1000, rpc('discord_draft', { p_discord_id: user.id }), {}));
+			if (id === 'role:lead' || id === 'role:member') return later(interaction, () => switchRole(interaction, id === 'role:lead'), true);
 			if (id === 'code') return codeModal();
 			if (id === 'guide') return reply({ content: fill(M.guide, { site: M.site, announcements: `#${NAMES.announcements}` }) });
 			if (id === 'nocode') return reply({ content: M.noCodeHelp, components: buttons(['request', M.askTeam, 1], ['code', M.enterCode]) });
