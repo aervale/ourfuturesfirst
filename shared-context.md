@@ -600,3 +600,7 @@ that makes it true.
   `messages.json` and edited in the live Discord message (12-06 ~23:55 UTC, via a one-off edge function that patched
   only that message; it is back to a no-op). Only `discord/setup.mjs` posts that text, so no bot redeploy was needed.
   Running the full `setup.mjs` from main could undo live changes not on main yet (e.g. #announcements visibility).
+- 2026-12-06 David: slide 1's title and subtitle can be rewritten in the story window (Title and Subtitle boxes, prefilled
+  with the story's own words; kept per story in this browser as `off_story_text`; Use our wording resets). Titles wrap
+  and shrink to fit (`head()` in `assets/story-set.js`; `TEXT` holds each story's defaults). Both quad stories now say
+  "We've spent years planning our futures." / "We won't gamble them on an unsafe AI race."

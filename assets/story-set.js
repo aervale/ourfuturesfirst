@@ -25,9 +25,29 @@
     { id: "map-light", name: "Map, light", color: "#F5F0E4", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "map-dark", name: "Map, dark", color: "#0D0E12", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "dawn-dust", name: "Dawn dust", file: "story-bg-dawn-1.jpg", slides: 2, alt: "We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives." },
-    { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "We’ve spent years planning our futures. Students are asking for a safe pace on AI." },
-    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "There’s still time to set a safe pace. A student-led open letter on AI." }
+    { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "We’ve spent years planning our futures. We won’t gamble them on an unsafe AI race." },
+    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "We’ve spent years planning our futures. We won’t gamble them on an unsafe AI race." }
   ];
+
+  /* slide 1's title and subtitle (David, 2026-12-06: people can rewrite both; these are what the boxes start with).
+     A line break in a title is where the design breaks it; the signer's own text wraps and shrinks to fit. */
+  var TEXT = {
+    "map-light": { title: "Students everywhere\nare adding\ntheir voice.", sub: "One letter for a safe pace for AI." },
+    "map-dark": { title: "Students everywhere\nare adding\ntheir voice.", sub: "One letter for a safe pace for AI." },
+    "dawn-dust": { title: "We deserve\na say in\nour future.", sub: "AI companies are racing to build superintelligence and gambling with our lives." },
+    "dawn-dust-dark": { title: "We deserve\na say in\nour future.", sub: "AI companies are racing to build superintelligence and gambling with our lives." },
+    "night-quad": { title: "We\u2019ve spent\nyears planning\nour futures.", sub: "We won\u2019t gamble them on an unsafe AI\u00a0race." },
+    "misty-quad": { title: "We\u2019ve spent\nyears planning\nour futures.", sub: "We won\u2019t gamble them on an unsafe AI\u00a0race." },
+    "campuses": { title: "Students across\nthe country\nwant a say.", sub: "One open letter for a safe pace on AI." }
+  };
+  window.STORY_TITLE_MAX = 80; window.STORY_SUB_MAX = 140;
+  function idOf(k) { return typeof k === "string" ? k : SET[(((k || 0) % SET.length) + SET.length) % SET.length].id; }
+  /* the boxes' starting text for story k, as one line each (the design's line breaks become spaces) */
+  window.storyText = function (k) { var t = TEXT[idOf(k)] || TEXT["map-light"]; return { title: t.title.replace(/\n/g, " "), sub: t.sub.replace(/\u00a0/g, " ") }; };
+  function textFor(id, given) { var t = TEXT[id] || TEXT["map-light"], g = given || {}, d = window.storyText(id);
+    function clean(v, max) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max); }
+    var title = clean(g.title, window.STORY_TITLE_MAX), sub = clean(g.sub, window.STORY_SUB_MAX);
+    return { title: !title || title === d.title ? t.title : title, sub: !sub || sub === d.sub ? t.sub : sub }; }
 
   /* ---- small helpers (as in David's preview pages) ---- */
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -38,6 +58,11 @@
   function lines(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }
   function centre(c, L, y, lh) { c.textAlign = "center"; L.forEach(function (l) { c.fillText(l, W / 2, y); y += lh; }); c.textAlign = "left"; return y; }
   function caps(c, t, x, y, col, size, align) { c.fillStyle = col; c.font = "700 " + (size || 26) + "px " + SANS; sp(c, 5); c.textAlign = align || "left"; c.fillText(t, x, y); sp(c, 0); c.textAlign = "left"; }
+  /* a title: kept to its own line breaks, each part wrapped, shrunk from big until every line fits w and the block fits maxH */
+  function head(c, t, font, w, maxH, lh, big, small) { var s = big, L;
+    do { c.font = font.replace("#", s); L = []; t.split("\n").forEach(function (part) { L = L.concat(wrap(c, part, w)); });
+      if (L.length * s * lh <= maxH && L.every(function (l) { return c.measureText(l).width <= w; })) break; s -= 2; } while (s > small);
+    return { s: s, lines: L }; }
   function fit(c, t, font, w, maxH, lh, big, small) { var s = big, L; do { c.font = font.replace("#", s); L = wrap(c, t, w); if (L.length * s * lh <= maxH && L.every(function (l) { return c.measureText(l).width <= w; })) break; s -= 2; } while (s > small); return { s: s, lines: L }; }
   function canvas(fill, img) { var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d"); if (fill) { c.fillStyle = fill; c.fillRect(0, 0, W, H); } if (img) c.drawImage(img, 0, 0, W, H); c.textBaseline = "alphabetic"; return [cv, c]; }
   function grain(c, a) { var g = c.getImageData(0, 0, W, H), d = g.data, r = rng(7); for (var i = 0; i < d.length; i += 4) { var n = (r() - .5) * a; d[i] += n; d[i + 1] += n; d[i + 2] += n; } c.putImageData(g, 0, 0); }
@@ -66,7 +91,7 @@
   }
 
   /* ---- Dawn dust: cream paper over a watercolour dawn, gold dust rising from it. dark: the same at night. ---- */
-  function dawnDust(quote, base, dark) {
+  function dawnDust(quote, base, dark, T) {
     return Promise.all([picture(base + "story-bg-dawn-1.jpg"), picture(base + "story-bg-dawn-2.jpg")]).then(function (b) {
       var ink = dark ? LIGHT : INK, soft = dark ? "rgba(242,236,223,.9)" : "#26231F", mute = dark ? "rgba(242,236,223,.62)" : MUTE,
           label = dark ? LABEL : LABEL_LIGHT, bar = dark ? LABEL : RUST, rule = dark ? "rgba(242,236,223,.2)" : "rgba(23,21,18,.16)";
@@ -83,9 +108,10 @@
       }
       function header(c, num) { caps(c, "OUR FUTURES FIRST", X0, 300, label); caps(c, "0" + num + " / 02", X1 + 5, 300, mute, 26, "right"); c.fillStyle = rule; c.fillRect(X0, 327, X1 - X0, 2); }
       var A = ground(b[0], 53, dark ? 6500 : 5000, dark ? 660 : 760), c = A[1]; header(c, 1);
-      c.fillStyle = ink; c.font = "700 164px " + HEAD; lines(c, ["We deserve", "a say in", "our future."], X0 - 6, 560, 146);
-      c.fillStyle = bar; c.fillRect(X0, 912, 110, 10); c.fillStyle = ink; c.font = "500 56px " + SANS;
-      lines(c, wrap(c, "AI companies are racing to build superintelligence and gambling with our lives.", X1 - X0), X0, 1040, 82);
+      var hd = head(c, T.title, "700 #px " + HEAD, X1 - X0 + 12, 3 * 164 * .9, .89, 164, 80), hl = Math.round(hd.s * .89);
+      c.fillStyle = ink; var last = lines(c, hd.lines, X0 - 6, 560, hl) - hl;
+      c.fillStyle = bar; c.fillRect(X0, last + 60, 110, 10); c.fillStyle = ink;
+      var sb = fit(c, T.sub, "500 #px " + SANS, X1 - X0, 1480 - (last + 188) + 56, 1.46, 56, 36); lines(c, sb.lines, X0, last + 188, Math.round(sb.s * 1.46));
       nextTag(c, dark ? LIGHT : "#3E3A33");
       var B = ground(b[1], 54, dark ? 5000 : 3500, dark ? 620 : 520), d = B[1]; header(d, 2);
       d.fillStyle = ink; d.font = "700 56px " + SANS; d.fillText("Our Futures First", X0, 480); var w0 = d.measureText("Our Futures First ").width; d.font = "500 56px " + SANS;
@@ -98,14 +124,15 @@
   }
 
   /* ---- a night picture with the words in its quiet upper half (Misty quad, Campuses) ---- */
-  function photo(d, quote, base) {
+  function photo(d, quote, base, T) {
     return Promise.all([picture(base + "story-night-" + d.f + ".jpg"), picture(base + "story-night-" + d.f + "b.jpg")]).then(function (b) {
       var A = canvas("#0B0D16", b[0]), c = A[1], g = c.createLinearGradient(0, 0, 0, 1150);
       g.addColorStop(0, d.veil.replace("A", ".55")); g.addColorStop(.6, d.veil.replace("A", ".35")); g.addColorStop(1, d.veil.replace("A", "0")); c.fillStyle = g; c.fillRect(0, 0, W, 1150);
       caps(c, "OUR FUTURES FIRST", X0, 300, LABEL);
-      c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 24; c.fillStyle = "#F4EEDF"; c.font = d.prata ? "400 " + d.size + "px " + PRATA : "700 " + d.size + "px " + HEAD;
-      var y = d.top; d.head.forEach(function (h) { c.fillText(h, X0, y); y += d.size * (d.prata ? 1.12 : .95); });
-      c.font = "600 50px " + SANS; lines(c, wrap(c, d.sub, X1 - X0), X0, y + 60, 70); c.shadowColor = "transparent"; c.shadowBlur = 0;
+      c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 24; c.fillStyle = "#F4EEDF";
+      var ratio = d.prata ? 1.12 : .95, hd = head(c, T.title, (d.prata ? "400 #px " + PRATA : "700 #px " + HEAD), X1 - X0, 3 * d.size * ratio, ratio, d.size, 64);
+      var y = lines(c, hd.lines, X0, d.top, Math.round(hd.s * ratio));
+      var sb = fit(c, T.sub, "600 #px " + SANS, X1 - X0, 3 * 70, 1.4, 50, 34); lines(c, sb.lines, X0, y + 60, Math.round(sb.s * 1.4)); c.shadowColor = "transparent"; c.shadowBlur = 0;
       nextTag(c, "#F4EEDF");
       var B = canvas("#0B0D16", b[1] || b[0]), e = B[1]; e.fillStyle = d.veil.replace("A", ".62"); e.fillRect(0, 0, W, H);
       why(e, quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
@@ -135,7 +162,7 @@
       c.globalAlpha = .5; c.fillStyle = "#3B2205"; c.fill(FACET); c.globalAlpha = .22; c.fillStyle = "#FFF6DC"; c.fill(LIT); c.globalAlpha = 1; c.restore(); });
     c.restore();
   }
-  function map(quote, base, board, light) {
+  function map(quote, base, board, light, T) {
     var A = canvas(light ? CREAM : "#0D0E12"), c = A[1], g = c.createLinearGradient(0, 0, 0, H), ink = light ? INK : LIGHT;
     if (light) { g.addColorStop(0, "#F7F2E7"); g.addColorStop(1, "#F1E9DA"); c.fillStyle = g; c.fillRect(0, 0, W, H); grain(c, 9); }
     else { /* night sky: near-black, a faint warm haze low down, a little dust */
@@ -143,11 +170,11 @@
       var hz = c.createRadialGradient(W / 2, 1400, 0, W / 2, 1400, 900); hz.addColorStop(0, "rgba(201,120,52,.22)"); hz.addColorStop(1, "rgba(201,120,52,0)"); c.fillStyle = hz; c.fillRect(0, 0, W, H);
       field(c, rng(23), 500, 0, 0, W, H, .5, .25); }
     caps(c, "OUR FUTURES FIRST", W / 2, 300, light ? LABEL_LIGHT : LABEL, 26, "center");
-    var L = ["Students everywhere", "are adding", "their voice."], s = 124;
-    do { c.font = "700 " + s + "px " + HEAD; s -= 2; } while (Math.max.apply(null, L.map(function (l) { return c.measureText(l).width; })) > 880 && s > 70);
-    c.fillStyle = ink; centre(c, L, 480, (s + 2) * 1.02);
+    var hd = head(c, T.title, "700 #px " + HEAD, 880, 3 * 124 * 1.02, 1.02, 124, 64);
+    c.fillStyle = ink; centre(c, hd.lines, 480, Math.round(hd.s * 1.02));
     usMap(c, 810, board, light);
-    c.fillStyle = light ? "#2B2823" : LIGHT; c.font = "500 56px " + SANS; centre(c, ["One letter for a safe pace for AI."], 1530, 78);
+    c.fillStyle = light ? "#2B2823" : LIGHT; var sb = fit(c, T.sub, "500 #px " + SANS, 880, 2 * 78, 1.39, 56, 36);
+    centre(c, sb.lines, 1530 - (sb.lines.length - 1) * Math.round(sb.s * 1.39), Math.round(sb.s * 1.39));
     caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1600, light ? "#3E3A33" : "rgba(242,236,223,.8)", 26, "center"); nextTag(c, light ? "#3E3A33" : LIGHT, 1700);
     var B = blurred(A[0], light); why(B[1], quote, light ? { label: LABEL_LIGHT, bar: "#24345A", ink: "#1E1A16" } : { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
     return Promise.resolve([A[0], B[0]]);
@@ -197,26 +224,27 @@
   }
 
   var DRAW = {
-    "dawn-dust": function (q, base) { return dawnDust(q, base, false); },
-    "dawn-dust-dark": function (q, base) { return dawnDust(q, base, true); },
-    "misty-quad": function (q, base) { return photo(MISTY, q, base); },
-    "map-light": function (q, base, board) { return map(q, base, board, true); },
-    "map-dark": function (q, base, board) { return map(q, base, board, false); },
-    "night-quad": function (q, base) { return photo(NIGHT, q, base); },
+    "dawn-dust": function (q, base, board, T) { return dawnDust(q, base, false, T); },
+    "dawn-dust-dark": function (q, base, board, T) { return dawnDust(q, base, true, T); },
+    "misty-quad": function (q, base, board, T) { return photo(MISTY, q, base, T); },
+    "map-light": function (q, base, board, T) { return map(q, base, board, true, T); },
+    "map-dark": function (q, base, board, T) { return map(q, base, board, false, T); },
+    "night-quad": function (q, base, board, T) { return photo(NIGHT, q, base, T); },
     "eclipse": eclipse,
-    "campuses": function (q, base) { return photo(CAMPUSES, q, base); }
+    "campuses": function (q, base, board, T) { return photo(CAMPUSES, q, base, T); }
   };
   function fonts() { return document.fonts ? Promise.all(['700 120px "EB Garamond"', '500 80px "EB Garamond"', '500 44px "Nunito Sans"', '600 44px "Nunito Sans"', '700 26px "Nunito Sans"', '400 100px Prata']
     .map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve(); }
 
   window.storyImageOld = window.storyImage; window.storySlidesOld = window.storySlides;
   window.STORY_BACKGROUNDS = SET;
-  window.storySlides = function (quote, base, k, board) {
+  /* text: { title, sub } for slide 1, from the boxes in the story window; empty or unchanged means the design's own */
+  window.storySlides = function (quote, base, k, board, text) {
     quote = String(quote == null ? "" : quote).replace(/\s+/g, " ").trim().slice(0, window.STORY_QUOTE_MAX) || QUOTE;
-    var id = typeof k === "string" ? k : SET[(((k || 0) % SET.length) + SET.length) % SET.length].id;
-    return fonts().then(function () { return (DRAW[id] || DRAW["map-light"])(quote, base || "assets/", board); }).then(function (two) {
+    var id = idOf(k), T = textFor(id, text);
+    return fonts().then(function () { return (DRAW[id] || DRAW["map-light"])(quote, base || "assets/", board, T); }).then(function (two) {
       /* JPEG, not PNG: a photograph takes seconds to pack as PNG (and comes out at 4 MB), which made the slides lag behind the typing */
       return Promise.all(two.map(function (cv) { return new Promise(function (done) { cv.toBlob(done, "image/jpeg", .93); }); })); });
   };
-  window.storyImage = function (n, k, base, opt) { return window.storySlides(null, base, k, opt && opt.board).then(function (two) { return two[0]; }); };
+  window.storyImage = function (n, k, base, opt) { return window.storySlides(null, base, k, opt && opt.board, opt && opt.text).then(function (two) { return two[0]; }); };
 })();

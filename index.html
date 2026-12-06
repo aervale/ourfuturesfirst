@@ -404,6 +404,9 @@ textarea{display:block;min-height:150px;resize:none}
 #story .why{display:grid;gap:6px;margin:4px 0 18px}
 #story .why .lab{text-align:left;margin-bottom:0;color:var(--mute)} /* April, 2026-12-06: the label sits on the left, right above its box, like the site's other fields */
 #story .why textarea{min-height:92px;line-height:1.45;background:color-mix(in srgb,var(--ink) 8%,var(--pop))}
+#story .why input{background:color-mix(in srgb,var(--ink) 8%,var(--pop))}
+#story .why input:focus{background:color-mix(in srgb,var(--ink) 13%,var(--pop))}
+#story .why .lab+input+.lab{margin-top:6px}
 #story .why textarea:focus{background:color-mix(in srgb,var(--ink) 13%,var(--pop))} /* the site's field fill is made for the page's background and vanished on this window's lighter one; this is the same step lighter than its surroundings */ /* otherwise the site's own text box (April, 2026-12-06): same fill, corners, padding and focus as every other field */
 #story .why .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #story .why .row button{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
@@ -1427,6 +1430,13 @@ body.withcount .dcount{display:block}
   <span class="lab">Instagram</span>
   <div class="frame"><img id="storyImg" alt="Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first. Add your voice: ourfuturesfirst.org"><img id="storyImg2" alt=""></div>
   <div class="pick" id="storyPick" role="group" aria-label="Background"></div>
+  <div class="why" id="storyHead" hidden>
+    <label class="lab" for="storyTitle">Title</label>
+    <input type="text" id="storyTitle" maxlength="80" autocomplete="off">
+    <label class="lab" for="storySub">Subtitle</label>
+    <input type="text" id="storySub" maxlength="140" autocomplete="off">
+    <div class="row"><span class="hint">Shown on the first slide.</span><button type="button" id="storyHeadReset">Use our wording</button></div>
+  </div>
   <div class="why" id="storyWhy" hidden>
     <label class="lab" for="storyQuote">Why you joined</label>
     <textarea id="storyQuote" maxlength="240" rows="3"></textarea>
@@ -1452,7 +1462,7 @@ body.withcount .dcount{display:block}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="assets/story.js?v=24"></script>
-<script src="assets/story-set.js?v=6"></script>
+<script src="assets/story-set.js?v=7"></script>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/poster.js?v=6"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
@@ -2423,6 +2433,11 @@ $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAt
    reason (STORY.quote, kept in this browser; empty means our wording) */
 var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[1,2,3]).length)),blobs:{},sigs:{},blob:null,wait:null,quote:""};
 try{STORY.quote=localStorage.getItem("off_story_quote")||"";}catch(x){}
+/* slide 1's title and subtitle, per story (David, 2026-12-06): the boxes start with the story's own words; what the person
+   changes is kept in this browser by story id, so each story remembers its own */
+STORY.text={};try{STORY.text=JSON.parse(localStorage.getItem("off_story_text")||"{}")||{};}catch(x){STORY.text={};}
+function storyId(k){var b=(window.STORY_BACKGROUNDS||[])[k];return b&&b.id||String(k);}
+function textOf(k){var t=STORY.text[storyId(k)]||{},d=window.storyText?storyText(k):{title:"",sub:""};return {title:t.title||d.title,sub:t.sub||d.sub};}
 /* what the map story needs: the live board's universities and the map outline (April, 2026-12-06) */
 function storyBoard(){var B=null;try{B=board();}catch(x){}return {unis:(B&&B.unis)||[],land:MAP_LAND,edge:MAP_EDGE};}
 function isSlides(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&b.slides);}
@@ -2433,8 +2448,8 @@ function isMap(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&/^map/.te
 function mapSig(){var B=null;try{B=board();}catch(x){}return ((B&&B.unis)||[]).map(function(u){return u.key+":"+u.n;}).join(",");}
 function drawStory(k){if(k==null)k=STORY.k;var sig=isMap(k)?mapSig():null;
   if(STORY.blobs[k]&&(sig===null||STORY.sigs[k]===sig))return Promise.resolve(STORY.blobs[k]);
-  var q=STORY.quote;
-  return (isSlides(k)?storySlides(q,null,k,storyBoard()):storyImage(STORY.num,k)).then(function(b){if(!isSlides(k)||q===STORY.quote){STORY.blobs[k]=b;STORY.sigs[k]=sig;}paintFan();return b;});}
+  var q=STORY.quote,tx=textOf(k),tk=tx.title+"|"+tx.sub;
+  return (isSlides(k)?storySlides(q,null,k,storyBoard(),tx):storyImage(STORY.num,k)).then(function(b){var now=textOf(k);if(!isSlides(k)||(q===STORY.quote&&tk===now.title+"|"+now.sub)){STORY.blobs[k]=b;STORY.sigs[k]=sig;}paintFan();return b;});}
 /* the fan beside "Share to Instagram": all three backgrounds as finished stories once confirmed (plain backgrounds
    before), the chosen one in front; a tap brings another to the front */
 var FAN_URL={};
@@ -2473,7 +2488,7 @@ function storyFile(b){if(!b)return null;try{return (Array.isArray(b)?b:[b]).map(
 function canShareFile(f){try{return !!(f&&navigator.canShare&&navigator.canShare({files:f}));}catch(x){return false;}}
 function showStory(b){var d=$("story"),f=storyFile(b);
   var share=canShareFile(f);/* our wording shows as the box's grey example text (April, 2026-12-06); what the person types is in the normal colour */
-  $("storyQuote").value=STORY.quote||"";$("storyQuote").placeholder=window.STORY_QUOTE||"";paintStory(b);paintPick();$("storyShare").hidden=!share;
+  $("storyQuote").value=STORY.quote||"";$("storyQuote").placeholder=window.STORY_QUOTE||"";fillHead();paintStory(b);paintPick();$("storyShare").hidden=!share;
   $("stepSave").hidden=share;
   /* a phone browser without a share sheet would save a downloaded file to Files, where Instagram can't see it: say how to put it in Photos */
   var two=Array.isArray(b);$("stepSave").firstChild.innerHTML=two?"<b>Save</b> both images, then open Instagram and add them to your story.":"<b>Save</b> the image, then open Instagram and add it to your story.";
@@ -2512,7 +2527,7 @@ $("shPoster").addEventListener("click",function(){if(!S.mine||!window.posterImag
 function paintPick(){var box=$("storyPick");
   if(!box.childNodes.length)(window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){
     var t=mk("button");t.type="button";t.setAttribute("aria-label",bk.name||("Background "+(i+1)));if(bk.file)t.style.backgroundImage="url(assets/"+bk.file+")";else t.style.backgroundColor=bk.color||"#0C0C0E";
-    t.addEventListener("click",function(){if(STORY.k===i)return;STORY.k=i;paintPick();paintFan();
+    t.addEventListener("click",function(){if(STORY.k===i)return;clearTimeout(HEAD_T);setHead();STORY.k=i;fillHead();paintPick();paintFan();
       drawStory().then(function(bl){if(STORY.k===i)paintStory(bl);},function(){});});
     box.appendChild(t);});
   /* each tile shows its own finished first slide once it is drawn */
@@ -2533,6 +2548,19 @@ function setQuote(v){v=v.replace(/\s+/g," ").trim();if(v===(window.STORY_QUOTE||
   if(isSlides(STORY.k)){var k=STORY.k;drawStory(k).then(function(bl){if(STORY.k===k&&STORY.quote===v)paintStory(bl);},function(){});}}
 $("storyQuote").addEventListener("input",function(){var t=this;clearTimeout(QUOTE_T);QUOTE_T=setTimeout(function(){setQuote(t.value);},450);});
 $("storyQuoteReset").addEventListener("click",function(){clearTimeout(QUOTE_T);$("storyQuote").value=window.STORY_QUOTE||"";setQuote("");$("storyQuote").focus(); /* our wording goes into the box as real text, ready to edit (April, 2026-12-06) */});
+/* slide 1's words: redrawn a moment after they stop typing; an emptied box goes back to the story's own words */
+var HEAD_T=null;
+function fillHead(){var t=textOf(STORY.k);$("storyTitle").value=t.title;$("storySub").value=t.sub;$("storyHead").hidden=!isSlides(STORY.k)||!window.storyText;}
+function setHead(){var k=STORY.k,id=storyId(k),d=window.storyText?storyText(k):{title:"",sub:""};
+  function v(el,def){var x=$(el).value.replace(/\s+/g," ").trim();return x===def?"":x;}
+  var t={title:v("storyTitle",d.title),sub:v("storySub",d.sub)},old=STORY.text[id]||{};
+  if((old.title||"")===t.title&&(old.sub||"")===t.sub)return;
+  if(t.title||t.sub)STORY.text[id]=t;else delete STORY.text[id];
+  try{localStorage.setItem("off_story_text",JSON.stringify(STORY.text));}catch(x){}
+  delete STORY.blobs[k];drawStory(k).then(function(bl){if(STORY.k===k)paintStory(bl);},function(){});}
+["storyTitle","storySub"].forEach(function(id){$(id).addEventListener("input",function(){clearTimeout(HEAD_T);HEAD_T=setTimeout(setHead,450);});});
+$("storyHeadReset").addEventListener("click",function(){clearTimeout(HEAD_T);delete STORY.text[storyId(STORY.k)];try{localStorage.setItem("off_story_text",JSON.stringify(STORY.text));}catch(x){}
+  fillHead();delete STORY.blobs[STORY.k];var k=STORY.k;drawStory(k).then(function(bl){if(STORY.k===k)paintStory(bl);},function(){});});
 $("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl("i")).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
 $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.ref);
   /* their link goes on the clipboard now, while the tap still counts, ready to paste into the story's link sticker */
