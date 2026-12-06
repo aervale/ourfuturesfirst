@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- Preview of the campus posters (assets/poster.js). Serve the repo and open
-     /tools/poster.html?design=bold&l=p-mit-edu  (design: bold or stars; l: the university's poster link).
+     /tools/poster.html?design=bold&r=abcd1234  (design: bold or stars; r: a signer's personal link code; posters
+     carry the personal link tagged s=p, David 2026-12-06).
      With no design, both are shown side by side. -->
 <html lang="en"><head><meta charset="utf-8"><title>Poster preview</title>
 <style>html,body{margin:0;background:#333;font:14px system-ui;color:#ddd}main{display:flex;gap:24px;padding:24px;flex-wrap:wrap}figure{margin:0}img{display:block;width:600px;box-shadow:0 8px 30px rgba(0,0,0,.5)}figcaption{margin-top:8px}</style>
@@ -8,7 +9,7 @@
 <script src="../assets/qrcode.js"></script>
 <script src="../assets/poster.js"></script>
 <script>
-var q = new URLSearchParams(location.search), l = q.get("l") || "p-mit-edu", url = "https://ourfuturesfirst.org/?l=" + l;
+var q = new URLSearchParams(location.search), url = "https://ourfuturesfirst.org/?r=" + (q.get("r") || "abcd1234") + "&s=p";
 (q.get("design") ? [q.get("design")] : POSTER_DESIGNS.map(function (d) { return d.id; })).forEach(function (d) {
   posterImage(d, url, {width: +(q.get("w") || 0) || undefined, base: "../assets/"}).then(function (b) {
     var f = document.createElement("figure"), i = new Image(), c = document.createElement("figcaption");

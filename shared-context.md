@@ -567,6 +567,16 @@ that makes it true.
   dark Dawn dust kept only there (`?id=dawn-dust-dark`), and the ones not on the site (Eclipse, Campuses, Hourglass,
   Ribbons, Dawn); `tools/story.html?k=0..4` or `?id=` draws any of them full size. The drawing code for these stories
   now lives twice (David's preview pages and `story-set.js`): change `story-set.js` for the site.
+- 2026-12-06 David: poster QR codes now open the signer's own personal link tagged as a poster, `?r=<ref>&s=p`
+  (not the per-university `?l=p-<domain>` link), so poster sign-ups count toward the signer's reach. The admin page
+  shows `s=p` as "Campus poster" (Sources, Sharing, visits). Visits and sign-ups keep any one-letter tag already;
+  migration `20261206230000_poster_source.sql` (log_event learns `p`/`poster`, so poster-tagged opens keep their
+  channel and opening the poster window counts as a share) is needed only for the Sharing tab. April's `poster_link`
+  function and the `Poster: <uni>` link rows stay in the database, unused by the page.
+- 2026-12-06 David: the letter release moves to Wednesday 2026-12-09, 3 PM ET (20:00 UTC). Changed on the site:
+  countdown `RELEASE`, its fallback text, and the About page's "Our plan" paragraph and timeline. This settles the
+  Dec 7 vs Dec 9 mismatch with April's posters and stories (they already say Dec 9). Still says Dec 7: older notes
+  above, and `tools/story-candidates.html` (an unused preview page).
 - 2026-12-06 April: Instagram window. The "Why you joined" box is the site's own text box (a lighter fill, because the
   window is lighter than the page), its label left-aligned right above it. Our wording shows in the box as grey example
   text; "Use our wording" puts it in as real text. The default reason is "I joined because I believe students deserve to

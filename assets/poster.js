@@ -2,11 +2,10 @@
    used as pictures (assets/poster-bold.webp, 3:4; assets/poster-stars.webp, US Letter), so fonts and artwork are
    exactly hers. Only the QR code is drawn here: the one in the picture is painted over and the university's own is
    drawn in its place.
-   posterImage(design, url, opt) resolves to a PNG Blob. url is what the QR code opens: each university has its own
-   named link (?l=p-<domain>, made by poster_link in supabase/migrations/*_poster_link.sql), so every campus gets a
-   different QR code. opt.width is the image width in pixels (twice the picture's width by default; smaller for
+   posterImage(design, url, opt) resolves to a PNG Blob. url is what the QR code opens: the signer's personal link tagged
+   as a poster (?r=<ref>&s=p; David, 2026-12-06), so every signer gets a different QR code. opt.width is the image width in pixels (twice the picture's width by default; smaller for
    previews); opt.base is the path to assets/ ("assets/" by default).
-   Needs assets/qrcode.js (qrcode-generator 1.4.4, MIT licence). Preview: tools/poster.html?design=bold&l=p-mit-edu.
+   Needs assets/qrcode.js (qrcode-generator 1.4.4, MIT licence). Preview: tools/poster.html?design=bold&r=abcd1234.
    To change a poster: export it from Canva at the same size, replace the picture, and adjust `cover` and `qr` below
    if the QR code moved. Browsers keep this file for 4 hours: after changing it, bump ?v= on its <script> tag. */
 (function () {

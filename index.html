@@ -1080,7 +1080,7 @@ body.withcount .dcount{display:block}
   <div class="wrap voice" id="cdWrap">
     <!-- a framed timer: the date on top, the four figures, "Letter release" underneath (April, 2026-12-01) -->
     <div class="countdown" id="countdown" role="timer" aria-label="Time until the letter is released" hidden>
-      <p class="cdwhen" id="cdWhen">Monday, Dec 7, 3 PM ET</p>
+      <p class="cdwhen" id="cdWhen">Wednesday, Dec 9, 3 PM ET</p>
       <div class="cdrow"><div><b id="cdD">0</b><span class="lab">Days</span></div><i aria-hidden="true">:</i><div><b id="cdH">00</b><span class="lab">Hours</span></div><i aria-hidden="true">:</i><div><b id="cdM">00</b><span class="lab">Min</span></div><i aria-hidden="true">:</i><div><b id="cdS">00</b><span class="lab">Sec</span></div></div>
       <p class="cdname">Official Letter Release</p>
     </div>
@@ -1329,11 +1329,11 @@ body.withcount .dcount{display:block}
     <h1>About</h1>
     <h2 id="plan">Our plan</h2>
     <p>Starting Dec 3, we&rsquo;ve been collecting initial interest while finalizing the wording of the letter.</p>
-    <p>On launch day, Dec 7 at 3pm ET, we&rsquo;ll release the letter and notify everyone that it&rsquo;s ready to sign. This is the most important day: we expect to greatly amplify our reach through a coordinated push, and we&rsquo;ll be relying on all of you to help make this happen! We hope to kick off cascades of sharing between friends and within communities.</p>
+    <p>On launch day, Dec 9 at 3pm ET, we&rsquo;ll release the letter and notify everyone that it&rsquo;s ready to sign. This is the most important day: we expect to greatly amplify our reach through a coordinated push, and we&rsquo;ll be relying on all of you to help make this happen! We hope to kick off cascades of sharing between friends and within communities.</p>
     <div class="vt" id="tline" aria-label="Timeline">
       <div class="vtc"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
       <div class="vts"><span class="vtn down" style="left:30%"><span class="lbl"><b>Spread interest</b></span></span><span class="vtn down lo" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
-      <div class="vtc"><div><span class="vtd">Dec 7<em>, 3 PM ET</em></span><b>Letter release</b></div></div>
+      <div class="vtc"><div><span class="vtd">Dec 9<em>, 3 PM ET</em></span><b>Letter release</b></div></div>
       <div class="vts end"><span class="vtn down last" style="left:42%"><span class="lbl"><b>Sign the letter</b></span></span></div>
     </div>
     <p>We may see signature count start following a slower trend a few days after letter release. Or, our joint efforts could lead to a more explosive social media presence, where we see runaway peer-to-peer sharing that brings in a large number of signatures. Either way, we plan to leave the letter open for some time and to continue outreach efforts.</p>
@@ -1454,7 +1454,7 @@ body.withcount .dcount{display:block}
 <script src="assets/story.js?v=23"></script>
 <script src="assets/story-set.js?v=4"></script>
 <script src="assets/qrcode.js?v=1"></script>
-<script src="assets/poster.js?v=5"></script>
+<script src="assets/poster.js?v=6"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
@@ -2476,19 +2476,20 @@ function showStory(b){var d=$("story"),f=storyFile(b);
   if(d.showModal)d.showModal();else d.setAttribute("open","");}
 $("storyX").addEventListener("click",function(){$("story").close();});
 /* Campus poster (April, 2026-12-06): a confirmed signer picks one of two designs (assets/poster.js) and downloads or
-   prints it. The QR code opens their university's own named link (?l=p-<domain>, poster_link), so each campus has a
-   different QR code and its scans and sign-ups are counted apart (admin: Sharing > Links we hand out). */
+   prints it. The QR code opens the signer's own personal link tagged as a poster (?r=<ref>&s=p; David, 2026-12-06),
+   so everyone who scans it counts toward their reach, and the admin page's Sources shows "Campus poster". April's
+   per-university links (?l=p-<domain>, poster_link) are no longer put on posters. */
 var POSTER={k:0,slug:"",uni:"",thumbs:[],full:{}};
-function posterUrl(){return location.href.split(/[?#]/)[0]+"?l="+POSTER.slug;}
-function posterSlug(dom){return ("p-"+String(dom||"").toLowerCase().replace(/[^a-z0-9]+/g,"-")).slice(0,40).replace(/^-+|-+$/g,"");}
+function posterUrl(){return shareUrl("p");}
+function posterSlug(dom){return String(dom||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40).replace(/^-+|-+$/g,"");}
 function posterFull(k){var id=POSTER_DESIGNS[k].id;return POSTER.full[id]||(POSTER.full[id]=posterImage(id,posterUrl()).then(function(b){return {blob:b,url:URL.createObjectURL(b)};}));}
-function paintPoster(){var box=$("posterPick"),file="our-futures-first-poster-"+POSTER.slug.slice(2)+"-"+POSTER_DESIGNS[POSTER.k].id+".png";
+function paintPoster(){var box=$("posterPick"),file="our-futures-first-poster-"+POSTER.slug+"-"+POSTER_DESIGNS[POSTER.k].id+".png";
   Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===POSTER.k));});
   var a=$("posterSave");a.removeAttribute("href");a.setAttribute("download",file);$("posterMsg").textContent="Preparing the print-size image";
   var k=POSTER.k;posterFull(k).then(function(f){if(k!==POSTER.k)return;a.href=f.url;$("posterMsg").textContent="";},function(){$("posterMsg").textContent="The poster could not be drawn. Try again.";});}
 function showPoster(){var d=$("poster"),box=$("posterPick");
   $("posterFor").innerHTML="";$("posterFor").appendChild(document.createTextNode("This poster is for "));$("posterFor").appendChild(mk("b","",POSTER.uni));
-  $("posterFor").appendChild(document.createTextNode(". Its QR code opens "+POSTER.uni+"’s own link, so scans from your campus are counted for your campus."));
+  $("posterFor").appendChild(document.createTextNode(". Its QR code opens your personal link, so everyone who signs up from it counts toward your reach."));
   box.innerHTML="";POSTER.full={};
   POSTER_DESIGNS.forEach(function(ds,i){var t=mk("button"),im=mk("img");t.type="button";t.setAttribute("aria-label",ds.name+" design");im.alt=ds.name+" poster for "+POSTER.uni;t.appendChild(im);
     posterImage(ds.id,posterUrl(),{width:520}).then(function(b){im.src=URL.createObjectURL(b);},function(){});
@@ -2500,13 +2501,8 @@ $("posterSave").addEventListener("click",function(ev){if(!this.getAttribute("hre
 $("posterPrint").addEventListener("click",function(){var w=window.open("","_blank");
   posterFull(POSTER.k).then(function(f){if(!w){$("posterMsg").textContent="Allow pop-ups to print, or download the image and print it.";return;}
     w.document.write('<!doctype html><title>Our Futures First poster</title><style>@page{margin:0}html,body{margin:0;height:100%}img{display:block;max-width:100%;max-height:100vh;margin:0 auto}</style><img src="'+f.url+'" onload="setTimeout(function(){print()},200)">');w.document.close();});});
-$("shPoster").addEventListener("click",function(){var b=this;if(!S.mine||!window.posterImage||!window.qrcode)return;
-  function go(slug,uni){POSTER.slug=slug;POSTER.uni=uni||S.mine.name||"your university";b.disabled=false;showPoster();}
-  if(!S.live||!S.token){go(posterSlug(S.mine.dom),S.mine.name);return;}
-  b.disabled=true;sb.rpc("poster_link",{p_token:S.token}).then(function(r){
-    if(r.data&&r.data.error){b.disabled=false;copy("Confirm your email first, then the poster is yours.",b);return;}
-    /* if the database can't be asked (or doesn't have poster_link yet), the same link is worked out here; it starts counting once the link exists */
-    if(r.error||!r.data||!r.data.slug)go(posterSlug(S.mine.dom),S.mine.name);else go(r.data.slug,r.data.uni);},function(){go(posterSlug(S.mine.dom),S.mine.name);});});
+$("shPoster").addEventListener("click",function(){if(!S.mine||!window.posterImage||!window.qrcode)return;
+  POSTER.slug=posterSlug(S.mine.dom)||"campus";POSTER.uni=S.mine.name||"your university";track("poster",S.ref);showPoster();});
 /* the background picker: one small tile per background; the chosen one is what Share, Save image and the preview use */
 function paintPick(){var box=$("storyPick");
   if(!box.childNodes.length)(window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){
@@ -2695,9 +2691,9 @@ function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.fee
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
   document.body.classList.toggle("nodiscord",f.discord===false);paintDcount();paintCountdown();route();if(window.fitFirst)fitFirst();}
-/* the countdown to the letter's release: Monday December 7, 2026, 3 PM Eastern (EST, UTC-5). Gone once it has passed. */
-var RELEASE=Date.UTC(2026,11,7,20,0,0),cdTimer=null;
-/* the release time in the visitor's own time zone ("Monday, Dec 7, 1 PM PT"); Eastern if the browser can't say */
+/* the countdown to the letter's release: Wednesday December 9, 2026, 3 PM Eastern (EST, UTC-5; David moved it from Dec 7 on 2026-12-06). Gone once it has passed. */
+var RELEASE=Date.UTC(2026,11,9,20,0,0),cdTimer=null;
+/* the release time in the visitor's own time zone ("Wednesday, Dec 9, 12 PM PT"); Eastern if the browser can't say */
 (function(){try{var d=new Date(RELEASE),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York",
     o={timeZone:tz,weekday:"long",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"},f;
   try{f=new Intl.DateTimeFormat("en-US",Object.assign({timeZoneName:"shortGeneric"},o));}catch(x){f=new Intl.DateTimeFormat("en-US",Object.assign({timeZoneName:"short"},o));}

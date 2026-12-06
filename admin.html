@@ -574,7 +574,7 @@ var QS={feel:"How do you feel about where AI is headed?",plans:"Has AI changed y
   control:"Humans lose meaningful control in your lifetime?",risk:"Which worries you more?",say:"How much say do people like you have?"};
 var HELP={lists:"Email dorm, class or club lists",chats:"Share with friends and group chats",email:"Email friends an invitation",lead:"Help organize"};
 /* the channels in one table: the button pressed (an event's kind) and the s= tag an opened link carried (its src) */
-var CHAN=[["copy","copy","Copy link"],["text","text","Text"],["whatsapp","whatsapp","WhatsApp"],["threads","threads","Threads"],["instagram","instagram","Instagram"],["share","share","Phone share sheet"],[null,"email","Invitation email"],[null,"discord","Discord DM"]];
+var CHAN=[["copy","copy","Copy link"],["text","text","Text"],["whatsapp","whatsapp","WhatsApp"],["threads","threads","Threads"],["instagram","instagram","Instagram"],["share","share","Phone share sheet"],[null,"email","Invitation email"],[null,"discord","Discord DM"],["poster","poster","Campus poster"]];
 /* columns, one per day (pairs [label, value, note]), newest last; the line under them says the hovered day */
 function cols(el,pairs,sum){clear(el);var tot=pairs.reduce(function(a,p){return a+p[1];},0);if(!tot){el.appendChild(mk("p","mute","Nothing yet."));return;}
   var top=Math.max.apply(null,pairs.map(function(p){return p[1];}))||1,best=pairs.reduce(function(a,p){return p[1]>a[1]?p:a;}),box=mk("div","cols"),note=mk("p","colnote");
@@ -1041,8 +1041,8 @@ function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").the
    Visits (admin_visits) know how each visit arrived. Sign-ups (admin_sources) know it from late on Dec 5 (Eastern) on, when the public
    page started sending the first source it saw; older sign-ups carry a best guess or nothing. */
 var SRC=null,SOPEN={},SALL=false;
-var SRCN={c:"Copy link",t:"Text message",w:"WhatsApp",h:"Threads",i:"Instagram story",n:"Phone share sheet",e:"Invitation email",d:"Discord DM"};
-var SRCW={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n",email:"e",discord:"d"};
+var SRCN={c:"Copy link",t:"Text message",w:"WhatsApp",h:"Threads",i:"Instagram story",n:"Phone share sheet",e:"Invitation email",d:"Discord DM",p:"Campus poster"};
+var SRCW={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n",email:"e",discord:"d",poster:"p"};
 var SRCH=[[/(^|\.)instagram\.com$/,"instagram","Instagram","Posts, bio links and DMs, not a personal story link"],[/^mail\.google\.com$/,"gmail","Gmail",""],[/(^|\.)google\./,"google","Google","Search"],
   [/(^|\.)(bing|duckduckgo|yahoo|ecosia|search\.brave)\./,"search","Other search engines","Search"],[/(^|\.)facebook\.com$/,"facebook","Facebook",""],[/^(t\.co|x\.com|twitter\.com)$/,"x","X",""],
   [/(^|\.)discord(app)?\.com$/,"discord","Discord (not a bot DM)",""],[/(^|\.)linkedin\.com$|^lnkd\.in$/,"linkedin","LinkedIn",""],[/(^|\.)reddit\.com$/,"reddit","Reddit",""]];
@@ -1079,7 +1079,7 @@ function renderSources(){
   function keyOf(r){var x=SRC&&SRC[r.id];return !x||!x[5]?["unknown","Not recorded","Before late Dec 5",""]:x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);}
   scope({noUni:true,all:true}).forEach(function(r){var o=get(keyOf(r));o.all++;if(r.verified_at)o.conf++;});
   /* shares: share-button presses for each tagged channel, and invitation emails sent */
-  var PK={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n"};
+  var PK={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n",poster:"p"};
   if(EV.ok){EV.events.forEach(function(e){if(PK[e[1]]){var o=get(srcOf(PK[e[1]],"x","",""));o.shares=(o.shares||0)+1;}});
     var ie=get(srcOf("e","x","",""));ie.shares=EV.invites.filter(function(i){return i[2];}).length;}
   var list=Object.keys(S).map(function(k){return S[k];}).filter(function(o){return o.people||o.su||o.shares;});
@@ -1152,7 +1152,7 @@ function renderSources(){
 var VIS=null;
 var TZN={"America/New_York":"Eastern","America/Detroit":"Eastern","America/Indiana/Indianapolis":"Eastern","America/Kentucky/Louisville":"Eastern","America/Chicago":"Central",
   "America/Denver":"Mountain","America/Phoenix":"Mountain (Arizona)","America/Boise":"Mountain","America/Los_Angeles":"Pacific","America/Anchorage":"Alaska","Pacific/Honolulu":"Hawaii","America/Puerto_Rico":"Puerto Rico"};
-var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copy link",d:"Discord DM"};
+var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copy link",d:"Discord DM",p:"Campus poster"};
 /* ---------- where visitors are: the place Cloudflare gives each visit (migration visit_location), on the site's U.S. map ---------- */
 /* d3.geoAlbersUsa().scale(1300).translate([487.5,305]), the projection the site map was drawn with */
 var albersUsa=(function(){var R=Math.PI/180;
