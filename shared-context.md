@@ -358,6 +358,11 @@ that makes it true.
   `signups` pokes the `discord-milestones` function (verify JWT off, empty body; posts only what `claim_updates()`
   hands it). Thresholds crossed before go-live are recorded as skipped and never posted
   anywhere: no #updates, campus or DM backfill (David).
+- 2026-12-06 David: bot milestone DMs are sent without link previews (`flags: 4`, SUPPRESS_EMBEDS).
+- 2026-12-06 Pitfall: `discord_members.signup_id` is only set when someone verifies in Discord, so anyone who joined
+  the server before their site sign-up was confirmed has none (6 people on 12-06, April included). Match a sign-up
+  to its Discord member with `discord_id_of(signup_id)` (link, else same email; migration
+  `discord_member_by_email`), not `signup_id` alone.
 - 2026-12-05 David: the Discord line after signing up ("N people from <university> are already there, and M in
   all") takes M from Discord's own server count (invite API `approximate_member_count`), so it includes everyone who
   joined the server, not only those who verified and wrote an intro (`discord_members`). `discord_counts` total stays
