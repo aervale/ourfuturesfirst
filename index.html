@@ -2421,15 +2421,20 @@ $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAt
 /* k: which background (assets/story.js has three: hourglass, ribbons, the two-slide story); each person starts on a random one and can switch in the window */
 /* the two-slide story (David, 2026-12-06) keeps both slides as [slide 1, slide 2] in blobs[k], drawn with the person's own
    reason (STORY.quote, kept in this browser; empty means our wording) */
-var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[1,2,3]).length)),blobs:{},blob:null,wait:null,quote:""};
+var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[1,2,3]).length)),blobs:{},sigs:{},blob:null,wait:null,quote:""};
 try{STORY.quote=localStorage.getItem("off_story_quote")||"";}catch(x){}
 /* what the map story needs: the live board's universities and the map outline (April, 2026-12-06) */
 function storyBoard(){var B=null;try{B=board();}catch(x){}return {unis:(B&&B.unis)||[],land:MAP_LAND,edge:MAP_EDGE};}
 function isSlides(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&b.slides);}
 function firstSlide(b){return Array.isArray(b)?b[0]:b;}
-function drawStory(k){if(k==null)k=STORY.k;if(STORY.blobs[k])return Promise.resolve(STORY.blobs[k]);
+/* the map stories are drawn again whenever the board has changed since they were drawn (a new university, or new
+   sign-ups resizing the stars), so the map is always the latest (David, 2026-12-06) */
+function isMap(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&/^map/.test(b.id||""));}
+function mapSig(){var B=null;try{B=board();}catch(x){}return ((B&&B.unis)||[]).map(function(u){return u.key+":"+u.n;}).join(",");}
+function drawStory(k){if(k==null)k=STORY.k;var sig=isMap(k)?mapSig():null;
+  if(STORY.blobs[k]&&(sig===null||STORY.sigs[k]===sig))return Promise.resolve(STORY.blobs[k]);
   var q=STORY.quote;
-  return (isSlides(k)?storySlides(q,null,k,storyBoard()):storyImage(STORY.num,k)).then(function(b){if(!isSlides(k)||q===STORY.quote)STORY.blobs[k]=b;paintFan();return b;});}
+  return (isSlides(k)?storySlides(q,null,k,storyBoard()):storyImage(STORY.num,k)).then(function(b){if(!isSlides(k)||q===STORY.quote){STORY.blobs[k]=b;STORY.sigs[k]=sig;}paintFan();return b;});}
 /* the fan beside "Share to Instagram": all three backgrounds as finished stories once confirmed (plain backgrounds
    before), the chosen one in front; a tap brings another to the front */
 var FAN_URL={};
@@ -2447,7 +2452,7 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
     var pos=((i-STORY.k)%n+n)%n;if(pos>n/2)pos-=n;var far=Math.abs(pos);
     t.style.transform="translateX("+pos*(n>3?62:100)+"px) rotate("+pos*(n>3?7:9)+"deg) translateY("+far*14+"px) scale("+(1-far*.06)+")";t.style.zIndex=String(3-far);
     t.setAttribute("aria-pressed",String(i===STORY.k));});}
-function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};
+function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};STORY.sigs={};
   var n=S.live?sb.rpc("signer_number",{p_token:S.token}).then(function(r){return r.error?null:r.data;},function(){return null;}):Promise.resolve(null);
   STORY.wait=n.then(function(k){STORY.num=k;return drawStory();}).then(function(b){STORY.blob=b;
     (window.STORY_BACKGROUNDS||[]).forEach(function(x,i){drawStory(i).catch(function(){});});return b;},function(){return null;});return STORY.wait;}

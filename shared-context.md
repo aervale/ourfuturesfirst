@@ -585,3 +585,6 @@ that makes it true.
   "international agreement"), in `story-set.js`, `story.js` and the preview pages.
 - 2026-12-06 David: front-page intro now says "launches on Wednesday, December 9th at 3pm EST", and the line under it
   (desktop and phone copies) is "Sign up to join our network, and we'll notify you once the letter releases!"
+- 2026-12-06 David: the map stories always show the latest map. `drawStory` redraws a map story whenever the board
+  changed since it was drawn (any university's count, or a new one), checked each time the story window opens or a
+  story is picked.
