@@ -302,3 +302,13 @@ with p(city, region, lat, lon, w) as (values
 picks as (select v.id, (select city from p cross join lateral generate_series(1, w) order by random() + v.id * 0 limit 1) city
           from visits v where v.country = 'US' and random() < .8)
 update visits v set city = p.city, region = p.region, lat = p.lat, lon = p.lon from picks join p using (city) where v.id = picks.id;
+
+-- Sources (admin Sharing tab): the same as admin_sources(), without the admin check
+create or replace function public.dev_admin_sources() returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce((select jsonb_agg(jsonb_build_array(s.id, coalesce(ss.src, ''), coalesce(ss.ref, s.ref_by, ''), coalesce(nullif(ss.link, ''), ls.slug, ''),
+      coalesce(ss.referrer, ''), extract(epoch from ss.first_at)::bigint,
+      case when ss.signup_id is not null then case when ss.matched then 'visit' else 'page' end when ls.slug is not null then 'link'
+           when coalesce(s.ref_by, '') <> '' then 'ref' else '' end))
+    from signups s left join signup_sources ss on ss.signup_id = s.id left join link_signups ls on ls.signup_id = s.id), '[]'::jsonb);
+$$;
+grant execute on function public.dev_admin_sources() to anon, authenticated;

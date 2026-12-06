@@ -44,6 +44,12 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-06 David: sign-ups record where they came from (live: migration `signup_sources` applied 2026-12-06 00:20 UTC).
+  The public page keeps the first source a browser arrived with (localStorage `off_src`: `s=` tag, `?r=`, `?l=`, referring
+  host) and sends it once after sign-up (`save_source`); with nothing in the browser it matches the network's earliest
+  sourced visit by the visit hash. Admin Sharing > Sources shows visitors, sign-ups, conversion and reach per source.
+  Sign-ups before it carry only estimates (`admin_sources` 'open'/'invite'/'ref'), or "Not recorded". `s=d` (Discord DM)
+  is already named there; `log_event` mapping for it stays with the Discord milestones change.
 - 2026-12-05 David: home page intro is David's own two paragraphs (index.html `.banner .sub`), with light bolding; the closing
   "Sign up to be notified..." sentence sits in `.formnote` (desktop) and `.formnote-m` (phone, under the map): keep both the same.
 - 2026-12-05 David: #start-here text is David's own wording (in `messages.json` `start.body`); change it only with him.

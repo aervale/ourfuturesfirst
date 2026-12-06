@@ -215,6 +215,42 @@ input:focus{outline:0;background:var(--field-on)}
 .urow .wk{color:var(--mute)}
 .urow .oc{color:var(--accent-ink)}
 .more{margin-top:12px}
+/* Sources: one row per way in; a row opens to its last 14 days */
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 96px 84px 132px;gap:16px;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:9px 8px;border:0;border-radius:var(--r);background:none;color:inherit;font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:background .15s}
+.srow:hover{background:var(--hover)}
+.srow[aria-expanded="true"]{background:var(--tint)}
+.srow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.srow.head{cursor:default;padding-top:0;padding-bottom:8px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.srow.head:hover{background:none}
+.srow .nm{min-width:0}
+.srow .nm b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .nm small{display:block;font-size:.78rem;color:var(--mute)}
+.srow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.srow .v.big{font-weight:600}
+.srow .v.cv{color:var(--star)}
+.srow .v .q{color:var(--faint);font-weight:400}
+.srow.head .v{font-weight:500}
+.srow.dim .nm b,.srow.dim .v{color:var(--mute)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:22px}
+.spark i{flex:1;min-height:1px;border-radius:1px;background:var(--line2)}
+.spark i.on{background:var(--star)}
+.sdet{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;padding:14px 0 22px;animation:sopen .35s var(--ease)}
+.sdet h3{font-size:1.05rem}
+.sdet .cols{height:84px}
+.sdet .sline{grid-column:1/-1;margin:0;font-size:.875rem;color:var(--mute)}
+@keyframes sopen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.srcfoot{font-size:.85rem;margin:14px 0 0;max-width:90ch}
+@media (max-width:760px){
+  .srow{display:flex;flex-wrap:wrap;gap:3px 18px}
+  .srow.head{display:none}
+  .srow .nm{flex:1 0 100%;margin-bottom:2px}
+  .srow .v{text-align:left;font-size:.85rem}
+  .srow .v:empty{display:none}
+  .srow .v::before{content:attr(data-l) " ";color:var(--mute);font-weight:400}
+  .srow .spark{display:none}
+  .sdet{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.sdet{animation:none}}
 @media (prefers-reduced-motion:reduce){#plot .ln,#plot .ar{animation:none}.row i u,.urow .fl,#tip{transition:none}}
 
 /* tables wrap instead of scrolling sideways; long lists scroll down inside their box */
@@ -362,6 +398,12 @@ td{overflow-wrap:break-word}
 
   <!-- Sharing: personal links, share buttons and the links we hand out -->
   <section class="pane" id="pane-sharing" hidden>
+  <!-- Sources: every way people arrive, side by side (supabase/migrations/*_signup_sources.sql) -->
+  <h2>Sources <small id="srcNote"></small></h2>
+  <div class="card facts" id="srcFacts"></div>
+  <div class="srcs" id="srcList" style="margin-top:18px"></div>
+  <p class="mute srcfoot" id="srcFoot"></p>
+
   <h2>Top personal links <small id="refNote"></small></h2>
   <p class="mute">Opens is how many times the link was opened. Direct is people who joined from that person's own link. Downstream adds everyone who then joined through those people's links, and so on. Buttons is how many times that person pressed Copy or a share button.</p>
   <div class="scroll"><table id="tRef"></table></div>
@@ -729,7 +771,7 @@ function render(){
 
   table($("tOrg"),["Name","University","Email","On Discord","Confirmed","Signed up",""],org,function(r){
     return [hov(r.name,BIOS[r.id]||""),r.uni,r.email,BIOS[r.id]?"Yes":"Not yet",r.verified_at?"Yes":"No",day(r.created_at),removeBtn(r)];});
-  renderDiscord();paintLinkForm();renderLinks();
+  renderDiscord();paintLinkForm();renderLinks();renderSources();
   var up=$("uniPick");if(F.uni){var all=ROWS.filter(function(r){return r.dom===F.uni;}),lead=all.filter(isLead).length,shutU=CLOSED.indexOf(F.uni)>-1;
     up.textContent=plural(all.filter(function(r){return r.verified_at;}).length,"confirmed sign-up","confirmed sign-ups")+", "+plural(lead,"organizer","organizers")+", "+(shutU?"not taking new organizers":"taking new organizers");}
   else up.textContent="Pick one to manage its organizers and links on their own.";
@@ -938,6 +980,84 @@ function renderSug(){
     return [fmtWhen(g.at),body,who,g.email?g.uni:"",b];});
 }
 function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").then(function(o){SUGS=o.error?null:o.data||[];renderSug();},function(){SUGS=null;renderSug();});}
+
+/* ---------- Sources: every way in, with its new visitors, sign-ups, conversion and reach ----------
+   Visits (admin_visits) know how each visit arrived. Sign-ups (admin_sources) know it from Dec 6 on, when the public
+   page started sending the first source it saw; older sign-ups carry a best guess or nothing. */
+var SRC=null,SOPEN={};
+var SRCN={c:"Copy link",t:"Text message",w:"WhatsApp",h:"Threads",i:"Instagram story",n:"Phone share sheet",e:"Invitation email",d:"Discord DM"};
+var SRCW={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n",email:"e",discord:"d"};
+var SRCH=[[/(^|\.)instagram\.com$/,"instagram","Instagram","Posts, bio links and DMs, not a personal story link"],[/^mail\.google\.com$/,"gmail","Gmail",""],[/(^|\.)google\./,"google","Google","Search"],
+  [/(^|\.)(bing|duckduckgo|yahoo|ecosia|search\.brave)\./,"search","Other search engines","Search"],[/(^|\.)facebook\.com$/,"facebook","Facebook",""],[/^(t\.co|x\.com|twitter\.com)$/,"x","X",""],
+  [/(^|\.)discord(app)?\.com$/,"discord","Discord (not a bot DM)",""],[/(^|\.)linkedin\.com$|^lnkd\.in$/,"linkedin","LinkedIn",""],[/(^|\.)reddit\.com$/,"reddit","Reddit",""]];
+/* [key, name, kind, note] for one arrival: a named link first, then a share tag, then someone's link, then the site that sent them */
+function srcOf(s,ref,link,host){s=SRCW[s]||s;
+  if(link){var l=LINKS&&LINKS.filter(function(x){return x.slug===link;})[0];return ["l:"+link,l?l.label:"?l="+link,"Named link","ourfuturesfirst.org/?l="+link];}
+  if(SRCN[s])return ["s:"+s,SRCN[s],"Personal link",""];
+  if(ref)return ["s:","Personal link, not tagged","Personal link","Copied by hand from the link box, or shared before the buttons were tagged"];
+  if(host){var h=host.replace(/^(l|lm|m|out|web|mobile)\./,""),k=null;SRCH.some(function(x){if(x[0].test(h)||x[0].test(host)){k=x;return true;}});
+    if(k)return ["h:"+k[1],k[2],k[3]==="Search"?"Search":"Other site",k[3]==="Search"?"":k[3]];return ["h:"+h,h,"Other site",""];}
+  return ["direct","Typed in, bookmark or app","Direct","No link and no referring site: typed in, a bookmark, or an app that hides where it came from"];}
+var SKNOWN={page:1,visit:1,link:1};
+function renderSources(){
+  var el=$("srcList");if(!el)return;clear(el);clear($("srcFacts"));
+  if(!VIS||!ROWS.length){$("srcNote").textContent=VIS===false?"Visits aren't available":"Loading";return;}
+  var now=Date.now()/1000,d14=Math.floor(now/86400)-13,pool=scope({noUni:true}),kids={},byRef={},S={};
+  ROWS.forEach(function(r){byRef[r.ref]=r;});pool.forEach(function(r){if(r.ref_by&&byRef[r.ref_by])(kids[r.ref_by]||(kids[r.ref_by]=[])).push(r);});
+  function down(ref,seen){var n=0;(kids[ref]||[]).forEach(function(c){if(seen[c.ref])return;seen[c.ref]=1;n+=1+down(c.ref,seen);});return n;}
+  function get(a){return S[a[0]]||(S[a[0]]={k:a[0],n:a[1],kind:a[2],note:a[3],visits:0,people:0,peopleT:0,su:0,exact:0,guess:0,suT:0,down:0,vd:[],sd:[]});}
+  function bump(arr,t){var i=Math.floor(t/86400)-d14;if(i>=0&&i<14)arr[i]=(arr[i]||0)+1;}
+  /* when sign-ups started saying where they came from: the first one that did */
+  var TRK=null;if(SRC)pool.forEach(function(r){var x=SRC[r.id];if(x&&(x[5]==="page"||x[5]==="visit")){var c=Date.parse(r.created_at)/1000;if(TRK==null||c<TRK)TRK=c;}});
+  /* visitors: each person counted once, under the first way they arrived with a source (as a sign-up is) */
+  var first={};VIS.visits.forEach(function(e){var a=srcOf(e[8],e[6],e[7],e[5]);get(a).visits++;if(e[9])return;
+    var p=first[e[1]];if(!p)p=first[e[1]]={a:a,t:e[0]};else if(p.a[0]==="direct"&&a[0]!=="direct")p.a=a;});
+  Object.keys(first).forEach(function(h){var p=first[h],o=get(p.a);o.people++;bump(o.vd,p.t);if(TRK!=null&&p.t>=TRK)o.peopleT++;});
+  /* sign-ups */
+  var known=0,guessed=0;pool.forEach(function(r){var x=SRC&&SRC[r.id],a,c=Date.parse(r.created_at)/1000;
+    if(!x||!x[5])a=["unknown","Not recorded","Before Dec 6","Signed up before sign-ups recorded where they came from, with no link or invitation to go on"];
+    else a=x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);
+    var o=get(a);o.su++;bump(o.sd,c);o.down+=down(r.ref,{});
+    if(x&&SKNOWN[x[5]]){o.exact++;known++;if(TRK!=null&&c>=TRK)o.suT++;}else if(x&&x[5]){o.guess++;guessed++;}});
+  var list=Object.keys(S).map(function(k){return S[k];}).filter(function(o){return o.people||o.su;});
+  list.sort(function(a,b){return (a.k==="unknown")-(b.k==="unknown")||b.su-a.su||b.people-a.people;});
+  function conv(o){return TRK!=null&&o.peopleT>=1?o.suT/o.peopleT:null;}
+  function pct(x){return x==null?"":x>=.995?Math.round(x*100)+"%":x>=.1?Math.round(x*100)+"%":x>0?(x*100).toFixed(1)+"%":"0%";}
+  /* the headline facts */
+  var sf=$("srcFacts");function fact(l,v){var d=mk("div");d.appendChild(mk("span","lab",l));d.appendChild(mk("span",null,v));sf.appendChild(d);}
+  var real=list.filter(function(o){return o.k!=="unknown";}),most=real.slice().sort(function(a,b){return b.su-a.su;})[0],
+      best=real.filter(function(o){return o.peopleT>=10;}).sort(function(a,b){return conv(b)-conv(a);})[0],
+      far=real.filter(function(o){return o.su>=3;}).sort(function(a,b){return (b.su+b.down)/b.su-(a.su+a.down)/a.su;})[0];
+  fact("Sign-ups with a known source",num(known+guessed)+" of "+num(pool.length)+(!guessed?"":!known?", all estimated":", "+num(guessed)+" estimated"));
+  fact("Most sign-ups",most&&most.su?most.n+", "+num(most.su):"None yet");
+  fact("Best conversion",best?best.n+", "+pct(conv(best))+" of "+plural(best.peopleT,"new visitor","new visitors"):TRK==null?"From Dec 6, once sign-ups record their source":"Needs 10 new visitors from one source");
+  fact("Most reach per sign-up",far?far.n+", "+((far.su+far.down)/far.su).toFixed(1)+" people each":"Needs 3 sign-ups from one source");
+  $("srcNote").textContent=plural(real.length,"source","sources")+", "+plural(Object.keys(first).length,"new visitor","new visitors")+" in 90 days"+(F.uni?" (all universities)":"");
+  /* the rows */
+  var hd=mk("div","srow head");["Source","Visitors","Sign-ups","Conversion","Reach","Last 14 days"].forEach(function(h,i){hd.appendChild(mk("span",i?(i<5?"v":""):"nm",h));});el.appendChild(hd);
+  var topD=0;list.forEach(function(o){for(var i=0;i<14;i++)topD=Math.max(topD,o.sd[i]||0);});
+  list.forEach(function(o){
+    var b=mk("button","srow"+(o.k==="unknown"?" dim":""));b.type="button";b.setAttribute("aria-expanded",String(!!SOPEN[o.k]));
+    var nm=mk("span","nm");nm.appendChild(mk("b",null,o.n));nm.appendChild(mk("small",null,o.kind));if(o.note)nm.title=o.note;b.appendChild(nm);
+    function v(cls,lab,text,title){var s=mk("span","v"+(cls?" "+cls:""));s.setAttribute("data-l",lab);if(typeof text==="string")s.textContent=text;else s.appendChild(text);if(title)s.title=title;b.appendChild(s);}
+    v("","Visitors",o.k==="unknown"?"":num(o.people),plural(o.visits,"visit","visits")+" in all, including people already signed up");
+    var su=mk("span");su.appendChild(document.createTextNode(num(o.su)));if(o.guess&&o.k!=="unknown")su.appendChild(mk("span","q",o.guess===o.su?" est.":" ("+num(o.guess)+" est.)"));
+    v("big","Sign-ups",su,o.guess?num(o.exact)+" recorded, "+num(o.guess)+" best guess from before Dec 6":"");
+    var c=conv(o);v("cv","Conversion",o.k==="unknown"?"":pct(c),c==null?"Counted from Dec 6, when sign-ups started recording their source":num(o.suT)+" of "+plural(o.peopleT,"new visitor","new visitors")+" since then signed up");
+    v("","Reach",o.k==="unknown"?"":num(o.su+o.down),num(o.su)+" sign-ups, plus "+num(o.down)+" who joined through their links and onward");
+    var sp=mk("span","spark");for(var i=0;i<14;i++){var n=o.sd[i]||0,bar=mk("i",n?"on":null);bar.style.height=(n?Math.max(12,n/(topD||1)*100):4)+"%";sp.appendChild(bar);}b.appendChild(sp);
+    b.addEventListener("click",function(){SOPEN[o.k]=!SOPEN[o.k];renderSources();});
+    el.appendChild(b);
+    if(SOPEN[o.k]){var dt=mk("div","sdet"),a=mk("div"),z=mk("div"),va=[],sa=[];
+      for(var k=0;k<14;k++){var lab=fmtDay((d14+k)*DAY+DAY/2);va.push([lab,o.vd[k]||0]);sa.push([lab,o.sd[k]||0]);}
+      a.appendChild(mk("h3",null,"New visitors per day"));var ac=mk("div");a.appendChild(ac);z.appendChild(mk("h3",null,"Sign-ups per day"));var zc=mk("div");z.appendChild(zc);
+      dt.appendChild(a);dt.appendChild(z);
+      var line=[plural(o.visits,"visit","visits")+" in 90 days"];if(o.su)line.push(num(o.exact)+" sign-ups recorded"+(o.guess?", "+num(o.guess)+" best guess":""));if(o.down)line.push(num(o.down)+" more joined through their links");if(o.note)line.push(o.note);
+      dt.appendChild(mk("p","sline",line.join(". ")+"."));el.appendChild(dt);
+      cols(ac,va,function(t){return plural(t,"new visitor","new visitors")+" in 14 days";});cols(zc,sa,function(t){return plural(t,"sign-up","sign-ups")+" in 14 days";});}
+  });
+  $("srcFoot").textContent="Visitors are people not yet signed up, each counted once under the first way they arrived with a source. Sign-ups record that same first source from Dec 6 on; “est.” marks best guesses for earlier sign-ups (the last tagged opening of the link they joined through, or an invitation sent to them). Conversion is sign-ups over new visitors from Dec 6. Reach adds everyone who later joined through those people's links. Tap a row for its last 14 days.";
+}
 /* ---------- site visits: counted per network address (a salted hash, never the address itself) ---------- */
 var VIS=null;
 var TZN={"America/New_York":"Eastern","America/Detroit":"Eastern","America/Indiana/Indianapolis":"Eastern","America/Kentucky/Louisville":"Eastern","America/Chicago":"Central",
@@ -971,7 +1091,7 @@ function renderGeo(v){var NS="http://www.w3.org/2000/svg",land=$("geoLand"),dots
 function renderVisits(){
   var f=$("visFacts");clear(f);
   if(!VIS){$("visNote").textContent=VIS===false?"Not available yet: the database change for visits has not been applied.":"Loading";["visDays","visFrom","visDevice","visTz","geoPlaces","geoCountries"].forEach(function(id){clear($(id));});table($("tVisitors"),["Visitor"],[],null);return;}
-  renderGeo(VIS.visits);
+  renderGeo(VIS.visits);renderSources();
   var v=VIS.visits,now=Date.now()/1000,d1=now-86400,d7=now-7*86400;
   $("visNote").textContent=VIS.since?"since "+fmtDay(VIS.since)+"; filters above don't apply":"none yet";
   function fact(l,val){var x=mk("div");x.appendChild(mk("span","lab",l));x.appendChild(mk("span",null,val));f.appendChild(x);}
@@ -1050,6 +1170,7 @@ function start(session){
     sb.rpc(C.dev?"dev_admin_visits":"admin_visits").then(function(o){VIS=o.error||!o.data?false:o.data;renderVisits();},function(){VIS=false;renderVisits();});
     /* sharing counts load separately, so the page still opens if they are missing */
     sb.rpc(C.dev?"dev_admin_events":"admin_events").then(function(e){if(e.error||!e.data)return;EV=e.data;EV.ok=true;render();});
+    sb.rpc(C.dev?"dev_admin_sources":"admin_sources").then(function(o){if(o.error||!o.data)return;SRC={};o.data.forEach(function(x){SRC[x[0]]=x.slice(1);});renderSources();},function(){});
   });
 }
 $("chConfirmed").addEventListener("click",function(){F.confirmed=!F.confirmed;render();});

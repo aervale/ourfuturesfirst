@@ -2252,6 +2252,13 @@ var REF="";try{var rm=/[?&]r=([a-z0-9]{8})\b/.exec(location.search);if(rm)localS
 var LINK="";try{var lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(location.search);if(lm){localStorage.setItem("off_link",lm[1]);
   if(S.live&&!NOTRACK&&sessionStorage.getItem("off_lopen")!==lm[1]){sessionStorage.setItem("off_lopen",lm[1]);sb.rpc("open_link",{p_slug:lm[1]}).then(function(){},function(){});}}
   LINK=localStorage.getItem("off_link")||"";}catch(x){}
+/* the first way this browser arrived with a source (s= tag, personal link, named link, referring site), sent once with
+   the sign-up for the admin page's Sources table (save_source, supabase/migrations/*_signup_sources.sql) */
+var FIRST=null;try{FIRST=JSON.parse(localStorage.getItem("off_src")||"null");
+  if(!(FIRST&&(FIRST.s||FIRST.r||FIRST.l||FIRST.h))){var fq=location.search,fs=/[?&]s=([a-z])\b/.exec(fq),fr=/[?&]r=([a-z0-9]{8})\b/.exec(fq),fl=/[?&]l=([a-z0-9-]{3,40})\b/.exec(fq),
+    fh=((/^https?:\/\/(?:www\.)?([^\/:?#]+)/i.exec(document.referrer||"")||[])[1]||"").toLowerCase();if(fh==="ourfuturesfirst.org")fh="";
+    var fo={s:fs?fs[1]:"",r:fr?fr[1]:"",l:fl?fl[1]:"",h:fh,t:Math.floor(Date.now()/1000)};
+    if(!FIRST||fo.s||fo.r||fo.l||fo.h){FIRST=fo;localStorage.setItem("off_src",JSON.stringify(fo));}}}catch(x){}
 /* one visit, for the admin page's Visits section. Nothing that identifies the visitor is sent: the database reads the
    address from the request and keeps only a salted hash of it (supabase/migrations/*_site_visits.sql) */
 (function(){if(!S.live||NOTRACK)return;try{if(sessionStorage.getItem("off_visit"))return;sessionStorage.setItem("off_visit","1");}catch(x){}
@@ -2466,6 +2473,7 @@ $("form").addEventListener("submit",function(e){
     if(know.length){try{localStorage.setItem("off_pinv",JSON.stringify(know));}catch(x){}$("inKnow").value="";}
     S.mine={dom:u.dom,name:u.name};S.email=email;S.token=u.token||null;S.ref=u.ref||"";S.submitted=true;S.panel="unis";idle();loadRoom();
     if(LINK&&S.live&&S.token)sb.rpc("claim_link",{p_token:S.token,p_slug:LINK}).then(function(){},function(){});
+    if(S.live&&S.token){var fs=FIRST||{};sb.rpc("save_source",{p_token:S.token,p_src:fs.s||"",p_ref:fs.r||"",p_link:fs.l||"",p_referrer:fs.h||"",p_first:fs.t||null}).then(function(){},function(){});}
     /* for a few seconds the new +1 beside their university is the loudest thing on the page, and its dot lights on the map */
     S.fresh=true;setTimeout(function(){S.fresh=false;},7000);S.sentAt=Date.now();$("resendMsg").textContent="";
     setTimeout(function(){if(DOTS[u.name]){DOTS[u.name](true);setTimeout(function(){DOTS[u.name](false);},2600);}},500);
