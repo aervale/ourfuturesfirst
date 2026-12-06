@@ -52,14 +52,22 @@ function dustText(c, r, text, font, x, y, opt) { opt = opt || {}; var oc = docum
     grainOf(c, r, px + gauss(r) * .8, py + gauss(r) * .8, opt.scale || .75, 1); }
   end(c); }
 
+/* Map headline (David, 12-06): "Students everywhere are adding their voice", upright, the last three words in the accent colour.
+   Sized to the widest line so all three lines share one size. */
+function voiceHead(c, ink, acc) {
+  var L = [[["Students everywhere", ink]], [["are ", ink], ["adding", acc]], [["their voice.", acc]]], s = 124;
+  function wid(l) { return l.reduce(function (t, g) { return t + c.measureText(g[0]).width; }, 0); }
+  do { c.font = "700 " + s + "px " + HEAD; s -= 2; } while (Math.max.apply(null, L.map(wid)) > 880 && s > 70);
+  var size = s + 2, y = 480;
+  L.forEach(function (l) { var x = W / 2 - wid(l) / 2; l.forEach(function (g) { c.fillStyle = g[1]; c.fillText(g[0], x, y); x += c.measureText(g[0]).width; }); y += size * 1.02; });
+}
 var D = [];
 /* B. The site's own map (index.html #usMap): the same outline, state lines and compass stars, sized by sign-ups.
    Here from assets/sample-board.json; on the site it would use the live board. */
 D.push({ name: "Map", draw: function () {
   var A = canvas(), c = A[1], r = rng(23); sky(c, 1400); field(c, r, 500, 0, 0, W, H, .5, .25);
   caps(c, "OUR FUTURES FIRST", W / 2, 300, "rgba(242,236,223,.7)", 26, "center");
-  c.fillStyle = LIGHT; c.font = "700 128px " + HEAD; centre(c, ["Students", "everywhere"], 500, 124);
-  c.fillStyle = GOLD; c.font = "italic 500 128px " + HEAD; centre(c, ["want a say."], 748, 124);
+  voiceHead(c, LIGHT, GOLD);
   usMap(c, 810, false);
   c.fillStyle = LIGHT; c.font = "500 56px " + SANS; centre(c, ["One letter for a safe pace for AI."], 1530, 78);
   caps(c, "ADD YOUR NAME \u00b7 OURFUTURESFIRST.ORG", W / 2, 1600, "rgba(242,236,223,.8)", 26, "center"); return [A[0]]; } });
@@ -117,8 +125,7 @@ function amber(c, r, x, y, sc, a) { c.globalAlpha = (.2 + r() * .6) * (a == null
 D.push({ name: "Map, light", draw: function () {
   var A = canvas(CREAM), c = A[1]; paper(c);
   caps(c, "OUR FUTURES FIRST", W / 2, 300, MUTE, 26, "center");
-  c.fillStyle = INK; c.font = "700 128px " + HEAD; centre(c, ["Students", "everywhere"], 500, 124);
-  c.fillStyle = "#24345A"; c.font = "italic 500 128px " + HEAD; centre(c, ["want a say."], 748, 124); /* navy, not orange (David) */
+  voiceHead(c, INK, "#24345A"); /* navy, not orange (David) */
   usMap(c, 810, true);
   c.fillStyle = "#2B2823"; c.font = "500 56px " + SANS; centre(c, ["One letter for a safe pace for AI."], 1530, 78);
   caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1600, "#3E3A33", 26, "center"); return [A[0]]; } });
