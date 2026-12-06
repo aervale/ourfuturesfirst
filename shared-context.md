@@ -588,3 +588,6 @@ that makes it true.
 - 2026-12-06 David: the map stories always show the latest map. `drawStory` redraws a map story whenever the board
   changed since it was drawn (any university's count, or a new one), checked each time the story window opens or a
   story is picked.
+- 2026-12-06 David: the default "Why I joined" reason is "I joined because I believe students deserve a say in the
+  future. If you’re concerned too, read the letter and add your name!" (`STORY_QUOTE` in `assets/story.js` and
+  `assets/story-set.js`).
