@@ -17,9 +17,9 @@
       PRATA = '"Prata", Georgia, serif', CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", LIGHT = "#F2ECDF",
       LABEL = "#D3993C", LABEL_LIGHT = "#A8731C";
   window.STORY_LABEL = { dark: LABEL, light: LABEL_LIGHT };
-  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I joined because I believe students deserve to have a say in the future. If you’re concerned too, read the letter and add your name!";
   window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
-  var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+  var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 
   var SET = [
     { id: "map-light", name: "Map, light", color: "#F5F0E4", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
@@ -89,7 +89,7 @@
       nextTag(c, dark ? LIGHT : "#3E3A33");
       var B = ground(b[1], 54, dark ? 5000 : 3500, dark ? 620 : 520), d = B[1]; header(d, 2);
       d.fillStyle = ink; d.font = "700 56px " + SANS; d.fillText("Our Futures First", X0, 480); var w0 = d.measureText("Our Futures First ").width; d.font = "500 56px " + SANS;
-      var L = wrap(d, "is a student-led open letter calling for an international agreement on a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
+      var L = wrap(d, "is a student-led open letter calling for a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
       var y = lines(d, wrap(d, L.slice(1).join(" "), X1 - X0), X0, 562, 82);
       var f = fit(d, quote, "500 #px " + SANS, X1 - X0 - 40, 1360 - y - 80, 1.45, 60, 34); d.fillStyle = soft; var top = y + 80 + f.s, lh = Math.round(f.s * 1.45);
       lines(d, f.lines, X0 + 40, top, lh); d.fillStyle = bar; d.fillRect(X0, top - f.s * .9, 8, (f.lines.length - 1) * lh + f.s * 1.2);

@@ -11,7 +11,7 @@
 var W = 1080, H = 1920, X0 = 108, X1 = 972,
   HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif', PRATA = '"Prata", Georgia, serif';
 var q = new URLSearchParams(location.search);
-var REASON = q.get("reason") || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
+var REASON = q.get("reason") || "I joined because I believe students deserve to have a say in the future. If you’re concerned too, read the letter and add your name!";
 function pic(f) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "../assets/" + f; }); }
 function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
 function sp(c, px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
@@ -46,7 +46,7 @@ var D = [
   { n: "Campuses", f: 10, dark: true, ink: "#F4EEDF", acc: "#E2B565", veil: "rgba(8,12,30,A)", align: "left", font: HEAD,
     head: [["Students across", 0], ["the country", 0], ["want a say.", 1]], size: 130, top: 540, sub: "One open letter for a safe pace on\u00a0AI." }
 ];
-var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 
 function slides(d, img, blur) {
   /* slide 1: the picture, the words in its quiet upper half */

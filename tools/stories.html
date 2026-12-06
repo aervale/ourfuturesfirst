@@ -18,8 +18,8 @@ iframe{position:absolute;left:-9999px;top:0;width:1080px;height:1920px;border:0}
 </style></head><body><main id="m"></main>
 <script>
 var W = 1080, H = 1920, X0 = 108, X1 = 972, HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif';
-var QR = new URLSearchParams(location.search).get("reason"), REASON = QR || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!";
-var WHAT = "Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.";
+var QR = new URLSearchParams(location.search).get("reason"), REASON = QR || "I joined because I believe students deserve to have a say in the future. If you’re concerned too, read the letter and add your name!";
+var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 /* load one of the preview pages out of sight and hand back its pictures once they are drawn */
 function grab(url, n) { return new Promise(function (done) { var f = document.createElement("iframe"); f.src = url; document.body.appendChild(f);
   var t = setInterval(function () { var d = f.contentDocument, im = d ? Array.prototype.slice.call(d.images) : [];

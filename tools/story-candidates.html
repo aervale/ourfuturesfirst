@@ -11,7 +11,7 @@ var W = 1080, H = 1920, X0 = 108, X1 = 972,
   CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", GOLD = "#D9A04A", DARK = "#11141A", LIGHT = "#F2ECDF";
 var q = new URLSearchParams(location.search);
 var OPT = {
-  reason: q.get("reason") || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!",
+  reason: q.get("reason") || "I joined because I believe students deserve to have a say in the future. If you’re concerned too, read the letter and add your name!",
   name: q.get("name") || "", uni: q.get("uni") || "MIT", theme: q.get("theme") || "cream"
 };
 function pic(f) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "../assets/" + f; }); }

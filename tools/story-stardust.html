@@ -10,7 +10,7 @@ var W = 1080, H = 1920, X0 = 108, X1 = 972,
   HEAD = '"EB Garamond", Georgia, serif', SANS = '"Nunito Sans", system-ui, sans-serif',
   CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", GOLD = "#D9A04A", DARK = "#0D0E12", LIGHT = "#F2ECDF";
 var q = new URLSearchParams(location.search);
-var OPT = { reason: q.get("reason") || "I joined because I want humans to remain in control of our destiny. If you’re concerned too, read the letter and add your name!", uni: q.get("uni") || "MIT" };
+var OPT = { reason: q.get("reason") || "I joined because I believe students deserve to have a say in the future. If you’re concerned too, read the letter and add your name!", uni: q.get("uni") || "MIT" };
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function gauss(r) { return (r() + r() + r() + r() - 2) / 2; }
 function pic(f) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "../assets/" + f; }); }
@@ -151,7 +151,7 @@ D.push({ name: "Dawn dust (2 slides)", bg: ["story-bg-dawn-1.jpg", "story-bg-daw
   begin(d); for (i = 0; i < 3500; i++) grainOf(d, r, r() * W, H - Math.pow(r(), 2.2) * 520, .7, .8); end(d);
   caps(d, "OUR FUTURES FIRST", X0, 300, "#A8731C"); caps(d, "02 / 02", X1 + 5, 300, MUTE, 26, "right"); d.fillStyle = "rgba(23,21,18,.16)"; d.fillRect(X0, 327, X1 - X0, 2);
   d.fillStyle = INK; d.font = "700 56px " + SANS; d.fillText("Our Futures First", X0, 480); var w0 = d.measureText("Our Futures First ").width; d.font = "500 56px " + SANS;
-  var L = wrap(d, "is a student-led open letter calling for an international agreement on a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
+  var L = wrap(d, "is a student-led open letter calling for a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
   var y = lines(d, wrap(d, L.slice(1).join(" "), X1 - X0), X0, 562, 82);
   var f = fit(d, OPT.reason, "500 #px " + SANS, X1 - X0 - 40, 1360 - y - 80, 1.45, 60, 36); d.fillStyle = "#26231F"; var top = y + 80 + f.s;
   lines(d, f.lines, X0 + 40, top, Math.round(f.s * 1.45)); d.fillStyle = RUST; d.fillRect(X0, top - f.s * .9, 8, (f.lines.length - 1) * Math.round(f.s * 1.45) + f.s * 1.2);

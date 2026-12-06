@@ -401,9 +401,10 @@ textarea{display:block;min-height:150px;resize:none}
 #story .frame.two{width:78%;max-width:300px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #story .frame.two img+img{transform:rotate(3deg)}
 #story .frame:not(.two) #storyImg2{display:none}
-#story .why{display:grid;gap:6px;margin:-6px 0 18px}
-#story .why textarea{width:100%;box-sizing:border-box;min-height:92px;resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.45}
-#story .why textarea:focus{outline:none;border-color:var(--star)}
+#story .why{display:grid;gap:6px;margin:4px 0 18px}
+#story .why .lab{text-align:left;margin-bottom:0;color:var(--mute)} /* April, 2026-12-06: the label sits on the left, right above its box, like the site's other fields */
+#story .why textarea{min-height:92px;line-height:1.45;background:color-mix(in srgb,var(--ink) 8%,var(--pop))}
+#story .why textarea:focus{background:color-mix(in srgb,var(--ink) 13%,var(--pop))} /* the site's field fill is made for the page's background and vanished on this window's lighter one; this is the same step lighter than its surroundings */ /* otherwise the site's own text box (April, 2026-12-06): same fill, corners, padding and focus as every other field */
 #story .why .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #story .why .row button{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
 #story .why .hint{font-size:12px;color:var(--faint)}
@@ -1450,8 +1451,8 @@ body.withcount .dcount{display:block}
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="assets/story.js?v=21"></script>
-<script src="assets/story-set.js?v=2"></script>
+<script src="assets/story.js?v=23"></script>
+<script src="assets/story-set.js?v=4"></script>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/poster.js?v=5"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
@@ -2457,7 +2458,7 @@ function paintStory(b){var two=Array.isArray(b),list=two?b:[b];STORY_URLS.forEac
   if(two)$("storyImg2").src=STORY_URLS[1];
   var bk=(window.STORY_BACKGROUNDS||[])[STORY.k]||{};
   $("storyImg").alt=two?"Slide 1: "+(bk.alt||"Our Futures First."):"Our Futures First.";
-  $("storyImg2").alt=two?"Slide 2: Why I joined. "+(STORY.quote||window.STORY_QUOTE||"")+" Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development.":"";
+  $("storyImg2").alt=two?"Slide 2: Why I joined. "+(STORY.quote||window.STORY_QUOTE||"")+" Our Futures First is a student-led open letter calling for a safe pace for AI development.":"";
   $("story").querySelector(".frame").classList.toggle("two",two);$("storyWhy").hidden=!two;
   $("storySave").textContent=two?"Save images":"Save image";$("storySave").download=(two?"our-futures-first-story-1":"our-futures-first-story")+storyExt(list[0]);
   var share=canShareFile(storyFile(b));$("stepShare").hidden=!share||two;$("stepShare2").hidden=!share||!two;}
@@ -2466,7 +2467,8 @@ function storyExt(x){return x&&x.type==="image/jpeg"?".jpg":".png";}
 function storyFile(b){if(!b)return null;try{return (Array.isArray(b)?b:[b]).map(function(x,i,a){return new File([x],"our-futures-first-story"+(a.length>1?"-"+(i+1):"")+storyExt(x),{type:x.type||"image/png"});});}catch(x){return null;}}
 function canShareFile(f){try{return !!(f&&navigator.canShare&&navigator.canShare({files:f}));}catch(x){return false;}}
 function showStory(b){var d=$("story"),f=storyFile(b);
-  var share=canShareFile(f);$("storyQuote").value=STORY.quote||window.STORY_QUOTE||"";paintStory(b);paintPick();$("storyShare").hidden=!share;
+  var share=canShareFile(f);/* our wording shows as the box's grey example text (April, 2026-12-06); what the person types is in the normal colour */
+  $("storyQuote").value=STORY.quote||"";$("storyQuote").placeholder=window.STORY_QUOTE||"";paintStory(b);paintPick();$("storyShare").hidden=!share;
   $("stepSave").hidden=share;
   /* a phone browser without a share sheet would save a downloaded file to Files, where Instagram can't see it: say how to put it in Photos */
   var two=Array.isArray(b);$("stepSave").firstChild.innerHTML=two?"<b>Save</b> both images, then open Instagram and add them to your story.":"<b>Save</b> the image, then open Instagram and add it to your story.";
@@ -2528,7 +2530,7 @@ function setQuote(v){v=v.replace(/\s+/g," ").trim();if(v===(window.STORY_QUOTE||
   (window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){if(bk.slides)delete STORY.blobs[i];});
   if(isSlides(STORY.k)){var k=STORY.k;drawStory(k).then(function(bl){if(STORY.k===k&&STORY.quote===v)paintStory(bl);},function(){});}}
 $("storyQuote").addEventListener("input",function(){var t=this;clearTimeout(QUOTE_T);QUOTE_T=setTimeout(function(){setQuote(t.value);},450);});
-$("storyQuoteReset").addEventListener("click",function(){clearTimeout(QUOTE_T);$("storyQuote").value=window.STORY_QUOTE||"";setQuote("");});
+$("storyQuoteReset").addEventListener("click",function(){clearTimeout(QUOTE_T);$("storyQuote").value=window.STORY_QUOTE||"";setQuote("");$("storyQuote").focus(); /* our wording goes into the box as real text, ready to edit (April, 2026-12-06) */});
 $("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl("i")).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
 $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.ref);
   /* their link goes on the clipboard now, while the tap still counts, ready to paste into the story's link sticker */

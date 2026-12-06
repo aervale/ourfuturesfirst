@@ -567,3 +567,9 @@ that makes it true.
   dark Dawn dust kept only there (`?id=dawn-dust-dark`), and the ones not on the site (Eclipse, Campuses, Hourglass,
   Ribbons, Dawn); `tools/story.html?k=0..4` or `?id=` draws any of them full size. The drawing code for these stories
   now lives twice (David's preview pages and `story-set.js`): change `story-set.js` for the site.
+- 2026-12-06 April: Instagram window. The "Why you joined" box is the site's own text box (a lighter fill, because the
+  window is lighter than the page), its label left-aligned right above it. Our wording shows in the box as grey example
+  text; "Use our wording" puts it in as real text. The default reason is "I joined because I believe students deserve to
+  have a say in the future. If you’re concerned too, read the letter and add your name!" and the second slide's
+  sentence is "Our Futures First is a student-led open letter calling for a safe pace for AI development." (no
+  "international agreement"), in `story-set.js`, `story.js` and the preview pages.
