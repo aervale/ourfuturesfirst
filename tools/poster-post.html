@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The gold poster (assets/poster.js, "bold") as an Instagram post, 1080x1350 (4:5), with no QR code: the gold box's
+     text runs its full width. The 3:4 poster is shortened by squeezing the empty sky above the box a little and making
+     the box shorter. Numbers are in the poster picture's own units (1500 wide).
+     Save a PNG: chrome --headless --window-size=1080,1350 --screenshot=post.png "http://127.0.0.1:4181/tools/poster-post.html" -->
+<html lang="en"><head><meta charset="utf-8"><title>Poster post</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1350"></canvas>
+<script src="../assets/qrcode.js"></script>
+<script src="../assets/poster.js"></script>
+<script>
+var GOLD = "#D3993B", MONO = '"Space Mono", "Courier New", monospace';
+function wrap(c, text, width) {
+  var words = text.split(" "), lines = [], line = "";
+  words.forEach(function (w) { var t = line ? line + " " + w : w; if (c.measureText(t).width > width && line) { lines.push(line); line = w; } else line = t; });
+  if (line) lines.push(line); return lines;
+}
+Promise.all([posterImage("bold", "https://ourfuturesfirst.org/", {width: 3000, base: "../assets/"}), document.fonts.load('400 43px "Space Mono"')]).then(function (got) {
+  var i = new Image(); i.onload = function () {
+    var c = document.getElementById("c").getContext("2d"), k = 2; /* the picture is drawn at twice its units */
+    c.scale(1080 / 1500, 1080 / 1500); c.imageSmoothingQuality = "high";
+    c.drawImage(i, 0, 0, 3000, 1380 * k, 0, 0, 1500, 1380);            /* top: bar, title, date, paragraph, star */
+    c.drawImage(i, 0, 1380 * k, 3000, 240 * k, 0, 1380, 1500, 180);    /* the empty sky above the box, squeezed */
+    c.drawImage(i, 0, 1620 * k, 3000, 380 * k, 0, 1560, 1500, 380);    /* horizon and sea */
+    c.fillStyle = GOLD; c.fillRect(88, 1560, 1136, 320);
+    c.fillStyle = "#000"; c.font = "400 43px " + MONO; c.textBaseline = "alphabetic";
+    var y = 1640;
+    wrap(c, "Join students nationwide calling for a safe pace for AI development.", 1080).forEach(function (l) { c.fillText(l, 116, y); y += 62; });
+    c.fillText("Join at ourfuturesfirst.org", 116, y + 34);
+    document.title = "ready";
+  }; i.src = URL.createObjectURL(got[0]);
+});
+</script>
+</body></html>

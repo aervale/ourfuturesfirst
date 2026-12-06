@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- The gold poster (assets/poster.js, "bold") at Instagram story size, 1080x1920: the 3:4 poster sits in the middle,
+     black above it and the night sea continued below. The QR code opens ?s=i (counted as Instagram) unless ?url= is given.
+     Save a PNG: chrome --headless --window-size=1080,1920 --screenshot=story.png "http://127.0.0.1:4181/tools/poster-story.html" -->
+<html lang="en"><head><meta charset="utf-8"><title>Poster story</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../assets/qrcode.js"></script>
+<script src="../assets/poster.js"></script>
+<script>
+var q = new URLSearchParams(location.search), url = q.get("url") || "https://ourfuturesfirst.org/?s=i";
+posterImage("bold", url, {width: 2160, base: "../assets/"}).then(function (b) {
+  var i = new Image(); i.onload = function () {
+    var c = document.getElementById("c").getContext("2d"), top = 240, h = 1440;
+    c.fillStyle = "#000"; c.fillRect(0, 0, 1080, 1920);
+    c.imageSmoothingQuality = "high"; c.drawImage(i, 0, top, 1080, h);
+    /* below the poster: the sea's colour from just above the poster's bottom edge, fading to black */
+    var p = c.getImageData(30, top + h - 8, 1, 1).data, g = c.createLinearGradient(0, top + h, 0, 1920);
+    g.addColorStop(0, "rgb(" + p[0] + "," + p[1] + "," + p[2] + ")"); g.addColorStop(1, "#000");
+    c.fillStyle = g; c.fillRect(0, top + h - 1, 1080, 1920 - top - h + 1);
+    document.title = "ready";
+  }; i.src = URL.createObjectURL(b);
+});
+</script>
+</body></html>

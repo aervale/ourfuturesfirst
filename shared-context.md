@@ -521,3 +521,17 @@ that makes it true.
 - Which page switches are on at launch, and when the gate and Cloudflare Access come off.
 - The About page promises things not built yet (a public comment on your signature, signing without signing up
   first, an early-December email). Build them or soften the words.
+- 2026-12-06 April: campus posters (pushed 12-06; the database part is NOT on live yet, see the end). A confirmed
+  signer sees "Print a campus poster" under the share buttons; the window offers April's two Canva posters, used as
+  pictures (`assets/poster-bold.webp`, 3:4, black and gold with the date, its Canva yellow recoloured to #D3993B and
+  its "4PM" repainted as "3PM"; `assets/poster-stars.webp`, US Letter, gold night sky), with Download (PNG) and Print.
+  `assets/poster.js` only paints over the picture's QR code and draws the university's own in its place. The QR code
+  opens a named link that belongs to the signer's university, `?l=p-<domain with dashes>` (e.g. `p-mit-edu`, label
+  "Poster: MIT", `made_by` "poster"), made on first use by `poster_link(p_token)` (`20261206200000_poster_link.sql`).
+  Scans and sign-ups then show per university under the admin page's "Links we hand out" and Sources.
+  `assets/qrcode.js` is qrcode-generator 1.4.4 (MIT licence), copied from cdnjs. Preview without signing up:
+  `tools/poster.html?design=bold&l=p-mit-edu`; `tools/poster-story.html` and `tools/poster-post.html` draw the gold
+  poster at Instagram story and post sizes. TO DO: apply `20261206200000_poster_link.sql` to live. Until then the
+  page works out the same link itself, so posters download with the right QR code, but scans are not counted (the
+  link row doesn't exist). Open: the gold poster says December 9, 3PM ET while the site's countdown `RELEASE` is
+  December 7, 3pm ET.

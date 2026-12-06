@@ -499,6 +499,24 @@ textarea{display:block;min-height:150px;resize:none}
 .stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} /* Instagram across the top, then Text, WhatsApp, Threads a third each */
 .share .stiles .btn{flex-direction:column;gap:5px;padding:12px 4px;font-size:11px;letter-spacing:.06em;width:100%} /* icon above the word, so "WhatsApp" fits on a phone */
 .share .stiles .igbtn{grid-column:1/-1;flex-direction:row;gap:9px;padding:14px 15px;font-size:12px;letter-spacing:.14em}
+.share .stiles .psbtn{grid-column:1/-1;flex-direction:row;gap:9px;padding:13px 15px;font-size:12px;letter-spacing:.14em}
+/* the poster window (assets/poster.js draws the image): the two designs side by side, the chosen one ringed, then Download and Print */
+#poster{position:fixed;border:1px solid var(--line2);border-radius:14px;background:var(--pop);color:var(--ink);padding:26px 24px 22px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+#poster[open]{animation:storyin .45s cubic-bezier(.2,.9,.3,1.15)}
+#poster::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#poster .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:24px;line-height:1;cursor:pointer;padding:6px}
+#poster .lab{display:block;text-align:center;color:var(--star);margin-bottom:10px}
+#poster .pfor{margin:0 0 18px;text-align:center;font-size:.9375rem;line-height:1.45;color:var(--mute)}
+#poster .pfor b{color:var(--ink);font-weight:600}
+#poster .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;margin:0 0 18px}
+#poster .pair button{display:block;padding:0;border:2px solid var(--line2);border-radius:8px;background:#000;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
+#poster .pair button[aria-pressed="true"]{border-color:var(--star)}
+#poster .pair button:hover{transform:translateY(-2px)}
+#poster .pair img{display:block;width:100%;height:auto}
+#poster .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#poster .acts .btn{text-align:center;padding-left:10px;padding-right:10px}
+#poster .pmsg{margin:0;text-align:center;font-size:.8125rem;color:var(--mute)}
+#poster .pmsg:not(:empty){margin-top:10px}
 .fan{position:relative;flex:1;min-height:310px} /* bigger now the link preview is gone (April, 2026-12-01) */
 .fan button{position:absolute;left:50%;top:10px;width:150px;aspect-ratio:9/16;margin-left:-75px;padding:0;border:1px solid var(--line2);border-radius:9px;
   background:#0C0C0E center/cover no-repeat;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .3s,border-color .3s}
@@ -1186,6 +1204,8 @@ body.withcount .dcount{display:block}
                 <a class="btn ghost" id="shSms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Text</span></a>
                 <a class="btn ghost" id="shWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
                 <a class="btn ghost" id="shThreads" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a>
+                <!-- a poster for their campus, with their university's own QR code (assets/poster.js; April, 2026-12-06) -->
+                <button class="btn ghost psbtn" type="button" id="shPoster" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"/></svg><span>Print a campus poster</span></button>
               </div>
             </div>
           </div>
@@ -1402,9 +1422,19 @@ body.withcount .dcount{display:block}
   </ol>
   <div class="acts"><button type="button" class="btn wide" id="storyShare">Share to Instagram</button><a class="btn ghost" id="storySave" download="our-futures-first-story.png">Save image</a><button type="button" class="btn ghost" id="storyCopy">Copy link</button></div>
 </dialog>
+<dialog id="poster" aria-label="Your campus poster">
+  <button type="button" class="x" id="posterX" aria-label="Close">&times;</button>
+  <span class="lab">Campus poster</span>
+  <p class="pfor" id="posterFor"></p>
+  <div class="pair" id="posterPick" role="group" aria-label="Poster design"></div>
+  <div class="acts"><a class="btn" id="posterSave">Download</a><button type="button" class="btn ghost" id="posterPrint">Print</button></div>
+  <p class="pmsg" id="posterMsg" role="status"></p>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="assets/story.js?v=17"></script>
+<script src="assets/qrcode.js?v=1"></script>
+<script src="assets/poster.js?v=5"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
@@ -1898,7 +1928,7 @@ function renderAfter(){
   $("inEmail").readOnly=on&&!PREVIEW;if(!S.saving)b.textContent=on?"Save changes":"Count me in";
   $("btnCancel").hidden=!S.editing;fold($("formPop"),!on||S.editing);paintVoice();
   if(!on||S.editing){$("pop").classList.remove("open");return;}
-  $("afterMine").hidden=!S.token;$("mineText").textContent="Signed up as "+S.email;
+  $("afterMine").hidden=!S.token;$("shPoster").hidden=!(S.mine&&(S.verified||!S.live));$("mineText").textContent="Signed up as "+S.email;
   var u=S.mine;
   $("afterLab").textContent=S.verified?"Confirmed":"One step left";
   $("afterHead").textContent=S.reveal?"Thank you!":S.verified?"You're in":"Check your email.";
@@ -2401,6 +2431,38 @@ function showStory(b){var d=$("story"),f=storyFile(b);
   if(!share&&matchMedia("(pointer:coarse)").matches)$("stepSave").firstChild.innerHTML="<b>Press and hold</b> the image, choose Save to Photos, then add it to your Instagram story.";$("storySave").classList.toggle("ghost",share);$("storySave").classList.toggle("wide",!share);$("storyCopy").classList.toggle("wide",!share);
   if(d.showModal)d.showModal();else d.setAttribute("open","");}
 $("storyX").addEventListener("click",function(){$("story").close();});
+/* Campus poster (April, 2026-12-06): a confirmed signer picks one of two designs (assets/poster.js) and downloads or
+   prints it. The QR code opens their university's own named link (?l=p-<domain>, poster_link), so each campus has a
+   different QR code and its scans and sign-ups are counted apart (admin: Sharing > Links we hand out). */
+var POSTER={k:0,slug:"",uni:"",thumbs:[],full:{}};
+function posterUrl(){return location.href.split(/[?#]/)[0]+"?l="+POSTER.slug;}
+function posterSlug(dom){return ("p-"+String(dom||"").toLowerCase().replace(/[^a-z0-9]+/g,"-")).slice(0,40).replace(/^-+|-+$/g,"");}
+function posterFull(k){var id=POSTER_DESIGNS[k].id;return POSTER.full[id]||(POSTER.full[id]=posterImage(id,posterUrl()).then(function(b){return {blob:b,url:URL.createObjectURL(b)};}));}
+function paintPoster(){var box=$("posterPick"),file="our-futures-first-poster-"+POSTER.slug.slice(2)+"-"+POSTER_DESIGNS[POSTER.k].id+".png";
+  Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===POSTER.k));});
+  var a=$("posterSave");a.removeAttribute("href");a.setAttribute("download",file);$("posterMsg").textContent="Preparing the print-size image";
+  var k=POSTER.k;posterFull(k).then(function(f){if(k!==POSTER.k)return;a.href=f.url;$("posterMsg").textContent="";},function(){$("posterMsg").textContent="The poster could not be drawn. Try again.";});}
+function showPoster(){var d=$("poster"),box=$("posterPick");
+  $("posterFor").innerHTML="";$("posterFor").appendChild(document.createTextNode("This poster is for "));$("posterFor").appendChild(mk("b","",POSTER.uni));
+  $("posterFor").appendChild(document.createTextNode(". Its QR code opens "+POSTER.uni+"’s own link, so scans from your campus are counted for your campus."));
+  box.innerHTML="";POSTER.full={};
+  POSTER_DESIGNS.forEach(function(ds,i){var t=mk("button"),im=mk("img");t.type="button";t.setAttribute("aria-label",ds.name+" design");im.alt=ds.name+" poster for "+POSTER.uni;t.appendChild(im);
+    posterImage(ds.id,posterUrl(),{width:520}).then(function(b){im.src=URL.createObjectURL(b);},function(){});
+    t.addEventListener("click",function(){POSTER.k=i;paintPoster();});box.appendChild(t);});
+  paintPoster();if(d.showModal)d.showModal();else d.setAttribute("open","");}
+$("posterX").addEventListener("click",function(){$("poster").close();});
+$("poster").addEventListener("click",function(ev){if(ev.target===this)this.close();});
+$("posterSave").addEventListener("click",function(ev){if(!this.getAttribute("href"))ev.preventDefault();});
+$("posterPrint").addEventListener("click",function(){var w=window.open("","_blank");
+  posterFull(POSTER.k).then(function(f){if(!w){$("posterMsg").textContent="Allow pop-ups to print, or download the image and print it.";return;}
+    w.document.write('<!doctype html><title>Our Futures First poster</title><style>@page{margin:0}html,body{margin:0;height:100%}img{display:block;max-width:100%;max-height:100vh;margin:0 auto}</style><img src="'+f.url+'" onload="setTimeout(function(){print()},200)">');w.document.close();});});
+$("shPoster").addEventListener("click",function(){var b=this;if(!S.mine||!window.posterImage||!window.qrcode)return;
+  function go(slug,uni){POSTER.slug=slug;POSTER.uni=uni||S.mine.name||"your university";b.disabled=false;showPoster();}
+  if(!S.live||!S.token){go(posterSlug(S.mine.dom),S.mine.name);return;}
+  b.disabled=true;sb.rpc("poster_link",{p_token:S.token}).then(function(r){
+    if(r.data&&r.data.error){b.disabled=false;copy("Confirm your email first, then the poster is yours.",b);return;}
+    /* if the database can't be asked (or doesn't have poster_link yet), the same link is worked out here; it starts counting once the link exists */
+    if(r.error||!r.data||!r.data.slug)go(posterSlug(S.mine.dom),S.mine.name);else go(r.data.slug,r.data.uni);},function(){go(posterSlug(S.mine.dom),S.mine.name);});});
 /* the background picker: one small tile per background; the chosen one is what Share, Save image and the preview use */
 function paintPick(){var box=$("storyPick");
   if(!box.childNodes.length)(window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){
