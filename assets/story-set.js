@@ -25,7 +25,7 @@
     { id: "map-light", name: "Map, light", color: "#F5F0E4", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "map-dark", name: "Map, dark", color: "#0D0E12", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "dawn-dust", name: "Dawn dust", file: "story-bg-dawn-1.jpg", slides: 2, alt: "We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives." },
-    { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "Put our futures first. Students asking for a safe pace on AI." },
+    { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "We’ve spent years planning our futures. Students are asking for a safe pace on AI." },
     { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "There’s still time to set a safe pace. A student-led open letter on AI." }
   ];
 
@@ -112,7 +112,7 @@
       return [A[0], B[0]];
     });
   }
-  var NIGHT = { f: 7, prata: 1, veil: "rgba(8,12,30,A)", head: ["Put our", "futures first."], size: 124, top: 560, sub: "Students asking for a safe pace on\u00a0AI." },
+  var NIGHT = { f: 7, prata: 1, veil: "rgba(8,12,30,A)", head: ["We\u2019ve spent", "years planning", "our futures."], size: 108, top: 540, sub: "Students are asking for a safe pace on\u00a0AI." },
       MISTY = { f: 9, veil: "rgba(30,40,70,A)", head: ["There’s still", "time to set", "a safe pace."], size: 140, top: 540, sub: "A student-led open letter on AI." },
       CAMPUSES = { f: 10, veil: "rgba(8,12,30,A)", head: ["Students across", "the country", "want a say."], size: 130, top: 540, sub: "One open letter for a safe pace on AI." };
 
