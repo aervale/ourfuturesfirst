@@ -593,3 +593,8 @@ that makes it true.
 - 2026-12-06 David: the default "Why I joined" reason is "I joined because I believe students deserve a say in the
   future. If you’re concerned too, read the letter and add your name!" (`STORY_QUOTE` in `assets/story.js` and
   `assets/story-set.js`).
+- 2026-12-06 David: the #resources pinned guide no longer ends with "The core team will post flyers, talking points
+  and how-tos here as they're ready. Reply to any of them in a thread." Removed from `resourcesPin` in
+  `messages.json` and edited in the live Discord message (12-06 ~23:55 UTC, via a one-off edge function that patched
+  only that message; it is back to a no-op). Only `discord/setup.mjs` posts that text, so no bot redeploy was needed.
+  Running the full `setup.mjs` from main could undo live changes not on main yet (e.g. #announcements visibility).
