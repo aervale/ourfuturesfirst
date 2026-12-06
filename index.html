@@ -1332,7 +1332,7 @@ body.withcount .dcount{display:block}
     <h2>Who can take part?</h2>
     <p>Anyone with a U.S. university email: undergraduates, graduate students, postdocs, faculty and staff.</p>
     <h2>What happens to my information?</h2>
-    <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. Poll answers are anonymously shown as totals. Your answer to &ldquo;What concerns you most about AI?&rdquo; won't be displayed publicly. You can find more details on our <a href="#privacy">privacy page</a>.</p>
+    <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. Poll answers are anonymously shown as totals. Your written answers (&ldquo;What concerns you most about AI?&rdquo; and &ldquo;What should the open letter call for?&rdquo;) won't be displayed publicly. You can find more details on our <a href="#privacy">privacy page</a>.</p>
     <h2 id="contact">Contact</h2>
     <ul class="contact" id="contactList"></ul>
   </div>
@@ -1345,11 +1345,11 @@ body.withcount .dcount{display:block}
     <h2>Who we are</h2>
     <p>Our Futures First is a project run by students at U.S. universities. It is collecting interest in an open letter on AI. You can reach us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
     <h2>What we collect</h2>
-    <p>What you enter in the form: your name, your university email, your role and year or title, your major or field, your answers to the poll questions, your written answer, and whether you offered to help.</p>
+    <p>What you enter in the form: your name, your university email, your role and year or title, your major or field, your answers to the poll questions, your written answers, and whether you offered to help.</p>
     <p>We also record whether and when you confirmed your email, and, if you arrived through someone's share link, that their link brought you. The services that host this website and its database receive your IP address and basic browser details when your browser loads the page. A code saved in your browser lets you reopen your own entry from the same device. We do not use advertising trackers, and the only counting we do is described under Analytics below.</p>
     <h2>What is public</h2>
     <p>If you choose to show your name, your first name and last initial appear on the public list with your university. If you also choose to show them, so do your year or title and your major. If you volunteered as a campus organizer, the list says so. Answers to the poll questions, roles, years and majors are shown only as totals, and each university is shown with its number of sign-ups.</p>
-    <p>Your email and written answer are never shown. Anything that has been public may have been copied by others, and we can't delete their copies.</p>
+    <p>Your email and written answers are never shown. Anything that has been public may have been copied by others, and we can't delete their copies.</p>
     <h2>How we use it</h2>
     <p>To confirm that you belong to a U.S. university, to contact you about the letter, to count sign-ups and show totals, and to decide what goes in the letter. If you volunteer as a campus organizer, your name is shared with the other campus organizers at your university.</p>
     <h2 id="discord">Our Discord server</h2>
@@ -1441,7 +1441,8 @@ var Q=[
 var SPREAD=[
  {id:"lead",t:"I'd like to help organize this at my university",pop:"leadPop"}
 ];
-var TEXTQ=[{id:"inConcern",q:"What concerns you most about AI?"}];
+/* written answers, saved as signups.concern and signups.letter (never shown publicly) */
+var TEXTQ=[{id:"inConcern",q:"What concerns you most about AI?",f:"concern"},{id:"inLetter",q:"What should the open letter call for?",f:"letter"}];
 
 /* ---------- university from email domain (U.S. only) ---------- */
 /* Used for preview mode and as a fallback. When connected, the backend decides (lookup_uni). */
@@ -1493,7 +1494,7 @@ function toBoard(rows){
 function board(){return S.live?S.remote:S.sample||toBoard(S.rows);}
 function uniCount(dom){var n=0;board().unis.forEach(function(x){if(x.key===dom)n=x.n;});return n;}
 
-/* ---------- carousel: five questions, then two written ones ---------- */
+/* ---------- carousel: the poll questions, then two written ones ---------- */
 var slides=[],busy=false,optBtns={},spreadBtns={};
 function spreadList(){return SPREAD.filter(function(s){return S.spread[s.id];}).map(function(s){return s.id;});}
 /* any option that has just been switched on gets its border for a moment */
@@ -2422,7 +2423,7 @@ $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.
 var FAIL={busy:"A lot of people are signing up from your network right now. Please try again in a few minutes.",not_university:NOTUS,mail:"Your answers are saved, but we couldn't send the email. Wait a minute and try again.",save:"That didn't save. Check your connection and try again.",
   already:"You've already signed up with this address. Use Sign in above to see your sign-up."};
 function formRow(){return {name:$("inName").value.trim(),show_name:S.show,show_info:S.info,major:$("inMajor").value.trim(),role:S.role,year:S.year,title:S.role==="faculty"||S.role==="staff"?$("inTitle").value.trim():"",
-  answers:Q.reduce(function(a,q,k){if(asked(k)&&S.answers[q.id])a[q.id]=S.answers[q.id];return a;},{}),concern:$("inConcern").value.trim(),spread:spreadList(),ref_by:REF};}
+  answers:Q.reduce(function(a,q,k){if(asked(k)&&S.answers[q.id])a[q.id]=S.answers[q.id];return a;},{}),concern:$("inConcern").value.trim(),letter:$("inLetter").value.trim(),spread:spreadList(),ref_by:REF};}
 /* first submit: stores the entry, then emails the confirmation link. Returns the university and an edit token. */
 function save(row){
   if(!S.live){var u=uniFromEmail(row.email);if(!u)return Promise.reject("not_university");
@@ -2513,7 +2514,7 @@ if(CFG.dev){(function(){var q=mk("button",null,"Quick sign-up");q.type="button";
 function applyEntry(c){
   S.email=c.email;S.verified=!!c.verified;S.token=c.token;S.ref=c.ref||"";S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};S.submitted=true;
   $("inEmail").value=c.email;$("inName").value=c.name||"";$("inMajor").value=c.major||"";
-  $("inConcern").value=c.concern||"";S.role=c.role||"";S.year=c.year||"";paintChips();
+  $("inConcern").value=c.concern||"";$("inLetter").value=c.letter||"";S.role=c.role||"";S.year=c.year||"";paintChips();
   S.show=c.show_name!==false;S.info=c.show_info!==false;$("inTitle").value=c.title||"";
   Q.forEach(function(q){var a=c.answers&&c.answers[q.id];if(a&&optBtns[q.id][a])pick(q,a);});
   S.spread={};(c.spread||[]).forEach(function(k){S.spread[k]=true;});

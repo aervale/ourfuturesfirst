@@ -510,6 +510,10 @@ td{overflow-wrap:break-word}
 
   <h2>Written answers</h2>
   <div class="scroll"><table id="tConcern"></table></div>
+
+  <h2>What the letter should call for <small id="letterNote"></small></h2>
+  <p class="mute">Everything people typed in the &ldquo;What should the open letter call for?&rdquo; box after the poll, newest first. Follows the university and role filters at the top.</p>
+  <div class="scroll"><table id="tLetterAns"></table></div>
   </section>
 
   <!-- Settings: switches and numbers that apply to the whole site -->
@@ -829,6 +833,9 @@ function render(){
   /* the open question (private, never on the public page) */
   var written=[];rows.forEach(function(r){if(r.concern)written.push({t:r.concern,q:"What concerns you most",r:r});});
   table($("tConcern"),["Answer","Question","University","Role"],written,function(w){var s=mk("span",null,w.t);s.wide=true;return [s,w.q,w.r.uni,w.r.role];});
+  var calls=rows.filter(function(r){return r.letter&&r.letter.trim();}).sort(function(a,b){return (b.created_at||"").localeCompare(a.created_at||"");});
+  $("letterNote").textContent=rows.length?plural(calls.length,"person","people")+" of "+num(rows.length)+" wrote something ("+Math.round(calls.length/rows.length*100)+"%)":"";
+  table($("tLetterAns"),["Answer","University","Role","Signed up"],calls,function(r){var s=mk("span",null,r.letter.trim());s.wide=true;return [s,r.uni,r.role,day(r.created_at)];});
 
   var q=$("inSearch").value.trim().toLowerCase(),hit=rows.filter(function(r){return !q||(r.name+" "+r.email+" "+r.uni).toLowerCase().indexOf(q)>-1;});
   $("count").textContent=num(hit.length)+(hit.length>300?" matches, showing 300":" shown");
@@ -894,7 +901,7 @@ function renderDiscord(){
 
 /* cells that start with = + - @ are prefixed so a spreadsheet does not run them as formulas */
 function csv(){
-  var cols=["name","show_name","name_hidden","email","uni","dom","role","year","title","major","show_info","spread","ref","ref_by","verified_at","created_at","concern"].concat(Object.keys(QS));
+  var cols=["name","show_name","name_hidden","email","uni","dom","role","year","title","major","show_info","spread","ref","ref_by","verified_at","created_at","concern","letter"].concat(Object.keys(QS));
   function cell(v){v=v==null?"":Array.isArray(v)?v.join(" "):String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
   var out=[cols.join(",")].concat(ROWS.map(function(r){return cols.map(function(c){return cell(QS[c]?(r.answers||{})[c]:r[c]);}).join(",");}));
   var a=mk("a");a.href=URL.createObjectURL(new Blob([out.join("\n")],{type:"text/csv"}));a.download="sign-ups-"+etKey(Date.now())+".csv";a.click();

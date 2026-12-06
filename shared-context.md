@@ -54,6 +54,9 @@ that makes it true.
   (560px and under: 11px type, tighter spacing). Computers keep 15px.
 - 2026-12-06 April: the banner's phone text is 10px (was David's 11px); computers stay at 15px.
 - 2026-12-06 David: the admin page doesn't show the Breakdown (role, year, majors, offered to help) or Poll answers sections (hidden in admin.html, still computed).
+- 2026-12-06 David: a second optional written question after the poll, "What should the open letter call for?", saved in
+  the old unused `signups.letter` column (sign-up and edit already wrote it; no migration). Never shown publicly. Admin
+  People shows its answers under Written answers ("What the letter should call for"), and the CSV has a `letter` column.
 - 2026-12-06 David: sign-ups record where they came from (live: migration `signup_sources` applied 2026-12-06 00:20 UTC).
   The public page keeps the first source a browser arrived with (localStorage `off_src`: `s=` tag, `?r=`, `?l=`, referring
   host) and sends it once after sign-up (`save_source`); with nothing in the browser it matches the network's earliest
