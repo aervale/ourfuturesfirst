@@ -1403,7 +1403,7 @@ body.withcount .dcount{display:block}
 <dialog id="story" aria-label="Your Instagram story">
   <button type="button" class="x" id="storyX" aria-label="Close">&times;</button>
   <span class="lab">Instagram</span>
-  <div class="frame"><img id="storyImg" alt="Our Futures First. As the generation that will live with the consequences of superintelligence the longest, we call for the government to put our futures first. Add your voice: ourfuturesfirst.org"><img id="storyImg2" alt=""></div>
+  <div class="frame"><img id="storyImg" alt="Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first. Add your voice: ourfuturesfirst.org"><img id="storyImg2" alt=""></div>
   <div class="pick" id="storyPick" role="group" aria-label="Background"></div>
   <div class="why" id="storyWhy" hidden>
     <label class="lab" for="storyQuote">Why you signed up</label>
@@ -1421,7 +1421,7 @@ body.withcount .dcount{display:block}
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="assets/story.js?v=18"></script>
+<script src="assets/story.js?v=19"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
@@ -2419,7 +2419,7 @@ function paintStory(b){var two=Array.isArray(b),list=two?b:[b];STORY_URLS.forEac
   STORY_URLS=list.map(function(x){return URL.createObjectURL(x);});STORY.blob=b;
   $("storyImg").src=STORY_URLS[0];$("storySave").href=STORY_URLS[0];
   if(two)$("storyImg2").src=STORY_URLS[1];
-  $("storyImg").alt=two?"Slide 1: We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives.":"Our Futures First. As the generation that will live with the consequences of superintelligence the longest, we call for the government to put our futures first. Add your voice: ourfuturesfirst.org";
+  $("storyImg").alt=two?"Slide 1: We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives.":"Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first. Add your voice: ourfuturesfirst.org";
   $("storyImg2").alt=two?"Slide 2: Our Futures First is a student-led open letter calling for an international agreement on a safe pace for AI development. "+(STORY.quote||window.STORY_QUOTE||""):"";
   $("story").querySelector(".frame").classList.toggle("two",two);$("storyWhy").hidden=!two;
   $("storySave").textContent=two?"Save images":"Save image";$("storySave").download=two?"our-futures-first-story-1.png":"our-futures-first-story.png";

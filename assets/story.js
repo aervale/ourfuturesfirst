@@ -173,7 +173,7 @@
         y = 740; c.fillStyle = GOLD; c.fillText("Our Futures", W / 2, y); /* the title in gold */
         y += size * .9; c.fillText("First", W / 2, y);
         y += 160; c.fillStyle = INK; c.font = "400 46px " + SANS;
-        wrap(c, "As the generation that will live with the consequences of superintelligence the longest, we call for the government to put our futures first.", 800)
+        wrap(c, "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first.", 800)
           .forEach(function (line) { c.fillText(line, W / 2, y); y += 64; });
         c.textAlign = "left";
       } else if (DESIGN === "poster") {

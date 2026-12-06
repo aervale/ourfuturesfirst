@@ -328,8 +328,9 @@ that makes it true.
   orange, yellow, cream (Coolors "Warm Autumn Glow" plus a deep red), then umber, rose, navy, stone as off colours. The "Undergraduates and graduate students only" label is gone
   (the questions are still asked only of them).
 - 2026-12-05 April: Instagram story image is the "editorial" design in `assets/story.js`: small capitals near the
-  four corners, "Our Futures First" large and centred, then "As the generation that will live with the consequences of
-  superintelligence the longest, we call for the government to put our futures first." No "I signed" and no number:
+  four corners, "Our Futures First" large and centred, then (David, 2026-12-06) "AI companies are racing to build
+  superintelligence. As the generation that will live with the consequences the longest, we call for our government to
+  put our futures first." No "I signed" and no number:
   the letter isn't out. Other designs remain for `tools/story.html?design=center|poster|left`. The corner labels sit
   inside the areas Instagram covers with its own controls; move them in if people report the address is hidden.
 - 2026-12-05 April: "Suggest a change" is a link beside "Why can't I sign the letter now?"
