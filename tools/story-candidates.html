@@ -18,7 +18,7 @@ function pic(f) { return new Promise(function (ok) { var i = new Image(); i.onlo
 function wrap(c, t, w) { var o = [], l = ""; t.split(" ").forEach(function (x) { var s = l ? l + " " + x : x; if (c.measureText(s).width > w && l) { o.push(l); l = x; } else l = s; }); if (l) o.push(l); return o; }
 function sp(c, px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
 /* fit: largest size (step 2) at which text wraps into width and its lines fit maxH */
-function fit(c, t, font, w, maxH, lh, big, small) { var s = big, L; do { c.font = font.replace("#", s); L = wrap(c, t, w); if (L.length * s * lh <= maxH) break; s -= 2; } while (s > small); return { s: s, lines: L }; }
+function fit(c, t, font, w, maxH, lh, big, small) { var s = big, L; do { c.font = font.replace("#", s); L = wrap(c, t, w); if (L.length * s * lh <= maxH && L.every(function (l) { return c.measureText(l).width <= w; })) break; s -= 2; } while (s > small); return { s: s, lines: L }; }
 function lines(c, L, x, y, lh) { L.forEach(function (l) { c.fillText(l, x, y); y += lh; }); return y; }
 function grain(c, a) { var g = c.getImageData(0, 0, W, H), d = g.data; for (var i = 0; i < d.length; i += 4) { var n = (Math.random() - .5) * a; d[i] += n; d[i + 1] += n; d[i + 2] += n; } c.putImageData(g, 0, 0); }
 function header(c, num, col, line) {
