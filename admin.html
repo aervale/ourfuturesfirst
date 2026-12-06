@@ -216,7 +216,7 @@ input:focus{outline:0;background:var(--field-on)}
 .urow .oc{color:var(--accent-ink)}
 .more{margin-top:12px}
 /* Sources: one row per way in; a row opens to its last 14 days */
-.srow{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 96px 84px 132px;gap:16px;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:9px 8px;border:0;border-radius:var(--r);background:none;color:inherit;font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:background .15s}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 64px 72px 92px 84px 92px 64px 120px;gap:16px;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:9px 8px;border:0;border-radius:var(--r);background:none;color:inherit;font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:background .15s}
 .srow:hover{background:var(--hover)}
 .srow[aria-expanded="true"]{background:var(--tint)}
 .srow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -239,6 +239,14 @@ input:focus{outline:0;background:var(--field-on)}
 .sdet .cols{height:84px}
 .sdet .sline{grid-column:1/-1;margin:0;font-size:.875rem;color:var(--mute)}
 @keyframes sopen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.stk{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:6px}
+.stk span{flex:1;display:flex;flex-direction:column-reverse;height:100%;cursor:default;border-radius:3px;transition:opacity .15s}
+.stk span b{display:block;width:100%;min-height:0}
+.stk span b:last-child{border-radius:3px 3px 0 0}
+.stk span:not(:has(b)){background:linear-gradient(var(--line2),var(--line2)) bottom/100% 2px no-repeat}
+.stk:hover span{opacity:.55}.stk span:hover{opacity:1}
+.stkleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:.85rem;color:var(--mute)}
+.stkleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
 .srcfoot{font-size:.85rem;margin:14px 0 0;max-width:90ch}
 @media (max-width:760px){
   .srow{display:flex;flex-wrap:wrap;gap:3px 18px}
@@ -368,6 +376,8 @@ td{overflow-wrap:break-word}
     <div id="tip" hidden></div>
   </div>
 
+  <!-- Breakdown and poll answers are hidden (David, 2026-12-06); still computed, so the code around them keeps working -->
+  <div hidden>
   <h2>Breakdown <small id="scopeNote"></small></h2>
   <div class="grid three">
     <div class="card"><h3>Role</h3><div id="byRole"></div><h3 style="margin-top:22px">Undergraduate year <span class="mute" style="font-weight:400">share of undergraduates</span></h3><div id="byYear"></div></div>
@@ -377,6 +387,7 @@ td{overflow-wrap:break-word}
 
   <h2>Poll answers <small id="pollNote"></small></h2>
   <div class="grid three" id="poll"></div>
+  </div>
 
   <h2>Letter suggestions <small id="sugNote"></small></h2>
   <p class="mute">Left on the Letter page. Anonymous ones carry no name; the rest were sent by confirmed sign-ups who chose to add theirs. Never shown publicly.</p>
@@ -401,17 +412,19 @@ td{overflow-wrap:break-word}
   <!-- Sources: every way people arrive, side by side (supabase/migrations/*_signup_sources.sql) -->
   <h2>Sources <small id="srcNote"></small></h2>
   <div class="card facts" id="srcFacts"></div>
-  <div class="srcs" id="srcList" style="margin-top:18px"></div>
+  <div class="card" style="margin-top:18px"><h3>Sign-ups per day by source <span class="mute" style="font-weight:400">last 14 days, point at a day</span></h3><div id="srcDays"></div></div>
+  <div class="srcs" id="srcList" style="margin-top:22px"></div>
   <p class="mute srcfoot" id="srcFoot"></p>
 
   <h2>Top personal links <small id="refNote"></small></h2>
-  <p class="mute">Opens is how many times the link was opened. Direct is people who joined from that person's own link. Downstream adds everyone who then joined through those people's links, and so on. Buttons is how many times that person pressed Copy or a share button.</p>
+  <p class="mute">Opens is how many times the link was opened. Direct is people who joined from that person's own link. Downstream adds everyone who then joined through those people's links, and so on. Buttons is how many times that person pressed Copy or a share button. Most opened from is the channel their link was opened from most (point at it for all of them).</p>
   <div class="scroll"><table id="tRef"></table></div>
 
   <h2>Sharing <small id="shareNote"></small></h2>
   <div class="card facts" id="shareFacts"></div>
-  <div class="grid chan" style="margin-top:16px">
-    <div class="card"><h3>By channel <span class="mute" style="font-weight:400">shares are button presses, or invitation emails sent</span></h3><table id="tChan" class="chant"></table>
+  <div class="grid" style="margin-top:16px">
+    <!-- By channel is folded into Sources above (2026-12-06); kept hidden so render() still fills it -->
+    <div class="card" hidden><h3>By channel <span class="mute" style="font-weight:400">shares are button presses, or invitation emails sent</span></h3><table id="tChan" class="chant"></table>
       <p class="mute" style="margin:10px 0 0;font-size:.85rem">Copy link and Instagram links are tagged from Dec 5, 2026; their opens before that are under Not tagged.</p></div>
     <div class="card"><h3>Links opened per day <span class="mute" style="font-weight:400">last 14 days</span></h3><div id="byOpenDay"></div></div>
   </div>
@@ -741,7 +754,7 @@ function render(){
   function down(ref,seen){var n=0;(kids[ref]||[]).forEach(function(c){if(seen[c.ref])return;seen[c.ref]=1;n+=1+down(c.ref,seen);});return n;}
   /* sharing counts: link opens and share-button presses, for links owned by people at the selected university */
   var evs=EV.events.filter(function(e){var o=byRef[e[2]];return o&&(!F.uni||o.dom===F.uni);}),opens={},presses={},pressers={},nOpen=0,nPress=0,days={};
-  evs.forEach(function(e){if(e[1]==="open"){nOpen++;opens[e[2]]=(opens[e[2]]||0)+1;var d=new Date(e[0]*1000).toISOString().slice(0,10);days[d]=(days[d]||0)+1;}
+  var oby={};evs.forEach(function(e){if(e[1]==="open"){nOpen++;opens[e[2]]=(opens[e[2]]||0)+1;if(e[3]){var m=oby[e[2]]||(oby[e[2]]={});m[e[3]]=(m[e[3]]||0)+1;}var d=new Date(e[0]*1000).toISOString().slice(0,10);days[d]=(days[d]||0)+1;}
     else{nPress++;presses[e[2]]=(presses[e[2]]||0)+1;pressers[e[2]]=1;}});
   var inv=EV.invites.filter(function(i){var o=byRef[i[1]];return o&&(!F.uni||o.dom===F.uni);}),sent=inv.filter(function(i){return i[2];}).length,
       via=pool.filter(function(r){return r.ref_by&&byRef[r.ref_by]&&(!F.uni||byRef[r.ref_by].dom===F.uni);}).length,
@@ -767,7 +780,8 @@ function render(){
   var viaAll=rows.filter(function(r){return r.ref_by&&byRef[r.ref_by];}).length,bring=refs.filter(function(x){return x.direct;}).length;
   $("refNote").textContent=rows.length?num(viaAll)+" of "+num(rows.length)+" joined through someone's link ("+Math.round(viaAll/rows.length*100)+"%), from "+plural(bring,"person's link","people's links"):"";
   /* a leaderboard: ranked, seven columns so it stays a table on a laptop (emails are under People) */
-  table($("tRef"),["#","Name","University","Direct","Downstream","Opens","Buttons"],refs.slice(0,50).map(function(x,i){x.rank=i+1;return x;}),function(x){return [String(x.rank),x.r.name+(isLead(x.r)?" (organizer)":""),x.r.uni,num(x.direct),num(x.down),num(x.opens),num(x.press)];});
+  function bestCh(ref){var m=oby[ref];if(!m)return "";var k=Object.keys(m).sort(function(a,b){return m[b]-m[a];})[0],n=SRCN[SRCW[k]]||k;return Object.keys(m).length>1?hov(n,Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(c){return (SRCN[SRCW[c]]||c)+" "+m[c];}).join(", ")):n;}
+  table($("tRef"),["#","Name","University","Direct","Downstream","Opens","Buttons","Most opened from"],refs.slice(0,50).map(function(x,i){x.rank=i+1;return x;}),function(x){return [String(x.rank),x.r.name+(isLead(x.r)?" (organizer)":""),x.r.uni,num(x.direct),num(x.down),num(x.opens),num(x.press),bestCh(x.r.ref)];});
 
   table($("tOrg"),["Name","University","Email","On Discord","Confirmed","Signed up",""],org,function(r){
     return [hov(r.name,BIOS[r.id]||""),r.uni,r.email,BIOS[r.id]?"Yes":"Not yet",r.verified_at?"Yes":"No",day(r.created_at),removeBtn(r)];});
@@ -984,7 +998,7 @@ function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").the
 /* ---------- Sources: every way in, with its new visitors, sign-ups, conversion and reach ----------
    Visits (admin_visits) know how each visit arrived. Sign-ups (admin_sources) know it from Dec 6 on, when the public
    page started sending the first source it saw; older sign-ups carry a best guess or nothing. */
-var SRC=null,SOPEN={};
+var SRC=null,SOPEN={},SALL=false;
 var SRCN={c:"Copy link",t:"Text message",w:"WhatsApp",h:"Threads",i:"Instagram story",n:"Phone share sheet",e:"Invitation email",d:"Discord DM"};
 var SRCW={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n",email:"e",discord:"d"};
 var SRCH=[[/(^|\.)instagram\.com$/,"instagram","Instagram","Posts, bio links and DMs, not a personal story link"],[/^mail\.google\.com$/,"gmail","Gmail",""],[/(^|\.)google\./,"google","Google","Search"],
@@ -1005,7 +1019,7 @@ function renderSources(){
   var now=Date.now()/1000,d14=Math.floor(now/86400)-13,pool=scope({noUni:true}),kids={},byRef={},S={};
   ROWS.forEach(function(r){byRef[r.ref]=r;});pool.forEach(function(r){if(r.ref_by&&byRef[r.ref_by])(kids[r.ref_by]||(kids[r.ref_by]=[])).push(r);});
   function down(ref,seen){var n=0;(kids[ref]||[]).forEach(function(c){if(seen[c.ref])return;seen[c.ref]=1;n+=1+down(c.ref,seen);});return n;}
-  function get(a){return S[a[0]]||(S[a[0]]={k:a[0],n:a[1],kind:a[2],note:a[3],visits:0,people:0,peopleT:0,su:0,exact:0,guess:0,suT:0,down:0,vd:[],sd:[]});}
+  function get(a){return S[a[0]]||(S[a[0]]={k:a[0],n:a[1],kind:a[2],note:a[3],visits:0,people:0,peopleT:0,su:0,exact:0,guess:0,suT:0,down:0,all:0,conf:0,shares:null,vd:[],sd:[]});}
   function bump(arr,t){var i=Math.floor(t/86400)-d14;if(i>=0&&i<14)arr[i]=(arr[i]||0)+1;}
   /* when sign-ups started saying where they came from: the first one that did */
   var TRK=null;if(SRC)pool.forEach(function(r){var x=SRC[r.id];if(x&&(x[5]==="page"||x[5]==="visit")){var c=Date.parse(r.created_at)/1000;if(TRK==null||c<TRK)TRK=c;}});
@@ -1019,7 +1033,14 @@ function renderSources(){
     else a=x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);
     var o=get(a);o.su++;bump(o.sd,c);o.down+=down(r.ref,{});
     if(x&&SKNOWN[x[5]]){o.exact++;known++;if(TRK!=null&&c>=TRK)o.suT++;}else if(x&&x[5]){o.guess++;guessed++;}});
-  var list=Object.keys(S).map(function(k){return S[k];}).filter(function(o){return o.people||o.su;});
+  /* confirmed share: over every sign-up, whatever the Confirmed filter says */
+  function keyOf(r){var x=SRC&&SRC[r.id];return !x||!x[5]?["unknown","Not recorded","Before Dec 6",""]:x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);}
+  scope({noUni:true,all:true}).forEach(function(r){var o=get(keyOf(r));o.all++;if(r.verified_at)o.conf++;});
+  /* shares: share-button presses for each tagged channel, and invitation emails sent */
+  var PK={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n"};
+  if(EV.ok){EV.events.forEach(function(e){if(PK[e[1]]){var o=get(srcOf(PK[e[1]],"x","",""));o.shares=(o.shares||0)+1;}});
+    var ie=get(srcOf("e","x","",""));ie.shares=EV.invites.filter(function(i){return i[2];}).length;}
+  var list=Object.keys(S).map(function(k){return S[k];}).filter(function(o){return o.people||o.su||o.shares;});
   list.sort(function(a,b){return (a.k==="unknown")-(b.k==="unknown")||b.su-a.su||b.people-a.people;});
   function conv(o){return TRK!=null&&o.peopleT>=1?o.suT/o.peopleT:null;}
   function pct(x){return x==null?"":x>=.995?Math.round(x*100)+"%":x>=.1?Math.round(x*100)+"%":x>0?(x*100).toFixed(1)+"%":"0%";}
@@ -1033,16 +1054,41 @@ function renderSources(){
   fact("Best conversion",best?best.n+", "+pct(conv(best))+" of "+plural(best.peopleT,"new visitor","new visitors"):TRK==null?"From Dec 6, once sign-ups record their source":"Needs 10 new visitors from one source");
   fact("Most reach per sign-up",far?far.n+", "+((far.su+far.down)/far.su).toFixed(1)+" people each":"Needs 3 sign-ups from one source");
   $("srcNote").textContent=plural(real.length,"source","sources")+", "+plural(Object.keys(first).length,"new visitor","new visitors")+" in 90 days"+(F.uni?" (all universities)":"");
+
+  /* sign-ups per day, stacked by source: the five biggest of the last 14 days, the rest together, and the unrecorded */
+  (function(){var el=$("srcDays");clear(el);function s14(o){var n=0;for(var i=0;i<14;i++)n+=o.sd[i]||0;return n;}
+    var bySum=real.filter(function(o){return s14(o);}).sort(function(a,b){return s14(b)-s14(a);}),top=bySum.slice(0,5),rest=bySum.slice(5),
+        unk=list.filter(function(o){return o.k==="unknown";})[0],COL=["var(--star)","var(--c2)","var(--c1)","var(--c6)","var(--c3)"],series=[];
+    top.forEach(function(o,i){series.push({n:o.n,c:COL[i],d:o.sd});});
+    if(rest.length){var d=[];rest.forEach(function(o){for(var i=0;i<14;i++)d[i]=(d[i]||0)+(o.sd[i]||0);});series.push({n:"Other sources",c:"var(--c7)",d:d});}
+    if(unk&&s14(unk))series.push({n:"Not recorded",c:"var(--c-other)",d:unk.sd});
+    var tot=[],mx=0;for(var i=0;i<14;i++){tot[i]=series.reduce(function(a,s){return a+(s.d[i]||0);},0);mx=Math.max(mx,tot[i]);}
+    if(!mx){el.appendChild(mk("p","mute","Nothing yet."));return;}
+    var box=mk("div","stk"),note=mk("p","colnote");
+    function rest0(){clear(note);note.appendChild(document.createTextNode(plural(tot.reduce(function(a,b){return a+b;},0),"sign-up","sign-ups")+" in 14 days."));}
+    for(var k=0;k<14;k++)(function(k){var sp=mk("span"),lab=fmtDay((d14+k)*DAY+DAY/2);
+      series.forEach(function(s){var n=s.d[k]||0;if(!n)return;var b=mk("b");b.style.height=n/mx*100+"%";b.style.background=s.c;sp.appendChild(b);});
+      sp.title=lab+": "+plural(tot[k],"sign-up","sign-ups");
+      sp.addEventListener("mouseenter",function(){clear(note);note.appendChild(mk("b",null,lab));
+        note.appendChild(document.createTextNode(": "+(tot[k]?series.filter(function(s){return s.d[k];}).map(function(s){return s.n+" "+s.d[k];}).join(", "):"no sign-ups")));});
+      sp.addEventListener("mouseleave",rest0);box.appendChild(sp);})(k);
+    var x=mk("div","colx");x.appendChild(mk("span",null,fmtDay(d14*DAY+DAY/2)));x.appendChild(mk("span",null,"Today"));
+    var lg=mk("div","stkleg");series.forEach(function(s){var e=mk("span"),i=mk("i");i.style.background=s.c;e.appendChild(i);e.appendChild(document.createTextNode(s.n));lg.appendChild(e);});
+    el.appendChild(box);el.appendChild(x);el.appendChild(lg);el.appendChild(note);rest0();})();
   /* the rows */
-  var hd=mk("div","srow head");["Source","Visitors","Sign-ups","Conversion","Reach","Last 14 days"].forEach(function(h,i){hd.appendChild(mk("span",i?(i<5?"v":""):"nm",h));});el.appendChild(hd);
+  var hd=mk("div","srow head");["Source","Shares","Visitors","Sign-ups","Confirmed","Conversion","Reach","Last 14 days"].forEach(function(h,i){hd.appendChild(mk("span",i?(i<7?"v":""):"nm",h));});el.appendChild(hd);
   var topD=0;list.forEach(function(o){for(var i=0;i<14;i++)topD=Math.max(topD,o.sd[i]||0);});
-  list.forEach(function(o){
+  /* small ones (no sign-ups, under 5 visitors and 5 shares) wait behind a button */
+  var big=list.filter(function(o){return o.su||o.people>=5||(o.shares||0)>=5||SOPEN[o.k];}),small=list.length-big.length;
+  (SALL?list:big).forEach(function(o){
     var b=mk("button","srow"+(o.k==="unknown"?" dim":""));b.type="button";b.setAttribute("aria-expanded",String(!!SOPEN[o.k]));
     var nm=mk("span","nm");nm.appendChild(mk("b",null,o.n));nm.appendChild(mk("small",null,o.kind));if(o.note)nm.title=o.note;b.appendChild(nm);
     function v(cls,lab,text,title){var s=mk("span","v"+(cls?" "+cls:""));s.setAttribute("data-l",lab);if(typeof text==="string")s.textContent=text;else s.appendChild(text);if(title)s.title=title;b.appendChild(s);}
+    v("","Shares",o.shares==null?"":num(o.shares),o.k==="s:e"?"Invitation emails sent":"Times someone pressed this share button");
     v("","Visitors",o.k==="unknown"?"":num(o.people),plural(o.visits,"visit","visits")+" in all, including people already signed up");
     var su=mk("span");su.appendChild(document.createTextNode(num(o.su)));if(o.guess&&o.k!=="unknown")su.appendChild(mk("span","q",o.guess===o.su?" est.":" ("+num(o.guess)+" est.)"));
     v("big","Sign-ups",su,o.guess?num(o.exact)+" recorded, "+num(o.guess)+" best guess from before Dec 6":"");
+    v("","Confirmed",o.all?Math.round(o.conf/o.all*100)+"%":"",num(o.conf)+" of "+plural(o.all,"sign-up","sign-ups")+" entered their emailed code");
     var c=conv(o);v("cv","Conversion",o.k==="unknown"?"":pct(c),c==null?"Counted from Dec 6, when sign-ups started recording their source":num(o.suT)+" of "+plural(o.peopleT,"new visitor","new visitors")+" since then signed up");
     v("","Reach",o.k==="unknown"?"":num(o.su+o.down),num(o.su)+" sign-ups, plus "+num(o.down)+" who joined through their links and onward");
     var sp=mk("span","spark");for(var i=0;i<14;i++){var n=o.sd[i]||0,bar=mk("i",n?"on":null);bar.style.height=(n?Math.max(12,n/(topD||1)*100):4)+"%";sp.appendChild(bar);}b.appendChild(sp);
@@ -1052,11 +1098,13 @@ function renderSources(){
       for(var k=0;k<14;k++){var lab=fmtDay((d14+k)*DAY+DAY/2);va.push([lab,o.vd[k]||0]);sa.push([lab,o.sd[k]||0]);}
       a.appendChild(mk("h3",null,"New visitors per day"));var ac=mk("div");a.appendChild(ac);z.appendChild(mk("h3",null,"Sign-ups per day"));var zc=mk("div");z.appendChild(zc);
       dt.appendChild(a);dt.appendChild(z);
-      var line=[plural(o.visits,"visit","visits")+" in 90 days"];if(o.su)line.push(num(o.exact)+" sign-ups recorded"+(o.guess?", "+num(o.guess)+" best guess":""));if(o.down)line.push(num(o.down)+" more joined through their links");if(o.note)line.push(o.note);
+      var line=[plural(o.visits,"visit","visits")+" in 90 days"];if(o.shares)line.unshift(o.k==="s:e"?plural(o.shares,"invitation sent","invitations sent"):plural(o.shares,"button press","button presses"));if(o.su)line.push(num(o.exact)+" sign-ups recorded"+(o.guess?", "+num(o.guess)+" best guess":""));if(o.down)line.push(num(o.down)+" more joined through their links");if(o.note)line.push(o.note);
       dt.appendChild(mk("p","sline",line.join(". ")+"."));el.appendChild(dt);
       cols(ac,va,function(t){return plural(t,"new visitor","new visitors")+" in 14 days";});cols(zc,sa,function(t){return plural(t,"sign-up","sign-ups")+" in 14 days";});}
   });
-  $("srcFoot").textContent="Visitors are people not yet signed up, each counted once under the first way they arrived with a source. Sign-ups record that same first source from Dec 6 on; “est.” marks best guesses for earlier sign-ups (the last tagged opening of the link they joined through, or an invitation sent to them). Conversion is sign-ups over new visitors from Dec 6. Reach adds everyone who later joined through those people's links. Tap a row for its last 14 days.";
+  if(small){var mb=mk("button","btn small more",SALL?"Show fewer sources":"Show "+plural(small,"smaller source","smaller sources"));mb.type="button";
+    mb.addEventListener("click",function(){SALL=!SALL;renderSources();});el.appendChild(mb);}
+  $("srcFoot").textContent="Visitors are people not yet signed up, each counted once under the first way they arrived with a source. Sign-ups record that same first source from Dec 6 on; “est.” marks best guesses for earlier sign-ups (the last tagged opening of the link they joined through, or an invitation sent to them). Conversion is sign-ups over new visitors from Dec 6. Shares are share-button presses, or invitation emails sent. Confirmed is the share of all their sign-ups who entered the emailed code. Reach adds everyone who later joined through those people's links. Tap a row for its last 14 days.";
 }
 /* ---------- site visits: counted per network address (a salted hash, never the address itself) ---------- */
 var VIS=null;

@@ -44,6 +44,7 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-06 David: the admin page doesn't show the Breakdown (role, year, majors, offered to help) or Poll answers sections (hidden in admin.html, still computed).
 - 2026-12-06 David: sign-ups record where they came from (live: migration `signup_sources` applied 2026-12-06 00:20 UTC).
   The public page keeps the first source a browser arrived with (localStorage `off_src`: `s=` tag, `?r=`, `?l=`, referring
   host) and sends it once after sign-up (`save_source`); with nothing in the browser it matches the network's earliest
