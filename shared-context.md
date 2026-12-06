@@ -465,7 +465,8 @@ that makes it true.
   `entry_json`, same as under the link on the site), when their Discord email has a confirmed sign-up, then "Every
   new name makes the letter harder to ignore, so please share your link with your friends and communities!" No
   sign-up: it points them to the site instead. No site-wide totals in it (David). It ends with David's line linking his
-  shared template messages Google Doc (`welcome.templates`), asking people to add their own. Words in messages.json `welcome`.
+  shared template messages Google Doc (`welcome.templates`), asking people to add their own ("add it to this shared
+  doc", David 12-06, bot v23). Words in messages.json `welcome`.
   Pitfall: the bot is an interactions endpoint with no gateway connection, so it never hears the moment someone
   joins the server; the DM goes out when they finish joining (verified), which is also when we know who they are.
 - 2026-12-05 David (bot v20): the intro box's hint and the "You're in!" message say you can edit your intro later

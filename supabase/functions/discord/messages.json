@@ -95,7 +95,7 @@
   },
   "dmOff": "Got it, we won't send you these anymore.",
   "welcome": {
-    "body": "Hey{name}, we're excited to have you!\n\n{reach}\n\nEvery new name makes the letter harder to ignore, so please share your link with your friends and communities! [This doc](<{templates}>) has some template messages you can take inspiration from. If you write your own, we'd love it if you could add them to this shared doc as inspiration for others.",
+    "body": "Hey{name}, we're excited to have you!\n\n{reach}\n\nEvery new name makes the letter harder to ignore, so please share your link with your friends and communities! [This doc](<{templates}>) has some template messages you can take inspiration from. If you write your own, we'd love it if you could add it to this shared doc as inspiration for others.",
     "reach": "Your personal link is <{url}>. So far **{invited}** joined from it, **{downstream}** total downstream (them plus everyone who joined from their links), across **{chain}** universities.",
     "noLink": "Sign up at <{site}> to get your own personal link, and you'll be able to see how far it spreads.",
     "templates": "https://docs.google.com/document/d/13NFWGpQ8jtSf6iGWVUpRNHM01awcvUNfCmX0dmmhB6M/edit?usp=sharing"
