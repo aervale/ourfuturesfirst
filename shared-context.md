@@ -567,3 +567,9 @@ that makes it true.
   dark Dawn dust kept only there (`?id=dawn-dust-dark`), and the ones not on the site (Eclipse, Campuses, Hourglass,
   Ribbons, Dawn); `tools/story.html?k=0..4` or `?id=` draws any of them full size. The drawing code for these stories
   now lives twice (David's preview pages and `story-set.js`): change `story-set.js` for the site.
+- 2026-12-06 David: poster QR codes now open the signer's own personal link tagged as a poster, `?r=<ref>&s=p`
+  (not the per-university `?l=p-<domain>` link), so poster sign-ups count toward the signer's reach. The admin page
+  shows `s=p` as "Campus poster" (Sources, Sharing, visits). Visits and sign-ups keep any one-letter tag already;
+  migration `20261206230000_poster_source.sql` (log_event learns `p`/`poster`, so poster-tagged opens keep their
+  channel and opening the poster window counts as a share) is needed only for the Sharing tab. April's `poster_link`
+  function and the `Poster: <uni>` link rows stay in the database, unused by the page.
