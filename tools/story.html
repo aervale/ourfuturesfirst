@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Preview of the Instagram story image (assets/story.js). Serve the repo and open /tools/story.html?n=412&k=0
-     (k picks the background: 0 hourglass, 1 ribbons, 2 paper; lines=1 or 3 and heavy=600/700/800 try the designs). To save a PNG:
+     (k picks the background: 0 hourglass, 1 ribbons, 2 the two-slide story; lines=1 or 3 and heavy=600/700/800 try the designs). To save a PNG:
      chrome --headless --window-size=1080,1920 --screenshot=story.png "http://localhost:4177/tools/story.html?n=412&k=0" -->
 <html lang="en"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Nunito+Sans:wght@400..700&display=block" rel="stylesheet">
@@ -9,7 +9,9 @@
 <script src="../assets/story.js"></script>
 <script>
 var q = new URLSearchParams(location.search);
-storyImage(q.get("n") || 412, +(q.get("k") || 0), "../assets/", {design: q.get("design") || "editorial", lines: +(q.get("lines") || 1), heavy: +(q.get("heavy") || 500)}).then(function (b) {
+/* the two-slide story: ?k=2 shows slide 1, &slide=2 the second, &quote= a reason of your own */
+(q.get("slide") || q.get("quote") ? storySlides(q.get("quote"), "../assets/").then(function (two) { return two[(+q.get("slide") || 1) - 1]; }) :
+storyImage(q.get("n") || 412, +(q.get("k") || 0), "../assets/", {design: q.get("design") || "editorial", lines: +(q.get("lines") || 1), heavy: +(q.get("heavy") || 500)})).then(function (b) {
   var i = new Image(); i.src = URL.createObjectURL(b); document.body.appendChild(i);
 });
 </script>

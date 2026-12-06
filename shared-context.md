@@ -476,6 +476,12 @@ that makes it true.
   still counts, so the Share button's own tap stays free for the share sheet). Tags only help if someone on the team
   reposts tagged stories from the account. The link copied for stories (and the window's Copy link) ends in `&s=i`, so
   opens from stories count as Instagram on the admin Sharing and Analytics tabs (migration `instagram_link_source`).
+- 2026-12-06 David: the third Instagram story choice (was the paper background with one gold line) is now a two-slide
+  story from David's mockups: cream paper over a watercolour dawn (`assets/story-bg-dawn-1/2.jpg`, the mockups with the
+  words taken out), slide 1 "We deserve a say in our future.", slide 2 what we are plus the signer's own reason (a box in
+  the story window, our wording by default, kept in the browser as `off_story_quote`, max 240 characters). No link on the
+  picture: the space under the reason is for Instagram's link sticker. Share sends both PNGs to the share sheet; whether
+  Instagram takes two at once from it is untested on a real phone. Preview `tools/story.html?k=2&slide=2&quote=...`.
 - 2026-12-05 David: every share button now tags its link: Copy `s=c` (new), Text `t`, WhatsApp `w`, Threads `h`,
   Instagram `i`, phone share sheet `n`, invitation email `e` (migration `copy_link_source`). Only a link copied by hand
   from the box is untagged. Admin Sharing tab: one "By channel" table (shares, opens, opens per share) and a 14-day
