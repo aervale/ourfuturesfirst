@@ -1421,8 +1421,8 @@ body.withcount .dcount{display:block}
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="assets/story.js?v=22"></script>
-<script src="assets/story-map.js?v=1"></script>
+<script src="assets/story.js?v=24"></script>
+<script src="assets/story-map.js?v=3"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
@@ -2390,7 +2390,8 @@ $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAt
    reason (STORY.quote, kept in this browser; empty means our wording) */
 var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[]).length||3)),blobs:{},sigs:{},blob:null,wait:null,quote:""};
 try{STORY.quote=localStorage.getItem("off_story_quote")||"";}catch(x){}
-function isSlides(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&b.slides);}
+/* every story has a second "Why I joined" slide (David, 2026-12-06); posting it is up to them */
+function isSlides(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&(b.slides||b.why));}
 function firstSlide(b){return Array.isArray(b)?b[0]:b;}
 /* the map stories (David, 2026-12-06) are drawn from the board as it is now, and drawn again whenever the board has
    changed since (a new university, or new sign-ups changing star sizes) */
@@ -2399,7 +2400,7 @@ function mapSig(){return board().unis.map(function(u){return u.key+":"+u.n;}).jo
 function drawStory(k){if(k==null)k=STORY.k;var m=mapOf(k),sig=m?mapSig():null;
   if(STORY.blobs[k]&&(!m||STORY.sigs[k]===sig))return Promise.resolve(STORY.blobs[k]);
   var q=STORY.quote;
-  var p=m&&window.storyMap?storyMap(m==="light",board().unis,MAP_LAND,MAP_EDGE):isSlides(k)?storySlides(q):storyImage(STORY.num,k);
+  var p=m&&window.storyMap?storyMap(m==="light",board().unis,MAP_LAND,MAP_EDGE,q):(window.STORY_BACKGROUNDS[k]||{}).why&&window.storyWhy?Promise.all([storyImage(STORY.num,k),storyWhy("assets/"+STORY_BACKGROUNDS[k].file,q)]):isSlides(k)?storySlides(q):storyImage(STORY.num,k);
   return p.then(function(b){if(!isSlides(k)||q===STORY.quote){STORY.blobs[k]=b;if(m)STORY.sigs[k]=sig;}paintFan();return b;});}
 /* the fan beside "Share to Instagram": all three backgrounds as finished stories once confirmed (plain backgrounds
    before), the chosen one in front; a tap brings another to the front */
@@ -2407,7 +2408,7 @@ var FAN_URL={};
 function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks.length;if(!box||!n)return;
   if(!box.childNodes.length)bks.forEach(function(bk,i){var t=mk("button");t.type="button";t.setAttribute("aria-label","Story background "+(i+1));
     t.style.backgroundImage="url(assets/"+bk.file+")";t.appendChild(mk("img"));t.lastChild.alt="";t.lastChild.hidden=true;
-    if(bk.slides){var n2=mk("span");n2.className="n2";n2.textContent="2 slides";t.appendChild(n2);}
+    /* no "2 slides" badge now that every story has a second slide */
     t.addEventListener("click",function(){STORY.k=i;STORY.blob=STORY.blobs[i]||null;paintFan();if(STORY.token)drawStory(i).then(function(b){if(STORY.k===i)STORY.blob=b;},function(){});});
     box.appendChild(t);});
   Array.prototype.forEach.call(box.childNodes,function(t,i){
@@ -2461,7 +2462,7 @@ $("storySave").addEventListener("click",function(){if(!Array.isArray(STORY.blob)
 var QUOTE_T=null;
 function setQuote(v){v=v.replace(/\s+/g," ").trim();if(v===(window.STORY_QUOTE||""))v="";if(v===STORY.quote)return;
   STORY.quote=v;try{if(v)localStorage.setItem("off_story_quote",v);else localStorage.removeItem("off_story_quote");}catch(x){}
-  (window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){if(bk.slides)delete STORY.blobs[i];});
+  (window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){if(bk.slides||bk.why)delete STORY.blobs[i];});
   if(isSlides(STORY.k)){var k=STORY.k;drawStory(k).then(function(bl){if(STORY.k===k&&STORY.quote===v)paintStory(bl);},function(){});}}
 $("storyQuote").addEventListener("input",function(){var t=this;clearTimeout(QUOTE_T);QUOTE_T=setTimeout(function(){setQuote(t.value);},450);});
 $("storyQuoteReset").addEventListener("click",function(){clearTimeout(QUOTE_T);$("storyQuote").value=window.STORY_QUOTE||"";setQuote("");});

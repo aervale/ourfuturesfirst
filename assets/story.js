@@ -14,15 +14,15 @@
   /* top: where the text starts; width: the text's line length;
      hush: [x, y, radius] of a soft dark pool behind the text where the picture is bright; shade: darken from this height down, so text over a busy part stays readable */
   var BACKS = window.STORY_BACKGROUNDS = [
-    { file: "story-bg-hourglass.jpg", top: 800, gap: 118, width: 590, hush: [330, 1000, 620], shade: 1320 },
-    { file: "story-bg-ribbons.jpg", top: 900, shade: 700 },
+    { file: "story-bg-hourglass.jpg", why: true, top: 800, gap: 118, width: 590, hush: [330, 1000, 620], shade: 1320 },
+    { file: "story-bg-ribbons.jpg", why: true, top: 900, shade: 700 },
     /* David, 2026-12-06: the two-slide story (cream paper, a watercolour dawn) took the paper background's place.
        Its slides are drawn by storySlides below; storyImage draws only its first slide. */
     { file: "story-bg-dawn-1.jpg", slides: 2 },
     /* David, 2026-12-06: the site's map, dark and on paper, drawn from the live board each time (assets/story-map.js);
        file is only the placeholder the fan and picker show before it's drawn */
-    { file: "story-bg-map-dark.jpg", map: "dark" },
-    { file: "story-bg-map-light.jpg", map: "light" }
+    { file: "story-bg-map-dark.jpg", map: "dark", slides: 2 },
+    { file: "story-bg-map-light.jpg", map: "light", slides: 2 }
   ];
 
   function picture(src) {

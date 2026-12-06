@@ -531,3 +531,6 @@ that makes it true.
   backgrounds 4 and 5 in `assets/story.js`). Each is drawn from `board()` when someone opens the story, and redrawn if
   the board changed since (any university's count or a new one), so it always shows the latest map. The fan now shows
   the chosen story with one either side and tucks the rest behind.
+- 2026-12-06 David: every story choice now makes two slides, the second an optional "Why I joined" page with the
+  person's reason (`storyWhy`/`storyMap` in `assets/story-map.js`; hourglass and ribbons are `why: true`). Posting the
+  second slide is up to them. The "2 slides" badge on the fan is gone since all of them have two.
