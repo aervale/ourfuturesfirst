@@ -618,3 +618,5 @@ that makes it true.
   by slug kind, so no database change. A new batch needs a new kind word in the slug and a row in `OUT_KINDS`.
 - 2026-12-07 David ("superimposed"): the map stories' slide 2 is on the same plain paper / night ground as slide 1,
   not slide 1 blurred, so no ghost of the headline and map shows behind the reason.
+
+- 2026-12-07 (April): About page copy replaced with April's new text. "Why does the letter center around..." is now about stopping AI from building more advanced AI (anchor is still `#pacing`); new section "What happens on launch day?" (`#launch-day`). The timeline, the graduation chart and the JS-built contact list (still includes Discord) were kept. The pasted copy said launch is Dec 7 in "Our plan"; the page keeps Dec 9, 3pm ET.
