@@ -433,6 +433,10 @@ td{overflow-wrap:break-word}
     <div class="card"><h3>Links opened per day <span class="mute" style="font-weight:400">last 14 days</span></h3><div id="byOpenDay"></div></div>
   </div>
 
+  <h2>Outreach emails <small id="outNote"></small></h2>
+  <p class="mute">The emails sent to campus groups, one named link (<code>?l=e-…</code>) per email. Opened means the link was opened at least once; sign-ups are people who joined straight through it, so anyone they later bring in through their own link is not counted.</p>
+  <div class="scroll"><table id="tOutreach"></table></div>
+
   <h2>Links we hand out <small id="lnkNote"></small></h2>
   <p class="mute">Make one link for each place you post or send it: a club's mailing list, a newsletter, a flyer. Each counts its own opens and the sign-ups that came through it.</p>
   <div class="card mklink">
@@ -859,7 +863,27 @@ function removeLinkBtn(l){var b=mk("button","btn small","Remove"),armed=false,t;
     if(!armed){armed=true;b.textContent="Remove it and its counts";t=setTimeout(function(){armed=false;b.textContent="Remove";},4000);return;}
     clearTimeout(t);b.disabled=true;sb.rpc(C.dev?"dev_admin_remove_link":"admin_remove_link",{p_slug:l.slug}).then(function(o){if(!o.error&&o.data)LINKS=o.data.links;renderLinks();});});
   return b;}
+/* Outreach emails: the e- links, grouped by batch. The kind is the slug's second word (e-<school>-<kind>-...);
+   AI safety letters to several organizers at once end in -ais-all or -ais-people. Five links were made for emails
+   that were never sent, so they are left out. */
+var OUT_UNSENT={"e-gatech-tech-blueprint":1,"e-american-dems-college-democrats-au":1,"e-utexas-dems-austin-a-democratic":1,"e-bc-ea-bc-effective-altruism":1,"e-uc-san-diego-ea-effective-altruism-u":1};
+var OUT_KINDS=[["gov","Dec 5","Student government"],["dems","Dec 5","College Democrats"],["gop","Dec 5","College Republicans"],["tech","Dec 5","Tech ethics and policy"],["labor","Dec 5","Labor unions"],["ea","Dec 5","Effective altruism"],["ais1","Dec 6","AI safety, single emails"],["aisall","Dec 6","AI safety, one letter per university"]];
+function renderOutreach(){
+  if(!LINKS){$("outNote").textContent="";table($("tOutreach"),["Batch"],[],null);return;}
+  var g={};OUT_KINDS.forEach(function(k){g[k[0]]={n:0,opened:0,opens:0,su:0,conf:0};});
+  LINKS.forEach(function(l){if(OUT_UNSENT[l.slug])return;var m=/^e-.+?-(gov|dems|gop|tech|labor|ea|ais)-/.exec(l.slug);if(!m)return;
+    var k=m[1]==="ais"?(/-ais-(all|people)$/.test(l.slug)?"aisall":"ais1"):m[1],b=g[k];
+    b.n++;b.opens+=l.opens;if(l.opens)b.opened++;b.su+=l.signups;b.conf+=l.confirmed;});
+  var t={n:0,opened:0,opens:0,su:0,conf:0},rows=OUT_KINDS.map(function(k){var b=g[k[0]];for(var x in t)t[x]+=b[x];return [k[1],k[2],b];});
+  rows.push(["","All outreach emails",t]);
+  function pc(a,b){return b?(a/b>=.1||!a?Math.round(a/b*100):(a/b*100).toFixed(1))+"%":"";}
+  $("outNote").textContent=t.n?plural(t.n,"email","emails")+", "+plural(t.su,"sign-up","sign-ups"):"";
+  table($("tOutreach"),["Sent","Batch","Emails","Opened","Open rate","Opens","Sign-ups","Confirmed","Sign-ups per email"],rows,function(r){var b=r[2];
+    return [r[0],r[1],num(b.n),num(b.opened),pc(b.opened,b.n),num(b.opens),num(b.su),num(b.conf),pc(b.su,b.n)];});
+  var last=$("tOutreach").lastChild;if(last)last.style.fontWeight="600";
+}
 function renderLinks(){
+  renderOutreach();
   if(!LINKS){$("lnkNote").textContent="";$("btnLink").disabled=true;$("lnkMsg").textContent="Not available yet: the database change for links has not been applied.";table($("tLinks"),["Link"],[],null);return;}
   $("btnLink").disabled=false;if(/^Not available/.test($("lnkMsg").textContent))$("lnkMsg").textContent="";
   var ls=LINKS.filter(function(l){return !F.uni||l.dom===F.uni;}),op=ls.reduce(function(a,l){return a+l.opens;},0),su=ls.reduce(function(a,l){return a+l.signups;},0);
