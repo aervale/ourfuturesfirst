@@ -616,3 +616,5 @@ that makes it true.
 - 2026-12-06 April: admin Sharing tab has "Outreach emails" above "Links we hand out": one row per batch (emails,
   opened at least once, opens, sign-ups, confirmed, sign-ups per email), worked out in the page from `admin_links`
   by slug kind, so no database change. A new batch needs a new kind word in the slug and a row in `OUT_KINDS`.
+- 2026-12-07 David ("superimposed"): the map stories' slide 2 is on the same plain paper / night ground as slide 1,
+  not slide 1 blurred, so no ghost of the headline and map shows behind the reason.

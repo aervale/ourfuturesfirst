@@ -178,7 +178,14 @@
     c.fillStyle = light ? "#2B2823" : LIGHT; var sb = fit(c, T.sub, "500 #px " + SANS, 880, 2 * 78, 1.39, 56, 36);
     centre(c, sb.lines, 1530 - (sb.lines.length - 1) * Math.round(sb.s * 1.39), Math.round(sb.s * 1.39));
     caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1600, light ? "#3E3A33" : "rgba(242,236,223,.8)", 26, "center"); nextTag(c, light ? "#3E3A33" : LIGHT, 1700);
-    var B = blurred(A[0], light); why(B[1], quote, light ? { label: LABEL_LIGHT, bar: "#24345A", ink: "#1E1A16" } : { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
+    /* slide 2 on the same plain ground as slide 1, not slide 1 blurred: the blurred headline and map showed through as
+       ghosts behind the reason (David, 2026-12-07: "superimposed") */
+    var B = canvas(light ? CREAM : "#0D0E12"), e = B[1], g2 = e.createLinearGradient(0, 0, 0, H);
+    if (light) { g2.addColorStop(0, "#F7F2E7"); g2.addColorStop(1, "#F1E9DA"); e.fillStyle = g2; e.fillRect(0, 0, W, H); grain(e, 9); }
+    else { g2.addColorStop(0, "#0B0D13"); g2.addColorStop(.6, "#0E0E12"); g2.addColorStop(1, "#16110D"); e.fillStyle = g2; e.fillRect(0, 0, W, H);
+      var hz2 = e.createRadialGradient(W / 2, 1400, 0, W / 2, 1400, 900); hz2.addColorStop(0, "rgba(201,120,52,.22)"); hz2.addColorStop(1, "rgba(201,120,52,0)"); e.fillStyle = hz2; e.fillRect(0, 0, W, H);
+      field(e, rng(29), 500, 0, 0, W, H, .5, .25); }
+    why(e, quote, light ? { label: LABEL_LIGHT, bar: "#24345A", ink: "#1E1A16" } : { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
     return Promise.resolve([A[0], B[0]]);
   }
 
