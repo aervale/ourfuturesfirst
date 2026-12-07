@@ -40,7 +40,8 @@
     "misty-quad": { title: "Our Futures\nFirst", sub: "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     "campuses": { title: "Students across\nthe country\nwant a say.", sub: "One open letter for a safe pace on AI." }
   };
-  window.STORY_TITLE_MAX = 80; window.STORY_SUB_MAX = 140;
+  /* 200, not 140 (April, 2026-12-07): the quads' own sentence is 172 characters and was being cut mid-word at 140 */
+  window.STORY_TITLE_MAX = 80; window.STORY_SUB_MAX = 200;
   function idOf(k) { return typeof k === "string" ? k : SET[(((k || 0) % SET.length) + SET.length) % SET.length].id; }
   /* the boxes' starting text for story k, as one line each (the design's line breaks become spaces) */
   window.storyText = function (k) { var t = TEXT[idOf(k)] || TEXT["map-light"]; return { title: t.title.replace(/\n/g, " "), sub: t.sub.replace(/\u00a0/g, " ") }; };

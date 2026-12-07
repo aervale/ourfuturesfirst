@@ -3,6 +3,7 @@
        /tools/story.html?k=0            both slides of the site's story 0..4 (assets/story-set.js: map light, map dark,
                                         dawn dust, night quad, misty quad), or ?id=eclipse | campuses | dawn-dust-dark
        &slide=1 or 2                    one slide only;  &quote=...  your own reason on slide 2
+       &title=... &sub=...              your own slide 1 text, as typed in the story window's boxes
        ?old=1&k=0|1|2                   the three earlier stories (assets/story.js: hourglass, ribbons, dawn); &next=1 adds NEXT
      To save a PNG: chrome --headless --window-size=1080,1920 --screenshot=story.png "http://localhost:4181/tools/story.html?k=3&slide=1" -->
 <html lang="en"><head><meta charset="utf-8">
@@ -21,7 +22,7 @@ if (q.get("old")) {
 } else {
   /* the map uses a snapshot of the real universities (tools/live-board.json) and the site's outline */
   fetch("live-board.json").then(function (r) { return r.json(); }, function () { return {}; }).then(function (b) {
-    return storySlides(quote, "../assets/", q.get("id") || k, { unis: (b && b.unis) || [], land: window.MAP_LAND, edge: window.MAP_EDGE }); }).then(show);
+    return storySlides(quote, "../assets/", q.get("id") || k, { unis: (b && b.unis) || [], land: window.MAP_LAND, edge: window.MAP_EDGE }, (q.get("title") || q.get("sub")) ? { title: q.get("title"), sub: q.get("sub") } : null); }).then(show);
 }
 </script>
 </body></html>

@@ -577,6 +577,9 @@ that makes it true.
   countdown `RELEASE`, its fallback text, and the About page's "Our plan" paragraph and timeline. This settles the
   Dec 7 vs Dec 9 mismatch with April's posters and stories (they already say Dec 9). Still says Dec 7: older notes
   above, and `tools/story-candidates.html` (an unused preview page).
+- 2026-12-07 April: slide 1's sentence may be up to 200 characters (`STORY_SUB_MAX` in `story-set.js`, and the `storySub` box), not 140:
+  the quads' own sentence is 172 and was being cut mid-word. A default longer than the limit gets cut, so keep the limit above every default.
+  `tools/story.html` takes `&title=` and `&sub=` to preview typed slide 1 text.
 - 2026-12-06 April: "Share to Instagram" hands the two slides to the share sheet last first (`storyShare` in `index.html`), because
   Instagram posted them backward (slide 2 before slide 1). Not yet confirmed on a phone; if they now come out reversed, undo it.
 - 2026-12-06 April: Instagram window. The "Why you joined" box is the site's own text box (a lighter fill, because the
