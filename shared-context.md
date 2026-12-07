@@ -605,3 +605,11 @@ that makes it true.
   and shrink to fit (`head()` in `assets/story-set.js`; `TEXT` holds each story's defaults). Both quad stories now say
   "Our Futures First" (gold title) over "AI companies are racing to build superintelligence. As the generation that
   will live with the consequences the longest, we call for our government to put our futures first."
+- 2026-12-05/06 April: outreach emails to campus groups each carry their own named link, slugs `e-<school>-<kind>-<name>`
+  (kind: gov, dems, gop, tech, labor, ea, ais), labels "Email: …", `made_by` "April (outreach emails)", inserted as data
+  with `supabase db query` (no schema change). 282 club emails went out Dec 5; 49 AI-safety-group emails Dec 6 (26
+  single, `e-<school>-ais-<name>`; 23 one-per-university letters with organizers cc'd, `e-<school>-ais-all` and
+  `e-wisc-ais-people`). Five `e-` links were made for emails never sent; they are listed in `OUT_UNSENT` in admin.html.
+- 2026-12-06 April: admin Sharing tab has "Outreach emails" above "Links we hand out": one row per batch (emails,
+  opened at least once, opens, sign-ups, confirmed, sign-ups per email), worked out in the page from `admin_links`
+  by slug kind, so no database change. A new batch needs a new kind word in the slug and a row in `OUT_KINDS`.
