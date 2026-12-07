@@ -2514,7 +2514,8 @@ function paintPick(){var box=$("storyPick");
   Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===STORY.k));
     var b=firstSlide(STORY.blobs[i]);if(b&&t._b!==b){t._b=b;t.style.backgroundImage="url("+URL.createObjectURL(b)+")";}});}
 $("story").addEventListener("click",function(ev){if(ev.target===this)this.close();});
-$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:f}).catch(function(){});});
+/* Instagram posts shared slides last file first, so slide 2 came out before slide 1 (April, 2026-12-06): hand them over in reverse */
+$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:f.slice().reverse()}).catch(function(){});});
 /* Save images for the two-slide story: the link saves slide 1 itself, then slide 2 follows */
 $("storySave").addEventListener("click",function(){if(!Array.isArray(STORY.blob)||STORY_URLS.length<2)return;
   var u=STORY_URLS[1];

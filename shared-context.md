@@ -577,6 +577,8 @@ that makes it true.
   countdown `RELEASE`, its fallback text, and the About page's "Our plan" paragraph and timeline. This settles the
   Dec 7 vs Dec 9 mismatch with April's posters and stories (they already say Dec 9). Still says Dec 7: older notes
   above, and `tools/story-candidates.html` (an unused preview page).
+- 2026-12-06 April: "Share to Instagram" hands the two slides to the share sheet last first (`storyShare` in `index.html`), because
+  Instagram posted them backward (slide 2 before slide 1). Not yet confirmed on a phone; if they now come out reversed, undo it.
 - 2026-12-06 April: Instagram window. The "Why you joined" box is the site's own text box (a lighter fill, because the
   window is lighter than the page), its label left-aligned right above it. Our wording shows in the box as grey example
   text; "Use our wording" puts it in as real text. The default reason is "I joined because I believe students deserve to
