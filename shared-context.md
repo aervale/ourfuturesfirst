@@ -603,4 +603,5 @@ that makes it true.
 - 2026-12-06 David: slide 1's title and subtitle can be rewritten in the story window (Title and Subtitle boxes, prefilled
   with the story's own words; kept per story in this browser as `off_story_text`; Use our wording resets). Titles wrap
   and shrink to fit (`head()` in `assets/story-set.js`; `TEXT` holds each story's defaults). Both quad stories now say
-  "We've spent years planning our futures." / "We won't gamble them on an unsafe AI race."
+  "Our Futures First" (gold title) over "AI companies are racing to build superintelligence. As the generation that
+  will live with the consequences the longest, we call for our government to put our futures first."

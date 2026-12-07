@@ -25,8 +25,8 @@
     { id: "map-light", name: "Map, light", color: "#F5F0E4", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "map-dark", name: "Map, dark", color: "#0D0E12", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "dawn-dust", name: "Dawn dust", file: "story-bg-dawn-1.jpg", slides: 2, alt: "We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives." },
-    { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "We’ve spent years planning our futures. We won’t gamble them on an unsafe AI race." },
-    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "We’ve spent years planning our futures. We won’t gamble them on an unsafe AI race." }
+    { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
+    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." }
   ];
 
   /* slide 1's title and subtitle (David, 2026-12-06: people can rewrite both; these are what the boxes start with).
@@ -36,8 +36,8 @@
     "map-dark": { title: "Students everywhere\nare adding\ntheir voice.", sub: "One letter for a safe pace for AI." },
     "dawn-dust": { title: "We deserve\na say in\nour future.", sub: "AI companies are racing to build superintelligence and gambling with our lives." },
     "dawn-dust-dark": { title: "We deserve\na say in\nour future.", sub: "AI companies are racing to build superintelligence and gambling with our lives." },
-    "night-quad": { title: "We\u2019ve spent\nyears planning\nour futures.", sub: "We won\u2019t gamble them on an unsafe AI\u00a0race." },
-    "misty-quad": { title: "We\u2019ve spent\nyears planning\nour futures.", sub: "We won\u2019t gamble them on an unsafe AI\u00a0race." },
+    "night-quad": { title: "Our Futures\nFirst", sub: "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
+    "misty-quad": { title: "Our Futures\nFirst", sub: "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     "campuses": { title: "Students across\nthe country\nwant a say.", sub: "One open letter for a safe pace on AI." }
   };
   window.STORY_TITLE_MAX = 80; window.STORY_SUB_MAX = 140;
@@ -129,18 +129,19 @@
       var A = canvas("#0B0D16", b[0]), c = A[1], g = c.createLinearGradient(0, 0, 0, 1150);
       g.addColorStop(0, d.veil.replace("A", ".55")); g.addColorStop(.6, d.veil.replace("A", ".35")); g.addColorStop(1, d.veil.replace("A", "0")); c.fillStyle = g; c.fillRect(0, 0, W, 1150);
       caps(c, "OUR FUTURES FIRST", X0, 300, LABEL);
-      c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 24; c.fillStyle = "#F4EEDF";
+      c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 24; c.fillStyle = d.gold ? GOLD_TITLE : "#F4EEDF";
       var ratio = d.prata ? 1.12 : .95, hd = head(c, T.title, (d.prata ? "400 #px " + PRATA : "700 #px " + HEAD), X1 - X0, 3 * d.size * ratio, ratio, d.size, 64);
       var y = lines(c, hd.lines, X0, d.top, Math.round(hd.s * ratio));
-      var sb = fit(c, T.sub, "600 #px " + SANS, X1 - X0, 3 * 70, 1.4, 50, 34); lines(c, sb.lines, X0, y + 60, Math.round(sb.s * 1.4)); c.shadowColor = "transparent"; c.shadowBlur = 0;
+      c.fillStyle = "#F4EEDF"; var sb = fit(c, T.sub, "600 #px " + SANS, X1 - X0, d.subH || 3 * 70, 1.4, d.subSize || 50, 34); lines(c, sb.lines, X0, y + 60, Math.round(sb.s * 1.4)); c.shadowColor = "transparent"; c.shadowBlur = 0;
       nextTag(c, "#F4EEDF");
       var B = canvas("#0B0D16", b[1] || b[0]), e = B[1]; e.fillStyle = d.veil.replace("A", ".62"); e.fillRect(0, 0, W, H);
       why(e, quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
       return [A[0], B[0]];
     });
   }
-  var NIGHT = { f: 7, prata: 1, veil: "rgba(8,12,30,A)", head: ["We\u2019ve spent", "years planning", "our futures."], size: 108, top: 540, sub: "Students are asking for a safe pace on\u00a0AI." },
-      MISTY = { f: 9, veil: "rgba(30,40,70,A)", head: ["There’s still", "time to set", "a safe pace."], size: 140, top: 540, sub: "A student-led open letter on AI." },
+  var GOLD_TITLE = "#D3993C"; /* the gold of the old Hourglass and Ribbons title (David, 2026-12-06) */
+  var NIGHT = { f: 7, prata: 1, gold: 1, subH: 6 * 64, subSize: 46, veil: "rgba(8,12,30,A)", head: ["We\u2019ve spent", "years planning", "our futures."], size: 108, top: 540, sub: "Students are asking for a safe pace on\u00a0AI." },
+      MISTY = { f: 9, gold: 1, subH: 6 * 64, subSize: 46, veil: "rgba(30,40,70,A)", head: ["There’s still", "time to set", "a safe pace."], size: 140, top: 540, sub: "A student-led open letter on AI." },
       CAMPUSES = { f: 10, veil: "rgba(8,12,30,A)", head: ["Students across", "the country", "want a say."], size: 130, top: 540, sub: "One open letter for a safe pace on AI." };
 
   /* ---- the site's own map on paper, a star per university sized by sign-ups ---- */
