@@ -350,7 +350,7 @@ that makes it true.
   posts updates (David: the one-time campus kickoff has no exclamation marks; the regular posts do). Made and first used live 2026-12-05 6 PM ET ("**106** new people in the last 24 hours!"). No bot reactions there (David).
 - 2026-12-06 David (live 12-06): milestones at 5, 10, 20, 50, 100, 200, 500, 1000, ...
   confirmed sign-ups per university (by domain, test addresses never) post "X just hit N people!" in #updates and David's text plus a top-3 "Top sharers" list (same university / at other universities; a Discord mention if they joined it, even if anonymous
-  on the site; otherwise first name, and only if they show their name publicly) in the campus channel, pinging @everyone there (campus posts only; #updates never pings). A link whose downstream crosses the same thresholds gets its owner a DM
+  on the site; otherwise first name, and only if they show their name publicly) in the campus channel, pinging that university's role there (campus posts only; #updates never pings). 2026-12-07 David: the bot never pings @everyone; it pings roles (campus milestone posts ping the university's role from `discord_unis.role_id`, so the core team is no longer pinged by them). A link whose downstream crosses the same thresholds gets its owner a DM
   (verified Discord members only) with a "Turn off these messages" button (`dm-off`, handled by the discord bot even in DMs;
   stored in `discord_dm_optouts`). Every personal DM ends "Thank you again for your time and energy!" "First sign-up from X! We've now reached N universities." in #updates for a new university;
   "N new people and M new universities in the last 24 hours!" (no top sharers in #updates for now) at 12 PM, 6 PM, 12 AM ET

@@ -31,8 +31,8 @@ const MESSAGES = {
 	recapUnis: '**{n}** new {people} and **{unis}** new {universities} in the last 24 hours!',
 	link: 'Hey{name}, **{n}** people have now signed up through your link, counting everyone who joined from the people you brought in too! Thanks for spreading the word, and keep sending it to your friends and communities: {url}. Thank you again for your time and energy!',
 	dmOff: 'Turn off these messages',
-	// One time at go-live, in campus channels whose university has at least 2 confirmed sign-ups, with the same
-	// @everyone ping (not sent by this function).
+	// One time at go-live, in campus channels whose university has at least 2 confirmed sign-ups, with an
+	// @everyone ping (not sent by this function; campus posts now ping the university's role instead).
 	kickoff: 'From now on, we\'ll post here whenever {uni} hits a student-count milestone. We\'re currently at **{n}** {people}. Keep sending your personal sharing link to your friends and communities!',
 	topic: 'Milestones and new sign-ups, posted by the bot. Reply in a thread.'
 };
@@ -67,16 +67,25 @@ async function claim(): Promise<Json[]> {
 	return response.json();
 }
 
-// Campus posts ping the whole campus channel (@everyone there is only that university and the core team, David
-// 12-05); #updates never pings.
-const post = (channel: string, content: string, ping = false, users: string[] = []) =>
-	discord('POST', `/channels/${channel}/messages`, { content: (ping ? '@everyone ' : '') + content, allowed_mentions: { parse: ping ? ['everyone'] : [], users } });
+// Campus posts ping the university's own role (everyone from that university who confirmed their email), never
+// @everyone (David 12-07); #updates never pings. Without a role, the post goes out with no ping.
+const post = (channel: string, content: string, role: string | null = null, users: string[] = []) =>
+	discord('POST', `/channels/${channel}/messages`, { content: (role ? `<@&${role}> ` : '') + content, allowed_mentions: { parse: [], roles: role ? [role] : [], users } });
 
-/** A milestone DM with its "Turn off these messages" button (handled by the discord function: dm-off). */
+/** The university's Discord role (made with its campus channel; discord_unis). */
+async function uniRole(dom: string): Promise<string | null> {
+	const response = await fetch(`${SUPABASE_URL}/rest/v1/discord_unis?select=role_id&dom=eq.${encodeURIComponent(dom)}`, {
+		headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}` }
+	});
+	if (!response.ok) { console.error(`discord_unis: ${response.status}`); return null; }
+	return (await response.json())[0]?.role_id ?? null;
+}
+
+/** A milestone DM (no link preview) with its "Turn off these messages" button (handled by the discord function: dm-off). */
 const dm = (userId: string, content: string) =>
 	discord('POST', '/users/@me/channels', { recipient_id: userId })
 		.then(channel => discord('POST', `/channels/${channel.id}/messages`, {
-			content, allowed_mentions: { parse: [] },
+			content, allowed_mentions: { parse: [] }, flags: 4, // no link preview (David 12-06)
 			components: [{ type: 1, components: [{ type: 2, style: 2, label: MESSAGES.dmOff, custom_id: 'dm-off' }] }]
 		}))
 		.catch(error => console.error(error)); // closed DMs: nothing lost
@@ -138,7 +147,7 @@ Deno.serve(async () => {
 			if (updates) {
 				await post(updates, text).catch(error => console.error(error));
 			}
-			if (item.kind === 'milestone' && item.n > 1 && item.channel_id) await post(item.channel_id, campusText(item), true, (item.top ?? []).map((t: Json) => t.discord_id).filter(Boolean)).catch(error => console.error(error));
+			if (item.kind === 'milestone' && item.n > 1 && item.channel_id) await post(item.channel_id, campusText(item), await uniRole(item.dom), (item.top ?? []).map((t: Json) => t.discord_id).filter(Boolean)).catch(error => console.error(error));
 		}
 		return new Response(`posted ${due.length}`);
 	} catch (error) {
