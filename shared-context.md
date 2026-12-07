@@ -585,3 +585,18 @@ that makes it true.
   have a say in the future. If you’re concerned too, read the letter and add your name!" and the second slide's
   sentence is "Our Futures First is a student-led open letter calling for a safe pace for AI development." (no
   "international agreement"), in `story-set.js`, `story.js` and the preview pages.
+- 2026-12-06 David: front-page intro now says "launches on Wednesday, December 9th at 3pm EST", and the line under it
+  (desktop and phone copies) is "Sign up to join our network, and we'll notify you once the letter releases!"
+- 2026-12-06 David: the letter's intro (above the letter) is now "This is the latest version of the letter. We will continue
+  updating the wording as we receive input from everyone."
+- 2026-12-06 David: the map stories always show the latest map. `drawStory` redraws a map story whenever the board
+  changed since it was drawn (any university's count, or a new one), checked each time the story window opens or a
+  story is picked.
+- 2026-12-06 David: the default "Why I joined" reason is "I joined because I believe students deserve a say in the
+  future. If you’re concerned too, read the letter and add your name!" (`STORY_QUOTE` in `assets/story.js` and
+  `assets/story-set.js`).
+- 2026-12-06 David: the #resources pinned guide no longer ends with "The core team will post flyers, talking points
+  and how-tos here as they're ready. Reply to any of them in a thread." Removed from `resourcesPin` in
+  `messages.json` and edited in the live Discord message (12-06 ~23:55 UTC, via a one-off edge function that patched
+  only that message; it is back to a no-op). Only `discord/setup.mjs` posts that text, so no bot redeploy was needed.
+  Running the full `setup.mjs` from main could undo live changes not on main yet (e.g. #announcements visibility).

@@ -1060,8 +1060,8 @@ body.withcount .dcount{display:block}
       <div class="bhead">
         <h1><span class="hl">Join students nationwide</span><br class="t3"> <span class="hl">shaping an open letter</span><br class="t3"> <span class="hl">for safer AI.</span></h1>
         <p class="sub">Right now, companies are racing to build superintelligence with very little regulation. As students, the generation that will live with the consequences of superintelligence the longest, we are banding together and calling for change.</p>
-        <p class="sub sub2"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the speed of AI development. Our first initiative is an open letter demanding the U.S. government to <b>stop AI from being used to build more powerful AI</b>. It launches on <b>Monday, December 7th at 3pm EST</b>.</p>
-        <p class="sub sub2 formnote">Sign up to be notified once the letter releases by leaving your university email and feedback below!</p>
+        <p class="sub sub2"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the speed of AI development. Our first initiative is an open letter demanding the U.S. government to <b>stop AI from being used to build more powerful AI</b>. It launches on <b>Wednesday, December 9th at 3pm EST</b>.</p>
+        <p class="sub sub2 formnote">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</p>
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".25" stop-color="#F6D27A"/><stop offset=".5" stop-color="#DDA23F"/><stop offset=".78" stop-color="#A8681E"/><stop offset="1" stop-color="#5E3A0E"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
@@ -1072,7 +1072,7 @@ body.withcount .dcount{display:block}
           <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span><span class="recent" id="rUnis" hidden></span></div>
         </div>
       </div>
-      <p class="sub sub2 formnote-m">Sign up to be notified once the letter releases by leaving your university email and feedback below!</p>
+      <p class="sub sub2 formnote-m">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</p>
     </div>
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Express your interest</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
@@ -1088,7 +1088,7 @@ body.withcount .dcount{display:block}
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
     <blockquote class="draft">As students, we’ve spent years planning for the future ahead. But now, AI systems are being used to build more powerful AI, threatening to derail our plans and end in catastrophe for humanity.<span class="lp"></span>We demand the U.S. government stop AI from accelerating its own development. We will not gamble our futures on an unsafe technological race. We must put our futures first.</blockquote>
-    <p class="lintro">This is what we have written for the letter so far. We have publicized our draft early so anyone who expresses their interest can have a say in the contents of the letter we release. As your answers come in, we will update the text accordingly.</p>
+    <p class="lintro">This is the latest version of the letter. We will continue updating the wording as we receive input from everyone.</p>
     <p class="lupd"><span class="lab">Last updated December 5, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a> <button type="button" class="link" id="btnSugOpen" aria-expanded="false" aria-controls="suggest">Suggest a change</button></p>
     <!-- suggestions on the wording: opens under the line above when "Suggest a change" is pressed; anyone can send one, always anonymous -->
     <div class="card suggest" id="suggest" hidden>
@@ -1451,8 +1451,8 @@ body.withcount .dcount{display:block}
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="assets/story.js?v=23"></script>
-<script src="assets/story-set.js?v=4"></script>
+<script src="assets/story.js?v=24"></script>
+<script src="assets/story-set.js?v=5"></script>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/poster.js?v=6"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
@@ -2421,15 +2421,20 @@ $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAt
 /* k: which background (assets/story.js has three: hourglass, ribbons, the two-slide story); each person starts on a random one and can switch in the window */
 /* the two-slide story (David, 2026-12-06) keeps both slides as [slide 1, slide 2] in blobs[k], drawn with the person's own
    reason (STORY.quote, kept in this browser; empty means our wording) */
-var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[1,2,3]).length)),blobs:{},blob:null,wait:null,quote:""};
+var STORY={token:null,num:null,k:Math.floor(Math.random()*((window.STORY_BACKGROUNDS||[1,2,3]).length)),blobs:{},sigs:{},blob:null,wait:null,quote:""};
 try{STORY.quote=localStorage.getItem("off_story_quote")||"";}catch(x){}
 /* what the map story needs: the live board's universities and the map outline (April, 2026-12-06) */
 function storyBoard(){var B=null;try{B=board();}catch(x){}return {unis:(B&&B.unis)||[],land:MAP_LAND,edge:MAP_EDGE};}
 function isSlides(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&b.slides);}
 function firstSlide(b){return Array.isArray(b)?b[0]:b;}
-function drawStory(k){if(k==null)k=STORY.k;if(STORY.blobs[k])return Promise.resolve(STORY.blobs[k]);
+/* the map stories are drawn again whenever the board has changed since they were drawn (a new university, or new
+   sign-ups resizing the stars), so the map is always the latest (David, 2026-12-06) */
+function isMap(k){var b=(window.STORY_BACKGROUNDS||[])[k];return !!(b&&/^map/.test(b.id||""));}
+function mapSig(){var B=null;try{B=board();}catch(x){}return ((B&&B.unis)||[]).map(function(u){return u.key+":"+u.n;}).join(",");}
+function drawStory(k){if(k==null)k=STORY.k;var sig=isMap(k)?mapSig():null;
+  if(STORY.blobs[k]&&(sig===null||STORY.sigs[k]===sig))return Promise.resolve(STORY.blobs[k]);
   var q=STORY.quote;
-  return (isSlides(k)?storySlides(q,null,k,storyBoard()):storyImage(STORY.num,k)).then(function(b){if(!isSlides(k)||q===STORY.quote)STORY.blobs[k]=b;paintFan();return b;});}
+  return (isSlides(k)?storySlides(q,null,k,storyBoard()):storyImage(STORY.num,k)).then(function(b){if(!isSlides(k)||q===STORY.quote){STORY.blobs[k]=b;STORY.sigs[k]=sig;}paintFan();return b;});}
 /* the fan beside "Share to Instagram": all three backgrounds as finished stories once confirmed (plain backgrounds
    before), the chosen one in front; a tap brings another to the front */
 var FAN_URL={};
@@ -2447,7 +2452,7 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
     var pos=((i-STORY.k)%n+n)%n;if(pos>n/2)pos-=n;var far=Math.abs(pos);
     t.style.transform="translateX("+pos*(n>3?62:100)+"px) rotate("+pos*(n>3?7:9)+"deg) translateY("+far*14+"px) scale("+(1-far*.06)+")";t.style.zIndex=String(3-far);
     t.setAttribute("aria-pressed",String(i===STORY.k));});}
-function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};
+function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};STORY.sigs={};
   var n=S.live?sb.rpc("signer_number",{p_token:S.token}).then(function(r){return r.error?null:r.data;},function(){return null;}):Promise.resolve(null);
   STORY.wait=n.then(function(k){STORY.num=k;return drawStory();}).then(function(b){STORY.blob=b;
     (window.STORY_BACKGROUNDS||[]).forEach(function(x,i){drawStory(i).catch(function(){});});return b;},function(){return null;});return STORY.wait;}
