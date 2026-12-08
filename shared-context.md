@@ -563,7 +563,7 @@ that makes it true.
 
 - 2026-12-08 David: the admin sign-in email (Supabase dashboard, Authentication > Emails > Magic link or OTP) is now
   `supabase/templates/signin.html`, worded for the admin page: subject "Your sign-in link for Our Futures First", button
-  "Sign in". Saved live 2026-12-08 20:59 UTC. Before, it had the sign-up wording ("Count my answers"), which made David
+  "Sign in". Saved live 2026-12-08 20:46 UTC. Before, it had the sign-up wording ("Count my answers"), which made David
   miss three sign-in emails. Only admins get this email. The link opens the main page, where one more button has to be
   pressed. Change the file and the dashboard together.
 
