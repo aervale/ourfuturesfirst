@@ -864,15 +864,18 @@ function removeLinkBtn(l){var b=mk("button","btn small","Remove"),armed=false,t;
     clearTimeout(t);b.disabled=true;sb.rpc(C.dev?"dev_admin_remove_link":"admin_remove_link",{p_slug:l.slug}).then(function(o){if(!o.error&&o.data)LINKS=o.data.links;renderLinks();});});
   return b;}
 /* Outreach emails: the e- links, grouped by batch. The kind is the slug's second word (e-<school>-<kind>-...);
-   AI safety letters to several organizers at once end in -ais-all or -ais-people. Five links were made for emails
+   AI safety letters to several organizers at once end in -ais-all or -ais-people. Dec 7 batches: e-st-... (state leads;
+   ending -p or -p2 for the officers found on club pages) and e-jl-... (Jason's flagged organizers). Five links were made for emails
    that were never sent, so they are left out. */
 var OUT_UNSENT={"e-gatech-tech-blueprint":1,"e-american-dems-college-democrats-au":1,"e-utexas-dems-austin-a-democratic":1,"e-bc-ea-bc-effective-altruism":1,"e-uc-san-diego-ea-effective-altruism-u":1};
-var OUT_KINDS=[["gov","Dec 5","Student government"],["dems","Dec 5","College Democrats"],["gop","Dec 5","College Republicans"],["tech","Dec 5","Tech ethics and policy"],["labor","Dec 5","Labor unions"],["ea","Dec 5","Effective altruism"],["ais1","Dec 6","AI safety, single emails"],["aisall","Dec 6","AI safety, one letter per university"],["slack","Not sent yet","AIS Groups Slack DMs"]];
+var OUT_KINDS=[["gov","Dec 5","Student government"],["dems","Dec 5","College Democrats"],["gop","Dec 5","College Republicans"],["tech","Dec 5","Tech ethics and policy"],["labor","Dec 5","Labor unions"],["ea","Dec 5","Effective altruism"],["ais1","Dec 6","AI safety, single emails"],["aisall","Dec 6","AI safety, one letter per university"],["slack","Dec 6","AIS Groups Slack DMs"],["st","Dec 7","States with few or no sign-ups: clubs, papers, student governments"],["stp","Dec 7","States with few or no sign-ups: officers found on club pages"],["jl","Dec 7","Organizers Jason flagged (April/David to reach out)"]];
 function renderOutreach(){
   if(!LINKS){$("outNote").textContent="";table($("tOutreach"),["Batch"],[],null);return;}
   var g={};OUT_KINDS.forEach(function(k){g[k[0]]={n:0,opened:0,opens:0,su:0,conf:0};});
-  LINKS.forEach(function(l){if(OUT_UNSENT[l.slug])return;var m=/^e-.+?-(gov|dems|gop|tech|labor|ea|ais|slack)-/.exec(l.slug);if(!m)return;
-    var k=m[1]==="ais"?(/-ais-(all|people)$/.test(l.slug)?"aisall":"ais1"):m[1],b=g[k];
+  LINKS.forEach(function(l){if(OUT_UNSENT[l.slug])return;var k;
+    if(/^e-jl-/.test(l.slug))k="jl";else if(/^e-st-/.test(l.slug))k=/-p\d*$/.test(l.slug)?"stp":"st";
+    else{var m=/^e-.+?-(gov|dems|gop|tech|labor|ea|ais|slack)-/.exec(l.slug);if(!m)return;k=m[1]==="ais"?(/-ais-(all|people)$/.test(l.slug)?"aisall":"ais1"):m[1];}
+    var b=g[k];
     b.n++;b.opens+=l.opens;if(l.opens)b.opened++;b.su+=l.signups;b.conf+=l.confirmed;});
   var t={n:0,opened:0,opens:0,su:0,conf:0},rows=OUT_KINDS.map(function(k){var b=g[k[0]];for(var x in t)t[x]+=b[x];return [k[1],k[2],b];});
   rows.push(["","All outreach emails",t]);

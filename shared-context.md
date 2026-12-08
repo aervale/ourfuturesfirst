@@ -620,3 +620,4 @@ that makes it true.
   not slide 1 blurred, so no ghost of the headline and map shows behind the reason.
 
 - 2026-12-07 (April): About page copy replaced with April's new text. "Why does the letter center around..." is now about stopping AI from building more advanced AI (anchor is still `#pacing`); new section "What happens on launch day?" (`#launch-day`). The timeline, the graduation chart and the JS-built contact list (still includes Discord) were kept. The pasted copy said launch is Dec 7 in "Our plan"; the page keeps Dec 9, 3pm ET.
+- 2026-12-07 April: admin Outreach emails table has three Dec 7 rows: `e-st-…` (states with few or no sign-ups: clubs, papers, student governments), `e-st-…-p`/`-p2` (officers found on those clubs' public pages) and `e-jl-…` (organizers Jason flagged "April/David to reach out"). The Slack DM row now says Dec 6.
