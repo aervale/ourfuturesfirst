@@ -309,11 +309,13 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 .signdlg #afterHelp .mylink,.signdlg #afterHelp .sidecol{display:contents}
 .signdlg #afterHelp>.wait{order:-3}.signdlg #afterHelp>.campus{order:-2}
 .signdlg .linkpart{order:1}.signdlg #sharePop{order:2;margin-top:26px}.signdlg #spread{order:3;margin-top:26px}.signdlg #shareRow{order:4;margin-top:30px}
-.signdlg::after{content:"";position:sticky;bottom:0;display:block;height:64px;margin:-64px -44px 0;pointer-events:none;
+/* the fade at the foot of the popup: a sticky box stops at the popup's bottom padding, so it is pushed down by that
+   padding (30px, 24px on phones); at 0 it sat as a dark band across the form with content showing under it */
+.signdlg::after{content:"";position:sticky;bottom:-30px;display:block;height:64px;margin:-64px -44px 0;pointer-events:none;
   background:linear-gradient(to bottom,transparent,var(--bg) 85%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 60%);mask-image:linear-gradient(to bottom,transparent,#000 60%);transition:opacity .25s ease}
 .signdlg.atend::after{opacity:0}
-@media (max-width:560px){.signdlg::after{margin:-64px -18px 0}}
+@media (max-width:560px){.signdlg::after{margin:-64px -18px 0;bottom:-24px}}
 @media (max-width:560px){.signdlg{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;border:0;padding:30px 18px 24px}}
 /* the short boxes (sign in, faculty "Get notified") stay a card sized to what's in them, even on phones: full screen
    they were mostly empty, and the "more below" fade sat over their last line (David, 2026-12-04) */

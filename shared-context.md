@@ -171,6 +171,9 @@ that makes it true.
   button "I'm interested"; Prata for page titles, Tenor Sans for headings, accent #9E1A1A.
 - 2026-11-30 April: the poll questions are optional (no star; Next skips one; "Count me in" works at any time). Name,
   university email and role are still required.
+- 2026-12-08 David: the fade at the foot of the sign-up popup (`.signdlg::after`, sticky) needs `bottom` set to minus the
+  popup's bottom padding (-30px, -24px on phones). At 0 it stops above the padding and shows as a dark band across the
+  form. Change both together if the padding changes.
 - 2026-12-08 David: the sign-up popup has no intro line under "Add your voice". "Count me in" is grey until name,
   university email and role are filled in, with a line under it saying what is missing; an empty required field gets a
   red outline once the person leaves it or presses the button; the button glows when all three are in. The grey
