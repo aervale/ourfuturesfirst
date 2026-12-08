@@ -738,7 +738,11 @@ that makes it true.
     query on `.sigshare`).
   - The star burst lands exactly on the title's letters, with softer stars and a slower fade.
   - All the neutral hairlines from the fourth push are removed again.
-  - Sixth push: the three cards are one panel with 1px lines between them (`.bands` has `gap:1px` and the line colour
-    as its background, so any empty grid cell would show as a grey block), and the numerals read "1.", "2.", "3.".
+  - Sixth and seventh pushes: the three sections have NO boxes now (the one-panel-with-lines version lasted one push).
+    Each sits on the page with a grey hairline running out from its title (`.band>.blab::after`), and the numerals
+    read "1.", "2.", "3.". Pitfall: `#bandDsc` has its own padding rule inside the desktop media query, so any rule
+    that resets `.band` padding must name `#bandDsc` too or section 1 sits indented.
+  - Seventh push also brings main's letter wording ("lead a global agreement", 11d35ed) and its
+    tools/story-stardust.html into `release-day`; from here the draft is rebuilt on top of origin/main, not 5418c01.
   - Pitfall: `.fan button` cards are positioned absolutely, so lowering `#storyFan`'s min-height without shrinking
     the cards makes them overlap the Instagram button.
