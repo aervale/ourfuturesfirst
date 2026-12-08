@@ -555,11 +555,11 @@ that makes it true.
 
 ## Open
 
-- 2026-12-08 David's session: live since 20:31 UTC: migration `mail_pacing`, `resend-webhook` v4 (tries once more
-  after one to four seconds when the database is busy). **Not live yet: `mail_pacing_rate`** (200 a minute for the
-  launch, a batch every 30 seconds): until it is, `mail_drip_start('launch')` sends 50 a minute. No bulk email has
-  been started; David: send nothing before the launch. Also: live has a migration `reminder_email` (2026-12-08
-  20:05 UTC) whose file is not on `main`.
+- 2026-12-08 David's session: live since 20:46 UTC and on `main`: migrations `mail_pacing` and `mail_pacing_rate`,
+  `resend-webhook` v4 (tries once more after one to four seconds when the database is busy), the page keeping its
+  last counts. No bulk email has been started; David: send nothing before the launch. The launch email is started
+  with `select public.mail_drip_start('launch')` once the `launch` migration is live.
+- Live has a migration `reminder_email` (2026-12-08 20:05 UTC) whose file is not on `main`.
 
 - 2026-12-08 David: the admin sign-in email (Supabase dashboard, Authentication > Emails > Magic link or OTP) is now
   `supabase/templates/signin.html`, worded for the admin page: subject "Your sign-in link for Our Futures First", button
