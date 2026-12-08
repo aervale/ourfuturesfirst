@@ -561,9 +561,11 @@ that makes it true.
   been started; David: send nothing before the launch. Also: live has a migration `reminder_email` (2026-12-08
   20:05 UTC) whose file is not on `main`.
 
-- 2026-11-30 David: paste `supabase/templates/signin.html` into the Supabase dashboard (Authentication > Emails >
-  Magic Link), subject "Your sign-in link for Our Futures First". For now, only admin sign-in still uses that email
-  (the main page's Sign in sends a code since 2026-12-04), so until then admin sign-in gets the old wording.
+- 2026-12-08 David: `supabase/templates/signin.html` is now worded for admin sign-in (button "Sign in"; only admins get
+  this email since 2026-12-04). It still has to be pasted into the Supabase dashboard (Authentication > Emails >
+  Magic Link), subject "Your sign-in link for Our Futures First". Until then the live admin sign-in email has the
+  sign-up wording (subject "Your answers for the student open letter on AI", button "Count my answers"), which made
+  David miss three sign-in emails on 12-08. The link opens the main page, where one more button has to be pressed.
 
 - Should joining Discord need a confirmed sign-up on the site? Today any U.S. university email gets in, and
   people who have not signed are pointed to the site.
