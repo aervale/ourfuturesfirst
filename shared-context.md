@@ -738,5 +738,7 @@ that makes it true.
     query on `.sigshare`).
   - The star burst lands exactly on the title's letters, with softer stars and a slower fade.
   - All the neutral hairlines from the fourth push are removed again.
+  - Sixth push: the three cards are one panel with 1px lines between them (`.bands` has `gap:1px` and the line colour
+    as its background, so any empty grid cell would show as a grey block), and the numerals read "1.", "2.", "3.".
   - Pitfall: `.fan button` cards are positioned absolutely, so lowering `#storyFan`'s min-height without shrinking
     the cards makes them overlap the Instagram button.
