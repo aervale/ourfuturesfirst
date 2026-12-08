@@ -460,10 +460,15 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
   .helphere #reach p{margin:0;font-size:.875rem}
 }
 /* in the sign-up window the bands fall away: the pieces stack in the window's own order, without the labels */
-/* no boxes (April, 2026-12-08): the three sections sit on the page, a grey hairline running out from each title */
-.helphere .bands.bands{gap:30px 44px;background:none;overflow:visible}
-.helphere .bands .band.band,.helphere .bands #bandDsc.band{padding:0 0 4px;background:none;border:0;border-radius:0}
-.helphere .band>.blab::after{content:"";flex:1;height:1px;align-self:center;margin-left:6px;background:var(--line2)}
+/* outlined sections (April, 2026-12-08): a thin rounded outline around each of the three, its numbered title centred on the top line */
+.helphere .bands.bands{gap:30px 18px;padding-top:14px;background:none;overflow:visible}
+.helphere .bands .band.band,.helphere .bands #bandDsc.band{padding:0 28px 24px;background:none;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:20px}
+.helphere .band>.blab{align-self:center;margin:-17px 0 6px;padding:0 14px;background:var(--bg)}
+@media (max-width:700px){
+  .helphere .bands.bands{gap:26px}
+  .helphere .bands .band.band,.helphere .bands #bandDsc.band{padding:0 16px 20px;border-radius:16px}
+  .helphere .band>.blab{margin:-13px 0 4px;padding:0 10px}
+}
 .signdlg .bands,.signdlg .band{display:contents}
 .signdlg .blab,.signdlg #statSide{display:none}
 }

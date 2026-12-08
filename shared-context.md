@@ -744,5 +744,9 @@ that makes it true.
     that resets `.band` padding must name `#bandDsc` too or section 1 sits indented.
   - Seventh push also brings main's letter wording ("lead a global agreement", 11d35ed) and its
     tools/story-stardust.html into `release-day`; from here the draft is rebuilt on top of origin/main, not 5418c01.
+  - Eighth push (April, 12-08 evening): the three sections are outlined again, layout "F4": a thin rounded outline
+    (20% of `--ink`) around each, its numbered title centred on the top line with the page background behind it
+    (`.band>.blab` has a negative top margin and `background:var(--bg)`), so the page background must stay `--bg`
+    there. The grey hairline from each title is gone.
   - Pitfall: `.fan button` cards are positioned absolutely, so lowering `#storyFan`'s min-height without shrinking
     the cards makes them overlap the Instagram button.
