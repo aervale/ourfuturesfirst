@@ -375,6 +375,16 @@ that makes it true.
   `discord_member_by_email`), not `signup_id` alone.
 - 2026-12-08 David: he and April (co-leads) are left out of the campus posts' "Top sharers" list. Hidden sign-ups
   are rows in `top_sharers_hidden` (by sign-up id), added by hand on live so no personal details are in this repo.
+- 2026-12-08 David: admin Universities tab, under Discord, has a "Discord members over time" chart: joined the server,
+  verified (has access), verified with an introduction, verified but skipped it, with numbered markers for pings and
+  changes (filled = it reached people who had not verified). Join times exist only in Discord's member list and the bot
+  hears no join event, so the `discord-members-sync` function (verify JWT off, empty body, read-only on Discord) is
+  poked hourly at :50 by pg_cron and stores them in `discord_server_members` (leavers keep their row, `left_at`).
+  Markers live in `discord_marks`: add a row by hand for a bot change worth marking; the sync adds @everyone and
+  role pings in #announcements and #start-here by itself, and reminder DMs come from `discord_nudges`. The page
+  reads it all through `admin_discord_chart()`. Migration `discord_members_chart`. The bot cannot read what people
+  wrote (no Message Content intent), only that a message pinged. Anyone who joined and left before 2026-12-08 is
+  not in the "joined" line.
 - 2026-12-05 David: the Discord line after signing up ("N people from <university> are already there, and M in
   all") takes M from Discord's own server count (invite API `approximate_member_count`), so it includes everyone who
   joined the server, not only those who verified and wrote an intro (`discord_members`). `discord_counts` total stays

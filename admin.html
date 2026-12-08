@@ -186,9 +186,34 @@ input:focus{outline:0;background:var(--field-on)}
 #plot .ar{fill:var(--accent);opacity:.1;animation:fade .9s .25s both}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fade{from{opacity:0}to{opacity:.1}}
-#tip{position:absolute;pointer-events:none;transform:translate(-50%,-100%);margin-top:-14px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);padding:7px 10px;font-size:.85rem;white-space:nowrap;transition:left .08s linear,top .08s linear}
-#tip b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#tip,#dchTip{position:absolute;pointer-events:none;transform:translate(-50%,-100%);margin-top:-14px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);padding:7px 10px;font-size:.85rem;white-space:nowrap;transition:left .08s linear,top .08s linear}
+#tip b,#dchTip b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 #tip em{font-style:normal;color:var(--accent-ink)}
+
+/* Discord members over time: four running totals, numbered markers for pings and changes, the list of them under it */
+:root{--d1:#338ced;--d2:#e76624;--d3:#00a888;--d4:#d28e05}
+:root[data-theme="light"]{--d1:#257de0;--d2:#f47230;--d3:#00b894;--d4:#f2a600}
+#dch{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+#dch text{font-family:var(--mono);font-size:12px;fill:var(--mute)}
+#dch .dl{fill:none;stroke-width:2;stroke-linejoin:round}#dch .halo{fill:none;stroke:var(--bg);stroke-width:5;stroke-linejoin:round}
+#dch .s1{stroke:var(--d1)}#dch .s2{stroke:var(--d2)}#dch .s3{stroke:var(--d3)}#dch .s4{stroke:var(--d4)}
+#dch .e1{fill:var(--d1)}#dch .e2{fill:var(--d2)}#dch .e3{fill:var(--d3)}#dch .e4{fill:var(--d4)}
+#dch circle.end,#dch circle.hd{stroke:var(--bg);stroke-width:2}
+#dch text.endl{fill:var(--ink);font-size:13px}#dch text.endl tspan{font-weight:700}
+#dch .mko{stroke:var(--faint);stroke-dasharray:3 3}#dch .mkr{stroke:var(--ink);stroke-width:1.5}
+#dch .bo{fill:var(--bg);stroke:var(--faint);stroke-width:1.5}#dch .br{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+#dch text.bto{fill:var(--mute);font-size:11.5px;font-weight:700}#dch text.btr{fill:var(--bg);font-size:11.5px;font-weight:700}
+#dch .band{fill:var(--ink);opacity:.1}
+.dleg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.875rem}
+.dleg span{display:inline-flex;align-items:center;gap:7px}.dleg i{width:18px;height:3px;border-radius:2px;flex:none}.dleg b{font-weight:700}
+#dchTip div{display:flex;align-items:center;gap:7px}#dchTip i{width:10px;height:3px;border-radius:2px;flex:none}#dchTip div b{display:inline;font:inherit;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}
+#dchTip p{margin:5px 0 0;max-width:260px;white-space:normal;color:var(--mute)}
+.dmarks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 36px;font-size:.875rem;line-height:1.4}
+@media (max-width:760px){.dmarks{grid-template-columns:1fr}}
+.dmarks li{display:flex;gap:9px}.dmarks b{font-weight:600}
+.dmarks .n{flex:none;width:20px;height:20px;border-radius:50%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;border:1.5px solid var(--faint);color:var(--mute)}
+.dmarks .n.r{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dfoot{font-size:.8125rem;margin:12px 0 0;max-width:110ch}
 
 /* bars: slim, white for sign-ups, red for campus organizers */
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:6px 8px;margin:0 -8px;border-radius:4px;font-size:.9rem;transition:background .15s}
@@ -513,6 +538,13 @@ td{overflow-wrap:break-word}
 
   <h2>Discord <small id="dscNote"></small></h2>
   <p class="mute">Read from the Discord bot's records, so it matches the server. Everyone who confirms a university email in Discord lands in that university's private channel; the channel is made when the first person arrives.</p>
+  <div class="card chart" id="dchCard" style="margin-bottom:26px">
+    <div class="top"><div class="dleg" id="dchLeg"></div><span class="lab" id="dchNote"></span></div>
+    <svg id="dch" role="img" aria-label="Discord members over time: joined the server, verified, with an introduction, skipped the introduction"></svg>
+    <div id="dchTip" hidden></div>
+    <ol class="dmarks" id="dchMarks"></ol>
+    <p class="mute dfoot" id="dchFoot"></p>
+  </div>
   <div class="scroll"><table id="tDscUni"></table></div>
   <div class="scroll" style="margin-top:22px"><table id="tDscMem"></table></div>
 
@@ -670,7 +702,7 @@ function setUni(dom){F.uni=F.uni===dom?"":dom;render();}
 function showTab(t,keep){if(t==="responses"||t==="review"||t==="signups")t="people";if(TABS.indexOf(t)<0)t="overview";TAB=t;
   TABS.forEach(function(k){$("pane-"+k).hidden=k!==t;$("atab-"+k).setAttribute("aria-selected",String(k===t));});
   try{history.replaceState(null,"",t==="overview"?location.pathname+location.search:"#"+t);}catch(x){}
-  paintFnote();if(t==="overview"&&!$("dash").hidden)plot();if(!keep)window.scrollTo(0,0);}
+  paintFnote();if(t==="overview"&&!$("dash").hidden)plot();if(t==="universities")renderDch();if(!keep)window.scrollTo(0,0);}
 /* the filters live on Overview but narrow every tab, so the other tabs say when one is on */
 function paintFnote(){var n=$("fnote"),parts=[];if(F.uni&&TAB!=="universities")parts.push(uniName());if(F.role)parts.push(RLAB[F.role]);if(!F.confirmed)parts.push("including unconfirmed sign-ups");
   n.hidden=!parts.length||TAB==="overview"||TAB==="settings";if(n.hidden)return;clear(n);n.appendChild(document.createTextNode("Filtered to "+parts.join(", ")+"."));
@@ -763,7 +795,7 @@ function paintPlotNote(){var n=$("plotNote");clear(n);if(!SER)return;var rg=SER.
   if(!rg.span){n.textContent="Hover for any day";return;}
   n.appendChild(mk("em",null,(k?"+":"")+num(k)));n.appendChild(document.createTextNode(" in "+rg.last));}
 function unhover(){$("tip").hidden=true;["cross","dot"].forEach(function(id){var e=document.getElementById(id);if(e)e.setAttribute("visibility","hidden");});}
-var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(!$("dash").hidden)plot();},150);});
+var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(!$("dash").hidden){plot();renderDch();}},150);});
 
 /* ---------- everything on the page ---------- */
 function render(){
@@ -923,6 +955,73 @@ function makeLink(){var m=$("lnkMsg"),s=$("lnkSlug").value.trim().toLowerCase(),
     if(e){m.textContent=e==="taken"?"That link is already used. Pick another name.":e==="bad_slug"?"Use 3 to 40 lowercase letters, numbers and dashes.":e==="bad_label"?"Say what it's for first.":e;return;}
     LINKS=o.data.links;$("lnkLabel").value="";$("lnkSlug").value="";LSLUG=false;m.textContent="Made "+linkUrl(s)+". Copy it from the table.";renderLinks();},
     function(){b.disabled=false;m.textContent="That didn't save. Try again.";});}
+
+/* Discord members over time (David, 2026-12-08). Four running totals from admin_discord_chart: everyone who joined the
+   server (Discord's member list, stored hourly by the discord-members-sync function), everyone who verified and so
+   has access, those of them with an introduction, and those who skipped it. Numbered markers are pings and changes:
+   filled ones reached people who had not verified yet. Times are the reader's own. */
+var DCH=null,DG=null,DNAMES=[["Joined the server","Joined"],["Verified, has access","Has access"],["Verified with an introduction","With intro"],["Verified, skipped the introduction","Skipped intro"]];
+function dchWhen(a,b){var o={hour:"numeric",minute:"2-digit"},d=new Date(a*1000),s=d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+", "+d.toLocaleTimeString("en-US",o).replace(":00","");
+  return b&&b-a>=600?s+" to "+new Date(b*1000).toLocaleTimeString("en-US",o).replace(":00",""):s;}
+function renderDch(){
+  var p=$("dch"),leg=$("dchLeg"),ol=$("dchMarks");if(!p)return;clear(p);clear(leg);clear(ol);$("dchTip").hidden=true;DG=null;
+  var W=p.clientWidth||900,H=W<560?300:400,L=40,R=W<560?40:124,T=54,B=28;p.setAttribute("viewBox","0 0 "+W+" "+H);p.style.height=H+"px";
+  function dv(tag,at,text){var e=document.createElementNS(NS,tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});if(text!=null)e.textContent=text;p.appendChild(e);return e;}
+  if(!DCH||!DCH.people||!DCH.people.length){$("dchNote").textContent="";$("dchFoot").textContent="";dv("text",{x:W/2,y:H/2,"text-anchor":"middle"},DCH?"Nothing yet.":"Not available: the database change for this has not been applied.");return;}
+  /* each line is a list of [time, +1 or -1]; someone who skipped the introduction and wrote one later moves across */
+  var ev=[[],[],[],[]];DCH.people.forEach(function(r){var j=r[0],v=r[1],i=r[2];if(j!=null)ev[0].push([j,1]);if(v!=null){ev[1].push([v,1]);
+    if(i==null)ev[3].push([v,1]);else{ev[2].push([i,1]);if(i>v+120){ev[3].push([v,1]);ev[3].push([i,-1]);}}}});
+  ev.forEach(function(a){a.sort(function(x,y){return x[0]-y[0];});});
+  var now=Math.floor(Date.now()/1000),first=ev[0][Math.min(9,ev[0].length-1)][0],d0=new Date(first*1000);d0.setHours(0,0,0,0);
+  var t0=d0.getTime()/1000,t1=Math.max(now,t0+3600),top=ev[0].length,raw=top/4,pw=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),fr=raw/pw,st=Math.max(1,(fr<1.5?1:fr<3.5?2.5:fr<7.5?5:10)*pw);
+  if(st>1&&st<10)st=Math.ceil(st);top=Math.ceil(top*1.02/st)*st;
+  function X(t){return L+(t-t0)/(t1-t0)*(W-L-R);}function Y(n){return H-B-n/top*(H-T-B);}
+  for(var v=0;v<=top+.01;v+=st){dv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"currentColor","stroke-opacity":v?.08:.2});dv("text",{x:L-8,y:Y(v)+4,"text-anchor":"end"},num(v));}
+  var days=Math.ceil((t1-t0)/86400),every=Math.max(1,Math.ceil(days/Math.max(2,Math.floor((W-L-R)/92))));
+  for(var k=0;k<=days;k++){var d=new Date(d0);d.setDate(d.getDate()+k);var x=X(d.getTime()/1000);if(x>W-R+1)break;
+    dv("line",{x1:x,x2:x,y1:H-B,y2:H-B+4,stroke:"currentColor","stroke-opacity":.2});
+    if(k%every===0&&x<W-R-44)dv("text",{x:x+3,y:H-8},d.toLocaleDateString("en-US",W<560?{month:"short",day:"numeric"}:{weekday:"short",month:"short",day:"numeric"}));}
+  /* markers: a line up the plot with a numbered badge; badges that would touch step up to a second row */
+  var marks=(DCH.marks||[]).filter(function(m){return (m.until||m.at)>=t0&&m.at<=t1;}),last=[-99,-99];
+  marks.forEach(function(m,i){var xa=X(Math.max(m.at,t0)),xb=m.until?X(Math.min(m.until,t1)):xa,xm=(xa+xb)/2,row=xm-last[0]>=23?0:xm-last[1]>=23?1:0,cy=T-16-row*22;last[row]=xm;m.x=xm;
+    if(xb-xa>3)dv("rect",{"class":"band",x:xa,y:T,width:xb-xa,height:H-T-B});
+    dv("line",{"class":m.reach?"mkr":"mko",x1:xm,x2:xm,y1:cy+10,y2:H-B});
+    dv("circle",{"class":m.reach?"br":"bo",cx:xm,cy:cy,r:9.5});dv("text",{"class":m.reach?"btr":"bto",x:xm,y:cy+4,"text-anchor":"middle"},String(i+1));
+    var li=mk("li"),n=mk("span","n"+(m.reach?" r":""),String(i+1)),tx=mk("span");tx.appendChild(mk("b",null,dchWhen(m.at,m.until)+". "));tx.appendChild(document.createTextNode(m.note));li.appendChild(n);li.appendChild(tx);ol.appendChild(li);});
+  /* the four lines, as steps */
+  var ends=[];ev.forEach(function(a,s){var n=0,d="",i=0;for(;i<a.length&&a[i][0]<=t0;i++)n+=a[i][1];d="M"+X(t0)+","+Y(n).toFixed(1);
+    for(;i<a.length;i++){if(a[i][0]>t1)break;n+=a[i][1];d+="H"+X(a[i][0]).toFixed(1)+"V"+Y(n).toFixed(1);}d+="H"+X(t1).toFixed(1);ends[s]=n;
+    dv("path",{"class":"halo",d:d});dv("path",{"class":"dl s"+(s+1),d:d});});
+  /* each line named at its end, nudged apart where two finish close together */
+  var lab=ends.map(function(n,s){return {s:s,y:Y(n)};}).sort(function(a,b){return a.y-b.y;});
+  for(var q=1;q<lab.length;q++)if(lab[q].y-lab[q-1].y<16)lab[q].y=lab[q-1].y+16;
+  for(q=lab.length-2;q>=0;q--)if(lab[q+1].y>H-B+2&&lab[q+1].y-lab[q].y<16+(lab[q+1].y-(H-B+2)))lab[q].y-=lab[q+1].y-(H-B+2);
+  if(lab[lab.length-1].y>H-B+2)lab[lab.length-1].y=H-B+2;
+  lab.forEach(function(o){var n=ends[o.s];dv("circle",{"class":"end e"+(o.s+1),cx:X(t1),cy:Y(n),r:4});
+    var t=dv("text",{"class":"endl",x:X(t1)+9,y:o.y+4});t.appendChild(document.createElementNS(NS,"tspan")).textContent=num(n);if(W>=560)t.appendChild(document.createTextNode(" "+DNAMES[o.s][1]));});
+  DNAMES.forEach(function(nm,s){var e=mk("span"),i=mk("i");i.style.background="var(--d"+(s+1)+")";e.appendChild(i);e.appendChild(mk("b",null,num(ends[s])));e.appendChild(document.createTextNode(nm[0]));leg.appendChild(e);});
+  dv("line",{id:"dchCross",y1:T,y2:H-B,stroke:"currentColor","stroke-opacity":.4,visibility:"hidden"});
+  for(var s=0;s<4;s++)dv("circle",{id:"dchDot"+s,"class":"hd e"+(s+1),r:4.5,visibility:"hidden"});
+  var ago=DCH.synced?Math.max(0,Math.round((now-DCH.synced)/60)):null;
+  $("dchNote").textContent=ago==null?"Join times not read from Discord yet":"Read from Discord "+(ago<2?"just now":ago<90?ago+" min ago":Math.round(ago/60)+" h ago");
+  $("dchFoot").textContent="Filled markers reached people who had not verified yet; outlined markers are other changes. \"Has access\" is everyone who verified their university email: the introduction and skipped lines added together. Join times are read from Discord every hour, and "+plural(ends[0]-ends[1],"person has","people have")+" joined without verifying yet.";
+  DG={t0:t0,t1:t1,L:L,R:R,W:W,X:X,Y:Y,ev:ev,marks:marks};
+}
+function dchHover(e){
+  if(!DG)return;var pt=e.touches?e.touches[0]:e,p=$("dch"),b=p.getBoundingClientRect(),tip=$("dchTip"),
+      t=Math.max(DG.t0,Math.min(DG.t1,DG.t0+((pt.clientX-b.left)-DG.L)/(DG.W-DG.L-DG.R)*(DG.t1-DG.t0))),x=DG.X(t),c=document.getElementById("dchCross"),ytop=1e9;
+  c.setAttribute("x1",x);c.setAttribute("x2",x);c.setAttribute("visibility","visible");clear(tip);tip.appendChild(mk("b",null,dchWhen(Math.round(t))));
+  DG.ev.forEach(function(a,s){var n=0;for(var i=0;i<a.length&&a[i][0]<=t;i++)n+=a[i][1];var y=DG.Y(n),o=document.getElementById("dchDot"+s);ytop=Math.min(ytop,y);
+    o.setAttribute("cx",x);o.setAttribute("cy",y);o.setAttribute("visibility","visible");
+    var l=mk("div"),sw=mk("i");sw.style.background="var(--d"+(s+1)+")";l.appendChild(sw);l.appendChild(mk("b",null,num(n)));l.appendChild(document.createTextNode(DNAMES[s][1]));tip.appendChild(l);});
+  var near=null;DG.marks.forEach(function(m,i){if(Math.abs(m.x-x)<=7&&(!near||Math.abs(m.x-x)<Math.abs(near.x-x))){near=m;near.k=i+1;}});
+  if(near)tip.appendChild(mk("p",null,near.k+". "+near.note));
+  var card=tip.parentNode.getBoundingClientRect(),was=tip.hidden;tip.hidden=false;var half=tip.offsetWidth/2+6;if(was)tip.style.transition="none";
+  tip.style.left=Math.max(half,Math.min(card.width-half,b.left-card.left+x))+"px";tip.style.top=Math.max(tip.offsetHeight+18,b.top-card.top+ytop)+"px";
+  if(was){void tip.offsetWidth;tip.style.transition="";}
+}
+function dchUnhover(){$("dchTip").hidden=true;var c=document.getElementById("dchCross");if(c)c.setAttribute("visibility","hidden");for(var s=0;s<4;s++){var o=document.getElementById("dchDot"+s);if(o)o.setAttribute("visibility","hidden");}}
+(function(){var p=$("dch");if(!p)return;p.addEventListener("mousemove",dchHover);p.addEventListener("mouseleave",dchUnhover);p.addEventListener("touchstart",dchHover,{passive:true});p.addEventListener("touchmove",dchHover,{passive:true});})();
 
 /* Discord: one row per university channel, then the people in them, both narrowed by the university picker */
 /* the channel name the bot gives a university (supabase/functions/discord/index.ts, slug) */
@@ -1351,6 +1450,7 @@ function start(session){
     TABS.forEach(function(k){$("atab-"+k).addEventListener("click",function(){showTab(k);});});
     sb.rpc(C.dev?"dev_admin_bios":"admin_bios").then(function(o){if(!o.error&&o.data){BIOS=o.data;render();}},function(){});
     sb.rpc(C.dev?"dev_admin_discord":"admin_discord").then(function(o){if(!o.error&&o.data){DSC=o.data;render();}},function(){});
+    sb.rpc(C.dev?"dev_admin_discord_chart":"admin_discord_chart").then(function(o){DCH=o.error?null:o.data;renderDch();},function(){renderDch();});
     sb.rpc(C.dev?"dev_admin_links":"admin_links").then(function(o){if(!o.error&&o.data){LINKS=o.data;render();}},function(){});
     $("btnLink").addEventListener("click",makeLink);
     $("lnkLabel").addEventListener("input",suggestSlug);$("lnkUni").addEventListener("change",suggestSlug);

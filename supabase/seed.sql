@@ -206,6 +206,24 @@ create function public.dev_admin_discord() returns jsonb language sql stable sec
 $$;
 grant execute on function public.dev_admin_discord() to anon, authenticated;
 
+-- Discord members over time (local test mode): the same shape as admin_discord_chart, without signing in. With the
+-- bot's tables empty it is made up from the sample sign-ups: most of them "joined", two thirds verified a little
+-- later, and a few of those skipped the introduction.
+create function public.dev_admin_discord_chart() returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'people', case when exists (select 1 from discord_members) or exists (select 1 from discord_server_members) then
+        coalesce((select jsonb_agg(jsonb_build_array(extract(epoch from least(s.joined_at, m.joined_at))::bigint, extract(epoch from m.joined_at)::bigint,
+          case when coalesce(m.intro, '') <> '' then extract(epoch from m.joined_at)::bigint end))
+          from discord_server_members s full join discord_members m using (discord_id)), '[]'::jsonb)
+      else coalesce((select jsonb_agg(jsonb_build_array(extract(epoch from verified_at)::bigint,
+          case when abs(hashtext(email)) % 3 > 0 then extract(epoch from verified_at)::bigint + 120 + abs(hashtext(email)) % 40000 end,
+          case when abs(hashtext(email)) % 3 > 0 and abs(hashtext(email)) % 11 > 0 then extract(epoch from verified_at)::bigint + 120 + abs(hashtext(email)) % 40000 end))
+          from signups where verified_at is not null and abs(hashtext(email)) % 2 = 0), '[]'::jsonb) end,
+    'marks', coalesce((select jsonb_agg(jsonb_build_object('at', extract(epoch from at)::bigint, 'until', extract(epoch from until)::bigint, 'reach', reach, 'note', note) order by at) from discord_marks), '[]'::jsonb),
+    'synced', extract(epoch from now())::bigint - 600);
+$$;
+grant execute on function public.dev_admin_discord_chart() to anon, authenticated;
+
 -- Named links (local test mode): made and removed without signing in, plus a few samples with opens and sign-ups.
 create function public.dev_admin_links() returns jsonb language sql stable security definer set search_path = public as $$ select links_json(); $$;
 create function public.dev_admin_make_link(p_slug text, p_label text, p_dom text) returns jsonb language plpgsql security definer set search_path = public as $$

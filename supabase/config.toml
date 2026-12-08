@@ -351,6 +351,11 @@ verify_jwt = false
 [functions.discord-milestones]
 verify_jwt = false
 
+# Reads Discord's member list every hour for the admin chart (join times). Empty body; it only reads Discord and
+# writes discord_server_members and discord_marks.
+[functions.discord-members-sync]
+verify_jwt = false
+
 [functions.test-link]
 verify_jwt = false
 
