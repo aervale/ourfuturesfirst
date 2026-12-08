@@ -282,7 +282,7 @@ that makes it true.
   About timeline: up to 920px wide, "Collect opinions" (`.vtn.lo`) sits on a second row below the line so the labels never overlap.
 
 - 2026-12-01 April: "Check your email" shows only the code step (the sharing part waits until the code is in), with
-  the graphic `assets/check-email.jpg` beside the text (left on computers, below on phones). The code box's placeholder
+  no graphic beside it (David removed April's `assets/check-email.jpg` from the step on 2026-12-08; the file is still in `assets/`). The code box's placeholder
   is 000-000. A failed send is in red. An address that's already confirmed gets no token from submit_interest, so the
   form now stops with "We can't start a new sign-up for this address…" instead of a stuck "Check your email".
 - 2026-12-01 April: the form asks "Anyone else who'd be interested?" under "I am" (optional, commas between

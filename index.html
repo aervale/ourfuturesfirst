@@ -468,16 +468,7 @@ textarea{display:block;min-height:150px;resize:none}
 #resendMsg:empty{display:none}
 #resendMsg.bad{color:var(--accent)} /* the email didn't go */
 #knowField .hint{margin:8px 0 10px}
-/* "Check your email": only the code step, with the graphic beside it (left, clear of the close button); on phones
-   it sits under the text. The sharing part waits until the code is in. */
-.checkart{display:none}
-#after.checking{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);column-gap:36px;align-items:start}
-#after.checking>*{grid-column:2}
-#after.checking>.checkart{display:block;grid-column:1;grid-row:1/span 20;width:100%;height:0;min-height:100%;object-fit:cover;object-position:50% 22%;border-radius:10px}
-@media (max-width:620px){
-  #after.checking{display:flex;flex-direction:column;align-items:stretch}
-  #after.checking>.checkart{order:10;height:280px;min-height:0;margin-top:28px;object-position:50% 18%}
-}
+/* "Check your email": only the code step. The sharing part waits until the code is in. */
 .link:disabled,.link:disabled:hover{color:var(--faint);cursor:default}
 .signed{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:24px 0 0;padding-top:6px;font-size:.875rem;color:var(--mute)}
 #after{border-color:var(--accent)}
@@ -1166,7 +1157,6 @@ footer{padding:22px 0 36px}
 
       <div id="cap"></div>
       <div class="pop" id="pop"><div><div class="card" id="after">
-        <img class="checkart" src="assets/check-email.jpg?v=2" alt="" aria-hidden="true">
         <div class="cardtop">
           <div>
             <p class="lab" id="afterLab"></p>
