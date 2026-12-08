@@ -722,3 +722,21 @@ that makes it true.
   - Neutral hairlines (`var(--line2)`, not gold) above each heading on the about and privacy pages, each results
     heading, the comment box under the signature, and the footer.
   - tools/launch.html: "Play the release moment" button and an X that returns to the page.
+  Fifth push to `release-day` the same day (April's later choices; where they differ, these replace the fourth push):
+  - The stats sidebar is switched off (`var SIDEON=false` in index.html; its markup and CSS stay, dormant). The reach
+    numbers are back in the link card (`#reach`).
+  - The cards are numbered and reordered: 1 "Join the community" (`#bandDsc`), 2 "Share your link" (`#bandLink`),
+    3 "Post a story" (`#bandStory`). No borders, no hover effect, no captions (`.scap` is gone), no red ring on the
+    organize strip. From 1041px, 1 and 2 stack on the left and the story card runs down the right; 701 to 1040px, 1 and
+    2 side by side with the story card across below; up to 700px, one column. The desktop layout is kept short on
+    purpose (smaller fan cards, reach on one line, flat share tiles).
+  - "Email your friends" (`#sharePop`) sits in the link card above the reach numbers and now shows after release too
+    (the `body.launched #sharePop` rule is gone). Its "0/20 people" counter is hidden.
+  - Thank-you window (`#sigThanks`): no border, wider, "Send it to three friends!" with the email box first, then the
+    reach numbers, share buttons and Copy link. The placeholder ends with classmate@ the signer's own university domain.
+  - Beside the signature the button reads "Instagram" with the icon, and the row wraps on narrow widths (container
+    query on `.sigshare`).
+  - The star burst lands exactly on the title's letters, with softer stars and a slower fade.
+  - All the neutral hairlines from the fourth push are removed again.
+  - Pitfall: `.fan button` cards are positioned absolutely, so lowering `#storyFan`'s min-height without shrinking
+    the cards makes them overlap the Instagram button.
