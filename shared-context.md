@@ -688,3 +688,8 @@ that makes it true.
   explanation paragraphs run across both columns and the map is centred on the letter's box with the counts hung
   under it (CSS keyed on `#sigSign` being hidden; `.bhead` and `.sigview` become `display:contents`).
   Pushed 12-08 to branch `release-day` ONLY (not `main`, so not live); the migration is NOT applied to live.
+  Second push to `release-day` the same day: a signed visitor keeps the written signature and the share box on every
+  later visit (`sigStay()`, no animation); signature row and explanation span both columns in every launched state; the
+  letter and the map (with the counts) share one shaded panel with a gold bar on its left (`.banner .wrap::before`, wide
+  screens; on phones the letter alone has the bar). Localhost only: a "Rehearsal: on/off" pill flips the local `launch`
+  switch (`dev_admin_set_switch`) and "Panel" opens `tools/launch.html`.

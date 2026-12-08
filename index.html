@@ -143,22 +143,27 @@ body:not(.launched) .sigview,body.launched .bhead>h1:not(.sigtitle),body.launche
 .voiceslot{display:flex;flex-direction:column;align-items:flex-start;margin-top:26px}.voiceslot:empty{display:none}
 .voiceslot .signrow{justify-content:flex-start}.voiceslot .signinnote{text-align:left}
 body.launched .bhead>.sub:not(.sub2){margin-top:36px}
-/* until this person has signed, the explanation runs under both the letter and the map */
-@media (min-width:921px){body.launched:not(:has(#sigSign:not([hidden]))) .banner .wrap{row-gap:0}
-  body.launched:not(:has(#sigSign:not([hidden]))) .bhead{display:contents}
+/* after launch the explanation, and the written signature once there is one, run under both the letter and the map */
+@media (min-width:921px){body.launched .banner .wrap{row-gap:0}
+  body.launched .bhead{display:contents}
   /* the map is centred on the letter's box, with the counts hanging under it */
-  body.launched:not(:has(#sigSign:not([hidden]))) .sigview{display:contents}
-  body.launched:not(:has(#sigSign:not([hidden]))) .sigview>*{grid-column:1}
-  body.launched:not(:has(#sigSign:not([hidden]))) .banner .hero{grid-column:2;grid-row:2;align-self:center;margin-top:26px}
-  body.launched:not(:has(#sigSign:not([hidden]))) .banner .hero .tally{position:absolute;top:100%;left:0;right:0}
-  body.launched:not(:has(#sigSign:not([hidden]))) .bhead>.sub{grid-column:1/-1;max-width:none}}
+  body.launched .sigview{display:contents}
+  body.launched .sigview>*{grid-column:1}
+  body.launched .banner .hero{grid-column:2;grid-row:2;align-self:center;margin-top:26px;padding:18px 0 14px}
+  body.launched .sigview>#sigSign{grid-column:1/-1}
+  body.launched .sigshare{max-width:none}
+  /* one shaded panel, with the gold bar on its left, behind both the letter and the map */
+  body.launched .banner .wrap::before{content:"";grid-column:1/-1;grid-row:2;align-self:stretch;margin:26px -20px 0 0;border-left:4px solid var(--star);border-radius:0 var(--r) var(--r) 0;background:color-mix(in srgb,var(--star) 6%,transparent);pointer-events:none}
+  body.launched .sigletter{border-left:0;background:none;padding-left:32px}
+  body.launched .sigtitle{grid-row:1}body.launched .sigletter{grid-row:2;align-self:center}body.launched .voiceslot{grid-row:3}body.launched .sigview>#sigSign{grid-row:4}
+  body.launched .bhead>.sub{grid-column:1/-1;max-width:none}}
 .sigletter{margin:26px 0 0;padding:0;border:0;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--ink);text-align:left}
 .sigletter .lp{display:block;height:.9em}
 /* it is the letter: a small label, and the same gold quotation marks the letter had further down the page */
 .sigtag{margin:26px 0 0;color:var(--star)}
 .sigletter{quotes:"\201C" "\201D"}
 /* the letter sits in a thin gold frame, as wide as the column; the sign button below it is the same width */
-.sigletter{max-width:none;padding:22px 28px 20px;border:1px solid color-mix(in srgb,var(--star) 50%,transparent);border-radius:var(--r);background:color-mix(in srgb,var(--star) 5%,transparent)}
+.sigletter{max-width:none;padding:22px 28px 20px;border:0;border-left:4px solid var(--star);border-radius:0 var(--r) var(--r) 0;background:color-mix(in srgb,var(--star) 6%,transparent)}
 .voiceslot{align-items:stretch}.voiceslot .bigvoice{width:100%}
 .sigletter::before,.sigletter::after{display:block;font-family:var(--head);font-size:4em;line-height:1;height:.5em;color:var(--star);pointer-events:none}
 .sigletter::before{content:open-quote;margin:0 0 .1em -.04em}
@@ -2174,7 +2179,15 @@ function placeVoice(){var slot=$("voiceSlot"),b=$("btnVoice"),row=document.query
   if(!voiceHome)voiceHome={p:b.parentNode,next:note.nextSibling};
   if(launched()){fillLetter();if(b.parentNode!==slot){slot.appendChild(b);slot.appendChild(row);slot.appendChild(note);}}
   else if(b.parentNode===slot){[b,row,note].forEach(function(el){voiceHome.p.insertBefore(el,voiceHome.next);});}}
-function signMoment(){if(S.sigShown)return;S.sigShown=true;var v=$("sigView"),nm=$("sigName"),cp=$("cPeople"),name=($("inName").value||"").trim().replace(/\s+/g," "),u=S.mine?S.mine.name:"";
+/* someone who has already signed keeps their written signature, with the share box beside it, on every later visit
+   (no animation). It waits a moment so that a signature being made right now gets signMoment() instead. */
+var sigStayT=0;
+function sigStay(){clearTimeout(sigStayT);sigStayT=setTimeout(function(){if(S.sigShown)return;var on=launched()&&S.signedLetter&&!!S.verified,v=$("sigView");
+  $("sigSign").hidden=!on;v.classList.toggle("go",on);v.classList.toggle("done",on);v.classList.toggle("still",on);if(!on)return;
+  var name=($("inName").value||"").trim().replace(/\s+/g," "),u=S.mine?S.mine.name:"";$("sigName").textContent=name||"Signed";
+  $("sigMeta").textContent="Your signature is counted"+(u?" for "+u:"")+".";
+  if(S.live&&S.token)sb.rpc("signer_number",{p_token:S.token}).then(function(r){if(!r.error&&r.data&&!S.sigShown)$("sigMeta").textContent="Signature no. "+num(r.data)+(u?" \u00B7 counted for "+u:"");},function(){});},450);}
+function signMoment(){if(S.sigShown)return;S.sigShown=true;clearTimeout(sigStayT);var v=$("sigView");v.classList.remove("go","done","still");var nm=$("sigName"),cp=$("cPeople"),name=($("inName").value||"").trim().replace(/\s+/g," "),u=S.mine?S.mine.name:"";
   sigPrep();document.body.classList.remove("sigwait");$("sigSign").hidden=false;nm.textContent=name||"Signed";
   $("sigMeta").textContent="Your signature is counted"+(u?" for "+u:"")+".";
   if(S.live&&S.token)sb.rpc("signer_number",{p_token:S.token}).then(function(r){if(!r.error&&r.data)$("sigMeta").textContent="Signature no. "+num(r.data)+(u?" \u00B7 counted for "+u:"");},function(){});
@@ -2814,11 +2827,20 @@ if(CFG.dev){(function(){var q=mk("button",null,"Quick sign-up");q.type="button";
     try{Object.keys(localStorage).forEach(function(k){if(/^sb-|^off_token$/.test(k))localStorage.removeItem(k);});sessionStorage.setItem("off_quick","1");}catch(x){}
     location.href=location.pathname;});
   document.body.appendChild(q);
+  /* launch-day rehearsal: one press turns the local "launch" switch on or off (the page reloads in that state), and
+     "Panel" opens tools/launch.html. The label is right once the switches have loaded. */
+  var r=mk("button",null,"Rehearsal"),pn=mk("a",null,"Panel");r.type="button";r.title="Turn the launch-day rehearsal on or off (local database only)";
+  r.style.cssText=q.style.cssText;r.style.left="228px";pn.href="tools/launch.html";pn.title="Open the rehearsal panel (send emails, add signatures, reset)";
+  pn.style.cssText=q.style.cssText;pn.style.left="378px";pn.style.textDecoration="none";pn.hidden=true;
+  function lab(){var on=launched();r.textContent=on?"Rehearsal: on":"Rehearsal: off";r.style.borderColor=on?"var(--star)":"";r.style.color=on?"var(--star)":"";pn.hidden=!on;pn.style.left=(228+r.offsetWidth+8)+"px";}
+  r.addEventListener("click",function(){var to=!launched();r.disabled=true;sb.rpc("dev_admin_set_switch",{p_name:"launch",p_shown:to}).then(function(x){
+    if(x.error){r.disabled=false;r.textContent="Rehearsal: not set up";return;}location.href=location.pathname;});});
+  document.body.appendChild(r);document.body.appendChild(pn);lab();setInterval(lab,1500);
   var again=false;try{again=!!sessionStorage.getItem("off_quick");sessionStorage.removeItem("off_quick");}catch(x){}
   if(again)setTimeout(quickSignup,1200);})();}
 /* fill the form from a stored entry: a returning visitor, or someone arriving from the emailed link */
 function applyEntry(c){
-  S.email=c.email;S.verified=!!c.verified;S.token=c.token;S.ref=c.ref||"";S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};S.submitted=true;S.signedLetter=!!c.signed;S.comment=c.comment||"";S.commentDirty=false;
+  S.email=c.email;S.verified=!!c.verified;S.token=c.token;S.ref=c.ref||"";S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};S.submitted=true;S.signedLetter=!!c.signed;S.comment=c.comment||"";S.commentDirty=false;sigStay();
   $("inEmail").value=c.email;$("inName").value=c.name||"";$("inMajor").value=c.major||"";
   $("inConcern").value=c.concern||"";$("inLetter").value=c.letter||"";S.role=c.role||"";S.year=c.year||"";paintChips();
   S.show=c.show_name!==false;S.info=c.show_info!==false;$("inTitle").value=c.title||"";
@@ -2880,7 +2902,7 @@ if(location.hash==="#draft")window.addEventListener("load",function(){$("letter"
 function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.feedback);var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
-  document.body.classList.toggle("nodiscord",f.discord===false);document.body.classList.toggle("launched",launched());paintCountdown();route();if(window.fitFirst)fitFirst();}
+  document.body.classList.toggle("nodiscord",f.discord===false);document.body.classList.toggle("launched",launched());sigStay();paintCountdown();route();if(window.fitFirst)fitFirst();}
 /* the countdown to the letter's release: Wednesday December 9, 2026, 3 PM Eastern (EST, UTC-5; David moved it from Dec 7 on 2026-12-06). Gone once it has passed. */
 var RELEASE=Date.UTC(2026,11,9,20,0,0),cdTimer=null;
 /* the release time in the visitor's own time zone ("Wednesday, Dec 9, 12 PM PT"); Eastern if the browser can't say */
