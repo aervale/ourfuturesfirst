@@ -748,5 +748,12 @@ that makes it true.
     (20% of `--ink`) around each, its numbered title centred on the top line with the page background behind it
     (`.band>.blab` has a negative top margin and `background:var(--bg)`), so the page background must stay `--bg`
     there. The grey hairline from each title is gone.
+  - Ninth push (April, 12-08 evening): in "2. Share your link" the reach numbers open the box, above the personal
+    link, and are larger on computers (52px number); the story cards are 154px wide on computers (`#storyFan`
+    min-height 318px, see the pitfall below). After launch the "Sign the letter, then pass it on" line is gone (the
+    whole `.formnote` / `.formnote-m` paragraph is `.prelaunch` now), the comment box sits 30px under the text above
+    it (`body.launched .wrap.voice.voice2:has(#sigComment:not([hidden]))`, which has to beat the 36px
+    `.voice:has(#helpHere:not([hidden]))` rule) and 56px above "Help us spread the word". In the thank-you window the
+    three reach numbers sit above "Send it to three friends!".
   - Pitfall: `.fan button` cards are positioned absolutely, so lowering `#storyFan`'s min-height without shrinking
     the cards makes them overlap the Instagram button.

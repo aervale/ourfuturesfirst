@@ -222,7 +222,7 @@ body.relhold .sigtitle{opacity:0}
 #sigThanks .thmeta{margin-bottom:22px}#sigThanks .thlab{display:block;margin:0 0 8px;text-align:left;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--star)}
 #sigThanks .linkrow{display:flex;gap:8px;text-align:left}#sigThanks .linkrow input{flex:1 1 0;min-width:0}#sigThanks .linkrow>*{min-height:46px}
 #sigThanks .hint{margin:6px 0 0;text-align:left}#sigThanks .hint:empty{display:none}#sigThanks .hint.ok{color:var(--star)}
-#sigThanks .threach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 14px;padding:0}
+#sigThanks .threach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 22px;padding:0}
 #sigThanks .threach div{display:grid;gap:4px;justify-items:center}
 #sigThanks .threach b{font-family:var(--head);font-weight:400;font-size:40px;line-height:1;color:var(--star)}
 #sigThanks .threach span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.35}
@@ -257,7 +257,8 @@ body.launched #cdWrap{display:none}body.launched .wrap.voice2{padding-top:8px}
 @keyframes sigline{to{transform:scaleX(1)}}
 /* a signer's public comment under their name on the list, and the box where they write it */
 .list .cmt{display:block;margin-top:3px;color:var(--ink);font-size:.875rem;font-style:italic;line-height:1.4;opacity:.85}
-.sigcomment{display:grid;gap:6px;margin:0 0 22px;text-align:left}
+.sigcomment{display:grid;gap:6px;margin:0 0 56px;text-align:left}
+body.launched .wrap.voice.voice2:has(#sigComment:not([hidden])){padding-top:6px} /* after launch the comment box follows the text above it closely (April, 2026-12-08) */
 .sigcomment textarea{min-height:76px;line-height:1.45}
 /* countdown to the letter's release, centered above the big button (switch "countdown") */
 /* framed in a thin gold line with a slow glow; the date above the figures, "Letter release" below them in the same
@@ -410,13 +411,13 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
   .helphere .band{padding:18px 22px 20px;gap:12px}
   .helphere #sharePop{margin-top:12px}
   .helphere #sharePop .opt.pick{padding-top:4px;padding-bottom:0}
-  .helphere .linkpart>#reach{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 14px;text-align:left}
+  .helphere .linkpart>#reach{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:6px 18px;text-align:left}
   .helphere #reach .top{gap:9px}
-  .helphere #reach .top b{font-size:2.125rem}
-  .helphere #reach .top span{font-size:1rem}
-  .helphere #reach p{margin:0;font-size:.9375rem}
-  .helphere #storyFan{min-height:262px}
-  .helphere #storyFan button{width:126px;margin-left:-63px;top:6px}
+  .helphere #reach .top b{font-size:3.25rem}
+  .helphere #reach .top span{font-size:1.5rem}
+  .helphere #reach p{margin:0;font-size:1.25rem}
+  .helphere #storyFan{min-height:318px}
+  .helphere #storyFan button{width:154px;margin-left:-77px;top:8px}
   .helphere .band .scard{gap:10px}
   .helphere .share .stiles .btn{flex-direction:row;gap:8px;padding:11px 6px}
   .helphere .share .stiles .igbtn,.helphere .share .stiles .psbtn{padding:12px 15px}
@@ -464,6 +465,8 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 .helphere .bands.bands{gap:30px 18px;padding-top:14px;background:none;overflow:visible}
 .helphere .bands .band.band,.helphere .bands #bandDsc.band{padding:0 28px 24px;background:none;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:20px}
 .helphere .band>.blab{align-self:center;margin:-17px 0 6px;padding:0 14px;background:var(--bg)}
+/* the reach numbers open the link box, above the personal link (April, 2026-12-08) */
+.helphere .mylink .linkpart>#reach{order:-1;margin:2px 0 16px}
 @media (max-width:700px){
   .helphere .bands.bands{gap:26px}
   .helphere .bands .band.band,.helphere .bands #bandDsc.band{padding:0 16px 20px;border-radius:16px}
@@ -1330,7 +1333,7 @@ footer{padding:22px 0 36px}
         <h1><span class="hl">Join students nationwide</span><br class="t3"> <span class="hl"><span class="prelaunch">shaping</span><span class="postlaunch">signing</span> an open letter</span><br class="t3"> <span class="hl">for safer AI.</span></h1>
         <p class="sub">Right now, companies are racing to build superintelligence with very little regulation. As students, the generation that will live with the consequences of superintelligence the longest, we are banding together and calling for change.</p>
         <p class="sub sub2"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the speed of AI development. Our first initiative is an open letter demanding the U.S. government to <b>stop AI from being used to build more powerful AI</b>. <span class="prelaunch">It launches on <b>Wednesday, December 9th at 3pm EST</b>.</span><span class="postlaunch">The letter is out now, and open for signatures.</span></p>
-        <p class="sub sub2 formnote"><span class="prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</span><span class="postlaunch">Sign the letter, then pass it on. Every signature makes it harder to ignore.</span></p>
+        <p class="sub sub2 formnote prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</p>
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".25" stop-color="#F6D27A"/><stop offset=".5" stop-color="#DDA23F"/><stop offset=".78" stop-color="#A8681E"/><stop offset="1" stop-color="#5E3A0E"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
@@ -1341,7 +1344,7 @@ footer{padding:22px 0 36px}
           <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span><span class="recent" id="rUnis" hidden></span></div>
         </div>
       </div>
-      <p class="sub sub2 formnote-m"><span class="prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</span><span class="postlaunch">Sign the letter, then pass it on. Every signature makes it harder to ignore.</span></p>
+      <p class="sub sub2 formnote-m prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</p>
     </div>
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Express your interest</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
@@ -1716,11 +1719,11 @@ footer{padding:22px 0 36px}
   <span class="lab">Signed</span>
   <h2 id="thHead">Thank you for signing.</h2>
   <p class="thmeta" id="thMeta"></p>
+  <!-- their reach so far, in big numbers (the same counts as "Your personal link" further down) -->
+  <div class="threach" id="thReach" role="group" aria-label="Your reach"><div><b id="thR1">0</b><span>joined from your link</span></div><div><b id="thR2">0</b><span>total downstream</span></div><div><b id="thR3">0</b><span id="thR3l">universities</span></div></div>
   <label class="thlab" for="inInv4">Send it to three friends!</label>
   <div class="linkrow"><input type="text" id="inInv4" autocomplete="off" placeholder="friend@gmail.com, another@university.edu, classmate@university.edu"><button class="btn" type="button" id="btnInv4">Send</button></div>
   <p class="hint" id="inv4Msg" role="status"></p>
-  <!-- their reach so far, in big numbers (the same counts as "Your personal link" further down) -->
-  <div class="threach" id="thReach" role="group" aria-label="Your reach"><div><b id="thR1">0</b><span>joined from your link</span></div><div><b id="thR2">0</b><span>total downstream</span></div><div><b id="thR3">0</b><span id="thR3l">universities</span></div></div>
   <!-- the Instagram stories fanned out and the share buttons under them are the page's own (#shareRow), moved in here
        while the window is open and put back when it closes -->
   <div id="thShare"></div>
