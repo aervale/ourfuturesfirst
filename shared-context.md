@@ -700,3 +700,25 @@ that makes it true.
   the signature, then opens a thank-you window (`#sigThanks`, `sigThanks()`): big reach numbers (joined from your link,
   total downstream, universities), an email box, and the page's own `#shareRow` (story fan and share buttons) moved in
   while it is open and put back on close, plus Copy link. It opens only at the moment of signing.
+  Fourth push to `release-day` the same day:
+  - The release moment (`releaseMoment(swap)` in index.html) plays for anyone with the page open when `launch` turns on:
+    the countdown's figures grow to the middle of the screen, burst into stars (a canvas), the stars gather into "Our
+    Futures First" with "Letter Released" under it, and the words float into their place in the page title while the
+    released page rises in. `prefers-reduced-motion` skips it. The countdown holds at zeros for up to 10 minutes past
+    the hour and the switches are asked for every 10 seconds near release. Localhost: the "Play release" pill, or
+    `?playrelease`, runs a six-second fake countdown first (it leaves the LOCAL `launch` switch on).
+    Pitfall: headless Chrome with `--virtual-time-budget` shows this animation in the wrong state; check it in a
+    visible browser.
+  - Before release the letter's wording is hidden on the page (`body:not(.launched) #letter{display:none}`).
+  - A signed, confirmed visitor keeps the written signature on later visits (`sigStay()`).
+  - "Help us spread the word" is rebuilt (`#afterHelp`): the organize offer as a gold-barred strip, then three cards
+    (`.bands > .band`: `#bandLink`, `#bandStory`, `#bandDsc`) that light up under the pointer, with captions above each
+    group of share buttons (`.scap`). `#dscAfter` is no longer moved into `#spread` by the script. Inside the sign-up
+    window (`.signdlg`) the cards fall away (`display:contents`) and the old order holds.
+  - AN EXPERIMENT, April has not decided to keep it: a sidebar of your own numbers (`#statSide`, `paintSide()`):
+    university, how many signed from it, how many from it are in the Discord (only from five up, else the whole
+    server), joined from your link, total downstream, universities reached. Beside the cards from 1240px, a strip above
+    them when narrower. `#reach` is hidden inside the section while the sidebar shows the same numbers.
+  - Neutral hairlines (`var(--line2)`, not gold) above each heading on the about and privacy pages, each results
+    heading, the comment box under the signature, and the footer.
+  - tools/launch.html: "Play the release moment" button and an X that returns to the page.

@@ -42,10 +42,12 @@ iframe{border:0;width:100%;height:100%;background:#fff}
 #mail header span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #msg{min-height:1.4em;color:var(--gold);font-size:13px;margin-top:8px}
 .warn{border-color:#5A2A28;background:#221517}
+aside{position:relative}#btnX{position:absolute;top:14px;right:14px;width:32px;height:32px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 </style>
 </head>
 <body>
 <aside>
+  <button id="btnX" aria-label="Close the rehearsal panel" title="Close the panel and go to the site">&times;</button>
   <h1>Launch day rehearsal</h1>
   <p class="mute">Your own machine and the local database only. No email is sent and the live site is not touched.</p>
   <p><span class="state" id="state">…</span></p>
@@ -62,7 +64,8 @@ iframe{border:0;width:100%;height:100%;background:#fff}
 
   <section><h2>1. Release the letter</h2>
     <p class="mute">The page switch “Launch” (also on the admin page). The counter turns into signatures and starts at zero; the button becomes “Sign the letter”.</p>
-    <div class="row"><button class="main" id="btnSwitch">Release the letter</button></div></section>
+    <div class="row"><button class="main" id="btnSwitch">Release the letter</button><button id="btnPlay">Play the release moment</button></div>
+    <p class="mute">Play: a six-second countdown, then the transformation a visitor sees if the page is open at release.</p></section>
 
   <section><h2>2. Send the launch email</h2>
     <p class="mute">Goes to everyone who confirmed before launch and has not signed, once each. Here the emails are only kept so you can read them.</p>
@@ -123,6 +126,12 @@ function openMail(m){curLink=m.link;$("mailHead").textContent="To "+m.to_addr+" 
 function refresh(){return load().then(mails);}
 $("mailX").addEventListener("click",function(){$("mail").classList.remove("on");});
 $("mailOpen").addEventListener("click",function(){if(curLink){show(curLink+"&notrack","Arriving from the email");setTimeout(refresh,1500);}});
+/* the X closes the rehearsal panel and leaves the site on its own, full width ("Panel" on the site opens it again) */
+$("btnX").addEventListener("click",function(){window.top.location.href="../index.html";});
+try{localStorage.removeItem("launch_noside");}catch(x){}
+/* never a panel inside a panel */
+if(window.top!==window)window.top.location.href=location.href;
+$("btnPlay").addEventListener("click",function(){show("../index.html?notrack&playrelease&t="+Date.now(),"The release moment, as a visitor with the page open sees it");setTimeout(load,9000);});
 $("btnSwitch").addEventListener("click",function(){var to=!ST.launched;rpc("dev_admin_set_switch",{p_name:"launch",p_shown:to}).then(function(){say(to?"The letter is released. The counter now shows signatures.":"Back to before launch. Signatures are kept until you start over.");return refresh();}).then(reloadSite,function(e){say(e.message);});});
 [].forEach.call(document.querySelectorAll("[data-send]"),function(b){b.addEventListener("click",function(){b.disabled=true;
   rpc("dev_launch_send",{p_max:+b.getAttribute("data-send"),p_site:SITE}).then(function(r){say(r.error?"Release the letter first.":num(r.sent)+" emails written, "+num(r.left)+" people still to send to.");return refresh();},function(e){say(e.message);b.disabled=false;});});});

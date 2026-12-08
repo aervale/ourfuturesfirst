@@ -186,6 +186,21 @@ body.launched #sharePop{display:none} /* the email box now sits beside the signa
 @media (max-width:640px){.sigshare{flex-basis:100%}.sigshare .linkrow{flex-wrap:wrap}
   .sigshare .linkrow input{flex:0 0 100%}.sigshare .linkrow .btn{flex:1 1 0;padding:0 8px;text-align:center}
   .sigshare .linkrow>:last-child{flex:0 0 100%}}
+/* the release (releaseMoment; April, 2026-12-08): at zero the countdown's figures grow to the middle of the screen and
+   burst into stars; the stars gather into "Our Futures First" with "Letter Released" under it; the words then float
+   into their place in the page's title as the curtain lifts on the released page (its parts rise: body.relin) */
+.relov{position:fixed;inset:0;z-index:200;background-color:rgba(8,8,10,0);transition:background-color .9s ease;overflow:hidden}
+.relov.go{background-color:#08080a}.relov.out{background-color:rgba(8,8,10,0);pointer-events:none}
+.relov canvas{position:absolute;inset:0;width:100%;height:100%}
+.relcd{position:absolute;left:50%;top:50%;display:flex;align-items:baseline;gap:.2em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;letter-spacing:-.02em;will-change:transform}
+.relcd b{font-weight:inherit;min-width:1.2ch;text-align:center}.relcd i{font-style:normal;color:var(--star);opacity:.85}
+.reltitle{position:absolute;left:50%;top:50%;margin:0;white-space:nowrap;font-family:"Prata",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,6.4vw,4.8rem);line-height:1.1;color:var(--ink);opacity:0;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform,opacity}
+.relsub{position:absolute;left:0;right:0;top:50%;text-align:center;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--star);opacity:0;transition:opacity .6s ease}
+.relsub{transition-duration:1s}.relsub.on{opacity:1}
+@keyframes relup{from{opacity:0;transform:translateY(22px)}}
+body.relin .sigletter,body.relin #voiceSlot,body.relin .banner .hero,body.relin .bhead>.sub{animation:relup .9s cubic-bezier(.2,.7,.2,1) both}
+body.relin .sigletter{animation-delay:.15s}body.relin #voiceSlot,body.relin .banner .hero{animation-delay:.3s}body.relin .bhead>.sub{animation-delay:.45s}
+body.relhold .sigtitle{opacity:0}
 /* the thank-you window that opens once the signature is written: every way to share, in one place */
 #sigThanks{position:fixed;border:1px solid var(--line2);border-radius:14px;background:var(--pop);color:var(--ink);padding:30px 26px 24px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55);text-align:center}
 #sigThanks[open]{animation:storyin .45s cubic-bezier(.2,.9,.3,1.15)}
@@ -206,6 +221,8 @@ body.launched #sharePop{display:none} /* the email box now sits beside the signa
 #sigThanks #thCopy{width:100%;margin-top:6px;text-align:center}
 @media (max-width:560px){#sigThanks{margin:auto 0 0;width:100%;max-width:none;border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
 /* after launch the countdown's empty row goes, so what follows the explanation (the public comment) sits close under it */
+/* before the release nobody sees the letter's wording: its section is hidden until the "launch" switch turns on */
+body:not(.launched) #letter{display:none}
 body.launched #cdWrap{display:none}body.launched .wrap.voice2{padding-top:8px}
 .sigshare .hint{margin:0}.sigshare .hint.ok{color:var(--star)}
 .sigview.done .sigshare,.sigview.still .sigshare{opacity:1;transform:none}
@@ -292,36 +309,90 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 /* once confirmed, on phones everything reads top to bottom: your reach first, then link, invite friends, the two
    share previews, organizing and Discord. On computers the same pieces sit on a grid: the link, the
    offers and the reach on the left; inviting friends and the share previews on the right. */
-@media (min-width:921px){
-  .helphere #afterHelp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start;
-    grid-template-areas:"wait wait" "head head" "org side" "lead side" "full side" "dsc side" "link side" "inv side" ". side";
-    grid-template-rows:auto auto auto auto auto auto auto auto 1fr}
-  .helphere .mylink,.helphere #spread{display:contents}
-  .helphere #afterHelp>.wait{grid-area:wait}
-  .helphere #afterHelp>.campus{grid-area:head}
-  .helphere .linkpart{grid-area:link;margin-top:30px}
-  /* email your friends sits under the personal link (April, 2026-12-01); the right column is the share previews */
-  .helphere .sidecol{display:contents}
-  .helphere #sharePop{grid-area:inv;margin-top:26px}
-  .helphere #shareRow{grid-area:side;margin-top:0}
-  .helphere #spread>.opt{grid-area:org;margin-top:0} /* level with "Email your friends"; the personal link sits under Discord */
-  .helphere #leadPop{grid-area:lead}
-  .helphere #leadFull{grid-area:full}
-  .helphere #dscAfter{grid-area:dsc;margin-top:18px}
+/* three cards (April, 2026-12-08): the organize offer as a gold-barred strip on top, then three cards: share your
+   link, post a story (the wide one, the fan beside the buttons), join the community. A card lights up under the
+   pointer. Beside them, on wide screens, a sidebar of your own numbers (#statSide; an experiment). */
+.helphere #afterHelp{display:flex;flex-direction:column}
+.helphere #afterHelp>.wait{order:-3}
+.helphere #afterHelp>.campus{order:-2;margin-bottom:18px}
+.helphere #spread{display:block;margin:0 0 22px;border-left:4px solid var(--star);background:color-mix(in srgb,var(--star) 6%,transparent);border-radius:0 8px 8px 0;transition:background .25s}
+.helphere #spread:hover{background:color-mix(in srgb,var(--star) 11%,transparent)}
+.helphere #spread>.opt{background:none;border:0;border-radius:0;padding:17px 20px;font-size:1.0625rem;color:var(--ink)}
+.helphere #spread>.opt .key{border:1.5px solid var(--star);background:none;border-radius:5px}
+.helphere #spread #leadPop,.helphere #spread #leadFull{padding:0 20px}
+.helphere #spread #leadPop.open{padding-bottom:14px}
+.helphere .bands{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.helphere .band{display:flex;flex-direction:column;gap:18px;min-width:0;padding:26px 26px 28px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.helphere .band:hover,.helphere .band:focus-within{background:color-mix(in srgb,var(--star) 7%,var(--card));border-color:color-mix(in srgb,var(--star) 55%,transparent);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+/* the numeral and the title share one baseline, the numeral a little larger than the title beside it */
+.blab{display:flex;align-items:baseline;gap:12px}
+.bnum{font-family:"Prata",Georgia,serif;font-size:1.75rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums}
+.btitle{margin:0;font-family:var(--head);font-weight:var(--hw);font-size:1.5rem;line-height:1.2;color:var(--ink)}
+.bdesc{display:none}
+.helphere .mylink{margin:0}
+/* card one: the link, with Copy and Share side by side under it */
+.helphere .linkpart .linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.helphere .linkpart .linkrow .trace{flex:1 1 100%}
+.helphere .linkpart .linkrow .btn{flex:1 1 0;min-height:46px}
+.helphere #reach{display:none} /* the same numbers are in the sidebar */
+.helphere #sharePop{margin-top:22px}
+/* card two: the story fan beside the ways to share, each group under a line saying what it is */
+.helphere #shareRow{display:block;margin:0}
+.helphere .band .scard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:center}
+/* when the card is too narrow for the fan and the buttons side by side, the fan goes on top */
+.helphere #bandStory{container-type:inline-size}
+@container (max-width:640px){.helphere .band .scard{grid-template-columns:minmax(0,1fr);gap:14px}}
+.scap{grid-column:1/-1;margin:8px 0 0;color:var(--mute);font-size:.9375rem;text-align:left}
+.scap:first-child{margin-top:0}
+.scap:has(+[hidden]){display:none}
+/* card three: what the Discord is for, who is there, then the button */
+.helphere #dscAfter{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;text-align:left;gap:12px;margin:0;font-size:1rem;line-height:1.55}
+.helphere #dscAfter .dbtn{order:3;margin-top:6px;padding-top:15px;padding-bottom:15px}
+.helphere #dscAfter .dgen{order:1;max-height:none;flex-basis:auto}
+.helphere #dscAfter .dproof{order:2;flex-basis:auto;color:var(--ink);font-size:1rem}
+.helphere #dscAfter .dproof[hidden]{display:none}
+.nosharing #bandLink,.nosharing #bandStory,.nosharing #statSide{display:none}
+/* the sidebar: your own numbers, one to a row */
+#statSide{order:1;margin:0 0 22px;padding:22px 20px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+#statSide:empty{display:none}
+#statSide .shead{margin:0 0 4px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--star)}
+#statSide .suni{margin:0 0 10px;font-family:var(--head);font-weight:var(--hw);font-size:1.375rem;line-height:1.2;color:var(--ink)}
+#statSide .srow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line2)}
+#statSide .srow span{color:var(--mute);font-size:.9375rem;line-height:1.35}
+#statSide .srow b{font-family:"Prata",Georgia,serif;font-weight:400;font-size:1.625rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums tabular-nums}
+#statSide .sgap{margin-top:14px}
+.helphere #spread{order:0}.helphere .bands{order:2}
+@media (min-width:1240px){
+  .helphere #afterHelp{display:grid;grid-template-columns:222px minmax(0,1fr);column-gap:20px;align-items:start}
+  .helphere #afterHelp>.wait,.helphere #afterHelp>.campus{grid-column:1/-1}
+  .helphere #statSide{grid-column:1;grid-row:3/5;margin:0;position:sticky;top:84px}
+  .helphere #spread{grid-column:2;grid-row:3}
+  /* beside the sidebar three cards across are too narrow: the story card stands tall on the right, with the link
+     card and the Discord card stacked to its left */
+  .helphere .bands{grid-column:2;grid-row:4;grid-template-columns:244px minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px}
+  .helphere #bandLink{grid-column:1;grid-row:1}
+  .helphere #bandStory{grid-column:2;grid-row:1/3}
+  .helphere #bandDsc{grid-column:1;grid-row:2}
 }
-.invleft{white-space:nowrap}
-@media (max-width:920px){
-  .helphere #spread{margin-top:36px}
-  .helphere #afterHelp{display:flex;flex-direction:column}
-  .helphere #afterHelp>.wait{order:-3}
-  .helphere #afterHelp>.campus{order:-2}
-  /* phones (April, 2026-11-30): link, invite friends, then organizing and Discord, and the share previews last */
-  .helphere .mylink,.helphere .sidecol{display:contents}
-  .helphere #sharePop{order:5;margin-top:26px} /* under the personal link */
-  .helphere #spread{order:2;margin-top:14px} /* close under the invite box */
-  .helphere #shareRow{order:3;margin-top:36px}
-  .helphere .linkpart{order:4;margin-top:36px} /* phones (April, 2026-12-01): the personal link last */
+@media (max-width:1239px) and (min-width:700px){
+  #statSide{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:26px;padding-bottom:16px}
+  #statSide .shead,#statSide .suni{grid-column:1/-1}
+  #statSide .srow{flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+  #statSide .sgap{margin-top:0}
 }
+@media (max-width:1040px){
+  .helphere .bands{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .helphere #bandStory{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:700px){
+  .helphere .bands{grid-template-columns:minmax(0,1fr)}
+  .helphere #bandStory{grid-column:auto;grid-row:auto}
+  .helphere .band{padding:22px 18px 24px}
+  .helphere .band .scard{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+/* in the sign-up window the bands fall away: the pieces stack in the window's own order, without the labels */
+.signdlg .bands,.signdlg .band{display:contents}
+.signdlg .blab,.signdlg .scap,.signdlg #statSide{display:none}
 }
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
 .helphere .helptop>.muted{margin:0 0 28px}
@@ -409,7 +480,7 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 .signdlg #afterHelp{display:flex;flex-direction:column}
 .signdlg #afterHelp .mylink,.signdlg #afterHelp .sidecol{display:contents}
 .signdlg #afterHelp>.wait{order:-3}.signdlg #afterHelp>.campus{order:-2}
-.signdlg .linkpart{order:1}.signdlg #sharePop{order:2;margin-top:26px}.signdlg #spread{order:3;margin-top:26px}.signdlg #shareRow{order:4;margin-top:30px}
+.signdlg .linkpart{order:1}.signdlg #sharePop{order:2;margin-top:26px}.signdlg #spread{order:3;margin-top:26px}.signdlg #dscAfter{order:3}.signdlg #shareRow{order:4;margin-top:30px}
 /* the fade at the foot of the popup: a sticky box stops at the popup's bottom padding, so it is pushed down by that
    padding (30px, 24px on phones); at 0 it sat as a dark band across the form with content showing under it */
 .signdlg::after{content:"";position:sticky;bottom:-30px;display:block;height:64px;margin:-64px -44px 0;pointer-events:none;
@@ -1137,6 +1208,13 @@ footer{padding:22px 0 36px}
   .helphere #spread>.opt{margin-top:0}
   .helphere #dscAfter{margin-top:28px}
 }
+/* neutral hairlines across the page (April, 2026-12-08): the same ruled look as the share bands, in the page's own
+   line colour rather than gold: above each question on the about and privacy pages, above each results heading,
+   above the comment box under the signature, and above the footer */
+.about:not(#letter) h2{border-top:1px solid var(--line2);padding-top:28px}
+.results h2{border-top:1px solid var(--line2);padding-top:30px}
+body.launched #helpHere{border-top:1px solid var(--line2);padding-top:30px;margin-top:8px}
+footer .foot{border-top:1px solid var(--line2);padding-top:22px}
 </style>
 </head>
 <body class="cdhead">
@@ -1308,11 +1386,17 @@ footer{padding:22px 0 36px}
           <div class="campus">
             <p class="campushead">Help us spread the word</p>
           </div>
+          <div class="opts" id="spread"></div>
           <div class="pop" id="leadPop"><div><div class="leadtext">
             <p class="hint">Thank you. Your name will be marked as a <a href="#organizers">campus organizer</a> on the public list, and we'll be in touch about next steps.</p>
             <p class="hint dsc"><b>Next step: join our Discord server.</b> You'll be introduced to campus organizers at other universities and be able to meet people from your own.</p>
           </div></div></div>
-          <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Please join our Discord to talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
+          <!-- three ruled bands (April, 2026-12-08): share your link, post a story, join the community. In the sign-up
+               window the bands fall away and the pieces keep their old order -->
+          <aside id="statSide" aria-label="Your numbers"></aside>
+          <div class="bands">
+          <section class="band" id="bandLink">
+            <div class="blab"><span class="bnum" aria-hidden="true">1</span><div><h3 class="btitle">Share your link</h3><p class="bdesc">Everyone who signs from it counts toward your reach.</p></div></div>
           <div class="mylink">
             <div class="linkpart">
               <p class="lab">Your personal link</p>
@@ -1321,8 +1405,6 @@ footer{padding:22px 0 36px}
               <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
               <div class="reach" id="reach"></div>
             </div>
-            <!-- the right column on computers: inviting friends, then the two share previews -->
-          <div class="sidecol">
           <!-- email friends an invitation: always shown, under the link -->
             <div class="invbox sharebit" id="sharePop">
               <p class="invhead"><span class="invlab"><label class="lab" for="inInvites">Email your friends</label><span class="qwrap" id="invQ"><button type="button" class="qmark" aria-label="How inviting works" aria-expanded="false" aria-controls="inviteNote">?</button><span class="qtip" id="inviteNote" role="tooltip" hidden>We'll send each of them one email with your name and your link. If someone is already invited or signed up, we'll skip them and let you know.</span></span></span><span class="lab invleft" id="invLeft">0/20 people</span></p>
@@ -1330,6 +1412,12 @@ footer{padding:22px 0 36px}
               <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Mention my name in the email</span></button>
               <p class="hint" id="inviteMsg" role="status"></p>
             </div>
+          </div>
+          </section>
+          <section class="band" id="bandStory">
+            <div class="blab"><span class="bnum" aria-hidden="true">2</span><div><h3 class="btitle">Post a story</h3><p class="bdesc">Five backgrounds, ready to post.</p></div></div>
+            <!-- the right column on computers: inviting friends, then the two share previews -->
+          <div class="sidecol">
           <!-- two previews: the message friends get (sent by text, WhatsApp or Threads) and the Instagram story, its three
                backgrounds fanned out; the one in front is the one shared -->
           <div class="share" id="shareRow">
@@ -1337,18 +1425,25 @@ footer{padding:22px 0 36px}
               <div class="fan" id="storyFan" role="group" aria-label="Story backgrounds"></div>
               <!-- every way to share under the Instagram stories: Instagram across, then three tiles (April, 2026-12-01) -->
               <div class="stiles">
+                <p class="scap">Pick a background, then post it</p>
                 <button class="btn igbtn" type="button" id="shInsta"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></button>
+                <p class="scap">Or send your link directly</p>
                 <a class="btn ghost" id="shSms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Text</span></a>
                 <a class="btn ghost" id="shWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
                 <a class="btn ghost" id="shThreads" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a>
                 <!-- a poster for their campus, with their university's own QR code (assets/poster.js; April, 2026-12-06) -->
+                <p class="scap scap-ps">Put one up on campus</p>
                 <button class="btn ghost psbtn" type="button" id="shPoster" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"/></svg><span>Print a campus poster</span></button>
               </div>
             </div>
           </div>
           </div>
+          </section>
+          <section class="band" id="bandDsc">
+            <div class="blab"><span class="bnum" aria-hidden="true">3</span><div><h3 class="btitle">Join the community</h3><p class="bdesc">Meet the students behind the letter.</p></div></div>
+          <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Please join our Discord to talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
+          </section>
           </div>
-          <div class="opts" id="spread"></div>
         </div>
         <p class="signed" id="afterMine"><span id="mineText"></span><span class="acts"><button type="button" class="link" id="btnEdit">Edit my answers</button><button type="button" class="link" id="btnRemove">Remove me</button></span></p>
         <p class="signed" id="removeRow" hidden><span>Remove your sign-up? This deletes your answers and can't be undone.</span><span class="acts"><button type="button" class="link" id="btnRemoveYes">Yes, remove me</button><button type="button" class="link" id="btnRemoveNo">Keep it</button></span></p>
@@ -1732,7 +1827,6 @@ function buildForm(){
     sp.appendChild($(s.pop));spreadBtns[s.id]=b;
     if(s.id==="lead"){var full=mk("p","hint");full.id="leadFull";full.hidden=true;sp.appendChild(full);}});
   /* the Discord button comes last, after both offers: organize, invite friends, then join Discord */
-  sp.appendChild($("dscAfter"));
   renderNav();
 }
 function renderNav(){
@@ -2189,6 +2283,18 @@ function paintReach(){var box=$("reach");if(!box)return;
   box.appendChild(top);box.appendChild(line);
   if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
   REACHWAS=d;paintThReach();}
+/* the sidebar beside the share cards (April, 2026-12-08; an experiment): your university, how many have signed and are
+   in the Discord from it, and how far your own link has gone. The Discord figure for one university is only shown
+   from five people up, as in the line under the Discord button. */
+function paintSide(){var box=$("statSide");if(!box)return;clear(box);var u=S.mine;if(!u)return;
+  var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length,all=Math.max(DPROOF.total||0,DPROOF.server||0);
+  function row(label,v,cls){var r=mk("div","srow"+(cls?" "+cls:""));r.appendChild(mk("span",null,label));r.appendChild(mk("b",null,num(v)));box.appendChild(r);}
+  box.appendChild(mk("p","shead","Your university"));box.appendChild(mk("p","suni",u.name||"Your university"));
+  row(launched()?"have signed from here":"have signed up from here",uniCount(u.dom));
+  if(DPROOF.uni>=5)row("from here are in our Discord",DPROOF.uni);else if(all>=20)row("students are in our Discord",all);
+  box.appendChild(mk("p","shead sgap","Your reach"));
+  row("joined from your link",d);row("total downstream",t);row(n===1?"university reached":"universities reached",n);}
+(function(){var a=paintReach,b=paintDproof;paintReach=function(){a();paintSide();};paintDproof=function(){b();paintSide();};})();
 /* the form folds away once submitted; Edit my answers brings it back */
 function fold(el,open){
   if(el.classList.contains("open")===open)return;
@@ -2899,12 +3005,24 @@ if(CFG.dev){(function(){var q=mk("button",null,"Quick sign-up");q.type="button";
   /* launch-day rehearsal: one press turns the local "launch" switch on or off (the page reloads in that state), and
      "Panel" opens tools/launch.html. The label is right once the switches have loaded. */
   var r=mk("button",null,"Rehearsal"),pn=mk("a",null,"Panel");r.type="button";r.title="Turn the launch-day rehearsal on or off (local database only)";
-  r.style.cssText=q.style.cssText;r.style.left="228px";pn.href="tools/launch.html";pn.title="Open the rehearsal panel (send emails, add signatures, reset)";
+  r.style.cssText=q.style.cssText;r.style.left="228px";pn.href="tools/launch.html";pn.target="_top";var framed=window.top!==window; /* inside the panel already: no Panel button */pn.title="Open the rehearsal panel (send emails, add signatures, reset)";
   pn.style.cssText=q.style.cssText;pn.style.left="378px";pn.style.textDecoration="none";pn.hidden=true;
-  function lab(){var on=launched();r.textContent=on?"Rehearsal: on":"Rehearsal: off";r.style.borderColor=on?"var(--star)":"";r.style.color=on?"var(--star)":"";pn.hidden=!on;pn.style.left=(228+r.offsetWidth+8)+"px";}
+  function lab(){var on=launched();r.textContent=on?"Rehearsal: on":"Rehearsal: off";r.style.borderColor=on?"var(--star)":"";r.style.color=on?"var(--star)":"";pn.hidden=!on||framed;pn.style.left=(228+r.offsetWidth+8)+"px";}
   r.addEventListener("click",function(){var to=!launched();r.disabled=true;sb.rpc("dev_admin_set_switch",{p_name:"launch",p_shown:to}).then(function(x){
     if(x.error){r.disabled=false;r.textContent="Rehearsal: not set up";return;}location.href=location.pathname;});});
-  document.body.appendChild(r);document.body.appendChild(pn);lab();setInterval(lab,1500);
+  /* "Play release" runs the transformation here without waiting for the real hour: the page goes back to the day
+     before for a six-second countdown, then the release plays and the local "launch" switch is left on. */
+  var pr=mk("button",null,"Play release");pr.type="button";pr.title="Play the countdown ending and the letter appearing (local only)";pr.style.cssText=q.style.cssText;
+  function playRelease(){if(RELPLAY||RELSIM)return;RELSIM=true;var real=RELEASE,after=Object.assign({},S.show3,{launch:true});
+    var dl=$("sigThanks");if(dl&&dl.open)dl.close();S.sigShown=false;
+    S.show3=Object.assign({},S.show3,{launch:false,countdown:true});RELEASE=Date.now()+6000;renderAll();
+    setTimeout(function(){try{$("countdown").scrollIntoView({block:"center",behavior:"smooth"});}catch(x){}},60);
+    setTimeout(function(){RELSIM=false;releaseMoment(function(){RELEASE=real;S.show3=after;renderAll();});
+      sb.rpc("dev_admin_set_switch",{p_name:"launch",p_shown:true}).then(function(){},function(){});},6100);}
+  pr.addEventListener("click",playRelease);document.body.appendChild(pr);
+  if(/[?&]playrelease\b/.test(location.search))setTimeout(playRelease,1800);
+  var lab0=lab;lab=function(){lab0();var last=pn.hidden?r:pn;pr.style.left=(last.offsetLeft+last.offsetWidth+8)+"px";};
+  document.body.appendChild(r);document.body.appendChild(pn);lab();setInterval(function(){lab();},1500);
   var again=false;try{again=!!sessionStorage.getItem("off_quick");sessionStorage.removeItem("off_quick");}catch(x){}
   if(again)setTimeout(quickSignup,1200);})();}
 /* fill the form from a stored entry: a returning visitor, or someone arriving from the emailed link */
@@ -2983,7 +3101,7 @@ var RELEASE=Date.UTC(2026,11,9,20,0,0),cdTimer=null;
   if(/\s/.test(p.timeZoneName||""))new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"}).formatToParts(d).forEach(function(x){if(x.type==="timeZoneName")p.timeZoneName=x.value;});
   $("cdWhen").textContent=p.weekday+", "+p.month+" "+p.day+", "+p.hour+(p.minute&&p.minute!=="00"?":"+p.minute:"")+" "+p.dayPeriod+" "+p.timeZoneName;
 }catch(x){}})();
-function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0&&!launched();$("countdown").hidden=!on;$("cdTop").hidden=!on;
+function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>-600000&&!launched();left=Math.max(0,left);$("countdown").hidden=!on;$("cdTop").hidden=!on;
   if(!on){clearInterval(cdTimer);cdTimer=null;return;}
   var t=Math.floor(left/1000),two=function(n){return(n<10?"0":"")+n;};
   $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=two(Math.floor(t/3600)%24);$("cdM").textContent=two(Math.floor(t/60)%60);$("cdS").textContent=two(t%60);
@@ -3070,7 +3188,83 @@ document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.targe
 document.addEventListener("focusin",function(e){if(fbOn()&&e.target.closest&&e.target.closest(FBSEL))fbShow(e.target,false);});
 document.addEventListener("focusout",fbHide);
 addEventListener("scroll",fbHide,{passive:true});
-function loadSwitches(){if(!S.live||PLIVE){paintSupporters();return;}sb.rpc("page_switches").then(function(r){if(r.error||!r.data)return;S.show3=r.data;renderAll();},function(){});}
+/* ---------- the release: the countdown ends and the letter appears ----------
+   Plays for anyone who has the page open when the "launch" switch turns on (not for someone who arrives afterwards).
+   swap() is called at the brightest moment, behind the curtain, and puts the page in its released state. */
+var RELPLAY=false,RELSIM=false,SWSEEN=false;
+function releaseMoment(swap){if(RELPLAY)return;
+  if(CALM||!document.body.animate){swap();return;}
+  RELPLAY=true;var row=document.querySelector("#countdown .cdrow"),src=$("cdS"),vw=innerWidth,vh=innerHeight,
+      rr=row&&!$("countdown").hidden?row.getBoundingClientRect():null,cs=src?getComputedStyle(src):null;
+  var ov=mk("div","relov"),cd=mk("div","relcd"),cv=mk("canvas"),ti=mk("div","reltitle","Our Futures First"),sub=mk("div","relsub","Letter Released");
+  ["0","00","00","00"].forEach(function(x,i){if(i)cd.appendChild(mk("i",null,":"));cd.appendChild(mk("b",null,x));});
+  if(cs){cd.style.fontFamily=cs.fontFamily;cd.style.fontWeight=cs.fontWeight;cd.style.fontSize=cs.fontSize;}
+  ov.setAttribute("aria-hidden","true");ov.appendChild(cv);ov.appendChild(cd);ov.appendChild(ti);ov.appendChild(sub);document.body.appendChild(ov);
+  /* the countdown: from its own place and size (if it is on screen) to the exact middle of the screen, as big as fits */
+  var cw=cd.offsetWidth,ch=cd.offsetHeight,sc=Math.min(vw*.8/cw,vh*.5/ch),seen=rr&&rr.width&&rr.bottom>0&&rr.top<vh,
+      mid="translate(-50%,-50%) ",from=seen?"translate("+(rr.left+rr.width/2-vw/2)+"px,"+(rr.top+rr.height/2-vh/2)+"px) "+mid+"scale(1)":mid+"scale(.6)";
+  if(seen)row.style.visibility="hidden";
+  void ov.offsetWidth;ov.classList.add("go");
+  cd.animate([{transform:from,opacity:seen?1:0},{transform:mid+"scale("+sc+")",opacity:1}],{duration:1200,easing:"cubic-bezier(.7,0,.2,1)",fill:"both"});
+  /* the points of a line of text drawn in the middle of the screen: where the stars start from and where they gather */
+  function points(text,font,px,gap,maxW){var c=document.createElement("canvas"),x=c.getContext("2d");c.width=vw;c.height=vh;
+    x.font=font;var w=x.measureText(text).width;if(maxW&&w>maxW){font=font.replace(/([\d.]+)px/,function(m,n){return n*maxW/w+"px";});x.font=font;}
+    x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff";x.fillText(text,vw/2,vh/2);
+    var d=x.getImageData(0,0,vw,vh).data,out=[];for(var yy=0;yy<vh;yy+=gap)for(var xx=0;xx<vw;xx+=gap)if(d[(yy*vw+xx)*4+3]>120)out.push([xx+(Math.random()-.5)*gap*.6,yy+(Math.random()-.5)*gap*.6]);
+    return out;}
+  var tcs=getComputedStyle(ti),tpx=parseFloat(tcs.fontSize),tfont="400 "+tpx+"px "+tcs.fontFamily,
+      cfont=(cs?cs.fontWeight:"400")+" "+(cs?parseFloat(cs.fontSize)*sc:120)+"px "+(cs?cs.fontFamily:"serif");
+  var T0=1250,TA=520,TB=2300,TSET=T0+TA+TB+380,TFLY=TSET+1900,FLY=1200,P=[],raf=0,t0=performance.now(),dpr=Math.min(devicePixelRatio||1,2),g=cv.getContext("2d");
+  cv.width=vw*dpr;cv.height=vh*dpr;
+  /* a star is a soft point of light, a few of them with a fine four-pointed flare; drawn once, then stamped */
+  function sprite(rgb,flare){var c=document.createElement("canvas"),n=64,x=c.getContext("2d");c.width=c.height=n;
+    var gr=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);gr.addColorStop(0,"rgba("+rgb+",1)");gr.addColorStop(.16,"rgba("+rgb+",.8)");gr.addColorStop(.4,"rgba("+rgb+",.14)");gr.addColorStop(1,"rgba("+rgb+",0)");
+    x.fillStyle=gr;x.fillRect(0,0,n,n);
+    if(flare){var l=x.createLinearGradient(0,0,n,0);l.addColorStop(0,"rgba("+rgb+",0)");l.addColorStop(.5,"rgba("+rgb+",.9)");l.addColorStop(1,"rgba("+rgb+",0)");
+      x.fillStyle=l;x.fillRect(0,n/2-.6,n,1.2);x.translate(n/2,n/2);x.rotate(Math.PI/2);x.translate(-n/2,-n/2);x.fillRect(0,n/2-.6,n,1.2);}
+    return c;}
+  var SPR=[sprite("236,190,104",false),sprite("244,240,228",false),sprite("240,204,132",true)];
+  function build(){var gap=vw<700?2:3,tg=points("Our Futures First",tfont,tpx,gap),sr=points("0:00:00:00",cfont,0,gap+2,vw*.8);
+    if(!sr.length)sr=[[vw/2,vh/2]];while(tg.length>3200){gap+=1;tg=points("Our Futures First",tfont,tpx,gap);}
+    var reach=Math.max(vw,vh)*.42;
+    tg.forEach(function(t){var s0=sr[(Math.random()*sr.length)|0],an=Math.atan2(s0[1]-vh/2,s0[0]-vw/2)+(Math.random()-.5)*1.7,R=30+Math.pow(Math.random(),1.5)*reach,fl=Math.random()<.05;
+      P.push({sx:s0[0],sy:s0[1],bx:Math.cos(an)*R,by:Math.sin(an)*R*.72,tx:t[0],ty:t[1],d:Math.random()*520,arc:(Math.random()-.5)*110,tau:300+Math.random()*380,
+        r:fl?16+Math.random()*14:4.5+Math.random()*5.5,sp:fl?2:(Math.random()<.5?0:1),ph:Math.random()*6.28,tw:120+Math.random()*220});});}
+  function eio(u){return u<.5?16*u*u*u*u*u:1-Math.pow(-2*u+2,5)/2;}
+  function frame(now){var t=now-t0-T0;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,vw,vh);if(t<0){raf=requestAnimationFrame(frame);return;}
+    /* the stars stay on the letters while the words come up through them, then thin out slowly */
+    var fade=t>TA+TB+500?Math.max(0,1-(t-TA-TB-500)/1700):1;if(fade<=0)return;
+    g.globalCompositeOperation="lighter";
+    for(var i=0;i<P.length;i++){var p=P[i],e=1-Math.exp(-t/p.tau),bx=p.sx+p.bx*e+p.bx*.00006*t,by=p.sy+p.by*e+p.by*.00006*t,
+        w=eio(Math.max(0,Math.min(1,(t-TA-p.d)/(TB-p.d*.4)))),k=Math.sin(Math.PI*w)*p.arc,dx=p.tx-bx,dy=p.ty-by,L=Math.hypot(dx,dy)||1,
+        x=bx+dx*w-dy/L*k,y=by+dy*w+dx/L*k,tw=.7+.3*Math.sin(now/p.tw+p.ph),sz=p.r*(1-.45*w)*(p.sp===2?tw:1);
+      g.globalAlpha=fade*tw*Math.min(1,t/450)*(p.sp===2?1-.6*w:1);g.drawImage(SPR[p.sp],x-sz,y-sz,sz*2,sz*2);}
+    g.globalAlpha=1;raf=requestAnimationFrame(frame);}
+  var fonts=document.fonts&&document.fonts.load?document.fonts.load(tfont,"Our Futures First").catch(function(){}):Promise.resolve();
+  fonts.then(function(){try{build();}catch(x){P=[];}raf=requestAnimationFrame(frame);});
+  /* zero: the figures give way to the stars; behind the curtain the page becomes the released page */
+  setTimeout(function(){cd.animate([{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(10px)"}],{duration:650,easing:"ease-out",fill:"both"});
+    document.body.classList.add("relhold");try{swap();}catch(x){}if(row)row.style.visibility="";window.scrollTo(0,0);},T0);
+  /* the stars have gathered: the words themselves come up through them, and the line under them */
+  setTimeout(function(){ti.animate([{opacity:0,filter:"blur(5px)"},{opacity:1,filter:"blur(0)"}],{duration:1500,easing:"ease-in-out",fill:"both"});
+    sub.style.marginTop=(ti.offsetHeight/2+22)+"px";setTimeout(function(){sub.classList.add("on");},900);},T0+TA+TB-250);
+  /* the words float to their place in the page's title while the curtain lifts */
+  setTimeout(function(){var h=document.querySelector(".sigtitle"),tr=null;
+    if(h&&h.firstChild&&h.offsetParent){var s=h.textContent,k=s.indexOf("Our Futures First"),rg=document.createRange();
+      if(k>=0&&h.firstChild.nodeType===3){rg.setStart(h.firstChild,k);rg.setEnd(h.firstChild,k+17);if(rg.getClientRects().length===1)tr=rg.getBoundingClientRect();}
+      if(!tr){var hr=h.getBoundingClientRect();tr={left:hr.left,top:hr.top,width:Math.min(hr.width,ti.offsetWidth*.5),height:hr.height};}}
+    sub.classList.remove("on");ov.classList.add("out");document.body.classList.add("relin");
+    if(tr){var k2=tr.width/ti.offsetWidth,dx=tr.left+tr.width/2-vw/2,dy=tr.top+tr.height/2-vh/2;
+      ti.animate([{transform:"translate(-50%,-50%) scale(1)"},{transform:"translate(-50%,-50%) translate("+dx+"px,"+dy+"px) scale("+k2+")"}],{duration:FLY,easing:"cubic-bezier(.6,0,.2,1)",fill:"both"});}
+    setTimeout(function(){document.body.classList.remove("relhold");if(h)h.animate([{opacity:0},{opacity:1}],{duration:350});
+      ti.animate([{opacity:1},{opacity:0}],{duration:350,fill:"both"});},FLY-40);
+    setTimeout(function(){cancelAnimationFrame(raf);ov.remove();RELPLAY=false;},FLY+420);
+    setTimeout(function(){document.body.classList.remove("relin");},FLY+1900);},TFLY);}
+function loadSwitches(){if(!S.live||PLIVE){paintSupporters();return;}if(RELPLAY||RELSIM)return;sb.rpc("page_switches").then(function(r){if(r.error||!r.data||RELPLAY||RELSIM)return;
+  var turning=SWSEEN&&!launched()&&!!r.data.launch;SWSEEN=true;
+  if(turning)releaseMoment(function(){S.show3=r.data;renderAll();});else{S.show3=r.data;renderAll();}},function(){});}
+/* around the release hour the switch is asked for every 10 seconds (every 30 otherwise), so the moment arrives promptly */
+setInterval(function(){if(!launched()&&Math.abs(RELEASE-Date.now())<600000)loadSwitches();},10000);
 function renderAll(){$("previewNote").hidden=S.live&&!PLIVE;paintSwitches();paintSupporters();paintSuggest();renderWidget();updateResults();renderAfter();}
 function loadBoard(){return sb.rpc("board").then(function(r){if(!r.error&&r.data){S.remote=r.data;renderAll();}else if(!S.remote.total)setTimeout(loadBoard,3000);});}
 buildForm();buildResults();showUni(null,false);route();paintShow();loadMap();
