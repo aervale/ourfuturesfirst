@@ -653,3 +653,5 @@ that makes it true.
   code (`paintDcount`, `.dcount`). It only labelled "Join our Discord" buttons outside the after-sign-up box, and none
   were left, so it did nothing. The `page_switches` row and its name in the check constraint stay in the database
   (harmless, nothing reads them); drop them in a later migration if wanted.
+
+- 2026-12-08 April: letter text replaced again ("…Unconstrained powerful AI casts a shadow on this future by threatening catastrophe and the disempowerment of humanity. / We demand the U.S. government prevent AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first."). Still split at "We demand"; "Last updated" says December 8. Not changed: `tools/story-stardust.html` and `social/templates/posts.html` still quote the older wording. Committed by index blob so the launch-day draft sitting uncommitted in the working tree was left out.
