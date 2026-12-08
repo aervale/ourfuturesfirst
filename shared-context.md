@@ -693,3 +693,10 @@ that makes it true.
   letter and the map (with the counts) share one shaded panel with a gold bar on its left (`.banner .wrap::before`, wide
   screens; on phones the letter alone has the bar). Localhost only: a "Rehearsal: on/off" pill flips the local `launch`
   switch (`dev_admin_set_switch`) and "Panel" opens `tools/launch.html`.
+  Third push to `release-day` the same day (April's later choices; these replace the shared panel above): the shading
+  and gold bar are on the letter only, not the map. Beside the signature: email box, Send, Copy link and a colourful
+  "Instagram story" button; "Email your friends" lower down is hidden after launch (`body.launched #sharePop`), and the
+  countdown's empty row is gone so the public comment sits closer. Signing is about twice as fast, scrolls the screen to
+  the signature, then opens a thank-you window (`#sigThanks`, `sigThanks()`): big reach numbers (joined from your link,
+  total downstream, universities), an email box, and the page's own `#shareRow` (story fan and share buttons) moved in
+  while it is open and put back on close, plus Copy link. It opens only at the moment of signing.

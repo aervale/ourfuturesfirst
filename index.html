@@ -149,13 +149,11 @@ body.launched .bhead>.sub:not(.sub2){margin-top:36px}
   /* the map is centred on the letter's box, with the counts hanging under it */
   body.launched .sigview{display:contents}
   body.launched .sigview>*{grid-column:1}
-  body.launched .banner .hero{grid-column:2;grid-row:2;align-self:center;margin-top:26px;padding:18px 0 14px}
+  body.launched .banner .hero{grid-column:2;grid-row:2;align-self:center;margin-top:26px}
+  body.launched:not(:has(#sigSign:not([hidden]))) .banner .hero .tally{position:absolute;top:100%;left:0;right:0}
   body.launched .sigview>#sigSign{grid-column:1/-1}
   body.launched .sigshare{max-width:none}
-  /* one shaded panel, with the gold bar on its left, behind both the letter and the map */
-  body.launched .banner .wrap::before{content:"";grid-column:1/-1;grid-row:2;align-self:stretch;margin:26px -20px 0 0;border-left:4px solid var(--star);border-radius:0 var(--r) var(--r) 0;background:color-mix(in srgb,var(--star) 6%,transparent);pointer-events:none}
-  body.launched .sigletter{border-left:0;background:none;padding-left:32px}
-  body.launched .sigtitle{grid-row:1}body.launched .sigletter{grid-row:2;align-self:center}body.launched .voiceslot{grid-row:3}body.launched .sigview>#sigSign{grid-row:4}
+  body.launched .sigtitle{grid-row:1}body.launched .sigletter{grid-row:2}body.launched .voiceslot{grid-row:3}body.launched .sigview>#sigSign{grid-row:4}
   body.launched .bhead>.sub{grid-column:1/-1;max-width:none}}
 .sigletter{margin:26px 0 0;padding:0;border:0;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--ink);text-align:left}
 .sigletter .lp{display:block;height:.9em}
@@ -173,7 +171,42 @@ body.launched .banner .wrap{align-items:start}
 /* beside the signature: "Share to three friends!" with a box for their email addresses */
 .sigdone{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 32px}
 .sigshare{flex:1 1 230px;min-width:0;max-width:420px;margin-top:34px;display:grid;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .7s ease .25s,transform .7s ease .25s}
-.sigshare .lab{color:var(--star)}
+.sigshare .lab,.siginsta .lab{color:var(--star)}
+.siginsta{flex:0 0 auto;margin-top:34px;display:grid;gap:8px;justify-items:start;opacity:0;transition:opacity .7s ease .4s}
+.sigview.done .siginsta,.sigview.still .siginsta{opacity:1}
+.sigshare .linkrow .btn,.siginsta .btn{white-space:nowrap}
+body.launched #sharePop{display:none} /* the email box now sits beside the signature */
+/* the email box and its three buttons in one row, a small gap between them. "Instagram story" opens the same story
+   window as the share button further down. */
+.sigshare .linkrow{display:flex;gap:8px}.sigshare .linkrow>*{min-height:46px}
+.sigshare .linkrow input{flex:1 1 0;min-width:0}.sigshare .linkrow .btn{flex:0 0 auto;width:auto}
+#btnInsta3{color:#fff;font-weight:700;border-color:transparent;background:linear-gradient(45deg,#f9a03f,#f0643c 25%,#dc2743 50%,#cc2366 75%,#9b36b7) border-box}
+#btnInsta3:hover{filter:brightness(1.1)}
+/* phones: the box on top, Send and Copy link side by side under it, Instagram across the bottom */
+@media (max-width:640px){.sigshare{flex-basis:100%}.sigshare .linkrow{flex-wrap:wrap}
+  .sigshare .linkrow input{flex:0 0 100%}.sigshare .linkrow .btn{flex:1 1 0;padding:0 8px;text-align:center}
+  .sigshare .linkrow>:last-child{flex:0 0 100%}}
+/* the thank-you window that opens once the signature is written: every way to share, in one place */
+#sigThanks{position:fixed;border:1px solid var(--line2);border-radius:14px;background:var(--pop);color:var(--ink);padding:30px 26px 24px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55);text-align:center}
+#sigThanks[open]{animation:storyin .45s cubic-bezier(.2,.9,.3,1.15)}
+#sigThanks::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#sigThanks .x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--inset);border:0;color:var(--mute);font-size:20px;cursor:pointer;line-height:1}
+#sigThanks .x:hover{color:var(--ink);background:var(--hover)}
+#sigThanks .lab{display:block;color:var(--star)}
+#sigThanks h2{font-size:30px;margin:8px 0 8px}
+#sigThanks .thmeta{margin:0 0 6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#sigThanks .thask{margin:0 0 18px;color:var(--mute)}
+#sigThanks .linkrow{display:flex;gap:8px;text-align:left}#sigThanks .linkrow input{flex:1 1 0;min-width:0}#sigThanks .linkrow>*{min-height:46px}
+#sigThanks .hint{margin:6px 0 0;min-height:1.3em;text-align:left}#sigThanks .hint.ok{color:var(--star)}
+#sigThanks .threach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:14px 8px;border:1px solid color-mix(in srgb,var(--star) 45%,transparent);border-radius:var(--rc);background:color-mix(in srgb,var(--star) 6%,transparent)}
+#sigThanks .threach div{display:grid;gap:4px;justify-items:center}
+#sigThanks .threach b{font-family:var(--head);font-weight:400;font-size:40px;line-height:1;color:var(--star)}
+#sigThanks .threach span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.35}
+#sigThanks #thShare .share{margin-top:6px;display:block}
+#sigThanks #thCopy{width:100%;margin-top:6px;text-align:center}
+@media (max-width:560px){#sigThanks{margin:auto 0 0;width:100%;max-width:none;border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+/* after launch the countdown's empty row goes, so what follows the explanation (the public comment) sits close under it */
+body.launched #cdWrap{display:none}body.launched .wrap.voice2{padding-top:8px}
 .sigshare .hint{margin:0}.sigshare .hint.ok{color:var(--star)}
 .sigview.done .sigshare,.sigview.still .sigshare{opacity:1;transform:none}
 .sigsign{margin-top:28px;display:inline-grid;justify-items:start;max-width:100%}
@@ -186,9 +219,9 @@ body.launched .banner .wrap{align-items:start}
 .sigstroke{display:block;height:2px;width:100%;margin-top:-6px;border-radius:2px;background:linear-gradient(90deg,#DDA23F,#F6D27A 55%,rgba(246,210,122,0));transform:scaleX(0);transform-origin:left center}
 .sigmeta{flex:0 0 100%;margin:8px 0 0;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
 .sigview.go .sigby{opacity:1}
-.sigview.go .signame{animation:sigwrite var(--wt,1800ms) cubic-bezier(.4,.05,.3,1) .9s forwards}
-.sigview.go .sigpen{animation:sigpen var(--wt,1800ms) cubic-bezier(.4,.05,.3,1) .9s forwards,sigwob .32s ease-in-out .9s infinite alternate}
-.sigview.go .sigstroke{animation:sigline .9s cubic-bezier(.2,.7,.2,1) calc(.9s + var(--wt,1800ms)) forwards}
+.sigview.go .signame{animation:sigwrite var(--wt,1000ms) cubic-bezier(.4,.05,.3,1) .25s forwards}
+.sigview.go .sigpen{animation:sigpen var(--wt,1000ms) cubic-bezier(.4,.05,.3,1) .25s forwards,sigwob .32s ease-in-out .25s infinite alternate}
+.sigview.go .sigstroke{animation:sigline .5s cubic-bezier(.2,.7,.2,1) calc(.25s + var(--wt,1000ms)) forwards}
 .sigview.done .sigmeta{opacity:1;transform:none}
 .sigview.still .sigby,.sigview.still .sigmeta{opacity:1;transform:none;transition:none}
 .sigview.still .signame{clip-path:none;animation:none}.sigview.still .sigstroke{transform:none;animation:none}.sigview.still .sigpen{display:none}
@@ -1139,8 +1172,9 @@ footer{padding:22px 0 36px}
               <i class="sigstroke" aria-hidden="true"></i></div>
             <!-- invitations go out by email from the project's address, like "Email your friends" further down (send_invites) -->
             <div class="sigshare"><label class="lab" for="inInv3">Share to three friends!</label>
-              <div class="linkrow"><input type="text" id="inInv3" autocomplete="off" placeholder="friend@gmail.com, classmate@university.edu"><button class="btn" type="button" id="btnInv3">Send</button></div>
+              <div class="linkrow"><input type="text" id="inInv3" autocomplete="off" placeholder="friend@gmail.com, classmate@university.edu"><button class="btn" type="button" id="btnInv3">Send</button><button class="btn ghost" type="button" id="btnCopy3">Copy link</button><button class="btn" type="button" id="btnInsta3">Instagram story</button></div>
               <p class="hint" id="inv3Msg" role="status"></p></div>
+
             <p class="sigmeta" id="sigMeta" role="status"></p>
           </div>
         </div>
@@ -1513,6 +1547,21 @@ footer{padding:22px 0 36px}
   <span class="by">Run by students at U.S. universities.</span>
 </div></footer>
 
+<dialog id="sigThanks" aria-labelledby="thHead">
+  <button type="button" class="x" id="thX" aria-label="Close">&times;</button>
+  <span class="lab">Signed</span>
+  <h2 id="thHead">Thank you for signing.</h2>
+  <p class="thmeta" id="thMeta"></p>
+  <p class="thask">Now pass it on. Every signature makes it harder to ignore.</p>
+  <!-- their reach so far, in big numbers (the same counts as "Your personal link" further down) -->
+  <div class="threach" id="thReach" role="group" aria-label="Your reach"><div><b id="thR1">0</b><span>joined from your link</span></div><div><b id="thR2">0</b><span>total downstream</span></div><div><b id="thR3">0</b><span id="thR3l">universities</span></div></div>
+  <div class="linkrow"><input type="text" id="inInv4" autocomplete="off" aria-label="Email three friends" placeholder="friend@gmail.com, classmate@university.edu"><button class="btn" type="button" id="btnInv4">Send</button></div>
+  <p class="hint" id="inv4Msg" role="status"></p>
+  <!-- the Instagram stories fanned out and the share buttons under them are the page's own (#shareRow), moved in here
+       while the window is open and put back when it closes -->
+  <div id="thShare"></div>
+  <button type="button" class="btn ghost" id="thCopy">Copy link</button>
+</dialog>
 <dialog id="story" aria-label="Your Instagram story">
   <button type="button" class="x" id="storyX" aria-label="Close">&times;</button>
   <span class="lab">Instagram</span>
@@ -2139,7 +2188,7 @@ function paintReach(){var box=$("reach");if(!box)return;
   line.appendChild(mk("b",null,num(n)));line.appendChild(document.createTextNode(n===1?" university.":" universities."));
   box.appendChild(top);box.appendChild(line);
   if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
-  REACHWAS=d;}
+  REACHWAS=d;paintThReach();}
 /* the form folds away once submitted; Edit my answers brings it back */
 function fold(el,open){
   if(el.classList.contains("open")===open)return;
@@ -2187,24 +2236,34 @@ function sigStay(){clearTimeout(sigStayT);sigStayT=setTimeout(function(){if(S.si
   var name=($("inName").value||"").trim().replace(/\s+/g," "),u=S.mine?S.mine.name:"";$("sigName").textContent=name||"Signed";
   $("sigMeta").textContent="Your signature is counted"+(u?" for "+u:"")+".";
   if(S.live&&S.token)sb.rpc("signer_number",{p_token:S.token}).then(function(r){if(!r.error&&r.data&&!S.sigShown)$("sigMeta").textContent="Signature no. "+num(r.data)+(u?" \u00B7 counted for "+u:"");},function(){});},450);}
+/* the thank-you window after signing. Its buttons press the page's own share buttons, so links, tracking and the
+   Instagram and poster windows are the same ones; a way to share that this device doesn't offer is left out. */
+function sigThanks(){var d=$("sigThanks");if(!d||d.open||!d.showModal)return;var first=(($("inName").value||"").trim().split(/\s+/)[0])||"";
+  $("thHead").textContent="Thank you for signing"+(first?", "+first:"")+".";$("thMeta").textContent=$("sigMeta").textContent;
+  var row=$("shareRow"),slot=$("thShare");if(row&&row.parentNode!==slot){shareHome={p:row.parentNode,next:row.nextSibling};slot.appendChild(row);}
+  paintThReach();try{d.showModal();}catch(x){}paintFan();}
+var shareHome=null;
+function paintThReach(){if(!$("thR1"))return;var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
+  $("thR1").textContent=num(d);$("thR2").textContent=num(t);$("thR3").textContent=num(n);$("thR3l").textContent=n===1?"university":"universities";}
 function signMoment(){if(S.sigShown)return;S.sigShown=true;clearTimeout(sigStayT);var v=$("sigView");v.classList.remove("go","done","still");var nm=$("sigName"),cp=$("cPeople"),name=($("inName").value||"").trim().replace(/\s+/g," "),u=S.mine?S.mine.name:"";
   sigPrep();document.body.classList.remove("sigwait");$("sigSign").hidden=false;nm.textContent=name||"Signed";
   $("sigMeta").textContent="Your signature is counted"+(u?" for "+u:"")+".";
   if(S.live&&S.token)sb.rpc("signer_number",{p_token:S.token}).then(function(r){if(!r.error&&r.data)$("sigMeta").textContent="Signature no. "+num(r.data)+(u?" \u00B7 counted for "+u:"");},function(){});
-  window.scrollTo(0,0);
-  if(CALM||!document.body.animate){v.classList.add("go","done","still");return;}
-  var wt=Math.min(2800,Math.max(1300,name.length*120));v.style.setProperty("--wt",wt+"ms");
+  /* the screen goes to the signature, wherever the page was */
+  try{$("sigSign").scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});}catch(x){window.scrollTo(0,0);}
+  if(CALM||!document.body.animate){v.classList.add("go","done","still");setTimeout(sigThanks,600);return;}
+  var wt=Math.min(1400,Math.max(700,name.length*60));v.style.setProperty("--wt",wt+"ms");
   /* the count waits one short of the total until the dust lands */
   holdPeople=true;var shown=setInterval(function(){var n=+cp.dataset.v||0;if(n>0)cp.textContent=num(n-1);},200),released=false;
   function release(){if(released)return;released=true;clearInterval(shown);holdPeople=false;var to=+cp.dataset.v||0;cp.dataset.v=Math.max(0,to-1);tween(cp,to);
     cp.animate([{transform:"scale(1)",color:"#F6D27A",textShadow:"0 0 0 rgba(246,210,122,0)"},{transform:"scale(1.22)",color:"#FFF8E1",textShadow:"0 0 26px rgba(246,210,122,.9)",offset:.35},{transform:"scale(1)",textShadow:"0 0 0 rgba(246,210,122,0)"}],{duration:1100,easing:"cubic-bezier(.2,.7,.2,1)"});
-    if(u&&DOTS[u]){DOTS[u](true);setTimeout(function(){DOTS[u](false);},2600);}v.classList.add("done");}
+    if(u&&DOTS[u]){DOTS[u](true);setTimeout(function(){DOTS[u](false);},2600);}v.classList.add("done");setTimeout(sigThanks,900);}
   function start(){v.classList.add("go");
     setTimeout(function(){
       var r=nm.getBoundingClientRect(),home=u&&DOTEL[u],hr=home&&home.getBoundingClientRect(),
           tx=hr&&hr.width?hr.left+hr.width/2+scrollX:null,ty=hr&&hr.width?hr.top+hr.height/2+scrollY:null;
       for(var i=0;i<60;i++)(function(i){var d=mk("i","dust"),x=r.left+Math.random()*r.width*.92+scrollX,y=r.top+r.height*(.3+Math.random()*.5)+scrollY,sz=3+Math.random()*7,
-            bx=(Math.random()-.5)*70,by=-(14+Math.random()*46),dur=1300+Math.random()*900,delay=Math.random()*520,frames;
+            bx=(Math.random()-.5)*70,by=-(14+Math.random()*46),dur=800+Math.random()*500,delay=Math.random()*280,frames;
         d.style.left=x+"px";d.style.top=y+"px";d.style.setProperty("--s",sz+"px");document.body.appendChild(d);
         if(tx!=null){var ex=tx-x,ey=ty-y,mx=(bx+ex)/2+(Math.random()-.5)*120,my=Math.min(by,ey)-60-Math.random()*90;
           frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+bx+"px,"+by+"px) scale(1.3) rotate(40deg)",opacity:1,offset:.16},
@@ -2212,8 +2271,8 @@ function signMoment(){if(S.sigShown)return;S.sigShown=true;clearTimeout(sigStayT
         else{var dx=(Math.random()-.5)*160,dy=-(60+Math.random()*200);
           frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+dx*.25+"px,"+dy*.2+"px) scale(1.3) rotate(20deg)",opacity:1,offset:.2},{transform:"translate("+dx+"px,"+dy+"px) scale(.4) rotate(90deg)",opacity:0}];}
         d.animate(frames,{duration:dur,delay:delay,easing:"cubic-bezier(.45,.05,.35,1)",fill:"both"}).onfinish=function(){d.remove();release();};})(i);
-      setTimeout(release,3200); /* in case the animations never report back (a hidden tab) */
-    },900+wt+350);}
+      setTimeout(release,1900); /* in case the animations never report back (a hidden tab) */
+    },250+wt+120);}
   var ready=document.fonts&&document.fonts.load?document.fonts.load('60px "Mrs Saint Delafield"',name||"Signed"):Promise.resolve();
   Promise.race([ready,new Promise(function(d){setTimeout(d,1800);})]).then(start,start);}
 function paintComment(){var box=$("sigComment");if(!box)return;box.hidden=!(launched()&&S.signedLetter&&S.live);
@@ -2732,6 +2791,16 @@ function setHead(){var k=STORY.k,id=storyId(k),d=window.storyText?storyText(k):{
 $("storyHeadReset").addEventListener("click",function(){clearTimeout(HEAD_T);delete STORY.text[storyId(STORY.k)];try{localStorage.setItem("off_story_text",JSON.stringify(STORY.text));}catch(x){}
   fillHead();delete STORY.blobs[STORY.k];var k=STORY.k;drawStory(k).then(function(bl){if(STORY.k===k)paintStory(bl);},function(){});});
 $("storyCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl("i")).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link";},2500);},function(){});}catch(x){}});
+$("btnInsta3").addEventListener("click",function(){$("shInsta").click();});
+$("thX").addEventListener("click",function(){$("sigThanks").close();});
+$("sigThanks").addEventListener("click",function(e){if(e.target===this)this.close();});
+$("sigThanks").addEventListener("close",function(){var row=$("shareRow");if(shareHome&&row){shareHome.p.insertBefore(row,shareHome.next);paintFan();}});
+$("thCopy").addEventListener("click",function(){var b=this;track("copy",S.ref);try{navigator.clipboard.writeText(shareUrl("c")).then(function(){b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy link";},2200);},function(){});}catch(x){}});
+$("btnInv4").addEventListener("click",function(){sendInvites($("inInv4"),$("inv4Msg"),"box");});
+$("inInv4").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("btnInv4").click();}});
+$("btnCopy3").addEventListener("click",function(){var b=this,m=$("inv3Msg");track("copy",S.ref);
+  try{navigator.clipboard.writeText(shareUrl("c")).then(function(){b.textContent="Copied";m.textContent="Link copied. Paste it anywhere.";m.classList.add("ok");clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy link";},2200);},
+    function(){m.textContent="Couldn't copy. Your link is further down the page.";});}catch(x){m.textContent="Couldn't copy. Your link is further down the page.";}});
 $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.ref);
   /* their link goes on the clipboard now, while the tap still counts, ready to paste into the story's link sticker */
   if(S.verified&&S.token)try{navigator.clipboard.writeText(shareUrl("i")).catch(function(){});}catch(x){}
