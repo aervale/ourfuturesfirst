@@ -44,6 +44,15 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-08 April (evening): "Help us spread the word" on the live page is the launch-day draft's share section,
+  brought over on its own (nothing else from `release-day`): the organize offer as a gold-barred strip, then three
+  outlined sections, "1. Join the community", "2. Share your link", "3. Post a story", each numbered title centred on
+  the top line of its outline (layout "F4": 1px outline at 20% of `--ink`, `.band>.blab` pulled up over it with
+  `background:var(--bg)`). The CSS and markup are copied line for line from `release-day` (48e992e) so the merge
+  tomorrow sees the same text. `#statSide` and `#reachRows` are in the markup but stay empty and hidden on main (their
+  script is launch-day only). `buildForm()` no longer moves `#dscAfter` into `#spread`: it lives in the first section.
+  Pitfall: `#bandDsc` has its own padding rule in the desktop media query, so a rule that resets `.band` padding must
+  name `#bandDsc` too.
 - 2026-12-08 David: the admin page's Sharing tab opens with "From visit to sharing", a Sankey drawn in admin.html
   (`renderFlow`, no migration): new visitors by the first way they arrived, the part that signed up, and how those
   sign-ups shared onward (share-button presses, invitation emails sent, or the channel someone joined through their link
