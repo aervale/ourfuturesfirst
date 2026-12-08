@@ -628,3 +628,8 @@ that makes it true.
 
 - 2026-12-07 (April): About page copy replaced with April's new text. "Why does the letter center around..." is now about stopping AI from building more advanced AI (anchor is still `#pacing`); new section "What happens on launch day?" (`#launch-day`). The timeline, the graduation chart and the JS-built contact list (still includes Discord) were kept. The pasted copy said launch is Dec 7 in "Our plan"; the page keeps Dec 9, 3pm ET.
 - 2026-12-07 April: admin Outreach emails table has three Dec 7 rows: `e-st-…` (states with few or no sign-ups: clubs, papers, student governments), `e-st-…-p`/`-p2` (officers found on those clubs' public pages) and `e-jl-…` (organizers Jason flagged "April/David to reach out"). The Slack DM row now says Dec 6.
+- 2026-12-07 David: "Who can take part?" is removed from the About page. Nothing linked to it.
+- 2026-12-07 David: the "Discord member count" switch (`discord_count`) is gone from the admin page, with its page
+  code (`paintDcount`, `.dcount`). It only labelled "Join our Discord" buttons outside the after-sign-up box, and none
+  were left, so it did nothing. The `page_switches` row and its name in the check constraint stay in the database
+  (harmless, nothing reads them); drop them in a later migration if wanted.

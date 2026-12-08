@@ -884,14 +884,11 @@ footer{padding:22px 0 36px}
 .btn.dbtn:hover{background:#4752C4;border-color:#4752C4;color:#fff} /* Discord's own blurple and its hover shade */
 .dcall{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;color:var(--mute);font-size:.9375rem}
 /* "3 people are already there", under each Discord button, while its switch is on and Discord has answered */
-.dcount{display:none;color:var(--mute);font-size:.875rem}
-body.withcount .dcount{display:block}
-.dcall .dcount{flex-basis:100%;margin-top:-4px}
 .after-dsc{margin:16px 0 18px}
 .after-dsc[hidden]{display:none}
 /* the card's Discord button: centred, with a slow glow that quickens once someone offers to organize */
 #dscAfter{position:relative;justify-content:center;text-align:center;margin-top:18px;margin-bottom:12px}
-#dscAfter .dgen,#dscAfter .dcount{flex-basis:100%}
+#dscAfter .dgen{flex-basis:100%}
 #dscAfter .dgen{overflow:hidden;max-height:5em;transition:max-height .45s var(--ease),opacity .3s ease}
 /* the Discord button: a thin blurple ring and a soft halo that are always there and slowly deepen and ease back; a
    little warmer once someone offers to organize. Nothing sweeps across it. */
@@ -1368,8 +1365,6 @@ body.withcount .dcount{display:block}
     <h2 id="launch-day">What happens on launch day?</h2>
     <p>On launch day, everyone who signed up gets an email at the same time, and you'll be able to add your signature to the finalized letter. You can optionally attach a public comment to your signature. Anyone with a verified .edu email will be able to sign, even if they didn't previously fill out the interest form.</p>
     <p>We anticipate many signatures from people who are hearing about this for the first time, so we'll be counting on everyone to help spread the word leading up to and especially on launch day. We currently plan launch day to be in early December, and we'll notify everyone by email the day before.</p>
-    <h2>Who can take part?</h2>
-    <p>Anyone with a U.S. university email: undergraduates, graduate students, postdocs, faculty and staff.</p>
     <h2>What happens to my information?</h2>
     <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. Poll answers are anonymously shown as totals. Your answer to &ldquo;What concerns you most about AI?&rdquo; won't be displayed publicly. You can find more details on our <a href="#privacy">privacy page</a>.</p>
     <h2 id="contact">Contact</h2>
@@ -2727,7 +2722,7 @@ if(location.hash==="#draft")window.addEventListener("load",function(){$("letter"
 function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.feedback);var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
-  document.body.classList.toggle("nodiscord",f.discord===false);paintDcount();paintCountdown();route();if(window.fitFirst)fitFirst();}
+  document.body.classList.toggle("nodiscord",f.discord===false);paintCountdown();route();if(window.fitFirst)fitFirst();}
 /* the countdown to the letter's release: Wednesday December 9, 2026, 3 PM Eastern (EST, UTC-5; David moved it from Dec 7 on 2026-12-06). Gone once it has passed. */
 var RELEASE=Date.UTC(2026,11,9,20,0,0),cdTimer=null;
 /* the release time in the visitor's own time zone ("Wednesday, Dec 9, 12 PM PT"); Eastern if the browser can't say */
@@ -2745,15 +2740,6 @@ function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&le
   $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=two(Math.floor(t/3600)%24);$("cdM").textContent=two(Math.floor(t/60)%60);$("cdS").textContent=two(t%60);
   $("cdTopT").textContent=Math.floor(t/86400)+"d "+two(Math.floor(t/3600)%24)+":"+two(Math.floor(t/60)%60)+":"+two(t%60);
   if(!cdTimer)cdTimer=setInterval(paintCountdown,1000);}
-/* how many people are in our Discord: read from its public invite, once per visit, only while the switch is on */
-var DCOUNT=null;
-function paintDcount(){var on=!!S.show3.discord_count&&S.show3.discord!==false;
-  if(on&&DCOUNT===null){DCOUNT=0;fetch("https://discord.com/api/v10/invites/NqcenEuMFR?with_counts=true").then(function(r){return r.json();})
-    .then(function(j){DCOUNT=+j.approximate_member_count||0;paintDcount();},function(){});}
-  document.body.classList.toggle("withcount",on&&DCOUNT>0);if(!(DCOUNT>0))return;
-  document.querySelectorAll("a.dbtn").forEach(function(a){if(a.closest("#dscAfter"))return;var c=a.nextElementSibling;
-    if(!c||!c.classList.contains("dcount")){c=mk("span","dcount");a.parentNode.insertBefore(c,a.nextSibling);}
-    c.textContent=DCOUNT===1?"1 person is already there":num(DCOUNT)+" people are already there";});}
 /* ---------- faculty and staff: endorse the letter instead of signing (switch "faculty") ---------- */
 var SUP={list:null,token:null,busy:false,email:"",done:false};
 function supOn(){return !!S.show3.faculty;}
