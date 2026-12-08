@@ -537,7 +537,26 @@ that makes it true.
 - **Writing style:** say "university", not "school"; U.S. only; no middle dot (U+00B7) anywhere on the site or admin page.
 - **Bot voice** (2026-11-29, David): friendly and casual, with contractions ("couldn't", "you're"), sentences joined with "since" or "so" rather than chopped short, "we" for the core team. No stiff "could not" or "There is nothing more to do".
 
+- **Bulk email takes the site down if it goes out at once** (2026-12-08, David's session). The reminder went to 664
+  people inside one minute (seven `send_reminder_emails` calls in a row). The email service reported about 1,300
+  events in the same seconds, and university mail systems opened the links in every copy to check them (about 2,000
+  page requests in 20 seconds, nearly all from Microsoft, Amazon and Cisco addresses). The backend's 20 database
+  connections ran out and the page showed 0 people for two minutes (20:06:37 to 20:08:43 UTC). The database itself
+  was fine. So: **never call a `send_*_emails` function in a loop.** Start it with
+  `select public.mail_drip_start('launch')` (migration `mail_pacing`): first batch now, then 50 a minute by itself
+  until nobody is left (`mail_drip_start('launch', 100)` for 100 a minute; `mail_drip_status()`, `mail_drip_stop('launch')`).
+  A new kind of bulk email needs a line in `mail_drip_sender()`.
+- **The page keeps the last counts it saw** (`off_board_v1` in the browser, 2026-12-08). If `board()` cannot be
+  reached, a returning visitor sees those, not 0, and the page keeps asking (3 s, 6 s, 12 s... up to 30 s). A
+  first-time visitor still sees 0 until it answers. **If `board()`'s shape changes, change `BOARD_KEY`'s number in
+  `index.html`** so an old copy is never drawn by new code.
+
 ## Open
+
+- 2026-12-08 David's session: `mail_pacing` (migration, the `resend-webhook` retry, the page keeping its last counts)
+  is written and tested locally but **not live and not on `main` yet**: waiting for David's go-ahead. Until it is live,
+  `mail_drip_start` does not exist. Also: live has a migration `reminder_email` (2026-12-08 20:05 UTC) whose file is
+  not on `main`.
 
 - 2026-11-30 David: paste `supabase/templates/signin.html` into the Supabase dashboard (Authentication > Emails >
   Magic Link), subject "Your sign-in link for Our Futures First". For now, only admin sign-in still uses that email

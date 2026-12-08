@@ -2830,7 +2830,21 @@ document.addEventListener("focusout",fbHide);
 addEventListener("scroll",fbHide,{passive:true});
 function loadSwitches(){if(!S.live||PLIVE){paintSupporters();return;}sb.rpc("page_switches").then(function(r){if(r.error||!r.data)return;S.show3=r.data;renderAll();},function(){});}
 function renderAll(){$("previewNote").hidden=S.live&&!PLIVE;paintSwitches();paintSupporters();paintSuggest();renderWidget();updateResults();renderAfter();}
-function loadBoard(){return sb.rpc("board").then(function(r){if(!r.error&&r.data){S.remote=r.data;renderAll();}else if(!S.remote.total)setTimeout(loadBoard,3000);});}
+/* The counts. Each good answer is also kept in this browser. If the backend cannot answer (2026-12-08: it showed
+   0 to everyone for two minutes), the page shows the last numbers this browser saw, not 0, and keeps asking:
+   after 3 s, 6 s, 12 s... up to 30 s, each a little off so a crowd does not ask in step.
+   BOARD_KEY: change the number when board()'s shape changes, so an old copy is never drawn by new code. */
+var BOARD_KEY="off_board_v1",boardFresh=false,boardTries=0;
+function keptBoard(){var b=null;try{b=JSON.parse(localStorage.getItem(BOARD_KEY)||"null");}catch(x){}
+  return b&&b.total>0&&Array.isArray(b.unis)&&Array.isArray(b.people)&&b.answers&&typeof b.answers==="object"?b:null;}
+function boardFailed(){
+  if(boardFresh)return; /* real numbers are showing; the 30-second refresh asks again */
+  if(!S.remote.total){var old=keptBoard();if(old){S.remote=old;try{renderAll();}catch(x){S.remote=EMPTY;renderAll();}}}
+  setTimeout(loadBoard,Math.min(30000,3000*Math.pow(2,boardTries++))*(0.7+Math.random()*0.6));}
+function loadBoard(){return sb.rpc("board").then(function(r){
+  if(r.error||!r.data){boardFailed();return;}
+  boardFresh=true;boardTries=0;S.remote=r.data;renderAll();
+  try{localStorage.setItem(BOARD_KEY,JSON.stringify(r.data));}catch(x){}},boardFailed);}
 buildForm();buildResults();showUni(null,false);route();paintShow();loadMap();
 if(PREVIEW||PLIVE){
   var pn=$("previewNote"),off=mk("button","link","Turn off preview");off.type="button";clear(pn);pn.appendChild(mk("b",null,PLIVE?"Preview with live data.":"Preview with sample data."));
