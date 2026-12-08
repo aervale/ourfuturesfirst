@@ -363,6 +363,8 @@ that makes it true.
   the server before their site sign-up was confirmed has none (6 people on 12-06, April included). Match a sign-up
   to its Discord member with `discord_id_of(signup_id)` (link, else same email; migration
   `discord_member_by_email`), not `signup_id` alone.
+- 2026-12-08 David: he and April (co-leads) are left out of the campus posts' "Top sharers" list. Hidden sign-ups
+  are rows in `top_sharers_hidden` (by sign-up id), added by hand on live so no personal details are in this repo.
 - 2026-12-05 David: the Discord line after signing up ("N people from <university> are already there, and M in
   all") takes M from Discord's own server count (invite API `approximate_member_count`), so it includes everyone who
   joined the server, not only those who verified and wrote an intro (`discord_members`). `discord_counts` total stays
