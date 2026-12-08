@@ -543,9 +543,11 @@ that makes it true.
   page requests in 20 seconds, nearly all from Microsoft, Amazon and Cisco addresses). The backend's 20 database
   connections ran out and the page showed 0 people for two minutes (20:06:37 to 20:08:43 UTC). The database itself
   was fine. So: **never call a `send_*_emails` function in a loop.** Start it with
-  `select public.mail_drip_start('launch')` (migration `mail_pacing`): first batch now, then 50 a minute by itself
-  until nobody is left (`mail_drip_start('launch', 100)` for 100 a minute; `mail_drip_status()`, `mail_drip_stop('launch')`).
-  A new kind of bulk email needs a line in `mail_drip_sender()`.
+  `select public.mail_drip_start('launch')` (migrations `mail_pacing`, `mail_pacing_rate`): first batch now, then a
+  batch every 30 seconds by itself until nobody is left. Speed is per minute: the launch goes at 200 a minute (David,
+  for 2026-12-09; the fastest there is, about three minutes for 600 people), anything else at 100;
+  `mail_drip_start('launch', 100)` to give another. `mail_drip_status()`, `mail_drip_stop('launch')`.
+  A new kind of bulk email needs a line in `mail_drip_sender()` (and in `mail_drip_rate()` for its own speed).
 - **The page keeps the last counts it saw** (`off_board_v1` in the browser, 2026-12-08). If `board()` cannot be
   reached, a returning visitor sees those, not 0, and the page keeps asking (3 s, 6 s, 12 s... up to 30 s). A
   first-time visitor still sees 0 until it answers. **If `board()`'s shape changes, change `BOARD_KEY`'s number in
@@ -553,10 +555,11 @@ that makes it true.
 
 ## Open
 
-- 2026-12-08 David's session: `mail_pacing` (migration, the `resend-webhook` retry, the page keeping its last counts)
-  is written and tested locally but **not live and not on `main` yet**: waiting for David's go-ahead. Until it is live,
-  `mail_drip_start` does not exist. Also: live has a migration `reminder_email` (2026-12-08 20:05 UTC) whose file is
-  not on `main`.
+- 2026-12-08 David's session: live since 20:31 UTC: migration `mail_pacing`, `resend-webhook` v4 (tries once more
+  after one to four seconds when the database is busy). **Not live yet: `mail_pacing_rate`** (200 a minute for the
+  launch, a batch every 30 seconds): until it is, `mail_drip_start('launch')` sends 50 a minute. No bulk email has
+  been started; David: send nothing before the launch. Also: live has a migration `reminder_email` (2026-12-08
+  20:05 UTC) whose file is not on `main`.
 
 - 2026-11-30 David: paste `supabase/templates/signin.html` into the Supabase dashboard (Authentication > Emails >
   Magic Link), subject "Your sign-in link for Our Futures First". For now, only admin sign-in still uses that email
