@@ -660,3 +660,11 @@ that makes it true.
 - 2026-12-08 April: letter text replaced again ("…Unconstrained powerful AI casts a shadow on this future by threatening catastrophe and the disempowerment of humanity. / We demand the U.S. government prevent AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first."). Still split at "We demand"; "Last updated" says December 8. Not changed: `tools/story-stardust.html` and `social/templates/posts.html` still quote the older wording. Committed by index blob so the launch-day draft sitting uncommitted in the working tree was left out.
 
 - 2026-12-08 April: About page copy updated again (Who are we, the pacing section, Why can't I sign, How can I help, launch day now says "On December 9 at 3pm ET… a single button for signing"). The pasted copy had an unfinished "… greatly amplify reach #wip" fragment in the launch day paragraph; it was left off the page. "Our plan" keeps Dec 9. `tools/story-stardust.html` "From the letter" now quotes the December 8 letter wording.
+- 2026-12-08 April: "Help us spread the word" (the confirmed view on the page) is rearranged: the organize offer is a
+  gold-barred strip on top, then three plain cards (`#afterHelp .bands > .band`: `#bandLink`, `#bandStory`,
+  `#bandDsc`): "1 Share your link" (link, Copy, three reach rows in `#reachRows`, then Email your friends), "2 Post a
+  story" (the fan above the share buttons), "3 Join the community" (Discord). Three across on computers, two then one
+  on narrower screens. `#dscAfter` is no longer moved into `#spread` by the script; `#reach` is hidden on the page
+  (the rows show the same numbers) but still shows in the sign-up window, where the cards fall away
+  (`.signdlg .bands,.signdlg .band{display:contents}`) and the old order holds. The red ring on the organize tick is
+  gone. A profile sidebar (`#statSide`, `paintSide()`, `placeSide()`) is in the code but switched off (`SIDEON=false`).
