@@ -23,6 +23,7 @@
   --head:"EB Garamond",Garamond,Georgia,"Times New Roman",serif; --hw:500; --hx:400; --hs:100%; --hc:none; --sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:6px; --rc:10px; --ease:cubic-bezier(.2,.7,.2,1);
   --accent-ink:#D9544D; --good:#7BD88F;
+  --k1:#338ced; --k2:#e76624; --k3:#00a888; --k4:#d28e05; --k5:#e24d8b; --k6:#0aac23; --k7:#9887ef; --k8:#eb6263;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
@@ -31,6 +32,7 @@
   --c1:#1D1D1F; --c2:#A22C29; --c3:#858586; --c4:#CC8B89; --c5:#4C4C4E; --c6:#772523; --c7:#A6A6A6; --c8:#4A1D1D; --c9:#D0D0D0; --c-other:#DEDEDE;
   --con1:#FFFFFF; --con2:#FFFFFF; --con3:#141416; --con4:#141416;
   --accent-ink:#A22C29; --good:#1F7A3A;
+  --k1:#257de0; --k2:#f47230; --k3:#00b894; --k4:#f2a600; --k5:#ee7fac; --k6:#008a17; --k7:#6a4ce2; --k8:#ec4647;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -220,6 +222,14 @@ input:focus{outline:0;background:var(--field-on)}
 .urow .wk{color:var(--mute)}
 .urow .oc{color:var(--accent-ink)}
 .more{margin-top:12px}
+/* Flow: new visitors -> sign-ups -> sharing onward, as a Sankey; bands that fade out are people who stopped there */
+.flowtop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.flow{overflow-x:auto}
+.flow svg{display:block;width:100%;min-width:860px;height:auto;font-family:var(--sans)}
+.flow text{fill:var(--ink);font-size:15px}
+.flow .sub{fill:var(--mute);font-size:12.5px}
+.flow .b{font-weight:700}
+.flow .nd{fill:var(--ink)}
 /* Sources: one row per way in; a row opens to its last 14 days */
 .srow{display:grid;grid-template-columns:minmax(0,1fr) 64px 72px 92px 84px 92px 64px 120px;gap:16px;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:9px 8px;border:0;border-radius:var(--r);background:none;color:inherit;font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:background .15s}
 .srow:hover{background:var(--hover)}
@@ -414,11 +424,21 @@ td{overflow-wrap:break-word}
   <!-- Sharing: personal links, share buttons and the links we hand out -->
   <section class="pane" id="pane-sharing" hidden>
   <!-- Sources: every way people arrive, side by side (supabase/migrations/*_signup_sources.sql) -->
+  <!-- From visit to sharing: a Sankey of new visitors by source, who signed up, and how they shared onward (David, 2026-12-08).
+       It replaces the facts card and the per-day stacked chart, which stay in the page hidden so renderSources() still fills them. -->
+  <h2>From visit to sharing <small id="flowNote"></small></h2>
+  <div class="flowtop"><span class="lab">New visitors, by how they arrived</span><div class="rng" id="flowRng" role="group" aria-label="Time window"></div></div>
+  <div class="flow" id="flow"></div>
+  <p class="mute srcfoot" id="flowFoot"></p>
+
   <h2>Sources <small id="srcNote"></small></h2>
-  <div class="card facts" id="srcFacts"></div>
-  <div class="card" style="margin-top:18px"><h3>Sign-ups per day by source <span class="mute" style="font-weight:400">last 14 days, point at a day</span></h3><div id="srcDays"></div></div>
+  <div class="card facts" id="srcFacts" hidden style="display:none"></div>
+  <div class="card" style="margin-top:18px" hidden><h3>Sign-ups per day by source <span class="mute" style="font-weight:400">last 14 days, point at a day</span></h3><div id="srcDays"></div></div>
+  <button type="button" class="btn small" id="srcShow" aria-expanded="false">Show the numbers per source</button>
+  <div id="srcWrap" hidden>
   <div class="srcs" id="srcList" style="margin-top:22px"></div>
   <p class="mute srcfoot" id="srcFoot"></p>
+  </div>
 
   <h2>Top personal links <small id="refNote"></small></h2>
   <p class="mute">Opens is how many times the link was opened. Direct is people who joined from that person's own link. Downstream adds everyone who then joined through those people's links, and so on. Buttons is how many times that person pressed Copy or a share button. Most opened from is the channel their link was opened from most (point at it for all of them).</p>
@@ -1081,7 +1101,81 @@ function srcOf(s,ref,link,host){s=SRCW[s]||s;
     if(k)return ["h:"+k[1],k[2],k[3]==="Search"?"Search":"Other site",k[3]==="Search"?"":k[3]];return ["h:"+h,h,"Other site",""];}
   return ["direct","Typed in, bookmark or app","Direct","No link and no referring site: typed in, a bookmark, or an app that hides where it came from"];}
 var SKNOWN={page:1,visit:1,link:1};
+/* ---------- Flow: a Sankey of one time window (David, 2026-12-08) ----------
+   Left: new visitors by the first way they arrived (as Sources counts them). The part of each that signed up flows to the middle;
+   the rest fades out. Of the sign-ups, those who shared onward flow on to how they shared: a share button they pressed, invitation
+   emails they sent, or the channel someone joined through their link by. Colors follow the source all the way across. */
+var FLOWR=[["24h","24H",86400,"in the last 24 hours"],["3d","3D",259200,"in the last 3 days"],["7d","7D",604800,"in the last 7 days"],["all","All",0,"since visits were first counted"]],FLOW="24h";
+try{var fr0=localStorage.getItem("off_flow");if(FLOWR.some(function(x){return x[0]===fr0;}))FLOW=fr0;}catch(x){}
+var FCAT={direct:["Typed in, search or another site","var(--c3)"],c:["A friend's copied link","var(--k1)"],n:["A friend's phone share sheet","var(--k2)"],i:["A friend's Instagram story","var(--k3)"],
+  named:["Links we hand out","var(--k4)"],d:["Discord DM link","var(--k5)"],e:["Invitation email","var(--k6)"],p:["Campus poster","var(--k7)"],m:["Text, WhatsApp or Threads","var(--k8)"],other:["Other or not recorded","var(--c7)"]};
+var FSH={copy:"Copy link",instagram:"Instagram story",share:"Phone share sheet",text:"Text message",whatsapp:"WhatsApp",threads:"Threads",poster:"Campus poster",email:"Invitation email",discord:"Discord DM link",link:"Their link, channel not recorded",several:"More than one way"};
+var FSL={c:"copy",i:"instagram",n:"share",t:"text",w:"whatsapp",h:"threads",p:"poster",e:"email",d:"discord"};
+function flowCat(a){var k=a[0],t=k.charAt(2);return k.slice(0,2)==="l:"?"named":k==="direct"||k.slice(0,2)==="h:"?"direct":k.slice(0,2)==="s:"&&t?(/[twh]/.test(t)?"m":FCAT[t]?t:"other"):"other";}
+function renderFlow(){var box=$("flow");if(!box)return;var rb=$("flowRng");
+  if(!rb.firstChild)FLOWR.forEach(function(x){var b=mk("button",null,x[1]);b.type="button";b.dataset.k=x[0];b.title="People who first visited "+x[3];
+    b.addEventListener("click",function(){FLOW=x[0];try{localStorage.setItem("off_flow",FLOW);}catch(e){}renderFlow();});rb.appendChild(b);});
+  [].forEach.call(rb.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.k===FLOW));});
+  if(!VIS||!ROWS.length){$("flowNote").textContent=VIS===false?"Visits aren't available":"Loading";return;}
+  var R=FLOWR.filter(function(x){return x[0]===FLOW;})[0],t0=R[2]?Date.now()/1000-R[2]:0,pool=scope({noUni:true}),C={},first={},kids={},press={},CH={},NS=0,NSH=0,NB=0,NK=0;
+  function get(k){return C[k]||(C[k]={k:k,v:0,su:0});}
+  /* new visitors in the window: not signed up yet, each counted once under the first way they arrived with a source */
+  VIS.visits.forEach(function(e){if(e[0]<t0||e[9])return;var k=flowCat(srcOf(e[8],e[6],e[7],e[5])),p=first[e[1]];if(!p||(p==="direct"&&k!=="direct"))first[e[1]]=k;});
+  Object.keys(first).forEach(function(h){get(first[h]).v++;});
+  pool.forEach(function(r){if(r.ref_by)(kids[r.ref_by]||(kids[r.ref_by]=[])).push(r);});
+  if(EV.ok){EV.events.forEach(function(e){if(FSH[e[1]]&&e[2])(press[e[2]]||(press[e[2]]={}))[e[1]]=1;});EV.invites.forEach(function(i){if(i[2])(press[i[1]]||(press[i[1]]={})).email=1;});}
+  /* sign-ups in the window, and how each has shared onward so far */
+  pool.forEach(function(r){if(Date.parse(r.created_at)/1000<t0)return;
+    var x=SRC&&SRC[r.id],k=!x||!x[5]?"other":flowCat(x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3])),o=get(k),ways={},kk=kids[r.ref]||[],unk=false;
+    o.su++;NS++;Object.keys(press[r.ref]||{}).forEach(function(w){ways[w]=1;});
+    kk.forEach(function(q){var y=SRC&&SRC[q.id],w=y&&FSL[SRCW[y[0]]||y[0]];if(w)ways[w]=1;else unk=true;});
+    var ws=Object.keys(ways);if(!ws.length&&unk)ws=["link"];if(!ws.length)return;
+    var w=ws.length>1?"several":ws[0],h=CH[w]||(CH[w]={k:w,n:0,b:0,by:{}});NSH++;h.n++;h.by[k]=(h.by[k]||0)+1;if(kk.length){h.b++;NB++;NK+=kk.length;}});
+  var list=Object.keys(C).map(function(k){return C[k];}).filter(function(o){return o.v||o.su;}),NV=0;
+  list.forEach(function(o){o.t=Math.max(o.v,o.su);NV+=o.t;});list.sort(function(a,b){return (a.k==="other")-(b.k==="other")||b.t-a.t;});
+  var chs=Object.keys(CH).map(function(k){return CH[k];}).sort(function(a,b){return b.n-a.n;});
+  function pc(a,b){return b?Math.round(a/b*100)+"%":"";}
+  $("flowNote").textContent=plural(NV,"new visitor","new visitors")+", "+plural(NS,"sign-up","sign-ups")+", "+num(NSH)+" shared onward "+R[3];
+  $("flowFoot").textContent="New visitors are people not yet signed up, each counted once under the first way they arrived. Bands that fade out are people who stopped there: visitors who left without signing up, and sign-ups with no sharing recorded yet. "
+    +"Shared onward means they pressed a share button, sent invitation emails, or someone joined through their link; a link passed on by hand shows only once someone joins through it."
+    +(NB?" "+plural(NB,"person","people")+" who shared "+(NB===1?"has":"have")+" already brought "+plural(NK,"more sign-up","more sign-ups")+".":"")+" Visits are counted from Dec 3 and sign-up sources from late on Dec 5.";
+  clear(box);if(!NV){box.appendChild(mk("p","mute","No visits "+R[3]+"."));return;}
+  var W=1100,NW=12,PAD=14,TOP=58,X0=300,X1=600,X2=790,X3=920,LEAD=90,K=Math.min(5,520/NV),y=TOP,g=[],d=[];
+  list.forEach(function(o){o.y=y;o.h=Math.max(o.t*K,2);y+=Math.max(o.h,40)+PAD;});
+  var HS=y-PAD-TOP,sh=Math.max(NS*K,2),sy=Math.round(TOP+Math.max(0,(HS-sh)/2)),cur=sy,mid=sy+sh/2,H=y;
+  function f(n){return Math.round(n*10)/10;}
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function rib(x0,y0,x1,y1,h,c,t){var m=(x0+x1)/2;x0=f(x0);y0=f(y0);y1=f(y1);h=f(h);
+    return '<path d="M'+x0+','+y0+'C'+m+','+y0+' '+m+','+y1+' '+x1+','+y1+'v'+h+'C'+m+','+f(y1+h)+' '+m+','+f(y0+h)+' '+x0+','+f(y0+h)+'z" fill="'+c+'" fill-opacity=".55"><title>'+esc(t)+'</title></path>';}
+  function txt(x,yy,a,b,t,sub){return '<text x="'+x+'" y="'+f(yy)+'" text-anchor="'+a+'"'+(sub?' class="sub"':'')+'>'+(b!=null?'<tspan class="b">'+esc(b)+'</tspan> ':'')+esc(t)+'</text>';}
+  list.forEach(function(o){var c=FCAT[o.k],hs=o.su*K,hn=(o.t-o.su)*K,up=o.y+o.h/2<mid,ry=up?o.y+hn:o.y,sty=up?o.y:o.y+hs,my=o.y+o.h/2;
+    d.push('<linearGradient id="fg-'+o.k+'"><stop offset="0" style="stop-color:'+c[1]+';stop-opacity:.4"/><stop offset="1" style="stop-color:'+c[1]+';stop-opacity:0"/></linearGradient>');
+    if(NS&&hs){g.push('<rect x="'+(X0+NW)+'" y="'+f(ry)+'" width="'+(LEAD+.5)+'" height="'+f(hs)+'" fill="'+c[1]+'" fill-opacity=".55"/>');
+      g.push(rib(X0+NW+LEAD,ry,X1,cur,hs,c[1],c[0]+": "+plural(o.su,"sign-up","sign-ups")));cur+=hs;}
+    if(hn>0)g.push('<rect x="'+(X0+NW)+'" y="'+f(sty)+'" width="'+LEAD+'" height="'+f(hn)+'" fill="url(#fg-'+o.k+')"><title>'+esc(c[0]+": "+num(o.t-o.su)+" left without signing up")+'</title></rect>');
+    g.push('<rect x="'+X0+'" y="'+f(o.y)+'" width="'+NW+'" height="'+f(o.h)+'" rx="2" fill="'+c[1]+'"/>');
+    g.push('<text x="'+(X0-12)+'" y="'+f(my-1)+'" text-anchor="end">'+esc(c[0])+' <tspan class="b">'+num(o.t)+'</tspan></text>');
+    g.push(txt(X0-12,my+16,"end",null,num(o.su)+" signed up"+(o.t?" ("+pc(o.su,o.t)+")":"")+", "+num(o.t-o.su)+" left",true));});
+  if(!NS)g.push(txt(X1,mid+5,"start",null,"No sign-ups "+R[3]+".",true));
+  else{
+    g.push(txt(X1,sy-26,"start",num(NS),"signed up"));g.push(txt(X1,sy-9,"start",null,pc(NS,NV)+" of new visitors",true));
+    var yo=sy,ys=sy+NSH*K,rest=(NS-NSH)*K,L2=X2-X1-NW-30;
+    list.forEach(function(o){var n=0;chs.forEach(function(h){n+=h.by[o.k]||0;});var c=FCAT[o.k][1];
+      if(n){g.push('<rect x="'+(X1+NW)+'" y="'+f(yo)+'" width="'+(X2-X1-NW)+'" height="'+f(n*K)+'" fill="'+c+'" fill-opacity=".55"><title>'+esc(FCAT[o.k][0]+": "+num(n)+" shared onward")+'</title></rect>');yo+=n*K;}
+      var m=(o.su-n)*K;if(m>0){g.push('<rect x="'+(X1+NW)+'" y="'+f(ys)+'" width="'+L2+'" height="'+f(m)+'" fill="url(#fg-'+o.k+')"/>');ys+=m;}});
+    g.push('<rect class="nd" x="'+X1+'" y="'+sy+'" width="'+NW+'" height="'+f(sh)+'" rx="2"/>');
+    if(NS-NSH)g.push(txt(X1+NW+10,rest>=20?sy+NSH*K+rest/2+5:sy+sh+18,"start",num(NS-NSH),"no sharing recorded yet"));
+    if(NSH){g.push('<rect class="nd" x="'+X2+'" y="'+sy+'" width="'+NW+'" height="'+f(Math.max(NSH*K,2))+'" rx="2"/>');
+      g.push(txt(X2,sy-26,"start",num(NSH),"shared onward"));g.push(txt(X2,sy-9,"start",null,pc(NSH,NS)+" of sign-ups",true));
+      var co=sy,cy=sy;chs.forEach(function(h){var hh=Math.max(h.n*K,2),yy=cy;
+        list.forEach(function(o){var n=h.by[o.k]||0;if(!n)return;g.push(rib(X2+NW,co,X3,yy,n*K,FCAT[o.k][1],FCAT[o.k][0]+", then "+FSH[h.k]+": "+num(n)));co+=n*K;yy+=n*K;});
+        g.push('<rect class="nd" x="'+X3+'" y="'+f(cy)+'" width="'+NW+'" height="'+f(hh)+'" rx="2"/>');
+        g.push(txt(X3+NW+10,cy+hh/2+(h.b?-1:5),"start",num(h.n),FSH[h.k]));if(h.b)g.push(txt(X3+NW+10,cy+hh/2+15,"start",null,num(h.b)+(h.b===1?" has":" have")+" brought sign-ups",true));
+        cy+=Math.max(hh,34)+8;});H=Math.max(H,cy);}}
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+Math.ceil(H+6)+'" role="img" aria-label="'+esc($("flowNote").textContent)+'"><defs>'+d.join("")+'</defs>'+g.join("")+'</svg>';
+}
 function renderSources(){
+  renderFlow();
   var el=$("srcList");if(!el)return;clear(el);clear($("srcFacts"));
   if(!VIS||!ROWS.length){$("srcNote").textContent=VIS===false?"Visits aren't available":"Loading";return;}
   var now=Date.now()/1000,d14=etDay(now*1000)-13,pool=scope({noUni:true}),kids={},byRef={},S={};
@@ -1290,6 +1384,7 @@ function start(session){
   });
 }
 $("chConfirmed").addEventListener("click",function(){F.confirmed=!F.confirmed;render();});
+$("srcShow").addEventListener("click",function(){var w=$("srcWrap");w.hidden=!w.hidden;this.setAttribute("aria-expanded",String(!w.hidden));this.textContent=w.hidden?"Show the numbers per source":"Hide the numbers per source";});
 $("tabTotal").addEventListener("click",function(){F.mode="total";plot();});
 $("tabDay").addEventListener("click",function(){F.mode="day";plot();});
 RANGES.forEach(function(rg){var b=mk("button",null,rg.lab);b.type="button";b.dataset.k=rg.k;b.title=rg.span?"Sign-ups in "+rg.last:"Since the first sign-up";

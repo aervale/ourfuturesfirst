@@ -44,6 +44,12 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-08 David: the admin page's Sharing tab opens with "From visit to sharing", a Sankey drawn in admin.html
+  (`renderFlow`, no migration): new visitors by the first way they arrived, the part that signed up, and how those
+  sign-ups shared onward (share-button presses, invitation emails sent, or the channel someone joined through their link
+  by). Bands that fade out are people who stopped there. Windows 24H / 3D / 7D / All (localStorage `off_flow`). It
+  replaces the Sources facts card and the per-day stacked chart (both still in the page, hidden); the Sources table
+  sits behind "Show the numbers per source". Its colors are `--k1`..`--k8`, picked for telling sources apart in both themes.
 - 2026-12-06 David: the admin Overview sign-ups chart has stock-chart range buttons 1H, 6H, 24H, 5D, All (All = the old
   chart, the default). "Per day" becomes per 5 min / 15 min / hour / 3 hours to match; Total over a short range starts its
   axis near the range's first value so the climb shows, and the note beside it says "+n in the last ...". The choice is
