@@ -191,94 +191,36 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 /* once confirmed, on phones everything reads top to bottom: your reach first, then link, invite friends, the two
    share previews, organizing and Discord. On computers the same pieces sit on a grid: the link, the
    offers and the reach on the left; inviting friends and the share previews on the right. */
-/* three cards (April, 2026-12-08): the organize offer as a gold-barred strip on top, then three cards: share your
-   link, post a story (the wide one, the fan beside the buttons), join the community. A card lights up under the
-   pointer. Beside them, on wide screens, a sidebar of your own numbers (#statSide; an experiment). */
-.helphere #afterHelp{display:flex;flex-direction:column}
-.helphere #afterHelp>.wait{order:-3}
-.helphere #afterHelp>.campus{order:-2;margin-bottom:18px}
-.helphere #spread{display:block;margin:0 0 22px;border-left:4px solid var(--star);background:color-mix(in srgb,var(--star) 6%,transparent);border-radius:0 8px 8px 0}
-.helphere #spread>.opt{background:none;border:0;border-radius:0;padding:17px 20px;font-size:1.0625rem;color:var(--ink)}
-.helphere #spread>.opt .key{border:1.5px solid var(--star);background:none;border-radius:5px}
-.helphere #spread>.opt.flash{animation:none} /* no red ring around the strip when the tick is saved; "Saved" still shows */
-.helphere #spread>.opt:focus:not(:focus-visible){outline:none}
-.helphere #spread #leadPop,.helphere #spread #leadFull{padding:0 20px}
-.helphere #spread #leadPop.open{padding-bottom:14px}
-.helphere .bands{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.helphere .band{display:flex;flex-direction:column;gap:18px;min-width:0;padding:26px 26px 28px;background:var(--card);border:0;border-radius:14px}
-/* the numeral and the title share one baseline, the numeral a little larger than the title beside it */
-.blab{display:flex;align-items:baseline;gap:12px}
-.bnum{font-family:"Prata",Georgia,serif;font-size:1.75rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums}
-.btitle{margin:0;font-family:var(--head);font-weight:var(--hw);font-size:1.5rem;line-height:1.2;color:var(--ink)}
-.bdesc{display:none}
-.helphere .mylink{margin:0}
-/* card one: the link, with Copy and Share side by side under it */
-.helphere .linkpart .linkrow{display:flex;flex-wrap:wrap;gap:8px}
-.helphere .linkpart .linkrow .trace{flex:1 1 100%}
-.helphere .linkpart .linkrow .btn{flex:1 1 0;min-height:46px}
-.helphere #reach{display:none} /* the same numbers are in the rows under the link (#reachRows) */
-#reachRows{margin-top:14px}#reachRows .srow{flex-direction:row;justify-content:space-between;padding:8px 0}
-.signdlg #reachRows{display:none}
-.helphere #sharePop{margin-top:22px}
-.helphere #sharePop .linkrow{display:flex;flex-wrap:wrap;gap:8px}.helphere #sharePop .linkrow input{flex:1 1 100%;min-width:0}.helphere #sharePop .linkrow .btn{flex:1 1 0;min-height:44px}
-/* card two: the story fan beside the ways to share, each group under a line saying what it is */
-.helphere #shareRow{display:block;margin:0}
-.helphere .band .scard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:center}
-/* when the card is too narrow for the fan and the buttons side by side, the fan goes on top */
-.helphere #bandStory{container-type:inline-size}
-@container (max-width:640px){.helphere .band .scard{grid-template-columns:minmax(0,1fr);gap:14px}}
-/* card three: what the Discord is for, who is there, then the button */
-.helphere #dscAfter{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;text-align:left;gap:12px;margin:0;font-size:1rem;line-height:1.55}
-.helphere #dscAfter .dbtn{order:3;margin-top:6px;padding-top:15px;padding-bottom:15px}
-.helphere #dscAfter .dgen{order:1;max-height:none;flex-basis:auto}
-.helphere #dscAfter .dproof{order:2;flex-basis:auto;color:var(--ink);font-size:1rem}
-.helphere #dscAfter .dproof[hidden]{display:none}
-.nosharing #bandLink,.nosharing #bandStory,.nosharing #statSide{display:none}
-/* the sidebar: your own numbers, one to a row */
-#statSide{order:1;margin:0 0 22px;padding:22px 20px 10px;background:var(--card);border:0;border-radius:14px}
-#statSide:empty{display:none}
-body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window's entrance class would leave it invisible once it has left the window */
-#statSide .shead{margin:0 0 4px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--star)}
-#statSide .suni{margin:0 0 10px;font-family:var(--head);font-weight:var(--hw);font-size:1.375rem;line-height:1.2;color:var(--ink)}
-.srow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0}
-.srow span{color:var(--mute);font-size:.9375rem;line-height:1.35}
-.srow b{font-family:"Prata",Georgia,serif;font-weight:400;font-size:1.625rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums tabular-nums}
-#statSide .sgap{margin-top:14px}
-#statSide .sname{margin:2px 0 0;font-family:"Prata",Georgia,serif;font-size:1.5rem;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
-#statSide .sno{margin:6px 0 0;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-#statSide .scopy{width:100%;margin:6px 0 12px;grid-column:1/-1}
-#statSide .suni{font-size:1.125rem}
-.helphere #spread{order:0}.helphere .bands{order:2}
-/* from 1240px the sidebar leaves the share section and stands at the left edge of every part of the page
-   (placeSide() moves it under <body>); the page moves over to make room unless the margin is already wide enough */
-@media (min-width:1240px){
-  body>#statSide{position:fixed;left:16px;top:84px;z-index:15;width:224px;margin:0;max-height:calc(100vh - 160px);overflow:auto;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+@media (min-width:921px){
+  .helphere #afterHelp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start;
+    grid-template-areas:"wait wait" "head head" "org side" "lead side" "full side" "dsc side" "link side" "inv side" ". side";
+    grid-template-rows:auto auto auto auto auto auto auto auto 1fr}
+  .helphere .mylink,.helphere #spread{display:contents}
+  .helphere #afterHelp>.wait{grid-area:wait}
+  .helphere #afterHelp>.campus{grid-area:head}
+  .helphere .linkpart{grid-area:link;margin-top:30px}
+  /* email your friends sits under the personal link (April, 2026-12-01); the right column is the share previews */
+  .helphere .sidecol{display:contents}
+  .helphere #sharePop{grid-area:inv;margin-top:26px}
+  .helphere #shareRow{grid-area:side;margin-top:0}
+  .helphere #spread>.opt{grid-area:org;margin-top:0} /* level with "Email your friends"; the personal link sits under Discord */
+  .helphere #leadPop{grid-area:lead}
+  .helphere #leadFull{grid-area:full}
+  .helphere #dscAfter{grid-area:dsc;margin-top:18px}
 }
-@media (min-width:1240px) and (max-width:1679px){
-  /* only the columns of content move over; the banner picture and other full-width backgrounds stay full width */
-  body.hasside main .wrap,body.hasside footer .wrap{margin-left:max(256px,calc((100% - 1200px)/2));margin-right:0;max-width:min(1200px,calc(100% - 256px))}
+.invleft{white-space:nowrap}
+@media (max-width:920px){
+  .helphere #spread{margin-top:36px}
+  .helphere #afterHelp{display:flex;flex-direction:column}
+  .helphere #afterHelp>.wait{order:-3}
+  .helphere #afterHelp>.campus{order:-2}
+  /* phones (April, 2026-11-30): link, invite friends, then organizing and Discord, and the share previews last */
+  .helphere .mylink,.helphere .sidecol{display:contents}
+  .helphere #sharePop{order:5;margin-top:26px} /* under the personal link */
+  .helphere #spread{order:2;margin-top:14px} /* close under the invite box */
+  .helphere #shareRow{order:3;margin-top:36px}
+  .helphere .linkpart{order:4;margin-top:36px} /* phones (April, 2026-12-01): the personal link last */
 }
-/* the page title keeps to one line: it runs across both columns instead of breaking in the narrower page */
-@media (min-width:921px){body.launched .sigtitle{grid-column:1/-1;white-space:nowrap}}
-@media (max-width:1239px) and (min-width:700px){
-  #statSide{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:26px;padding-bottom:16px}
-  #statSide .shead,#statSide .suni{grid-column:1/-1}
-  .srow{flex-direction:column-reverse;justify-content:flex-end;gap:6px}
-  #statSide .sgap{margin-top:0}
-}
-@media (max-width:1040px){
-  .helphere .bands{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .helphere #bandStory{grid-column:1/-1;grid-row:2}
-}
-@media (max-width:700px){
-  .helphere .bands{grid-template-columns:minmax(0,1fr)}
-  .helphere #bandStory{grid-column:auto;grid-row:auto}
-  .helphere .band{padding:22px 18px 24px}
-  .helphere .band .scard{grid-template-columns:minmax(0,1fr);gap:14px}
-}
-/* in the sign-up window the bands fall away: the pieces stack in the window's own order, without the labels */
-.signdlg .bands,.signdlg .band{display:contents}
-.signdlg .blab,.signdlg #statSide{display:none}
 }
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
 .helphere .helptop>.muted{margin:0 0 28px}
@@ -366,7 +308,7 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 .signdlg #afterHelp{display:flex;flex-direction:column}
 .signdlg #afterHelp .mylink,.signdlg #afterHelp .sidecol{display:contents}
 .signdlg #afterHelp>.wait{order:-3}.signdlg #afterHelp>.campus{order:-2}
-.signdlg .linkpart{order:1}.signdlg #sharePop{order:2;margin-top:26px}.signdlg #spread{order:3;margin-top:26px}.signdlg #dscAfter{order:3}.signdlg #shareRow{order:4;margin-top:30px}
+.signdlg .linkpart{order:1}.signdlg #sharePop{order:2;margin-top:26px}.signdlg #spread{order:3;margin-top:26px}.signdlg #shareRow{order:4;margin-top:30px}
 /* the fade at the foot of the popup: a sticky box stops at the popup's bottom padding, so it is pushed down by that
    padding (30px, 24px on phones); at 0 it sat as a dark band across the form with content showing under it */
 .signdlg::after{content:"";position:sticky;bottom:-30px;display:block;height:64px;margin:-64px -44px 0;pointer-events:none;
@@ -1241,17 +1183,11 @@ footer{padding:22px 0 36px}
           <div class="campus">
             <p class="campushead">Help us spread the word</p>
           </div>
-          <div class="opts" id="spread"></div>
           <div class="pop" id="leadPop"><div><div class="leadtext">
             <p class="hint">Thank you. Your name will be marked as a <a href="#organizers">campus organizer</a> on the public list, and we'll be in touch about next steps.</p>
             <p class="hint dsc"><b>Next step: join our Discord server.</b> You'll be introduced to campus organizers at other universities and be able to meet people from your own.</p>
           </div></div></div>
-          <!-- three ruled bands (April, 2026-12-08): share your link, post a story, join the community. In the sign-up
-               window the bands fall away and the pieces keep their old order -->
-          <aside id="statSide" aria-label="Your numbers"></aside>
-          <div class="bands">
-          <section class="band" id="bandLink">
-            <div class="blab"><span class="bnum" aria-hidden="true">1</span><div><h3 class="btitle">Share your link</h3><p class="bdesc">Everyone who signs from it counts toward your reach.</p></div></div>
+          <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Please join our Discord to talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
           <div class="mylink">
             <div class="linkpart">
               <p class="lab">Your personal link</p>
@@ -1259,8 +1195,9 @@ footer{padding:22px 0 36px}
               <p class="hint" id="copyMsg" role="status"></p>
               <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
               <div class="reach" id="reach"></div>
-              <div class="srows" id="reachRows" role="group" aria-label="Your reach"></div>
             </div>
+            <!-- the right column on computers: inviting friends, then the two share previews -->
+          <div class="sidecol">
           <!-- email friends an invitation: always shown, under the link -->
             <div class="invbox sharebit" id="sharePop">
               <p class="invhead"><span class="invlab"><label class="lab" for="inInvites">Email your friends</label><span class="qwrap" id="invQ"><button type="button" class="qmark" aria-label="How inviting works" aria-expanded="false" aria-controls="inviteNote">?</button><span class="qtip" id="inviteNote" role="tooltip" hidden>We'll send each of them one email with your name and your link. If someone is already invited or signed up, we'll skip them and let you know.</span></span></span><span class="lab invleft" id="invLeft">0/20 people</span></p>
@@ -1268,12 +1205,6 @@ footer{padding:22px 0 36px}
               <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Mention my name in the email</span></button>
               <p class="hint" id="inviteMsg" role="status"></p>
             </div>
-          </div>
-          </section>
-          <section class="band" id="bandStory">
-            <div class="blab"><span class="bnum" aria-hidden="true">2</span><div><h3 class="btitle">Post a story</h3><p class="bdesc">Five backgrounds, ready to post.</p></div></div>
-            <!-- the right column on computers: inviting friends, then the two share previews -->
-          <div class="sidecol">
           <!-- two previews: the message friends get (sent by text, WhatsApp or Threads) and the Instagram story, its three
                backgrounds fanned out; the one in front is the one shared -->
           <div class="share" id="shareRow">
@@ -1291,12 +1222,8 @@ footer{padding:22px 0 36px}
             </div>
           </div>
           </div>
-          </section>
-          <section class="band" id="bandDsc">
-            <div class="blab"><span class="bnum" aria-hidden="true">3</span><div><h3 class="btitle">Join the community</h3><p class="bdesc">Meet the students behind the letter.</p></div></div>
-          <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Please join our Discord to talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
-          </section>
           </div>
+          <div class="opts" id="spread"></div>
         </div>
         <p class="signed" id="afterMine"><span id="mineText"></span><span class="acts"><button type="button" class="link" id="btnEdit">Edit my answers</button><button type="button" class="link" id="btnRemove">Remove me</button></span></p>
         <p class="signed" id="removeRow" hidden><span>Remove your sign-up? This deletes your answers and can't be undone.</span><span class="acts"><button type="button" class="link" id="btnRemoveYes">Yes, remove me</button><button type="button" class="link" id="btnRemoveNo">Keep it</button></span></p>
@@ -1665,6 +1592,7 @@ function buildForm(){
     sp.appendChild($(s.pop));spreadBtns[s.id]=b;
     if(s.id==="lead"){var full=mk("p","hint");full.id="leadFull";full.hidden=true;sp.appendChild(full);}});
   /* the Discord button comes last, after both offers: organize, invite friends, then join Discord */
+  sp.appendChild($("dscAfter"));
   renderNav();
 }
 function renderNav(){
@@ -2121,33 +2049,6 @@ function paintReach(){var box=$("reach");if(!box)return;
   box.appendChild(top);box.appendChild(line);
   if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
   REACHWAS=d;}
-/* the sidebar beside the share cards (April, 2026-12-08; an experiment): your university, how many have signed and are
-   in the Discord from it, and how far your own link has gone. The Discord figure for one university is only shown
-   from five people up, as in the line under the Discord button. */
-var SIDEON=false; /* the profile sidebar is switched off for now (April, 2026-12-08); the reach rows sit in the link card instead */
-function paintSide(){var box=$("statSide"),rr=$("reachRows");if(!box)return;clear(box);if(rr)clear(rr);var u=S.mine;if(!u)return;
-  var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length,all=Math.max(DPROOF.total||0,DPROOF.server||0);
-  function row(label,v,cls){var r=mk("div","srow"+(cls?" "+cls:""));r.appendChild(mk("span",null,label));r.appendChild(mk("b",null,num(v)));box.appendChild(r);}
-  if(!SIDEON){if(rr){box=rr;row("joined from your link",d);row("total downstream",t);row(n===1?"university reached":"universities reached",n);}return;}
-  /* the top reads like a profile: who you are, your signature number once it is known, and your university */
-  var nm=($("inName").value||"").trim(),meta=($("sigMeta")&&$("sigMeta").textContent)||"",no=(meta.match(/Signature no\. [\d,]+/)||[""])[0];
-  box.appendChild(mk("p","shead","Signed up"));if(nm)box.appendChild(mk("p","sname",nm));
-  if(no)box.appendChild(mk("p","sno",no));
-  box.appendChild(mk("p","shead sgap","Your university"));box.appendChild(mk("p","suni",u.name||"Your university"));
-  row("have signed up from here",uniCount(u.dom));
-  if(DPROOF.uni>=5)row("from here are in our Discord",DPROOF.uni);else if(all>=20)row("students are in our Discord",all);
-  box.appendChild(mk("p","shead sgap","Your reach"));
-  row("joined from your link",d);row("total downstream",t);row(n===1?"university reached":"universities reached",n);
-  var cp=mk("button","btn ghost scopy","Copy your link");cp.type="button";cp.addEventListener("click",function(){$("btnCopy").click();cp.textContent="Copied";setTimeout(function(){cp.textContent="Copy your link";},1600);});box.appendChild(cp);}
-var SIDEMQ=matchMedia("(min-width:1240px)"),SIDEHOME=null;
-function placeSide(){var b=$("statSide");if(!b)return;if(!SIDEHOME)SIDEHOME={p:b.parentNode,next:b.nextSibling};
-  var wide=SIDEON&&SIDEMQ.matches&&b.children.length>0&&!!S.mine;
-  if(wide&&b.parentNode!==document.body)document.body.appendChild(b);
-  else if(!wide&&b.parentNode===document.body)SIDEHOME.p.insertBefore(b,SIDEHOME.next);
-  document.body.classList.toggle("hasside",wide);}
-if(SIDEMQ.addEventListener)SIDEMQ.addEventListener("change",placeSide);
-if(window.MutationObserver&&$("sigMeta"))new MutationObserver(function(){paintSide();placeSide();}).observe($("sigMeta"),{childList:true,characterData:true,subtree:true});
-(function(){var a=paintReach,b=paintDproof;paintReach=function(){a();paintSide();placeSide();};paintDproof=function(){b();paintSide();placeSide();};})();
 /* the form folds away once submitted; Edit my answers brings it back */
 function fold(el,open){
   if(el.classList.contains("open")===open)return;
