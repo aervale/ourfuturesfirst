@@ -53,6 +53,9 @@ that makes it true.
   script is launch-day only). `buildForm()` no longer moves `#dscAfter` into `#spread`: it lives in the first section.
   Pitfall: `#bandDsc` has its own padding rule in the desktop media query, so a rule that resets `.band` padding must
   name `#bandDsc` too.
+  Later the same evening: in "2. Share your link" the reach numbers open the box, above the personal link, and are
+  larger on computers (52px number). The story cards on main stay at 126px; `release-day` has them at 154px (April
+  chose not to bring that to main), so expect that one difference in `#storyFan` when merging.
 - 2026-12-08 David: the admin page's Sharing tab opens with "From visit to sharing", a Sankey drawn in admin.html
   (`renderFlow`, no migration): new visitors by the first way they arrived, the part that signed up, and how those
   sign-ups shared onward (share-button presses, invitation emails sent, or the channel someone joined through their link
