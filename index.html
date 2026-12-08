@@ -1172,7 +1172,7 @@ footer{padding:22px 0 36px}
           <p class="hint" id="codeMsg" role="status"></p>
         </div>
         <div id="resendRow" hidden>
-          <p class="resend"><button type="button" class="link" id="btnResend">Send it again</button><button type="button" class="link" id="btnWrong">Wrong address?</button></p>
+          <p class="resend"><button type="button" class="link" id="btnResend">Send it again</button><button type="button" class="link" id="btnWrong">Wrong email?</button></p>
           <p class="hint" id="resendMsg" role="status"></p>
         </div>
         <div id="afterHelp">
@@ -1252,7 +1252,7 @@ footer{padding:22px 0 36px}
         <div class="codebox"><label class="lab" for="supCodeIn">Your code</label>
           <input type="text" id="supCodeIn" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-describedby="supCodeMsg">
           <p class="hint" id="supCodeMsg" role="status"></p></div>
-        <p class="resend"><button type="button" class="link" id="supResend">Send it again</button><button type="button" class="link" id="supBack">Wrong address?</button></p>
+        <p class="resend"><button type="button" class="link" id="supResend">Send it again</button><button type="button" class="link" id="supBack">Wrong email?</button></p>
       </div>
       <div id="supDone" hidden><button type="button" class="btn" id="supClose">Close</button></div>
     </dialog>
@@ -2295,7 +2295,7 @@ $("inCode").addEventListener("input",function(){var el=this,v=el.value.replace(/
       e==="too_many"?"Too many tries. Press Send it again for a new code.":"That didn't go through. Check your connection and try again.";
   },function(){CODEBUSY=false;m.classList.add("bad");m.textContent="That didn't go through. Check your connection and try again.";});});
 /* a mistyped address can't be changed, so the way out is to remove the sign-up and fill the form in again */
-$("btnWrong").addEventListener("click",function(){var r=$("removeRow");r.firstChild.textContent="Typed the wrong address? Remove this sign-up, then fill in the form again with the right one.";
+$("btnWrong").addEventListener("click",function(){var r=$("removeRow");r.firstChild.textContent="Typed the wrong email? Remove this sign-up, then fill in the form again with the right one.";
   r.hidden=false;r.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
 /* each person's link carries their code, so we can tell them how many people it brought in */
 /* links sent through a share button also say which button (s=), so the admin page can tell which ones get opened */
