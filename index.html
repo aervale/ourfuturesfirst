@@ -430,6 +430,13 @@ textarea{display:block;min-height:150px;resize:none}
 @media (prefers-reduced-motion:reduce){#story[open]{animation:none}#story img{transform:none;transition:none}}
 .btn:disabled{background:var(--line);border-color:var(--line);color:var(--faint);cursor:default}
 .btn.wide{display:block;width:100%;text-align:center;padding:14px 22px;font-size:13px}
+/* "Count me in" is grey until name, university email and role are filled in; a line under it says what is still
+   missing, and a required field left empty (or still empty when the button is pressed) gets a red outline. The grey
+   button can still be pressed, so that pressing it points at what is missing. */
+#btnSubmit.off,#btnSubmit.off:hover{background:var(--line);border-color:var(--line);color:var(--faint);cursor:default}
+.hint.needs{margin:12px 0 0;text-align:center}
+.err:empty{min-height:0;margin:0}
+.field.miss input,.field.miss .sel{box-shadow:inset 0 0 0 1.5px var(--accent)}
 /* "Count me in" glows softly once it can be pressed */
 #btnSubmit.lit{animation:lit 2.6s ease-in-out infinite}
 @keyframes lit{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 26px 3px color-mix(in srgb,var(--accent) 55%,transparent)}}
@@ -1119,7 +1126,6 @@ footer{padding:22px 0 36px}
     <dialog class="signdlg" id="signDlg" aria-labelledby="signHead">
       <button type="button" class="dx" id="signX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="signHead">Add your voice</h2>
-        <p class="muted">Tell us who you are and, if you like, answer a few short questions. We'll email a 6-digit code to your university address to confirm it's you.</p>
         <p class="signinalt">Already signed up? <button type="button" class="link" id="btnSignin2">Sign in</button></p></header>
     <div class="signin">
       <div class="pop open settled" id="formPop"><div><form id="form" class="stack" novalidate>
@@ -1151,6 +1157,7 @@ footer{padding:22px 0 36px}
 
         <div>
           <div class="actions"><button class="btn wide" type="submit" id="btnSubmit">Count me in</button><button type="button" class="btn ghost" id="btnCancel" hidden>Cancel</button></div>
+          <p class="hint needs" id="needs" role="status" hidden></p>
           <p class="err" id="err" role="alert"></p>
         </div>
       </form></div></div>
@@ -1606,12 +1613,21 @@ function renderNav(){
 }
 /* the poll questions are optional (April, 2026-11-30): "Count me in" works at any time; name, email and role are
    still required and checked when it is pressed */
-function ready(){return true;}
+var NEED={name:{el:"inName",say:"name",seen:false},email:{el:"inEmail",say:"university email",seen:false},role:{el:"selRole",say:"role",seen:false}},TRIED=false;
+function missing(){var m=[];if(!$("inName").value.trim())m.push("name");if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("inEmail").value.trim()))m.push("email");if(!S.role)m.push("role");return m;}
+function ready(){return !missing().length;}
 /* which slides this person is asked, and the next one in a direction */
 function asked(k){return k>=Q.length||!Q[k].stu||ROLES.indexOf(S.role)<2;}
 function step(i,dir){do{i+=dir;}while(i>=0&&i<slides.length&&!asked(i));return i;}
-function updateBtn(){var b=$("btnSubmit"),was=b.disabled;b.disabled=S.saving||!ready();if(was&&!b.disabled&&!S.saving&&!S.submitted)flash(b);
-  b.classList.toggle("lit",!b.disabled&&!S.saving&&!S.submitted);}
+function updateBtn(){var b=$("btnSubmit"),was=b.classList.contains("off"),m=missing(),off=!!m.length&&!S.saving,n=$("needs");
+  b.disabled=S.saving;b.classList.toggle("off",off);b.setAttribute("aria-disabled",String(off));if(was&&!off&&!S.saving&&!S.submitted)flash(b);
+  b.classList.toggle("lit",!off&&!S.saving&&!S.submitted);
+  Object.keys(NEED).forEach(function(k){var f=$(NEED[k].el).closest(".field"),bad=m.indexOf(k)>=0&&(TRIED||NEED[k].seen);f.classList.toggle("miss",bad);$(NEED[k].el).setAttribute("aria-invalid",String(bad));});
+  var w=m.map(function(k){return NEED[k].say;});n.hidden=!m.length;n.classList.toggle("bad",TRIED);
+  n.textContent=m.length?"Add your "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-1]:w[0])+" to be counted.":"";}
+/* a required field counts as seen once the person has left it */
+Object.keys(NEED).forEach(function(k){var el=$(NEED[k].el);el.addEventListener("blur",function(){NEED[k].seen=true;updateBtn();});
+  el.addEventListener("input",updateBtn);el.addEventListener("change",updateBtn);});
 /* when an admin has switched a university off for new campus organizers, the option stays in view, greyed out, with
    the reason and who to write to. Someone who is already an organizer is not affected. */
 var ROOM={dom:"",closed:false};
@@ -1665,7 +1681,7 @@ function dropdown(btn,items,get,set){
   });
   return paint;
 }
-var paintRole=dropdown($("selRole"),ROLES,function(){return S.role;},function(v){S.role=v;if(v!==ROLES[0])S.year="";$("err").textContent="";paintChips();}),
+var paintRole=dropdown($("selRole"),ROLES,function(){return S.role;},function(v){S.role=v;if(v!==ROLES[0])S.year="";$("err").textContent="";paintChips();updateBtn();}),
     paintYear=dropdown($("selYear"),YEARS,function(){return S.year;},function(v){S.year=v;});
 function paintChips(){var fac=S.role==="faculty"||S.role==="staff";$("inTitle").placeholder=S.role==="staff"?"Research Administrator":"Professor of Physics";$("yearField").hidden=S.role!==ROLES[0];$("titleField").hidden=!fac;$("yearField").parentNode.classList.toggle("solo",S.role!==ROLES[0]&&!fac);
   paintRole();paintYear();paintQ();paintShow();}
@@ -1954,7 +1970,7 @@ function renderAfter(){
   var on=S.submitted,b=$("btnSubmit");$("knowField").hidden=on||fbOn();
   /* a real sign-up cannot change its address; the admin preview can, so the email checks can be tried out */
   $("inEmail").readOnly=on&&!PREVIEW;if(!S.saving)b.textContent=on?"Save changes":"Count me in";
-  $("btnCancel").hidden=!S.editing;fold($("formPop"),!on||S.editing);paintVoice();
+  $("btnCancel").hidden=!S.editing;fold($("formPop"),!on||S.editing);paintVoice();updateBtn();
   if(!on||S.editing){$("pop").classList.remove("open");return;}
   $("afterMine").hidden=!S.token;$("shPoster").hidden=!(S.mine&&(S.verified||!S.live));$("mineText").textContent="Signed up as "+S.email;
   var u=S.mine;
@@ -2605,9 +2621,8 @@ function fail(msg,el){$("err").textContent=msg;$("err").classList.remove("note")
 $("form").addEventListener("submit",function(e){
   e.preventDefault();
   var email=$("inEmail").value.trim(),b=$("btnSubmit"),row=formRow();
-  if(!row.name){fail("Enter your name.",$("inName"));return;}
-  if(!MAIL.test(email)){fail("Enter your university email.",$("inEmail"));return;}
-  if(!S.role){fail("Tell us your role at your university.",$("selRole"));return;}
+  /* something required is missing: the line under the button turns red, the empty fields are outlined, the first one gets the cursor */
+  var miss=missing();if(miss.length){TRIED=true;updateBtn();fail("",$(NEED[miss[0]].el));return;}
   var know=S.submitted?[]:$("inKnow").value.split(/[\s,;]+/).filter(Boolean),knowBad=know.filter(function(x){return !MAIL.test(x);});
   if(knowBad.length){fail("This doesn't look like an email address: "+knowBad[0],$("inKnow"));return;}
   /* in the admin preview the address can be changed on an existing sign-up, and is checked the way a new one would be */

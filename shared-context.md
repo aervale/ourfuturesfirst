@@ -165,6 +165,10 @@ that makes it true.
   button "I'm interested"; Prata for page titles, Tenor Sans for headings, accent #9E1A1A.
 - 2026-11-30 April: the poll questions are optional (no star; Next skips one; "Count me in" works at any time). Name,
   university email and role are still required.
+- 2026-12-08 David: the sign-up popup has no intro line under "Add your voice". "Count me in" is grey until name,
+  university email and role are filled in, with a line under it saying what is missing; an empty required field gets a
+  red outline once the person leaves it or presses the button; the button glows when all three are in. The grey
+  button is `aria-disabled`, not `disabled`, so pressing it can point at what is missing. The poll stays optional.
 - 2026-11-28 April: Discord buttons use Discord's own blurple (`#5865F2`, hover `#4752C4`, white text, blurple glow), not the site's colour scheme; the nav icon hovers to blurple. Keep it when restyling.
 
 - 2026-11-30 David: new work goes on the `next` branch, not `main`; `main` stays what is deployed. `next` is merged
