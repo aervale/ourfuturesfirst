@@ -590,6 +590,7 @@ td{overflow-wrap:break-word}
       <button class="toggle" id="swCountdown" aria-pressed="false" disabled><i></i>Countdown to the letter release</button>
       <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty and staff: endorse the letter</button>
       <button class="toggle" id="swFeedback" aria-pressed="false" disabled><i></i>Feedback stage (sharing paused)</button>
+      <button class="toggle" id="swLaunch" aria-pressed="false" disabled><i></i>Launch: the letter is released and open for signatures</button>
     </div>
     <p class="swsave"><button class="btn main" id="btnSwSave" disabled>Save</button><button class="btn" id="btnSwUndo" hidden>Discard changes</button><span class="mute" id="swMsg" role="status"></span></p>
     <p class="pvrow"><span class="lab">Preview in this browser</span><a class="lab" id="lnkPreviewLive" href="./" target="_blank" rel="noopener">With live data</a><a class="lab" id="lnkPreview" href="./" target="_blank" rel="noopener">With sample data</a></p>
@@ -1458,7 +1459,7 @@ function start(session){
     paintUni();paintRole();render();showTab(location.hash.slice(1),true);services(true);setInterval(function(){if(!document.hidden)services();},120000);
     /* the three parts of the public page that are switched on from here; a change shows there within half a minute */
     /* the switches are a draft until Save is pressed. The draft is kept in this browser so the preview can show it. */
-    var SW={ticker:$("swTicker"),results:$("swResults"),who:$("swWho"),sharing:$("swSharing"),list:$("swList"),letter:$("swLetter"),about:$("swAbout"),discord:$("swDiscord"),countdown:$("swCountdown"),faculty:$("swFaculty"),feedback:$("swFeedback")},SAVED=null,DRAFT=null,msg=$("swMsg");
+    var SW={ticker:$("swTicker"),results:$("swResults"),who:$("swWho"),sharing:$("swSharing"),list:$("swList"),letter:$("swLetter"),about:$("swAbout"),discord:$("swDiscord"),countdown:$("swCountdown"),faculty:$("swFaculty"),feedback:$("swFeedback"),launch:$("swLaunch")},SAVED=null,DRAFT=null,msg=$("swMsg");
     function dirty(){return Object.keys(SW).filter(function(k){return !!DRAFT[k]!==!!SAVED[k];});}
     function paintSw(){var ch=dirty();Object.keys(SW).forEach(function(k){SW[k].disabled=false;SW[k].setAttribute("aria-pressed",String(!!DRAFT[k]));SW[k].classList.toggle("changed",ch.indexOf(k)>-1);});
       $("btnSwSave").disabled=!ch.length;$("btnSwUndo").hidden=!ch.length;try{localStorage.setItem("off_draft",JSON.stringify(DRAFT));}catch(x){}

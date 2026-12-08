@@ -23,7 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=gold">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Tenor+Sans&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Nunito+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Tenor+Sans&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Nunito+Sans:wght@400..700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0C0C0E; --card:#111113; --inset:rgba(236,234,224,.035); --ink:#ECEAE0; --mute:rgba(236,234,224,.62); --faint:rgba(236,234,224,.36);
@@ -132,6 +132,69 @@ body.attop .cdtop{opacity:0;pointer-events:none} /* the main page's first screen
 /* under the Discord button: how many are already there */
 .dproof{flex-basis:100%;color:var(--ink);font-size:.875rem}
 .dproof b{font-weight:600}
+/* launch day (switch "launch", April 2026-12-08, draft): .prelaunch shows until the letter is released, .postlaunch after */
+body:not(.launched) .postlaunch,body.launched .prelaunch{display:none!important}
+/* arriving from the launch email (?sign=, body.fromemail): the headline is "Put our futures first.", the letter itself sits
+   under it in place of the explanation, and the signer's name is written below it in gold ink (signMoment) */
+.sigview{margin-top:0}
+/* until the database has answered, nothing invites this person to sign up */
+body.sigwait #btnVoice,body.sigwait .signcue,body.sigwait .signrow{visibility:hidden}
+body:not(.launched) .sigview,body.launched .bhead>h1:not(.sigtitle),body.launched #letter{display:none}
+.voiceslot{display:flex;flex-direction:column;align-items:flex-start;margin-top:26px}.voiceslot:empty{display:none}
+.voiceslot .signrow{justify-content:flex-start}.voiceslot .signinnote{text-align:left}
+body.launched .bhead>.sub:not(.sub2){margin-top:36px}
+/* until this person has signed, the explanation runs under both the letter and the map */
+@media (min-width:921px){body.launched:not(:has(#sigSign:not([hidden]))) .banner .wrap{row-gap:0}
+  body.launched:not(:has(#sigSign:not([hidden]))) .bhead{display:contents}
+  /* the map is centred on the letter's box, with the counts hanging under it */
+  body.launched:not(:has(#sigSign:not([hidden]))) .sigview{display:contents}
+  body.launched:not(:has(#sigSign:not([hidden]))) .sigview>*{grid-column:1}
+  body.launched:not(:has(#sigSign:not([hidden]))) .banner .hero{grid-column:2;grid-row:2;align-self:center;margin-top:26px}
+  body.launched:not(:has(#sigSign:not([hidden]))) .banner .hero .tally{position:absolute;top:100%;left:0;right:0}
+  body.launched:not(:has(#sigSign:not([hidden]))) .bhead>.sub{grid-column:1/-1;max-width:none}}
+.sigletter{margin:26px 0 0;padding:0;border:0;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--ink);text-align:left}
+.sigletter .lp{display:block;height:.9em}
+/* it is the letter: a small label, and the same gold quotation marks the letter had further down the page */
+.sigtag{margin:26px 0 0;color:var(--star)}
+.sigletter{quotes:"\201C" "\201D"}
+/* the letter sits in a thin gold frame, as wide as the column; the sign button below it is the same width */
+.sigletter{max-width:none;padding:22px 28px 20px;border:1px solid color-mix(in srgb,var(--star) 50%,transparent);border-radius:var(--r);background:color-mix(in srgb,var(--star) 5%,transparent)}
+.voiceslot{align-items:stretch}.voiceslot .bigvoice{width:100%}
+.sigletter::before,.sigletter::after{display:block;font-family:var(--head);font-size:4em;line-height:1;height:.5em;color:var(--star);pointer-events:none}
+.sigletter::before{content:open-quote;margin:0 0 .1em -.04em}
+.sigletter::after{content:close-quote;text-align:right;margin-top:.06em}
+/* the map starts level with the title instead of sitting in the middle of the column */
+body.launched .banner .wrap{align-items:start}
+/* beside the signature: "Share to three friends!" with a box for their email addresses */
+.sigdone{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 32px}
+.sigshare{flex:1 1 230px;min-width:0;max-width:420px;margin-top:34px;display:grid;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .7s ease .25s,transform .7s ease .25s}
+.sigshare .lab{color:var(--star)}
+.sigshare .hint{margin:0}.sigshare .hint.ok{color:var(--star)}
+.sigview.done .sigshare,.sigview.still .sigshare{opacity:1;transform:none}
+.sigsign{margin-top:28px;display:inline-grid;justify-items:start;max-width:100%}
+.sigby{opacity:0;transition:opacity .6s ease .3s;color:var(--mute)}
+.sigrow{position:relative;display:inline-block;max-width:100%}
+.signame{display:inline-block;font-family:"Mrs Saint Delafield","Snell Roundhand","Apple Chancery",cursive;font-size:clamp(3rem,5vw,4.2rem);line-height:1.2;padding:.05em .4em 0 .12em;white-space:nowrap;
+  color:#F6D27A;background:linear-gradient(100deg,#FFF8E1,#F6D27A 30%,#DDA23F 65%,#F6D27A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  clip-path:inset(-25% 100% -25% 0);filter:drop-shadow(0 0 14px rgba(221,162,63,.35))}
+.sigpen{position:absolute;left:0;top:58%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFF8E1;box-shadow:0 0 14px 5px rgba(246,210,122,.9),0 0 40px 12px rgba(221,162,63,.35);opacity:0;pointer-events:none}
+.sigstroke{display:block;height:2px;width:100%;margin-top:-6px;border-radius:2px;background:linear-gradient(90deg,#DDA23F,#F6D27A 55%,rgba(246,210,122,0));transform:scaleX(0);transform-origin:left center}
+.sigmeta{flex:0 0 100%;margin:8px 0 0;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
+.sigview.go .sigby{opacity:1}
+.sigview.go .signame{animation:sigwrite var(--wt,1800ms) cubic-bezier(.4,.05,.3,1) .9s forwards}
+.sigview.go .sigpen{animation:sigpen var(--wt,1800ms) cubic-bezier(.4,.05,.3,1) .9s forwards,sigwob .32s ease-in-out .9s infinite alternate}
+.sigview.go .sigstroke{animation:sigline .9s cubic-bezier(.2,.7,.2,1) calc(.9s + var(--wt,1800ms)) forwards}
+.sigview.done .sigmeta{opacity:1;transform:none}
+.sigview.still .sigby,.sigview.still .sigmeta{opacity:1;transform:none;transition:none}
+.sigview.still .signame{clip-path:none;animation:none}.sigview.still .sigstroke{transform:none;animation:none}.sigview.still .sigpen{display:none}
+@keyframes sigwrite{to{clip-path:inset(-25% 0 -25% 0)}}
+@keyframes sigpen{0%{left:0;opacity:0}5%{opacity:1}93%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes sigwob{from{transform:translateY(-9px)}to{transform:translateY(7px)}}
+@keyframes sigline{to{transform:scaleX(1)}}
+/* a signer's public comment under their name on the list, and the box where they write it */
+.list .cmt{display:block;margin-top:3px;color:var(--ink);font-size:.875rem;font-style:italic;line-height:1.4;opacity:.85}
+.sigcomment{display:grid;gap:6px;margin:0 0 22px;text-align:left}
+.sigcomment textarea{min-height:76px;line-height:1.45}
 /* countdown to the letter's release, centered above the big button (switch "countdown") */
 /* framed in a thin gold line with a slow glow; the date above the figures, "Letter release" below them in the same
    letters. Square corners; each figure has a fixed width, so the frame never changes size as the numbers tick.
@@ -1058,21 +1121,39 @@ footer{padding:22px 0 36px}
   <section class="banner">
     <div class="wrap">
       <div class="bhead">
-        <h1><span class="hl">Join students nationwide</span><br class="t3"> <span class="hl">shaping an open letter</span><br class="t3"> <span class="hl">for safer AI.</span></h1>
+        <!-- launch day (body.launched): "Put our futures first." and the letter itself are the headline, the sign button sits right
+             under the letter (moved here by paintVoice), and the explanation follows. Someone arriving from the launch email
+             has their name written where the button would be (signMoment). -->
+        <div class="sigview" id="sigView">
+          <h1 class="sigtitle">Put Our Futures First</h1>
+          <blockquote class="sigletter" id="sigLetter"></blockquote>
+          <div class="voiceslot" id="voiceSlot"></div>
+          <div class="sigdone" id="sigSign" hidden>
+            <div class="sigsign"><span class="lab sigby">Signed</span>
+              <span class="sigrow"><span class="signame" id="sigName"></span><i class="sigpen" aria-hidden="true"></i></span>
+              <i class="sigstroke" aria-hidden="true"></i></div>
+            <!-- invitations go out by email from the project's address, like "Email your friends" further down (send_invites) -->
+            <div class="sigshare"><label class="lab" for="inInv3">Share to three friends!</label>
+              <div class="linkrow"><input type="text" id="inInv3" autocomplete="off" placeholder="friend@gmail.com, classmate@university.edu"><button class="btn" type="button" id="btnInv3">Send</button></div>
+              <p class="hint" id="inv3Msg" role="status"></p></div>
+            <p class="sigmeta" id="sigMeta" role="status"></p>
+          </div>
+        </div>
+        <h1><span class="hl">Join students nationwide</span><br class="t3"> <span class="hl"><span class="prelaunch">shaping</span><span class="postlaunch">signing</span> an open letter</span><br class="t3"> <span class="hl">for safer AI.</span></h1>
         <p class="sub">Right now, companies are racing to build superintelligence with very little regulation. As students, the generation that will live with the consequences of superintelligence the longest, we are banding together and calling for change.</p>
-        <p class="sub sub2"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the speed of AI development. Our first initiative is an open letter demanding the U.S. government to <b>stop AI from being used to build more powerful AI</b>. It launches on <b>Wednesday, December 9th at 3pm EST</b>.</p>
-        <p class="sub sub2 formnote">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</p>
+        <p class="sub sub2"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the speed of AI development. Our first initiative is an open letter demanding the U.S. government to <b>stop AI from being used to build more powerful AI</b>. <span class="prelaunch">It launches on <b>Wednesday, December 9th at 3pm EST</b>.</span><span class="postlaunch">The letter is out now, and open for signatures.</span></p>
+        <p class="sub sub2 formnote"><span class="prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</span><span class="postlaunch">Sign the letter, then pass it on. Every signature makes it harder to ignore.</span></p>
       </div>
       <div class="hero">
         <svg id="usMap" viewBox="16 8 945 604" role="img" aria-label="Map of the United States with a star on each university that has sign-ups"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".25" stop-color="#F6D27A"/><stop offset=".5" stop-color="#DDA23F"/><stop offset=".78" stop-color="#A8681E"/><stop offset="1" stop-color="#5E3A0E"/></linearGradient></defs><g id="mapLand"></g><g id="mapDots"></g></svg>
         <div id="mapTip" hidden></div>
         <div class="tally" id="tally">
           <p class="counted" id="countedTop" hidden></p>
-          <div class="stat"><b id="cPeople">0</b><span class="lab">People</span><span class="recent" id="rPeople" hidden></span></div>
+          <div class="stat"><b id="cPeople">0</b><span class="lab"><span class="prelaunch">People</span><span class="postlaunch">Signatures</span></span><span class="recent" id="rPeople" hidden></span></div>
           <div class="stat"><b id="cUnis">0</b><span class="lab">U.S. universities</span><span class="recent" id="rUnis" hidden></span></div>
         </div>
       </div>
-      <p class="sub sub2 formnote-m">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</p>
+      <p class="sub sub2 formnote-m"><span class="prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the letter releases!</span><span class="postlaunch">Sign the letter, then pass it on. Every signature makes it harder to ignore.</span></p>
     </div>
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Express your interest</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
@@ -1088,8 +1169,9 @@ footer{padding:22px 0 36px}
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
     <blockquote class="draft">As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow on this future by threatening catastrophe and the disempowerment of humanity.<span class="lp"></span>We demand the U.S. government prevent AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.</blockquote>
-    <p class="lintro">This is the latest version of the letter. We will continue updating the wording as we receive input from everyone.</p>
-    <p class="lupd"><span class="lab">Last updated December 8, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a> <button type="button" class="link" id="btnSugOpen" aria-expanded="false" aria-controls="suggest">Suggest a change</button></p>
+    <p class="lintro postlaunch">This is the final letter, released on December 9, 2026.</p>
+    <p class="lintro prelaunch">This is the latest version of the letter. We will continue updating the wording as we receive input from everyone.</p>
+    <p class="lupd prelaunch"><span class="lab">Last updated December 8, 2026.</span> <a href="#why-wait">Why can't I sign the letter now?</a> <button type="button" class="link" id="btnSugOpen" aria-expanded="false" aria-controls="suggest">Suggest a change</button></p>
     <!-- suggestions on the wording: opens under the line above when "Suggest a change" is pressed; anyone can send one, always anonymous -->
     <div class="card suggest" id="suggest" hidden>
       <p class="hint">Only the organizers read these, nothing written here will be shown publicly.</p>
@@ -1108,6 +1190,10 @@ footer{padding:22px 0 36px}
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
     <section class="helphere" id="helpHere" hidden>
       <div class="helptop" id="helpTop" hidden><h2 id="helpHead">You're in</h2><p class="muted" id="helpSub"></p></div>
+      <!-- launch day: a signer can put a short public comment beside their name (sign_letter) -->
+      <div class="sigcomment" id="sigComment" hidden><label class="lab" for="inComment">Add a public comment to your signature (optional)</label>
+        <textarea id="inComment" maxlength="280" placeholder="Why did you sign?"></textarea>
+        <p class="sugrow"><button type="button" class="btn" id="btnComment">Save comment</button><span class="hint" id="commentMsg" role="status"></span></p></div>
             <div id="helpSlot"></div>
       <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your sign-up</button></p>
     </section></div>
@@ -1353,8 +1439,8 @@ footer{padding:22px 0 36px}
       <figcaption>Projection from <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR's November 2026 measurements</a> of how long a task AI agents can complete on their own, extended to each class's graduation in May, across METR's 95% confidence range for how fast it doubles (every 2.1 to 4.9 months). &ldquo;Times more capable&rdquo; means how many times longer that task can be than today. This is a projection, not a prediction, as METR calls its estimates &ldquo;quite speculative&rdquo; and the trend may either speed up or slow down.</figcaption>
     </figure>
     <p>We do not believe technological change is necessarily bad, but we do believe this technology can be much safer if developed at a more deliberate pace. The will to pace AI development is growing, and we want students' voices behind it.</p>
-    <h2 id="why-wait">Why can't I sign the letter now?</h2>
-    <p>We start collecting signatures on December 9th, at 3pm ET. Before then, you can leave your feedback on <a href="#draft">the current wording of the letter here</a>. Our priority is to convey a message representative of all student feedback we receive. Details are still up to change, and we&rsquo;ll post any updates on our Discord.</p>
+    <h2 id="why-wait" class="prelaunch">Why can't I sign the letter now?</h2>
+    <p class="prelaunch">We start collecting signatures on December 9th, at 3pm ET. Before then, you can leave your feedback on <a href="#draft">the current wording of the letter here</a>. Our priority is to convey a message representative of all student feedback we receive. Details are still up to change, and we&rsquo;ll post any updates on our Discord.</p>
     <h2 id="help">How can I help?</h2>
     <p>The best thing you can do is help spread the word by sharing your personal link with your friends and in the communities you're part of. If you&rsquo;re willing to spend more time getting the word out to your campus, we'd love your help as a campus organizer.</p>
     <p>In addition, Instagram and poster templates are on the front page; posting to your network about Our Futures First or putting posters around campus are other great ways to help!</p>
@@ -1616,7 +1702,7 @@ function updateBtn(){var b=$("btnSubmit"),was=b.classList.contains("off"),m=miss
   b.classList.toggle("lit",!off&&!S.saving&&!S.submitted);
   Object.keys(NEED).forEach(function(k){var f=$(NEED[k].el).closest(".field"),bad=m.indexOf(k)>=0&&(TRIED||NEED[k].seen);f.classList.toggle("miss",bad);$(NEED[k].el).setAttribute("aria-invalid",String(bad));});
   var w=m.map(function(k){return NEED[k].say;});n.hidden=!m.length;n.classList.toggle("bad",TRIED);
-  n.textContent=m.length?"Add your "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-1]:w[0])+" to be counted.":"";}
+  n.textContent=m.length?"Add your "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-1]:w[0])+" to "+(launched()?"sign":"be counted")+".":"";}
 /* a required field counts as seen once the person has left it */
 Object.keys(NEED).forEach(function(k){var el=$(NEED[k].el);el.addEventListener("blur",function(){NEED[k].seen=true;updateBtn();});
   el.addEventListener("input",updateBtn);el.addEventListener("change",updateBtn);});
@@ -1815,11 +1901,11 @@ function renderWidget(){
   if(panelShown!==S.panel){var p=$(people?"pPeople":"pUnis");p.classList.remove("fade");void p.offsetWidth;p.classList.add("fade");if(panelShown)uniKey="";panelShown=S.panel;}
 
   var q=$("inSearch").value.trim().toLowerCase();
-  var rows=B.people.filter(function(p){return !q||(p.name+" "+(p.uni||"")+" "+(p.info||"")).toLowerCase().indexOf(q)>-1;});
+  var rows=B.people.filter(function(p){return !q||(p.name+" "+(p.uni||"")+" "+(p.info||"")+" "+(p.comment||"")).toLowerCase().indexOf(q)>-1;});
   var pl=$("peopleList");clear(pl);
   rows.slice(0,200).forEach(function(p){var li=mk("li"),nm=mk(p.lead?"a":"span",p.lead?"lead":null,p.name);
     if(p.lead){var ab=S.show3.about!==false;if(ab)nm.href="#organizers";nm.setAttribute("data-tip","Campus organizer at "+(p.uni||"their university")+"."+(ab?" Click for information on what that means.":""));}
-    var who=mk("div","who1");who.appendChild(nm);if(p.info)who.appendChild(mk("span","info",p.info));
+    var who=mk("div","who1");who.appendChild(nm);if(p.info)who.appendChild(mk("span","info",p.info));if(p.comment)who.appendChild(mk("span","cmt","\u201C"+p.comment+"\u201D"));
     li.appendChild(who);li.appendChild(mk("span","u",p.uni||""));if(p.uni)lights(li,p.uni);pl.appendChild(li);});
   if(!rows.length)pl.appendChild(mk("li","empty",q?"No one matches that search.":"No names yet. Yours can be the first."));
   /* private names can't be searched by name, but they still count toward a university you search for */
@@ -1961,15 +2047,15 @@ function updateResults(){
 function renderAfter(){
   var on=S.submitted,b=$("btnSubmit");$("knowField").hidden=on||fbOn();
   /* a real sign-up cannot change its address; the admin preview can, so the email checks can be tried out */
-  $("inEmail").readOnly=on&&!PREVIEW;if(!S.saving)b.textContent=on?"Save changes":"Count me in";
+  $("inEmail").readOnly=on&&!PREVIEW;if(!S.saving)b.textContent=on?"Save changes":launched()?"Sign the letter":"Count me in";
   $("btnCancel").hidden=!S.editing;fold($("formPop"),!on||S.editing);paintVoice();updateBtn();
   if(!on||S.editing){$("pop").classList.remove("open");return;}
   $("afterMine").hidden=!S.token;$("shPoster").hidden=!(S.mine&&(S.verified||!S.live));$("mineText").textContent="Signed up as "+S.email;
   var u=S.mine;
-  $("afterLab").textContent=S.verified?"Confirmed":"One step left";
-  $("afterHead").textContent=S.reveal?"Thank you!":S.verified?"You're in":"Check your email.";
-  $("afterSub").textContent=S.reveal?"You're counted"+(u?" for "+u.name:"")+".":S.verified?"You're counted"+(u?" for "+u.name:"")+"."
-    :S.live?"We sent a 6-digit code to "+S.email+". The email can take up to two minutes to arrive. Type it below to be counted.":"Preview mode: no email is sent.";
+  $("afterLab").textContent=S.verified?(launched()?"Signed":"Confirmed"):"One step left";
+  $("afterHead").textContent=S.reveal?"Thank you!":S.verified?(launched()?"You signed":"You're in"):"Check your email.";
+  $("afterSub").textContent=S.reveal?countedLine():S.verified?countedLine()
+    :S.live?"We sent a 6-digit code to "+S.email+". The email can take up to two minutes to arrive. Type it below to "+(launched()?"sign the letter":"be counted")+".":"Preview mode: no email is sent.";
   if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||(S.live&&!S.verified);
   $("after").classList.toggle("checking",!!(S.live&&S.token&&!S.verified));if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
   var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students nationwide are shaping an open letter for safer AI and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
@@ -2060,12 +2146,65 @@ function fold(el,open){
 (function(){var cue=$("signCue"),btn=$("btnVoice");
   document.body.appendChild(cue); /* fixed position needs to sit outside the animated sections */
   cue.addEventListener("click",function(){btn.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
-  function check(){var r=btn.getBoundingClientRect(),off=!btn.hidden&&!signed()&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
+  function check(){var r=btn.getBoundingClientRect(),off=!btn.hidden&&(!signed()||needSign())&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
     cue.classList.toggle("up",r.bottom<0);cue.classList.toggle("gone",!off);}
   window.paintCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();
 function toTop(){setTimeout(function(){var d=$("signDlg");if(d.open)d.scrollTo({top:0,behavior:CALM?"auto":"smooth"});},60);}
 /* the sign-up popup: closes with the close button, a click outside it, or Escape. What was typed stays in the form. */
 function signed(){return !!S.token;}
+/* launch day (switch "launch"): the letter is released and the page collects signatures. Someone who confirmed before launch has
+   to sign: needSign() is true for them until they press "Sign the letter" or open the link in the launch email. */
+function launched(){return !!S.show3.launch;}
+function needSign(){return launched()&&signed()&&!!S.verified&&!S.signedLetter&&S.live;}
+function countedLine(){var at=S.mine?" for "+S.mine.name:"";return launched()?"Your signature is counted"+at+".":"You're counted"+at+".";}
+function signNow(){var b=$("btnVoice");if(S.signing)return;S.signing=true;b.disabled=true;
+  sb.rpc("sign_letter",{p_token:S.token}).then(function(r){S.signing=false;b.disabled=false;var d=r.data||{};
+    if(r.error||!d.entry){var n=$("signinNote");n.textContent="That didn't go through. Check your connection and press the button again.";n.hidden=false;return;}
+    $("signinNote").hidden=true;applyEntry(d.entry);loadBoard();setTimeout(signMoment,200);},function(){S.signing=false;b.disabled=false;});}
+/* the moment of signing, for someone arriving from the launch email: the letter fades in under "Put our futures first.", their
+   name is written in gold with a point of light for the pen, a line is drawn under it, and the ink lifts off as gold dust
+   that flies to their university's star; the star lights and the signature count ticks up as it lands. */
+/* shown at once when the page opens from the email link, before the database has answered */
+function sigPrep(){S.show3.launch=true;document.body.classList.add("launched","fromemail","sigwait");fillLetter();}
+function sigUndo(){document.body.classList.remove("fromemail","sigwait");$("sigSign").hidden=true;}
+function fillLetter(){if(!$("sigLetter").firstChild)$("sigLetter").innerHTML=document.querySelector("#letter .draft").innerHTML;}
+/* after launch the big button, the "Already signed up?" row and its note sit under the letter at the top; before, where they always were */
+var voiceHome=null;
+function placeVoice(){var slot=$("voiceSlot"),b=$("btnVoice"),row=document.querySelector(".signrow"),note=$("signinNote");
+  if(!voiceHome)voiceHome={p:b.parentNode,next:note.nextSibling};
+  if(launched()){fillLetter();if(b.parentNode!==slot){slot.appendChild(b);slot.appendChild(row);slot.appendChild(note);}}
+  else if(b.parentNode===slot){[b,row,note].forEach(function(el){voiceHome.p.insertBefore(el,voiceHome.next);});}}
+function signMoment(){if(S.sigShown)return;S.sigShown=true;var v=$("sigView"),nm=$("sigName"),cp=$("cPeople"),name=($("inName").value||"").trim().replace(/\s+/g," "),u=S.mine?S.mine.name:"";
+  sigPrep();document.body.classList.remove("sigwait");$("sigSign").hidden=false;nm.textContent=name||"Signed";
+  $("sigMeta").textContent="Your signature is counted"+(u?" for "+u:"")+".";
+  if(S.live&&S.token)sb.rpc("signer_number",{p_token:S.token}).then(function(r){if(!r.error&&r.data)$("sigMeta").textContent="Signature no. "+num(r.data)+(u?" \u00B7 counted for "+u:"");},function(){});
+  window.scrollTo(0,0);
+  if(CALM||!document.body.animate){v.classList.add("go","done","still");return;}
+  var wt=Math.min(2800,Math.max(1300,name.length*120));v.style.setProperty("--wt",wt+"ms");
+  /* the count waits one short of the total until the dust lands */
+  holdPeople=true;var shown=setInterval(function(){var n=+cp.dataset.v||0;if(n>0)cp.textContent=num(n-1);},200),released=false;
+  function release(){if(released)return;released=true;clearInterval(shown);holdPeople=false;var to=+cp.dataset.v||0;cp.dataset.v=Math.max(0,to-1);tween(cp,to);
+    cp.animate([{transform:"scale(1)",color:"#F6D27A",textShadow:"0 0 0 rgba(246,210,122,0)"},{transform:"scale(1.22)",color:"#FFF8E1",textShadow:"0 0 26px rgba(246,210,122,.9)",offset:.35},{transform:"scale(1)",textShadow:"0 0 0 rgba(246,210,122,0)"}],{duration:1100,easing:"cubic-bezier(.2,.7,.2,1)"});
+    if(u&&DOTS[u]){DOTS[u](true);setTimeout(function(){DOTS[u](false);},2600);}v.classList.add("done");}
+  function start(){v.classList.add("go");
+    setTimeout(function(){
+      var r=nm.getBoundingClientRect(),home=u&&DOTEL[u],hr=home&&home.getBoundingClientRect(),
+          tx=hr&&hr.width?hr.left+hr.width/2+scrollX:null,ty=hr&&hr.width?hr.top+hr.height/2+scrollY:null;
+      for(var i=0;i<60;i++)(function(i){var d=mk("i","dust"),x=r.left+Math.random()*r.width*.92+scrollX,y=r.top+r.height*(.3+Math.random()*.5)+scrollY,sz=3+Math.random()*7,
+            bx=(Math.random()-.5)*70,by=-(14+Math.random()*46),dur=1300+Math.random()*900,delay=Math.random()*520,frames;
+        d.style.left=x+"px";d.style.top=y+"px";d.style.setProperty("--s",sz+"px");document.body.appendChild(d);
+        if(tx!=null){var ex=tx-x,ey=ty-y,mx=(bx+ex)/2+(Math.random()-.5)*120,my=Math.min(by,ey)-60-Math.random()*90;
+          frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+bx+"px,"+by+"px) scale(1.3) rotate(40deg)",opacity:1,offset:.16},
+            {transform:"translate("+mx+"px,"+my+"px) scale(.9) rotate(150deg)",opacity:1,offset:.55},{transform:"translate("+ex+"px,"+ey+"px) scale(.25) rotate(260deg)",opacity:.15}];}
+        else{var dx=(Math.random()-.5)*160,dy=-(60+Math.random()*200);
+          frames=[{transform:"translate(0,0) scale(0) rotate(0)",opacity:0},{transform:"translate("+dx*.25+"px,"+dy*.2+"px) scale(1.3) rotate(20deg)",opacity:1,offset:.2},{transform:"translate("+dx+"px,"+dy+"px) scale(.4) rotate(90deg)",opacity:0}];}
+        d.animate(frames,{duration:dur,delay:delay,easing:"cubic-bezier(.45,.05,.35,1)",fill:"both"}).onfinish=function(){d.remove();release();};})(i);
+      setTimeout(release,3200); /* in case the animations never report back (a hidden tab) */
+    },900+wt+350);}
+  var ready=document.fonts&&document.fonts.load?document.fonts.load('60px "Mrs Saint Delafield"',name||"Signed"):Promise.resolve();
+  Promise.race([ready,new Promise(function(d){setTimeout(d,1800);})]).then(start,start);}
+function paintComment(){var box=$("sigComment");if(!box)return;box.hidden=!(launched()&&S.signedLetter&&S.live);
+  if(document.activeElement!==$("inComment")&&!S.commentDirty)$("inComment").value=S.comment||"";$("btnComment").textContent=S.comment?"Update comment":"Save comment";}
 function openVoice(){var d=$("signDlg");paintVoice();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","");}
   d.scrollTop=0;if(!signed())setTimeout(function(){$("inName").focus({preventScroll:true});},80);}
 function closeVoice(){var d=$("signDlg");if(S.reveal&&d.open){reveal();return;}if(d.open){if(d.close)d.close();else d.removeAttribute("open");}}
@@ -2076,6 +2215,8 @@ function closeVoice(){var d=$("signDlg");if(S.reveal&&d.open){reveal();return;}i
 /* the popup morphs from the code step into the thanks (April, 2026-12-01): the code step fades out, the popup
    eases to its new size, and the thanks fade in as it settles. 0.75 seconds in all. */
 function thankInPopup(entry){var card=$("after"),d=$("signDlg"),anim=!CALM&&!!document.body.animate;
+  /* launch day: a new signer's popup closes and their name is written under the letter, like everyone else's */
+  if(launched()&&entry&&entry.signed){applyEntry(entry);loadBoard();if(d.open){if(d.close)d.close();else d.removeAttribute("open");}renderAfter();setTimeout(signMoment,250);return;}
   function swap(){S.reveal=true;applyEntry(entry);loadBoard();var x=$("signX");setTimeout(function(){x.focus({preventScroll:true});},600);}
   if(!anim){swap();return;}
   var full=matchMedia("(max-width:560px)").matches; /* on phones the popup fills the screen: no size to morph */
@@ -2108,7 +2249,7 @@ function reveal(){var d=$("signDlg"),card=$("after").getBoundingClientRect(),sub
   /* "You're counted for X." flies to the counts if they're on screen; otherwise it just appears there */
   var b=dest.getBoundingClientRect();
   if(!dest.hidden&&b.top>0&&b.bottom<innerHeight){
-    fly.removeAttribute("id");fly.className="flyer";fly.textContent="You're counted"+(S.mine?" for "+S.mine.name:"")+".";
+    fly.removeAttribute("id");fly.className="flyer";fly.textContent=countedLine();
     ["fontFamily","fontSize","fontWeight","lineHeight","color"].forEach(function(p){fly.style[p]=cs[p];});
     fly.style.left=sr.left+"px";fly.style.top=sr.top+"px";document.body.appendChild(fly);dest.style.visibility="hidden";
     var k=parseFloat(getComputedStyle(dest).fontSize)/parseFloat(cs.fontSize);
@@ -2117,15 +2258,16 @@ function reveal(){var d=$("signDlg"),card=$("after").getBoundingClientRect(),sub
     setTimeout(function(){dest.style.visibility="";dest.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});},1050);}
   var nm=S.mine&&S.mine.name;if(nm&&DOTS[nm])setTimeout(function(){DOTS[nm](true);setTimeout(function(){DOTS[nm](false);},1800);},900);}
 var helpHome=$("afterHelp").parentNode,helpNext=$("afterHelp").nextSibling;
-function paintVoice(){var on=signed(),inline=on&&!!S.verified&&!S.reveal;
-  $("voiceText").textContent=!on?"I'm interested":"Confirm your email";
+function paintVoice(){placeVoice();var on=signed(),sign=needSign(),inline=on&&!!S.verified&&!S.reveal&&!sign;
+  $("voiceText").textContent=sign?"Sign the letter":!on?(launched()?"Sign the letter":"I'm interested"):"Confirm your email";
+  $("signHead").textContent=launched()?"Sign the letter":"Add your voice";if(!S.thanking){var hh=launched()?"You signed":"You're in";if($("helpHead").textContent!==hh)$("helpHead").textContent=hh;}$("signCueText").textContent=launched()?"Sign the letter":"Express your interest";paintComment();
   document.querySelector(".signtop").hidden=on;
   /* confirmed: the big button gives way to "Help it reach your campus" on the page itself */
   $("btnVoice").hidden=inline;$("helpHere").hidden=!inline;$("signinLine").hidden=on;
   var h=$("afterHelp");
   if(inline&&h.parentNode!==$("helpSlot"))$("helpSlot").appendChild(h);
   else if(!inline&&h.parentNode!==helpHome)helpHome.insertBefore(h,helpNext);
-  var said="You're counted"+(S.mine?" for "+S.mine.name:"")+".";
+  var said=countedLine();
   $("helpSub").textContent=said;$("countedTop").textContent=said;
   $("helpTop").hidden=!(inline&&S.thanking);
   $("countedTop").hidden=!inline;$("countedTop").style.visibility=S.thanking?"hidden":"";
@@ -2246,7 +2388,13 @@ addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",p
 
 if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
-$("btnVoice").addEventListener("click",openVoice);
+$("btnVoice").addEventListener("click",function(){if(needSign())signNow();else openVoice();});
+$("inComment").addEventListener("input",function(){S.commentDirty=true;$("commentMsg").textContent="";});
+$("btnComment").addEventListener("click",function(){var b=$("btnComment"),m=$("commentMsg"),v=$("inComment").value;b.disabled=true;m.classList.remove("bad");m.textContent="";
+  sb.rpc("sign_letter",{p_token:S.token,p_comment:v}).then(function(r){b.disabled=false;var d=r.data||{};
+    if(r.error||!d.entry){m.classList.add("bad");m.textContent="That didn't save. Try again.";return;}
+    S.commentDirty=false;S.comment=d.entry.comment||"";paintComment();m.textContent=S.comment?"Saved. It shows beside your name on the public list"+(S.show?".":" once your name is shown."):"Comment removed.";loadBoard();},
+  function(){b.disabled=false;m.classList.add("bad");m.textContent="That didn't save. Try again.";});});
 /* the logo goes home; already home, it goes back to the top */
 document.querySelector(".top .brand").addEventListener("click",function(e){if(!location.hash||location.hash==="#interest"){e.preventDefault();window.scrollTo({top:0,behavior:CALM?"auto":"smooth"});}});
 $("signX").addEventListener("click",closeVoice);
@@ -2404,14 +2552,14 @@ $("myLink").addEventListener("focus",function(){this.select();});
 function andList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
 var INVMAX=20;
 function paintInvLeft(){$("invLeft").textContent=num(Math.min(S.invitesSent||0,INVMAX))+"/"+INVMAX+" people";}
-$("btnInvite").addEventListener("click",function(){var m=$("inviteMsg"),box=$("inInvites"),list=box.value.split(/[\s,;]+/).filter(Boolean),bad=list.filter(function(x){return !MAIL.test(x);});
+function sendInvites(box,m,src){var list=box.value.split(/[\s,;]+/).filter(Boolean),bad=list.filter(function(x){return !MAIL.test(x);});
   m.classList.remove("ok");
   if(!list.length){m.textContent="Type one or more email addresses.";box.focus();return;}
   if(bad.length){m.textContent="This doesn't look like an email address: "+bad[0];box.focus();return;}
   if(!S.verified){m.textContent="Confirm your own email first, then you can invite friends.";return;}
   if(!S.live){m.textContent="Preview mode: nothing is sent.";return;}
   m.textContent="Sending";
-  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED,p_src:"box"}).then(function(r){
+  sb.rpc("send_invites",{p_token:S.token,p_emails:list,p_named:INVNAMED,p_src:src}).then(function(r){
     if(r.error){m.textContent=/slow_down/.test(r.error.message)?"Too many invitations for now. Please try again in an hour.":FAIL.save;return;}
     var d=r.data,sent=d.sent||[],skip=d.skipped_emails||[],over=d.over||[],out=[];box.value="";
     S.invitesSent=d.total;paintInvLeft();
@@ -2419,7 +2567,10 @@ $("btnInvite").addEventListener("click",function(){var m=$("inviteMsg"),box=$("i
     if(skip.length)out.push(andList(skip)+(skip.length===1?" is":" are")+" already invited or signed up, so we skipped them. Skips don't count toward your "+INVMAX+".");
     if(over.length)out.push("You've used all "+INVMAX+" invitations, so "+andList(over)+(over.length===1?" wasn't":" weren't")+" sent.");
     if(!out.length)out.push("Nobody new to invite.");
-    m.textContent=out.join(" ");m.classList.toggle("ok",sent.length>0);});});
+    m.textContent=out.join(" ");m.classList.toggle("ok",sent.length>0);});}
+$("btnInvite").addEventListener("click",function(){sendInvites($("inInvites"),$("inviteMsg"),"box");});
+$("btnInv3").addEventListener("click",function(){sendInvites($("inInv3"),$("inv3Msg"),"box");});
+$("inInv3").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("btnInv3").click();}});
 /* the "?" beside "Email your friends": hover on computers, a tap anywhere else; a tap outside or Escape closes it */
 (function(){var box=$("invQ"),q=box.querySelector(".qmark"),tip=$("inviteNote");
   function show(on){tip.hidden=!on;q.setAttribute("aria-expanded",String(on));}
@@ -2667,7 +2818,7 @@ if(CFG.dev){(function(){var q=mk("button",null,"Quick sign-up");q.type="button";
   if(again)setTimeout(quickSignup,1200);})();}
 /* fill the form from a stored entry: a returning visitor, or someone arriving from the emailed link */
 function applyEntry(c){
-  S.email=c.email;S.verified=!!c.verified;S.token=c.token;S.ref=c.ref||"";S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};S.submitted=true;
+  S.email=c.email;S.verified=!!c.verified;S.token=c.token;S.ref=c.ref||"";S.invited=c.invited||0;S.downstream=c.downstream||0;S.chain=c.chain||{};S.submitted=true;S.signedLetter=!!c.signed;S.comment=c.comment||"";S.commentDirty=false;
   $("inEmail").value=c.email;$("inName").value=c.name||"";$("inMajor").value=c.major||"";
   $("inConcern").value=c.concern||"";$("inLetter").value=c.letter||"";S.role=c.role||"";S.year=c.year||"";paintChips();
   S.show=c.show_name!==false;S.info=c.show_info!==false;$("inTitle").value=c.title||"";
@@ -2729,7 +2880,7 @@ if(location.hash==="#draft")window.addEventListener("load",function(){$("letter"
 function paintSwitches(){document.body.classList.toggle("feedback",!!S.show3.feedback);var f=S.show3;$("resPart").hidden=!f.results;$("whoPart").hidden=!f.who;$("resSection").hidden=!f.results&&!f.who;
   document.body.classList.toggle("noresults",!f.results);document.body.classList.toggle("noresview",!f.results&&!f.who);document.body.classList.toggle("nosharing",f.sharing===false);
   document.body.classList.toggle("nolist",f.list===false);document.body.classList.toggle("noletter",f.letter===false);document.body.classList.toggle("noabout",f.about===false);
-  document.body.classList.toggle("nodiscord",f.discord===false);paintCountdown();route();if(window.fitFirst)fitFirst();}
+  document.body.classList.toggle("nodiscord",f.discord===false);document.body.classList.toggle("launched",launched());paintCountdown();route();if(window.fitFirst)fitFirst();}
 /* the countdown to the letter's release: Wednesday December 9, 2026, 3 PM Eastern (EST, UTC-5; David moved it from Dec 7 on 2026-12-06). Gone once it has passed. */
 var RELEASE=Date.UTC(2026,11,9,20,0,0),cdTimer=null;
 /* the release time in the visitor's own time zone ("Wednesday, Dec 9, 12 PM PT"); Eastern if the browser can't say */
@@ -2741,7 +2892,7 @@ var RELEASE=Date.UTC(2026,11,9,20,0,0),cdTimer=null;
   if(/\s/.test(p.timeZoneName||""))new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"}).formatToParts(d).forEach(function(x){if(x.type==="timeZoneName")p.timeZoneName=x.value;});
   $("cdWhen").textContent=p.weekday+", "+p.month+" "+p.day+", "+p.hour+(p.minute&&p.minute!=="00"?":"+p.minute:"")+" "+p.dayPeriod+" "+p.timeZoneName;
 }catch(x){}})();
-function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0;$("countdown").hidden=!on;$("cdTop").hidden=!on;
+function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&left>0&&!launched();$("countdown").hidden=!on;$("cdTop").hidden=!on;
   if(!on){clearInterval(cdTimer);cdTimer=null;return;}
   var t=Math.floor(left/1000),two=function(n){return(n<10?"0":"")+n;};
   $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=two(Math.floor(t/3600)%24);$("cdM").textContent=two(Math.floor(t/60)%60);$("cdS").textContent=two(t%60);
@@ -2863,6 +3014,7 @@ else{
          were enough, the scanner would use up the one-time link. A scanner's browser is always a fresh one, though, so
          a browser that already holds a sign-up (the off_token saved when the form was sent) confirms straight away;
          any other browser shows a button to press first. */
+      signKey=qs.get("sign"),signedNow=false,
       signingIn=qs.get("signin")==="1",
       sameBrowser=false;try{sameBrowser=!!localStorage.getItem("off_token")||Date.now()-(+localStorage.getItem("off_asked")||0)<3600000;}catch(x){}
   if(th&&signingIn){$("confirmBox").querySelector("p").textContent="Press the button to sign in and open your sign-up.";$("btnConfirm").textContent="Sign in";}
@@ -2881,11 +3033,18 @@ else{
         else{setTimeout(function(){box.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});},400);b.addEventListener("click",go,{once:true});}
       }):Promise.resolve(null);
   if(th){qs.delete("token_hash");qs.delete("type");qs.delete("signin");try{localStorage.removeItem("off_asked");}catch(x){}try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
+  if(signKey&&!th)sigPrep();
+  if(signKey){qs.delete("sign");try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
   verified.then(function(){return sb.auth.getSession();}).then(function(r){
+    /* from the launch email: the signature is counted now, and the entry that comes back signs this browser in */
+    if(signKey&&!th)return sb.rpc("sign_with_key",{p_key:signKey}).then(function(m){var d=m.data||{};
+      if(d.entry){signedNow=true;S.show3.launch=true;return d.entry;}
+      sigUndo();var n=$("signinNote");n.textContent=d.error==="not_yet"?"The letter isn't open for signatures yet. Come back at 3 PM ET on December 9.":"That link didn't work. Press Sign in below and we'll email you a code.";n.hidden=false;
+      var t0=null;try{t0=localStorage.getItem("off_token");}catch(x){}return t0?sb.rpc("get_interest",{p_token:t0}).then(function(g){return g.data;}):null;},function(){sigUndo();return null;});
     if(r.data&&r.data.session)return sb.rpc("confirm_signup").then(function(m){return m.data;});
     var t=null;try{t=localStorage.getItem("off_token");}catch(x){}
     return t?sb.rpc("get_interest",{p_token:t}).then(function(m){return m.data;}):null;
-  }).then(function(c){if(c){applyEntry(c);loadBoard();if(th&&S.verified&&!signingIn)setTimeout(thankYou,300);
+  }).then(function(c){if(c){applyEntry(c);loadBoard();if(signedNow||(th&&S.verified&&!signingIn&&S.signedLetter))setTimeout(signMoment,200);else if(th&&S.verified&&!signingIn)setTimeout(thankYou,300);
       else if(th&&signingIn)setTimeout(function(){$("helpHere").scrollIntoView({block:"start",behavior:CALM?"auto":"smooth"});},300);}
     /* signed in, but that address has no sign-up (it was removed, say) */
     else if(th&&signingIn){var n=$("signinNote");n.textContent="You're signed in, but we couldn't find a sign-up for that email. Add your voice above to make one.";n.hidden=false;}});

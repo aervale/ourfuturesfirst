@@ -656,7 +656,35 @@ that makes it true.
   code (`paintDcount`, `.dcount`). It only labelled "Join our Discord" buttons outside the after-sign-up box, and none
   were left, so it did nothing. The `page_switches` row and its name in the check constraint stay in the database
   (harmless, nothing reads them); drop them in a later migration if wanted.
+- 2026-12-08 April (LOCAL DRAFT, not committed, not on live): launch day. A page switch `launch` (off by default) turns the
+  site into its released state: countdown gone, "signing an open letter", the counter is Signatures (starts at 0), the
+  big button and the form say "Sign the letter", the letter shows "final letter, released December 9". Someone who
+  confirmed before launch has to sign: the button on the page (`sign_letter`) or the link in the launch email
+  (`?sign=<key>`, `sign_with_key`), which signs as the page loads and signs that browser in (April's choice). A new
+  sign-up is signed the moment it confirms (trigger). A signer can add a public comment (280 characters, word screen
+  only), shown under their name on the list. Migration `20261208210000_launch.sql`: tables `signatures` and
+  `launch_mail`, `launched()`, new `board`/`recent_signups`/`signer_number`/`entry_json`, `launch_email`,
+  `send_launch_emails(p_max, p_test)` (Resend batch endpoint, 100 a call; never run, not even locally).
+  Pitfall found: never add a column to `signups` (sweep_unconfirmed copies whole rows; every new sign-up then fails).
+  Rehearsal: `tools/launch.html` with `supabase/launch-dev.sql` (local only; emails are kept in `dev_launch_mail`, not
+  sent). Open: mail scanners that open links would sign for people; comments have no admin hide; Discord milestones and
+  the admin page still count sign-ups, not signatures; the About page still says "early December".
 
 - 2026-12-08 April: letter text replaced again ("…Unconstrained powerful AI casts a shadow on this future by threatening catastrophe and the disempowerment of humanity. / We demand the U.S. government prevent AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first."). Still split at "We demand"; "Last updated" says December 8. Not changed: `tools/story-stardust.html` and `social/templates/posts.html` still quote the older wording. Committed by index blob so the launch-day draft sitting uncommitted in the working tree was left out.
 
 - 2026-12-08 April: About page copy updated again (Who are we, the pacing section, Why can't I sign, How can I help, launch day now says "On December 9 at 3pm ET… a single button for signing"). The pasted copy had an unfinished "… greatly amplify reach #wip" fragment in the launch day paragraph; it was left off the page. "Our plan" keeps Dec 9. `tools/story-stardust.html` "From the letter" now quotes the December 8 letter wording.
+  Arriving from the launch email (`?sign=`, `body.fromemail`, still local draft): the headline is "Put our futures first.", the
+  letter text replaces the explanation under it (the letter section below is hidden), and `signMoment()` writes the
+  signer's name in gold script (Mrs Saint Delafield, added to the Google Fonts link), draws a line under it, and sends
+  gold dust to their university's star; the count shows one short until it lands. Reduced motion: shown at once.
+  Later the same day (April): after launch EVERYONE sees "Put our futures first." with the letter text as the heading, the
+  sign button, "Already signed up?" and "Faculty or staff?" right under the letter (moved there by `placeVoice()`), and
+  the explanation paragraphs under that; the separate letter section lower down is hidden while launched.
+  Also: the letter at the top carries a gold "The letter" label and gold quotation marks; the map starts level with the
+  title; beside the written signature is "Share to three friends!" with an email box (same `send_invites` as "Email your
+  friends", via `sendInvites(box, msg, src)`).
+  Later still: title is "Put Our Futures First" (no full stop); the "The letter" label is gone and the letter sits in a
+  gold-framed box with the sign button the same width under it. Until the visitor has signed (wide screens), the
+  explanation paragraphs run across both columns and the map is centred on the letter's box with the counts hung
+  under it (CSS keyed on `#sigSign` being hidden; `.bhead` and `.sigview` become `display:contents`).
+  Pushed 12-08 to branch `release-day` ONLY (not `main`, so not live); the migration is NOT applied to live.

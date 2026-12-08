@@ -1,0 +1,233 @@
+-- Launch day: signing the released letter (April, 2026-12-08). DRAFT: tried on the local database only, not applied to live.
+--
+-- Until the page switch "launch" is on, nothing here changes what anyone sees. Once it is on:
+--   * the public counts (board, recent_signups, signer_number) are signatures, not sign-ups;
+--   * a sign-up that confirms its email is signed at the same moment (trigger signups_sign_on_confirm);
+--   * someone who signed up earlier signs from the page (sign_letter) or by opening the link in the launch
+--     email, which signs for them as the page loads (sign_with_key);
+--   * a signature can carry a short public comment, shown beside the name on the public list.
+-- send_launch_emails() mails everyone who confirmed before launch, 100 at a time, once each.
+
+-- Signatures and launch emails live in their own tables: signups must keep its columns as they are, because
+-- sweep_unconfirmed() copies whole rows into signups_unconfirmed and a new column there breaks every new sign-up.
+create table if not exists public.signatures (
+  signup_id uuid primary key references public.signups (id) on delete cascade,
+  signed_at timestamptz not null default now(),
+  comment text not null default '');
+-- one row per person the launch email was made for; sign_key is what the link in their email carries
+create table if not exists public.launch_mail (
+  signup_id uuid primary key references public.signups (id) on delete cascade,
+  sign_key uuid not null unique default gen_random_uuid(),
+  sent_at timestamptz not null default now());
+alter table public.signatures enable row level security;
+alter table public.launch_mail enable row level security;
+revoke all on table public.signatures, public.launch_mail from public, anon, authenticated;
+
+alter table public.page_switches drop constraint page_switches_name_check;
+alter table public.page_switches add constraint page_switches_name_check check (name in
+  ('ticker', 'results', 'who', 'sharing', 'letter', 'about', 'list', 'discord', 'discord_count', 'countdown', 'faculty', 'feedback', 'launch'));
+insert into public.page_switches (name, shown) values ('launch', false) on conflict (name) do nothing;
+
+create or replace function public.launched() returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select shown from page_switches where name = 'launch'), false);
+$$;
+
+-- a public comment passes the same word screen as a name (no links, no slurs); digits are allowed
+create or replace function public.comment_ok(p text) returns boolean
+language sql immutable set search_path = public as $$
+  select name_ok(regexp_replace(coalesce(p, ''), '[0-9]', '', 'g'));
+$$;
+
+create or replace function public.signups_sign_on_confirm() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  -- "old" does not exist on insert, so the two cases are tested apart
+  if new.verified_at is null then return null; end if;
+  if tg_op = 'UPDATE' then
+    if old.verified_at is not null then return null; end if;
+  end if;
+  if launched() then insert into signatures (signup_id, signed_at) values (new.id, new.verified_at) on conflict (signup_id) do nothing; end if;
+  return null;
+end $$;
+drop trigger if exists signups_sign_on_confirm on public.signups;
+create trigger signups_sign_on_confirm after insert or update of verified_at on public.signups
+  for each row execute function public.signups_sign_on_confirm();
+
+-- entry_json: as before, plus whether this person has signed and their public comment
+create or replace function public.entry_json(s signups) returns jsonb
+language sql stable set search_path = public as $$
+  select jsonb_build_object('email', s.email, 'uni', s.uni, 'dom', s.dom, 'verified', s.verified_at is not null,
+    'token', s.edit_token, 'name', s.name, 'show_name', s.show_name, 'major', s.major, 'role', s.role, 'year', s.year, 'title', s.title, 'show_info', s.show_info, 'phone', s.phone, 'sms_ok', s.sms_ok,
+    'answers', s.answers, 'concern', s.concern, 'letter', s.letter, 'spread', to_jsonb(s.spread), 'ref', s.ref,
+    'signed', exists (select 1 from signatures g where g.signup_id = s.id), 'comment', coalesce((select g.comment from signatures g where g.signup_id = s.id), ''),
+    -- confirmed people who joined straight from this person's share link, and everyone further down the chain
+    'invited', (select count(*) from signups x where x.ref_by = s.ref and x.verified_at is not null),
+    'downstream', (with recursive d as (select x.ref, x.verified_at from signups x where x.ref_by = s.ref
+                     union select x.ref, x.verified_at from signups x join d on x.ref_by = d.ref)
+                   select count(*) from d where verified_at is not null),
+    -- the same chain, counted per university, for the person's own view of the universities list
+    'chain', (with recursive d as (select x.ref, x.verified_at, x.dom from signups x where x.ref_by = s.ref
+                union select x.ref, x.verified_at, x.dom from signups x join d on x.ref_by = d.ref)
+              select coalesce(jsonb_object_agg(dom, n), '{}'::jsonb) from (select dom, count(*) n from d where verified_at is not null group by dom) t),
+    'invites', (select count(*) from invites i where i.signup_id = s.id));
+$$;
+
+-- Sign from the page: someone who confirmed earlier presses "Sign the letter". Calling it again with a comment
+-- changes the comment (null leaves it as it is).
+create or replace function public.sign_letter(p_token uuid, p_comment text default null) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare s signups; c text := left(trim(regexp_replace(coalesce(p_comment, ''), '\s+', ' ', 'g')), 280);
+begin
+  if not launched() then return jsonb_build_object('error', 'not_yet'); end if;
+  select * into s from signups where edit_token = p_token;
+  if not found then return jsonb_build_object('error', 'not_found'); end if;
+  if s.verified_at is null then return jsonb_build_object('error', 'unconfirmed'); end if;
+  insert into signatures (signup_id, comment) values (s.id, c)
+    on conflict (signup_id) do update set comment = case when p_comment is null then signatures.comment else excluded.comment end;
+  return jsonb_build_object('entry', entry_json(s));
+end $$;
+
+-- Sign from the launch email: the link carries the person's sign_key, and opening the page signs for them and
+-- signs this browser in (the entry comes back with its edit token).
+create or replace function public.sign_with_key(p_key uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare s signups; was boolean;
+begin
+  if not launched() then return jsonb_build_object('error', 'not_yet'); end if;
+  select s2.* into s from signups s2 join launch_mail m on m.signup_id = s2.id where m.sign_key = p_key and s2.verified_at is not null;
+  if not found then return jsonb_build_object('error', 'not_found'); end if;
+  was := exists (select 1 from signatures g where g.signup_id = s.id);
+  insert into signatures (signup_id) values (s.id) on conflict (signup_id) do nothing;
+  return jsonb_build_object('entry', entry_json(s), 'already', was);
+end $$;
+revoke execute on function public.sign_letter(uuid, text), public.sign_with_key(uuid) from public;
+grant execute on function public.sign_letter(uuid, text), public.sign_with_key(uuid) to anon, authenticated;
+grant execute on function public.launched() to anon, authenticated;
+
+-- board(): after launch the totals, universities, public names and "who signed" count signatures; the poll answers
+-- still come from every confirmed sign-up. Names carry the public comment.
+create or replace function public.board() returns jsonb
+language sql stable security definer set search_path = public as $$
+  with a as (
+    select s.*, (select m.name from majors m where lower(m.name) = lower(s.major) limit 1) major_ok,
+      case s.role when 'an undergraduate' then 'Undergraduate' when 'a graduate student' then 'Graduate student'
+        when 'a postdoc' then 'Postdoc' when 'faculty' then 'Faculty' when 'staff' then 'Staff' else '' end role_label,
+      case when s.role = 'an undergraduate' and s.year in ('Freshman', 'Sophomore', 'Junior', 'Senior') then s.year else '' end year_ok,
+      g.comment sig_comment, case when launched() then g.signed_at else s.verified_at end at
+    from signups s left join signatures g on g.signup_id = s.id where s.verified_at is not null and not is_test_dom(s.dom)),
+  v as (select * from a where at is not null)
+  select jsonb_build_object(
+    'total', (select count(*) from v),
+    'named', (select count(*) from v where show_name and name <> '' and not name_hidden),
+    'unis', coalesce((select jsonb_agg(jsonb_build_object('key', t.dom, 'name', t.uni, 'n', t.n, 'day', t.d24, 'named', t.named, 'x', d.mx, 'y', d.my) order by t.n desc, t.uni)
+                      from (select dom, min(uni) uni, count(*) n, count(*) filter (where at > now() - interval '24 hours') as d24, count(*) filter (where show_name and name <> '' and not name_hidden) named
+                            from v group by dom) t left join uni_domains d on d.domain = t.dom), '[]'::jsonb),
+    'people', coalesce((select jsonb_agg(jsonb_build_object('name', name, 'uni', uni, 'lead', lead, 'info', info, 'comment', comment) order by at desc)
+                        from (select regexp_replace(trim(name), '^(\S+)\s+(?:.*\s)?(\S)\S*$', '\1 \2.') name, uni, at, ('lead' = any(spread)) lead,
+                                case when show_info then concat_ws(', ',
+                                  nullif(case when role in ('faculty', 'staff') and title <> '' and name_ok(title) then title when year_ok <> '' then year_ok else role_label end, ''),
+                                  major_ok) else '' end info,
+                                case when launched() and sig_comment <> '' and comment_ok(sig_comment) then sig_comment else '' end comment
+                              from v where show_name and name <> '' and not name_hidden
+                              order by at desc limit 500) t), '[]'::jsonb),
+    'demo', jsonb_build_object(
+      'role', coalesce((select jsonb_object_agg(k, n) from (select role_label k, count(*) n from v where role_label <> '' group by 1) t), '{}'::jsonb),
+      'year', coalesce((select jsonb_object_agg(k, n) from (select year_ok k, count(*) n from v where year_ok <> '' group by 1) t), '{}'::jsonb),
+      'major', coalesce((select jsonb_agg(jsonb_build_array(k, n) order by n desc, k)
+                         from (select major_group(major_ok) k, count(*) n from v where major_ok is not null group by 1 order by 2 desc, 1 limit 8) t), '[]'::jsonb)),
+    'answers', coalesce((select jsonb_object_agg(q, o)
+                         from (select q, jsonb_object_agg(a, n) o
+                               from (select e.key q, e.value a, count(*) n from a, jsonb_each_text(a.answers) e where e.key !~ '_other$' group by 1, 2) x
+                               group by q) y), '{}'::jsonb));
+$$;
+
+create or replace function public.recent_signups() returns jsonb
+language sql stable security definer set search_path = public as $$
+  with v as (select dom, at from (select s.dom, case when launched() then g.signed_at else s.verified_at end at
+                                  from signups s left join signatures g on g.signup_id = s.id
+                                  where s.verified_at is not null and not is_test_dom(s.dom)) t where at is not null),
+       w as (select least(24, greatest(1, ceil(extract(epoch from now() - min(at)) / 3600)))::int h from v)
+  select jsonb_build_object(
+    'hours', w.h,
+    'people', (select count(*) from v where at > now() - make_interval(hours => w.h)),
+    'unis', (select count(*) from (select dom from v group by dom having min(at) > now() - make_interval(hours => w.h)) t))
+  from w;
+$$;
+
+-- the number on a signer's Instagram story: their place among signatures after launch, among sign-ups before it
+create or replace function public.signer_number(p_token uuid) returns integer
+language sql stable security definer set search_path = public as $$
+  with t as (select o.id, o.dom, o.edit_token, case when launched() then g.signed_at else o.verified_at end at
+             from signups o left join signatures g on g.signup_id = o.id where o.verified_at is not null)
+  select (select count(*) from t o where o.at is not null and (not is_test_dom(o.dom) or o.id = s.id) and (o.at, o.id) <= (s.at, s.id))::int
+  from t s where s.edit_token = p_token and s.at is not null;
+$$;
+
+-- The launch email for one person. p_site is where the links lead (the live site unless a test says otherwise).
+create or replace function public.launch_email(s signups, p_key uuid, p_site text default 'https://ourfuturesfirst.org') returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  f text := 'font-family:Georgia,''Times New Roman'',serif;';
+  pr text := 'margin:0;';
+  who text := case when s.name <> '' and name_ok(s.name) then split_part(trim(s.name), ' ', 1) else '' end;
+  sign text := p_site || '/?sign=' || p_key;
+  share text := p_site || '/?r=' || s.ref || '&s=e';
+  head text := 'The letter is out. Add your signature.';
+  p1 text := case when who <> '' then who || ', the' else 'The' end || ' open letter you signed up for is released today. Students at universities across the country are signing it right now, and the first hours decide how far it travels.';
+  p2 text := 'Press the button and your signature is counted for ' || s.uni || ' straight away. You can add a public comment beside your name afterwards.';
+  p3 text := 'Then send your link to a few friends: ';
+begin
+  return jsonb_build_object(
+    'to', mail_to(s.email::text),
+    'subject', 'The letter is out: add your signature',
+    'text', p1 || E'\n\n' || p2 || E'\n\n' || 'Sign the letter: ' || sign || E'\n\n' || p3 || share || E'\n\n' ||
+      'You got this email because you signed up at ourfuturesfirst.org to hear when the letter was ready.',
+    'html',
+      '<!doctype html><html><body style="margin:0;padding:0;background:#F4F3EE;">' ||
+      '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">One press and your signature is counted for ' || html_escape(s.uni) || '.</div>' ||
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;"><tr><td align="center" style="padding:32px 16px;">' ||
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#FFFFFF;border-radius:10px;">' ||
+      '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;"><p style="' || pr || '">Our Futures First</p></td></tr>' ||
+      '<tr><td style="padding:14px 36px 0 36px;' || f || 'font-size:26px;font-weight:500;line-height:33px;color:#17171A;"><h1 style="' || pr || 'font-size:26px;font-weight:500;line-height:33px;">' || html_escape(head) || '</h1></td></tr>' ||
+      '<tr><td style="padding:16px 36px 0 36px;' || f || 'font-size:17px;line-height:27px;color:#33333A;"><p style="' || pr || '">' || html_escape(p1) || '</p></td></tr>' ||
+      '<tr><td style="padding:14px 36px 0 36px;' || f || 'font-size:17px;line-height:27px;color:#33333A;"><p style="' || pr || '">' || html_escape(p2) || '</p></td></tr>' ||
+      '<tr><td align="center" style="padding:28px 36px 0 36px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
+      '<td bgcolor="#A22C29" align="center" style="border-radius:10px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:220px;padding:18px 44px;' || f || 'font-size:16px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:10px;text-align:center;">Sign the letter</a></td>' ||
+      '</tr></table></td></tr>' ||
+      '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:17px;line-height:27px;color:#33333A;"><p style="' || pr || '">' || html_escape(p3) || '<a href="' || replace(share, '&', '&amp;') || '" style="color:#A22C29;">' || html_escape(replace(replace(p_site, 'https://', ''), 'http://', '') || '/?r=' || s.ref) || '</a></p></td></tr>' ||
+      '<tr><td align="center" style="padding:24px 36px 32px 36px;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">You got this email because you signed up at ourfuturesfirst.org to hear when the letter was ready.</p></td></tr>' ||
+      '</table></td></tr></table></body></html>');
+end $$;
+revoke execute on function public.launch_email(signups, uuid, text) from public, anon, authenticated;
+
+-- Send the launch email to people who confirmed and have not been sent it, up to 100 a call (one Resend batch
+-- request), oldest first. p_test: only the test addresses (0@david.test and the like), to see it in a real inbox
+-- before everyone gets it. Run it again until "left" is 0. Admins only.
+create or replace function public.send_launch_emails(p_max integer default 100, p_test boolean default false) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare k text; n integer; mails jsonb; n_left integer;
+begin
+  if not (is_admin() or current_user in ('postgres', 'service_role')) then raise exception 'not_admin'; end if;
+  if not launched() then return jsonb_build_object('error', 'not_launched'); end if;
+  select decrypted_secret into k from vault.decrypted_secrets where name = 'resend_api_key' limit 1;
+  if k is null or k = '' then return jsonb_build_object('error', 'mail_off'); end if;
+  with pick as (select s.id from signups s
+                where s.verified_at is not null and is_test_dom(s.dom) = p_test and mail_to(s.email::text) is not null
+                  and not exists (select 1 from launch_mail m where m.signup_id = s.id)
+                  and not exists (select 1 from signatures g where g.signup_id = s.id)
+                order by s.verified_at limit least(greatest(p_max, 1), 100) for update of s skip locked),
+       made as (insert into launch_mail (signup_id) select id from pick returning signup_id, sign_key)
+  select count(*), jsonb_agg(jsonb_build_object('from', 'Our Futures First <contact@ourfuturesfirst.org>', 'reply_to', 'contact@ourfuturesfirst.org',
+           'to', jsonb_build_array(e ->> 'to'), 'subject', e ->> 'subject', 'text', e ->> 'text', 'html', e ->> 'html'))
+    into n, mails
+  from made join signups s on s.id = made.signup_id, lateral launch_email(s, made.sign_key) e;
+  if n = 0 then return jsonb_build_object('sent', 0, 'left', 0); end if;
+  perform net.http_post(url := 'https://api.resend.com/emails/batch',
+    headers := jsonb_build_object('Authorization', 'Bearer ' || k, 'Content-Type', 'application/json'), body := mails);
+  select count(*) into n_left from signups s where s.verified_at is not null and is_test_dom(s.dom) = p_test
+    and not exists (select 1 from launch_mail m where m.signup_id = s.id) and not exists (select 1 from signatures g where g.signup_id = s.id);
+  return jsonb_build_object('sent', n, 'left', n_left);
+end $$;
+revoke execute on function public.send_launch_emails(integer, boolean) from public, anon;
+grant execute on function public.send_launch_emails(integer, boolean) to authenticated;

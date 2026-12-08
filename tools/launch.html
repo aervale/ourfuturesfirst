@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch day rehearsal</title>
+<!-- Launch day rehearsal (April, 2026-12-08). Works only on your own machine, against the local database
+     (supabase/launch-dev.sql). Nothing here sends email or touches the live site. Open: /tools/launch.html -->
+<style>
+:root{--bg:#0F1318;--pane:#171C23;--line:#2A313B;--ink:#ECEAE0;--mute:#9AA3AE;--gold:#D3993B;--red:#A22C29;--ok:#6FBF8B}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-columns:400px 1fr}
+aside{border-right:1px solid var(--line);overflow:auto;padding:20px 20px 40px;height:100vh}
+main{display:grid;grid-template-rows:auto 1fr;height:100vh;min-width:0}
+h1{font:600 20px/1.2 Georgia,serif;margin:0 0 4px}
+h2{font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:13px}
+section{border:1px solid var(--line);background:var(--pane);border-radius:10px;padding:14px;margin-top:14px}
+button{font:inherit;color:var(--ink);background:#222A34;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--red);border-color:var(--red);font-weight:600}button.main.on{background:#1F3A2A;border-color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:8px}
+.stats b{display:block;font:600 20px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}.stats span{color:var(--mute);font-size:11.5px}
+.bar{height:8px;border-radius:4px;background:#222A34;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+.state{display:inline-block;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:#222A34;color:var(--mute)}
+.state.on{background:#1F3A2A;color:var(--ok)}
+input[type=search]{font:inherit;width:100%;background:#0F1318;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:8px}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:8px 0;font-size:13.5px}li:first-child{border-top:0}
+li b{font-weight:600}li .who{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li .row{margin-top:5px}li button{padding:3px 9px;font-size:12.5px}.done{color:var(--ok);font-size:12px}
+.top{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--pane);font-size:13px}
+.top span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.top .seg button.on{border-color:var(--gold);color:var(--gold)}
+.stagewrap{position:relative;min-height:0;display:grid;place-items:stretch;background:#0A0D11}
+iframe{border:0;width:100%;height:100%;background:#fff}
+.stagewrap.phone{place-items:center}.stagewrap.phone iframe#site{width:390px;height:min(844px,100%);border-radius:18px;border:1px solid var(--line)}
+#mail{position:absolute;inset:0;display:none;background:#0A0D11;grid-template-rows:auto 1fr}
+#mail.on{display:grid}#mail header{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--pane);font-size:13px;display:flex;gap:10px;align-items:center}
+#mail header span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msg{min-height:1.4em;color:var(--gold);font-size:13px;margin-top:8px}
+.warn{border-color:#5A2A28;background:#221517}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Launch day rehearsal</h1>
+  <p class="mute">Your own machine and the local database only. No email is sent and the live site is not touched.</p>
+  <p><span class="state" id="state">…</span></p>
+  <div class="stats">
+    <div><b id="nSigned">0</b><span>signatures</span></div>
+    <div><b id="nUnis">0</b><span>universities</span></div>
+    <div><b id="nConfirmed">0</b><span>signed up before</span></div>
+    <div><b id="nEmailed">0</b><span>emails sent</span></div>
+    <div><b id="nNew">0</b><span>new today</span></div>
+    <div><b id="nComments">0</b><span>comments</span></div>
+  </div>
+  <div class="bar" title="Share of earlier sign-ups who have signed"><i id="bar"></i></div>
+  <p class="mute" id="barNote" style="margin-top:6px"></p>
+
+  <section><h2>1. Release the letter</h2>
+    <p class="mute">The page switch “Launch” (also on the admin page). The counter turns into signatures and starts at zero; the button becomes “Sign the letter”.</p>
+    <div class="row"><button class="main" id="btnSwitch">Release the letter</button></div></section>
+
+  <section><h2>2. Send the launch email</h2>
+    <p class="mute">Goes to everyone who confirmed before launch and has not signed, once each. Here the emails are only kept so you can read them.</p>
+    <div class="row"><button data-send="5">Send 5</button><button data-send="100">Send 100</button><button data-send="100000">Send to everyone</button></div></section>
+
+  <section><h2>3. People open it</h2>
+    <p class="mute">Opening the link signs for them as the page loads. Make some of them do it and watch the page on the right.</p>
+    <div class="row"><button data-open="1">+1</button><button data-open="10">+10</button><button data-open="100">+100</button><button data-open="500">+500</button></div>
+    <p class="mute" style="margin:12px 0 6px">Or open one yourself:</p>
+    <input type="search" id="q" placeholder="Search name, email or university">
+    <ul id="mails"><li class="mute">No emails yet.</li></ul></section>
+
+  <section><h2>See the page as</h2>
+    <div class="row"><button id="asNew">A new visitor</button><button id="asOld">Someone who signed up before</button></div>
+    <p class="mute" style="margin-top:8px">A new visitor signs with the form (the “Quick sign-up” pill at the top of the page fills it in for you).</p></section>
+
+  <section class="warn"><h2>Start over</h2>
+    <div class="row"><button id="btnReset">Back to the day before launch</button></div></section>
+  <p id="msg" role="status"></p>
+</aside>
+<main>
+  <div class="top"><span id="where">The site</span>
+    <div class="seg row"><button id="vDesk" class="on">Computer</button><button id="vPhone">Phone</button><button id="btnReload">Reload</button></div></div>
+  <div class="stagewrap" id="stage">
+    <iframe id="site" title="The site" src="../index.html?notrack"></iframe>
+    <div id="mail"><header><span id="mailHead"></span><button id="mailOpen" class="main">Open the link</button><button id="mailX">Close</button></header><iframe id="mailFrame" title="The email" sandbox></iframe></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);},CFG=window.OFF_CONFIG||{},msg=$("msg");
+if(!CFG.dev){document.body.textContent="This page only works on your own machine.";return;}
+var sb=window.supabase.createClient(CFG.url,CFG.key),SITE=location.origin,ST={},site=$("site"),curLink="";
+function num(n){return (n||0).toLocaleString("en-US");}
+function say(t){msg.textContent=t||"";}
+function rpc(name,args){return sb.rpc(name,args||{}).then(function(r){if(r.error)throw new Error(r.error.message);return r.data;});}
+function show(url,label){$("mail").classList.remove("on");site.src=url;$("where").textContent=label;}
+function reloadSite(){try{site.contentWindow.location.reload();}catch(x){site.src=site.src;}}
+function paint(s){ST=s;var on=!!s.launched;
+  $("state").textContent=on?"Released: collecting signatures":"Before launch";$("state").classList.toggle("on",on);
+  $("btnSwitch").textContent=on?"Released. Take it back":"Release the letter";$("btnSwitch").classList.toggle("on",on);
+  $("nSigned").textContent=num(s.signed);$("nUnis").textContent=num(s.unis);$("nConfirmed").textContent=num(s.confirmed);$("nEmailed").textContent=num(s.emailed);$("nNew").textContent=num(s["new"]);$("nComments").textContent=num(s.comments);
+  var old=s.signed-s["new"],pct=s.confirmed?Math.round(100*old/s.confirmed):0;$("bar").style.width=pct+"%";
+  $("barNote").textContent=on?pct+"% of earlier sign-ups have signed ("+num(old)+" of "+num(s.confirmed)+")":"";
+  [].forEach.call(document.querySelectorAll("[data-send],[data-open]"),function(b){b.disabled=!on;});}
+function load(){return rpc("dev_launch_state").then(paint);}
+function mails(){return rpc("dev_launch_mails",{p_search:$("q").value.trim()}).then(function(list){var ul=$("mails");ul.textContent="";
+  if(!list.length){var e=document.createElement("li");e.className="mute";e.textContent=ST.emailed?"No one matches.":"No emails yet.";ul.appendChild(e);return;}
+  list.forEach(function(m){var li=document.createElement("li"),b=document.createElement("b"),w=document.createElement("span"),r=document.createElement("div");
+    b.textContent=m.name||"(no name)";w.className="who";w.textContent=m.to_addr+" · "+m.uni;r.className="row";
+    var a=document.createElement("button");a.textContent="Read the email";a.addEventListener("click",function(){openMail(m);});
+    var c=document.createElement("button");c.textContent="Open their link";c.addEventListener("click",function(){show(m.link+"&notrack","As "+(m.name||m.to_addr)+", arriving from the email");setTimeout(refresh,1500);});
+    r.appendChild(a);r.appendChild(c);if(m.signed){var d=document.createElement("span");d.className="done";d.textContent="signed";r.appendChild(d);}
+    li.appendChild(b);li.appendChild(w);li.appendChild(r);ul.appendChild(li);});});}
+function openMail(m){curLink=m.link;$("mailHead").textContent="To "+m.to_addr+" · “"+m.subject+"”";$("mailFrame").srcdoc=m.html;$("mail").classList.add("on");}
+function refresh(){return load().then(mails);}
+$("mailX").addEventListener("click",function(){$("mail").classList.remove("on");});
+$("mailOpen").addEventListener("click",function(){if(curLink){show(curLink+"&notrack","Arriving from the email");setTimeout(refresh,1500);}});
+$("btnSwitch").addEventListener("click",function(){var to=!ST.launched;rpc("dev_admin_set_switch",{p_name:"launch",p_shown:to}).then(function(){say(to?"The letter is released. The counter now shows signatures.":"Back to before launch. Signatures are kept until you start over.");return refresh();}).then(reloadSite,function(e){say(e.message);});});
+[].forEach.call(document.querySelectorAll("[data-send]"),function(b){b.addEventListener("click",function(){b.disabled=true;
+  rpc("dev_launch_send",{p_max:+b.getAttribute("data-send"),p_site:SITE}).then(function(r){say(r.error?"Release the letter first.":num(r.sent)+" emails written, "+num(r.left)+" people still to send to.");return refresh();},function(e){say(e.message);b.disabled=false;});});});
+[].forEach.call(document.querySelectorAll("[data-open]"),function(b){b.addEventListener("click",function(){
+  rpc("dev_launch_open",{p_n:+b.getAttribute("data-open")}).then(function(r){say(r.error?"Release the letter first.":r.signed?num(r.signed)+" more people opened the email and are signed. The page picks it up within 30 seconds; Reload shows it now.":"Nobody left to sign: send more emails first.");return refresh();},function(e){say(e.message);});});});
+$("asNew").addEventListener("click",function(){try{localStorage.removeItem("off_token");}catch(x){}show("../index.html?notrack","A new visitor");});
+$("asOld").addEventListener("click",function(){rpc("dev_launch_person").then(function(p){if(!p){say("Everyone has signed already.");return;}
+  try{localStorage.setItem("off_token",p.token);}catch(x){}show("../index.html?notrack","As "+p.name+" ("+p.uni+"), who signed up before launch and comes back to the site");},function(e){say(e.message);});});
+$("btnReset").addEventListener("click",function(){rpc("dev_launch_reset").then(function(s){try{localStorage.removeItem("off_token");}catch(x){}paint(s);say("Back to the day before launch.");show("../index.html?notrack","The site");return mails();},function(e){say(e.message);});});
+$("btnReload").addEventListener("click",function(){reloadSite();refresh();});
+$("vDesk").addEventListener("click",function(){$("stage").classList.remove("phone");$("vDesk").classList.add("on");$("vPhone").classList.remove("on");});
+$("vPhone").addEventListener("click",function(){$("stage").classList.add("phone");$("vPhone").classList.add("on");$("vDesk").classList.remove("on");});
+var qt=null;$("q").addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(mails,250);});
+refresh();setInterval(load,5000);
+})();
+</script>
+</body>
+</html>
