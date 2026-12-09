@@ -44,6 +44,8 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 David: the timeline graphic on About (`#tline`) is removed; the "Timeline" heading and its text stay.
+  The first Timeline paragraph gives the sign-up numbers as "714 students from 103 universities".
 - 2026-12-09 David: the launch email link no longer signs on page load. The page shows a fixed "Sign the letter"
   button (`sigPerson`, `#sigTap`) and only a real click signs, because Microsoft's mail scanner opens links in a real
   browser and moves the mouse but never clicks.
