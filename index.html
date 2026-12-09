@@ -347,6 +347,8 @@ body.launched .wrap.voice.voice2:has(#sigComment:not([hidden])){padding-top:6px}
 .ticker{position:relative;overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker div{display:inline-block;animation:tick 60s linear infinite}
 .ticker:hover div{animation-play-state:paused}
+/* April, 2026-12-09: the scrolling list of universities is off, whatever the "ticker" switch says */
+#ticker{display:none!important}
 .ticker span{font-family:var(--head);font-size:15px;font-weight:var(--hw);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:36px;font-variant-numeric:lining-nums}
 .ticker span{cursor:default;transition:color .15s}
 .ticker span:hover{color:var(--ink)}
