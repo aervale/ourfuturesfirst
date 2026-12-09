@@ -200,7 +200,7 @@ begin
       '<td style="padding:16px 20px;border-left:4px solid #C9A227;background:#FBF8EC;' || f || 'font-size:17px;line-height:27px;color:#17171A;">' ||
       '<p style="' || pr || '">“' || html_escape(l1) || '</p><p style="margin:14px 0 0 0;">' || html_escape(l2) || '”</p></td></tr></table></td></tr>' ||
       '<tr><td align="center" style="padding:28px 36px 0 36px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
-      '<td bgcolor="#A22C29" align="center" style="border-radius:0;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:240px;padding:20px 52px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:0;text-align:center;">Click here to sign</a></td>' ||
+      '<td bgcolor="#A22C29" align="center" style="border-radius:4px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:240px;padding:20px 52px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:4px;text-align:center;">Click here to sign</a></td>' ||
       '</tr></table></td></tr>' ||
       '<tr><td style="padding:24px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || '</p></td></tr>' ||
       '<tr><td align="center" style="padding:24px 36px 32px 36px;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">' || html_escape(foot) || '</p></td></tr>' ||
