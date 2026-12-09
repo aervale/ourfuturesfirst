@@ -44,6 +44,7 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 3:35pm ET David: reach numbers in Share your link centred across the box.
 - 2026-12-09 3:30pm ET David: link card description (og + twitter, index.html and _middleware.js PREVIEW) is now
   'Students nationwide are signing an open letter for safer AI.'
 - 2026-12-09 3:20pm ET David: launch email text in a narrow centered 460px column, letter left-aligned, font Source
