@@ -1004,3 +1004,6 @@ that makes it true.
 - 2026-12-09 April (applied to live): the confirmation-code and sign-in-code emails use the site's blue `#4A72C8` for the
   label and the code instead of dark red (`20261209230000_code_emails_blue.sql`). The faculty code, reminder and
   invite emails still use the red. No test email was sent.
+- 2026-12-09 April: the text under the ticked organizer box is one paragraph: "Thank you. Your name will be marked as a
+  campus organizer on the public list. We'll be in touch through Discord, where you'll meet campus organizers at other
+  universities!" (the separate "Next step: join our Discord server" paragraph is gone).
