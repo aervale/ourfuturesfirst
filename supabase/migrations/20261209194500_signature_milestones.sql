@@ -158,3 +158,13 @@ revoke all on function public.signatures_milestone() from public, anon, authenti
 revoke all on function public.queue_recap() from public, anon, authenticated;
 
 select cron.schedule('discord-recap', '0,30 * * * *', 'select public.queue_recap()');
+
+-- Applied a few minutes after the release: the thresholds already crossed by then are queued once, so those
+-- universities get their posts too (nothing to do on a database with no signatures).
+insert into public.sig_milestones (dom, n, uni)
+select t.dom, k.n, t.uni
+from (select x.dom, min(x.uni) uni, count(*) c from public.signatures g join public.signups x on x.id = g.signup_id
+      where x.verified_at is not null and not public.is_test_dom(x.dom) group by x.dom) t
+join lateral (select n::int from generate_series(1, t.c) n where n = 1 or public.is_milestone(n)) k on true
+on conflict do nothing;
+select public.poke_discord_updates() where exists (select 1 from public.sig_milestones where posted_at is null);

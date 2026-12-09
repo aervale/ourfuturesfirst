@@ -418,6 +418,11 @@ that makes it true.
   tables `sig_milestones`, `sig_recaps`, trigger on `signatures`, `claim_sig_updates()`, `discord-recap` cron now every
   half hour); sign-up milestones stop once `launched()`, link milestone DMs go on. `discord-milestones` finds #interest by
   id and #signatures by name and never makes a channel any more.
+  Live since 2026-12-09 3:16 PM ET (the release itself went live about 3:11 PM; the thresholds crossed in between were
+  queued once by the migration). Applied by running the file and recording version 20261209194500, because the
+  `apply_migration` prompt timed out. Last post in #interest: "717 students from 105 universities signed up early"
+  (confirmed, non-test sign-ups at the moment the launch switch went on); About must say the same pair.
+  David: the bot does not post a release announcement in campus channels (he announces it himself).
 - 2026-12-06 David: bot milestone DMs are sent without link previews (`flags: 4`, SUPPRESS_EMBEDS).
 - 2026-12-06 Pitfall: `discord_members.signup_id` is only set when someone verifies in Discord, so anyone who joined
   the server before their site sign-up was confirmed has none (6 people on 12-06, April included). Match a sign-up
