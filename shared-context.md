@@ -716,3 +716,6 @@ that makes it true.
   baked into the picture, so when either changes, edit the tools page, export again (steps in its first comment) and
   bump `poster.js?v=`. `release-day` does not have this yet: its merge needs `poster.js?v=8` and the four-column
   `#poster .pair` rule from `main`.
+- 2026-12-09 David: the About page no longer says "You can optionally attach a public comment to your signature."
+  (`index.html` on `main`; the comment box is gone from the page). Pitfall: `release-day` still has this sentence in
+  its About text, so drop it there too or it comes back at the launch merge.
