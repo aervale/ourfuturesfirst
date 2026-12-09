@@ -16,12 +16,12 @@ const DAYS = 30;
 const GATED = false;
 
 // The paths the site serves. "/admin" and "/index" are how Cloudflare Pages names the .html pages.
-const SITE = new Set(["/", "/index", "/index.html", "/admin", "/admin.html", "/config.js", "/og.png"]);
+const SITE = new Set(["/", "/index", "/index.html", "/admin", "/admin.html", "/config.js", "/og.png", "/robots.txt", "/sitemap.xml"]);
 const siteFile = (path) => SITE.has(path) || /^\/assets\/[A-Za-z0-9_.\/-]+$/.test(path);
 
 // Shown without the password, so a link sent in a message (iMessage, WhatsApp, Slack, Discord) still gets its
 // picture and title. Keep these in step with the <meta> tags at the top of index.html.
-const OPEN = new Set(["/og.png", "/assets/star.svg", "/assets/favicon.svg"]);
+const OPEN = new Set(["/robots.txt", "/sitemap.xml", "/og.png", "/assets/star.svg", "/assets/favicon.svg"]);
 const PREVIEW = `<meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Futures First">
 <meta property="og:title" content="Join students nationwide shaping an open letter for safer AI.">
