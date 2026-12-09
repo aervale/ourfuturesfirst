@@ -1004,7 +1004,10 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 /* Text, WhatsApp and Threads are gone from the page and the thank-you window (April, 2026-12-09); the links stay in
    the page, hidden, so nothing that refers to them breaks */
 #shSms,#shWa,#shThreads{display:none!important}
-.stiles .thonly{display:none}#sigThanks .stiles .thonly{display:inline-flex;grid-column:1/-1;flex-direction:row;width:100%}
+.stiles .btn.dbtn.thonly{display:none}#sigThanks .stiles .btn.dbtn.thonly{display:inline-flex;grid-column:1/-1;flex-direction:row;width:100%;gap:9px;padding:14px 15px;font-size:12px;letter-spacing:.14em;white-space:nowrap}
+/* gone from the page (April, 2026-12-09): the public comment box under the signature, and "Email your friends" in the
+   "Share your link" card. Both stay in the page, hidden, so the code that refers to them still runs. */
+#sigComment,#sharePop{display:none!important}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}

@@ -835,3 +835,6 @@ that makes it true.
   `#shWa`, `#shThreads` stay in the page, hidden). The thank-you window leads with the personal link (`#thLink`, Copy, and
   Share where the browser has a share sheet) in place of the email box (still in the page, hidden), shows a "Join our
   Discord" button between Instagram and the poster (`.thonly`), and has no "Copy link" at the bottom.
+- Removed from the page (April, 2026-12-09): the public comment box under the signature (`#sigComment`) and "Email your
+  friends" in the "Share your link" card (`#sharePop`). Both are still in the page, hidden with CSS; existing comments
+  still show on the list. "Share to three friends" beside the signature is now the only email-invite box.
