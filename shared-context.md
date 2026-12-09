@@ -1082,3 +1082,7 @@ that makes it true.
 - 2026-12-09 April: the three-slide story posted to Instagram as 2/3, 3/3, 1/3. The Share button had been handing the
   files over reversed; it now hands them over as 2,1,3 (`storyOrder` in `index.html`), which fits both orders seen on a
   phone ([1,2] posted as 2,1; [3,2,1] posted as 2,3,1). Not yet confirmed on a phone with three slides.
+
+- 2026-12-09 April: the 2,1,3 hand-over did not fix the story order (it posted 3,2,1). Three trials now show the
+  hand-over order does not decide it; slide 1 (the heaviest picture) came last each time. `tools/story-order-test.html`
+  is a phone test page (four buttons, plain numbered pictures) to find the rule. Delete it once the order is settled.

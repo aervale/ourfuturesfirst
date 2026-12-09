@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Story order test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+body{margin:0;padding:22px 18px 60px;background:#F6F1E7;color:#141416;font:16px/1.5 system-ui,sans-serif;max-width:560px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;color:#444}
+button{display:block;width:100%;margin:0 0 12px;padding:16px 14px;border:0;border-radius:8px;background:#4A72C8;color:#fff;font:600 16px system-ui;text-align:left}
+button small{display:block;font-weight:400;opacity:.85}#msg{color:#9E1A1A;min-height:1.5em}
+</style></head><body>
+<h1>Story order test</h1>
+<p>A test page for finding out what decides the order Instagram posts shared slides in. Each button shares three plain numbered pictures. Post them to your story (Close Friends is fine), look at the order they appear in, then delete them. Each picture shows its test letter and its number.</p>
+<button data-t="A">Test A<small>Three same-weight pictures, handed over 1, 2, 3</small></button>
+<button data-t="B">Test B<small>Three same-weight pictures, handed over 3, 2, 1</small></button>
+<button data-t="C">Test C<small>Picture 1 lightest, 3 heaviest, handed over 1, 2, 3</small></button>
+<button data-t="D">Test D<small>Picture 1 heaviest, 3 lightest, handed over 1, 2, 3</small></button>
+<p id="msg"></p>
+<script>
+/* weight: 0 is a flat picture (a small file, quick to read); higher adds fine noise, which makes the JPEG larger and slower to read */
+function draw(letter, n, weight) {
+  var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; var c = cv.getContext("2d");
+  c.fillStyle = ["#F6F2E8", "#4A72C8", "#1E2F5C"][n - 1]; c.fillRect(0, 0, 1080, 1920);
+  if (weight) { var d = c.getImageData(0, 0, 1080, 1920), p = d.data, a = weight * 14, i; for (i = 0; i < p.length; i += 4) { var r = (Math.random() - .5) * a; p[i] += r; p[i + 1] += r; p[i + 2] += r; } c.putImageData(d, 0, 0); }
+  c.fillStyle = n === 1 ? "#141416" : "#FFFFFF"; c.textAlign = "center"; c.font = "700 620px Georgia,serif"; c.fillText(String(n), 540, 1080);
+  c.font = "600 90px system-ui,sans-serif"; c.fillText("Test " + letter + " · slide " + n + " of 3", 540, 1320);
+  return new Promise(function (ok) { cv.toBlob(ok, "image/jpeg", .93); });
+}
+var TESTS = { A: { w: [1, 1, 1], order: [0, 1, 2] }, B: { w: [1, 1, 1], order: [2, 1, 0] }, C: { w: [0, 2, 5], order: [0, 1, 2] }, D: { w: [5, 2, 0], order: [0, 1, 2] } };
+var READY = {}, msg = document.getElementById("msg");
+/* the pictures are made when the page opens, so the tap itself goes straight to the share sheet */
+Object.keys(TESTS).forEach(function (k) { var t = TESTS[k];
+  READY[k] = Promise.all([1, 2, 3].map(function (n) { return draw(k, n, t.w[n - 1]); })).then(function (bl) {
+    return bl.map(function (b, i) { return new File([b], "order-test-" + k + "-" + (i + 1) + ".jpg", { type: "image/jpeg" }); }); }); });
+var DONE = {}; Object.keys(READY).forEach(function (k) { READY[k].then(function (f) { DONE[k] = f; }); });
+Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { b.addEventListener("click", function () {
+  var k = b.getAttribute("data-t"), f = DONE[k]; if (!f) { msg.textContent = "Still making the pictures. Try again in a second."; return; }
+  var files = TESTS[k].order.map(function (i) { return f[i]; });
+  if (!(navigator.canShare && navigator.canShare({ files: files }))) { msg.textContent = "This browser cannot share pictures. Open the page on your phone."; return; }
+  msg.textContent = "Test " + k + ": sizes " + f.map(function (x) { return Math.round(x.size / 1024) + " KB"; }).join(", ");
+  navigator.share({ files: files }).catch(function () {}); }); });
+</script></body></html>
