@@ -665,6 +665,11 @@ that makes it true.
   only), shown under their name on the list. Migration `20261208210000_launch.sql`: tables `signatures` and
   `launch_mail`, `launched()`, new `board`/`recent_signups`/`signer_number`/`entry_json`, `launch_email`,
   `send_launch_emails(p_max, p_test)` (Resend batch endpoint, 100 a call; never run, not even locally).
+  2026-12-09 April: `launch_email` reworded in the migration file: opens with why they got it ("…Now is the time to
+  sign the letter, shown below, to ask the U.S. government to put our futures first."), then the letter, the button,
+  and "Lastly, thank you! Over N students from N universities (including you!) … We truly believe students can play a
+  meaningful role in shaping a safer future." Subject is now "[LETTER RELEASE] Confirm your signature!". Tests of the
+  wording went to April from live as one-off sends (no function or row added on live).
   Pitfall found: never add a column to `signups` (sweep_unconfirmed copies whole rows; every new sign-up then fails).
   Rehearsal: `tools/launch.html` with `supabase/launch-dev.sql` (local only; emails are kept in `dev_launch_mail`, not
   sent). Open: mail scanners that open links would sign for people; comments have no admin hide; Discord milestones and

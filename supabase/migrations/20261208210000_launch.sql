@@ -164,39 +164,46 @@ language sql stable security definer set search_path = public as $$
   from t s where s.edit_token = p_token and s.at is not null;
 $$;
 
--- The launch email for one person. p_site is where the links lead (the live site unless a test says otherwise).
+-- The launch email for one person (April's wording, 2026-12-08, reworded that evening: why they got it, the letter,
+-- the button, then the thank-you with the counts; revised again 2026-12-09, subject "[LETTER RELEASE]"). p_site is where the links lead (the live site unless
+-- a test says otherwise). The counts are everyone confirmed who is not a test row: students rounded down to the
+-- nearest 50 ("Over 650 students"), universities exact.
 create or replace function public.launch_email(s signups, p_key uuid, p_site text default 'https://ourfuturesfirst.org') returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare
   f text := 'font-family:Georgia,''Times New Roman'',serif;';
   pr text := 'margin:0;';
-  who text := case when s.name <> '' and name_ok(s.name) then split_part(trim(s.name), ' ', 1) else '' end;
   sign text := p_site || '/?sign=' || p_key;
-  share text := p_site || '/?r=' || s.ref || '&s=e';
-  head text := 'The letter is out. Add your signature.';
-  p1 text := case when who <> '' then who || ', the' else 'The' end || ' open letter you signed up for is released today. Students at universities across the country are signing it right now, and the first hours decide how far it travels.';
-  p2 text := 'Press the button and your signature is counted for ' || s.uni || ' straight away. You can add a public comment beside your name afterwards.';
-  p3 text := 'Then send your link to a few friends: ';
+  n_stu integer; n_uni integer;
+  td text := 'font-size:17px;line-height:27px;color:#33333A;';
+  p1 text := 'You’re receiving this email because you expressed interest in an open letter for the US government to slow the development of AI. Now is the time to sign the letter, shown below, to ask the U.S. government to put our futures first.';
+  p3 text;
+  l1 text := 'As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.';
+  l2 text := 'We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.';
+  foot text := 'You got this email because you previously signed up at ourfuturesfirst.org.';
 begin
+  select count(*), count(distinct o.uni) into n_stu, n_uni from signups o where o.verified_at is not null and not is_test_dom(o.dom);
+  p3 := 'Lastly, thank you! Over ' || to_char(greatest(n_stu / 50 * 50, 50), 'FM999,999') || ' students from ' || n_uni ||
+        ' universities (including you!) have expressed interest, and helped shape the final letter. We truly believe students can play a meaningful role in shaping a safer future.';
   return jsonb_build_object(
     'to', mail_to(s.email::text),
-    'subject', 'The letter is out: add your signature',
-    'text', p1 || E'\n\n' || p2 || E'\n\n' || 'Sign the letter: ' || sign || E'\n\n' || p3 || share || E'\n\n' ||
-      'You got this email because you signed up at ourfuturesfirst.org to hear when the letter was ready.',
+    'subject', '[LETTER RELEASE] Confirm your signature!',
+    'text', p1 || E'\n\n' || '“' || l1 || E'\n\n' || l2 || '”' || E'\n\n' || 'Click here to sign: ' || sign || E'\n\n' || p3 || E'\n\n' || foot,
     'html',
       '<!doctype html><html><body style="margin:0;padding:0;background:#F4F3EE;">' ||
-      '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">One press and your signature is counted for ' || html_escape(s.uni) || '.</div>' ||
+      '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">You’re one click away from signing our open letter.</div>' ||
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;"><tr><td align="center" style="padding:32px 16px;">' ||
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#FFFFFF;border-radius:10px;">' ||
       '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;"><p style="' || pr || '">Our Futures First</p></td></tr>' ||
-      '<tr><td style="padding:14px 36px 0 36px;' || f || 'font-size:26px;font-weight:500;line-height:33px;color:#17171A;"><h1 style="' || pr || 'font-size:26px;font-weight:500;line-height:33px;">' || html_escape(head) || '</h1></td></tr>' ||
-      '<tr><td style="padding:16px 36px 0 36px;' || f || 'font-size:17px;line-height:27px;color:#33333A;"><p style="' || pr || '">' || html_escape(p1) || '</p></td></tr>' ||
-      '<tr><td style="padding:14px 36px 0 36px;' || f || 'font-size:17px;line-height:27px;color:#33333A;"><p style="' || pr || '">' || html_escape(p2) || '</p></td></tr>' ||
+      '<tr><td style="padding:16px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p1) || '</p></td></tr>' ||
+      '<tr><td style="padding:20px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
+      '<td style="padding:16px 20px;border-left:4px solid #C9A227;background:#FBF8EC;' || f || 'font-size:17px;line-height:27px;color:#17171A;">' ||
+      '<p style="' || pr || '">“' || html_escape(l1) || '</p><p style="margin:14px 0 0 0;">' || html_escape(l2) || '”</p></td></tr></table></td></tr>' ||
       '<tr><td align="center" style="padding:28px 36px 0 36px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
-      '<td bgcolor="#A22C29" align="center" style="border-radius:10px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:220px;padding:18px 44px;' || f || 'font-size:16px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:10px;text-align:center;">Sign the letter</a></td>' ||
+      '<td bgcolor="#A22C29" align="center" style="border-radius:10px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:220px;padding:18px 44px;' || f || 'font-size:16px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:10px;text-align:center;">Click here to sign</a></td>' ||
       '</tr></table></td></tr>' ||
-      '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:17px;line-height:27px;color:#33333A;"><p style="' || pr || '">' || html_escape(p3) || '<a href="' || replace(share, '&', '&amp;') || '" style="color:#A22C29;">' || html_escape(replace(replace(p_site, 'https://', ''), 'http://', '') || '/?r=' || s.ref) || '</a></p></td></tr>' ||
-      '<tr><td align="center" style="padding:24px 36px 32px 36px;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">You got this email because you signed up at ourfuturesfirst.org to hear when the letter was ready.</p></td></tr>' ||
+      '<tr><td style="padding:24px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || '</p></td></tr>' ||
+      '<tr><td align="center" style="padding:24px 36px 32px 36px;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">' || html_escape(foot) || '</p></td></tr>' ||
       '</table></td></tr></table></body></html>');
 end $$;
 revoke execute on function public.launch_email(signups, uuid, text) from public, anon, authenticated;
