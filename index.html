@@ -934,7 +934,7 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 /* results */
 .results{padding:32px 0 56px}
 .results h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
-body.launched .results{padding-top:0}
+body.launched .results{padding:0}.about #viewResults .wrap{padding:0;max-width:none}.about .results h2{font-size:1.4rem;margin:36px 0 10px}.about .resintro{margin:0 0 20px;font-size:inherit;color:inherit}
 body.launched #whoPart{display:none} /* no demographics on About after launch (David, 2026-12-09) */
 .resintro{margin:10px 0 28px;max-width:42em;font-size:1.0625rem;line-height:1.6;color:var(--mute)} /* Poll tab explainer (David, 2026-12-09) */
 .results h2 .count{margin-left:.35em;color:var(--mute);font-family:var(--head);font-style:italic;font-weight:400;font-size:.8em;letter-spacing:0;font-variant-numeric:lining-nums}
@@ -1783,7 +1783,7 @@ footer{padding:22px 0 36px}
   <section class="results" id="resSection" hidden><div class="wrap">
     <div id="resPart" hidden>
     <h2><span class="prelaunch">Results so far</span><span class="postlaunch">Poll</span> <span class="count" id="resCount"></span></h2>
-    <p class="resintro postlaunch">From December 3 until the letter's release, we asked everyone who signed up for updates a few questions about AI and their plans. Here are their answers.</p>
+    <p class="resintro postlaunch">From December 3 until the letter's release, we asked everyone who signed up a few questions about AI and the future. Here are their answers.</p>
     <div class="rgrid" id="resGrid"></div>
     </div>
     <div id="whoPart" hidden>
@@ -2402,8 +2402,8 @@ function canPoll(q){return launched()&&!!(S.token||(!S.live&&S.local))&&askable(
 function answerHere(q,o){if(!canPoll(q)||S.answers[q.id]===o)return;var was=S.answers[q.id],n=R[q.id].note;pick(q,o);n.dataset.msg="Saving";paintPoll();
   patch({answers:Object.assign({},S.answers)}).then(function(){n.dataset.msg="";paintPoll();},function(){if(was)S.answers[q.id]=was;else delete S.answers[q.id];n.dataset.msg="We couldn't save that. Please try again.";updateResults();});}
 function paintPoll(){Q.forEach(function(q,k){var x=R[q.id];if(!x||!x.note)return;var on=launched(),can=canPoll(q),a=S.answers[q.id];
-  x.card.classList.toggle("canpoll",can);x.note.hidden=!on||(!can&&!askable(k));
-  x.note.textContent=x.note.dataset.msg||(can?(a?"Your answer: "+a+". Tap another to change it.":"Tap an answer to add yours."):"Sign the letter to add your answer.");
+  x.card.classList.toggle("canpoll",can);x.note.hidden=!on||!can; /* no "sign to answer" line (David, 2026-12-09) */
+  x.note.textContent=x.note.dataset.msg||(can?(a?"Your answer: "+a+". Tap another to change it.":"Tap an answer to add yours."):"");
   q.o.forEach(function(o){var li=x.rows[o].li;if(can){li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",String(a===o));}else{li.removeAttribute("tabindex");li.removeAttribute("role");li.removeAttribute("aria-pressed");}});});}
 function updateResults(){
   var B=board();renderDemo(B);paintPoll();
@@ -3367,7 +3367,7 @@ function route(){
   /* a page an admin has switched off cannot be opened, whatever the address says */
   if((v==="viewAbout"&&S.show3.about===false)||(v==="viewResults"&&!S.show3.results&&!S.show3.who))v="viewInterest";
   /* after launch the poll sits at the bottom of About: #poll and #results open About there */
-  if(v==="viewResults"&&launched()&&S.show3.about!==false){v="viewAbout";if(!route.rs&&!$("resSection").hidden){route.rs=1;setTimeout(function(){$("viewResults").scrollIntoView({behavior:"instant"});},0);}}var both=launched()&&v==="viewAbout";if(v!=="viewResults")$("viewResults").hidden=!both;
+  if(v==="viewResults"&&launched()&&S.show3.about!==false){v="viewAbout";if(!route.rs&&!$("resSection").hidden){route.rs=1;setTimeout(function(){$("viewResults").scrollIntoView({behavior:"instant"});},0);}}var both=launched()&&v==="viewAbout",rv=$("viewResults"),rh=launched()?$("contact"):$("viewPrivacy");if(rv.nextSibling!==rh)rh.parentNode.insertBefore(rv,rh); /* after launch the poll moves inside About, above Contact */if(v!=="viewResults")$("viewResults").hidden=!both;
   if(!$(v).hidden&&v===route.at){if(typeof placeVoice==="function")placeVoice();return;}route.at=v;el=$(v);about=v!=="viewInterest";
   ["viewInterest","viewResults","viewAbout","viewPrivacy"].forEach(function(id){$(id).hidden=id!==v&&!(id==="viewResults"&&both);});
   el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
