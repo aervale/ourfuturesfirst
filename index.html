@@ -1069,6 +1069,13 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 .signo b{display:block;font-family:var(--head);font-weight:var(--hw,400);font-size:clamp(2.1rem,3.4vw,3rem);line-height:1;color:var(--ink)}
 .signo small{display:block;margin-top:8px;font-family:var(--sans);font-size:.9375rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute)} /* April, 2026-12-09: just the university, in grey */
 .sigdone .sigshare{flex:0 0 100%;max-width:none;margin-top:22px}
+/* phones (David, 2026-12-09): the name had no room beside the number and university and ran under them. Below
+   600px the name takes the whole line (wrapping if long) and the number and university sit under the gold rule */
+@media (max-width:600px){.sigdone .sigsign{grid-template-columns:minmax(0,1fr)}.sigdone .sigsign .sigrow,.sigdone .sigsign .signame{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .sigdone .signo{grid-column:1;grid-row:4;justify-self:start;text-align:left;padding:10px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .sigdone .signo b{font-size:1.75rem}.sigdone .signo small{margin-top:0}.sigdone .sigsign .sigby{margin-bottom:6px}}
+/* with no number beside it, "Signed" no longer has the number's height to sit in, so it keeps clear of the name */
+.sigdone .sigsign:has(.signo[hidden]) .sigby{margin-bottom:6px}
 .sigdone.hasno .sigmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 /* Text, WhatsApp and Threads are gone from the page and the thank-you window (April, 2026-12-09); the links stay in
    the page, hidden, so nothing that refers to them breaks */

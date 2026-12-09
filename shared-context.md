@@ -44,6 +44,8 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 3:40pm ET David: signed block on phones, name full width and number + university under the rule; Signed
+  no longer overlaps the name.
 - 2026-12-09 3:35pm ET David: reach numbers in Share your link centred across the box.
 - 2026-12-09 3:30pm ET David: link card description (og + twitter, index.html and _middleware.js PREVIEW) is now
   'Students nationwide are signing an open letter for safer AI.'
