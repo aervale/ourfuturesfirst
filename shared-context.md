@@ -56,6 +56,10 @@ that makes it true.
   Later the same evening: in "2. Share your link" the reach numbers open the box, above the personal link, and are
   larger on computers (52px number). The story cards on main stay at 126px; `release-day` has them at 154px (April
   chose not to bring that to main), so expect that one difference in `#storyFan` when merging.
+- 2026-12-09 April: `assets/email/poll-<id>.png` (six files) are the pie charts the launch email shows under "Poll
+  results". They are on main ahead of the launch so the email's pictures load; nothing on the page uses them. Drawn
+  from the live counts on 2026-12-09 (PIL, 240px, colours red/gold/black/grey in the page's answer order); redraw
+  before the send if the poll has moved.
 - 2026-12-08 David: the admin page's Sharing tab opens with "From visit to sharing", a Sankey drawn in admin.html
   (`renderFlow`, no migration): new visitors by the first way they arrived, the part that signed up, and how those
   sign-ups shared onward (share-button presses, invitation emails sent, or the channel someone joined through their link
