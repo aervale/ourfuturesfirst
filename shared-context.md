@@ -1056,3 +1056,9 @@ that makes it true.
   at April's word; slide 1 says the 700+/100+ sentence again (`?v=20`). Pitfall hit while doing it: a push built from
   stale scratch files (commit f955149) briefly undid 8baca46 and 6aaa924 on `main` for `index.html`,
   `assets/story-set.js` and this file; the next commit restored them exactly.
+- 2026-12-09 April: "The letter" story redrawn (`assets/story-set.js`, `?v=21`). Slide 1: "SIGN OUR STUDENT OPEN LETTER",
+  the early sign-up map, and "Unconstrained powerful AI casts a shadow on our future by threatening catastrophe and
+  human disempowerment." with gold quote marks at its sides (`L_FACT`; `|` forces a line break, `{…}` is bold).
+  Slide 2: the demand on the site's blue, first sentence large (`L_D1`, `L_D2`); it carries the tap line when there
+  are two slides. Every slide has OURFUTURESFIRST.ORG and its count (1/3, 2/2 …) at the foot (`letterFoot`). The tap
+  line sits 70px higher and the reason on slide 3 sits higher.
