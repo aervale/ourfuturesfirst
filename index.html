@@ -143,7 +143,7 @@ body:not(.launched) .sigview,body.inttab .sigview,body.launched:not(.inttab) .bh
 /* after launch the letter, the sign button and the signature have their own Letter tab; the Interest tab keeps the headline and the explanation (David, 2026-12-08) */
 body.launched:not(.inttab) .bhead>.sub{display:none}
 .voiceslot{display:flex;flex-direction:column;align-items:flex-start;margin-top:26px}.voiceslot:empty{display:none}
-.voiceslot .signrow{justify-content:flex-start}.voiceslot .signinnote{text-align:left}
+.voiceslot .signrow{justify-content:center;align-self:stretch}.voiceslot .signinnote{text-align:center;align-self:stretch} /* centred under the sign button (David, 2026-12-08) */
 body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
 /* after launch the explanation, and the written signature once there is one, run under both the letter and the map */
 @media (min-width:921px){body.launched:not(.inttab) .banner .wrap{row-gap:0}
@@ -212,6 +212,20 @@ body.launched:not(.inttab) .banner .wrap{align-items:start}
 body.relin .sigletter,body.relin #voiceSlot,body.relin .banner .hero,body.relin .bhead>.sub{animation:relup .9s cubic-bezier(.2,.7,.2,1) both}
 body.relin .sigletter{animation-delay:.15s}body.relin #voiceSlot,body.relin .banner .hero{animation-delay:.3s}body.relin .bhead>.sub{animation-delay:.45s}
 body.relhold .sigtitle{opacity:0}
+/* opening the Letter tab (David, 2026-12-08): the letter on its own first, then the sign button, then "Already signed?" and
+   "Faculty or staff?", then the rest of the page. Once per page load; skipped for reduced motion, the email link and the release moment. */
+@keyframes lfade{from{opacity:0}}
+body.lintro .sigtitle{animation:relup 1s cubic-bezier(.2,.7,.2,1) both}
+body.lintro .sigletter{animation:relup 1.3s cubic-bezier(.2,.7,.2,1) .35s both}
+body.lintro #btnVoice{animation:relup .9s cubic-bezier(.2,.7,.2,1) 1.9s both}
+body.lintro .voiceslot .signrow,body.lintro #signinNote{animation:relup .9s cubic-bezier(.2,.7,.2,1) 2.5s both}
+body.lintro .banner .hero,body.lintro #sigSign,body.lintro .signcue,body.lintro #viewInterest>.banner~*,body.lintro footer{animation:lfade 1.4s ease 3.1s both}
+/* one column after launch: the map and the two counts centred, the counts in a row under the map */
+@media (max-width:920px){
+  body.launched .hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
+  body.launched .hero #usMap{margin:0 auto 18px;width:100%;max-width:440px}
+  body.launched .hero .tally{grid-template-columns:auto auto;column-gap:56px;text-align:center}
+  body.launched .hero .stat .recent{justify-content:center}}
 /* the thank-you window that opens once the signature is written: every way to share, in one place */
 #sigThanks{position:fixed;border:0;border-radius:14px;background:var(--pop);color:var(--ink);padding:30px 30px 24px;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55);text-align:center}
 #sigThanks[open]{animation:storyin .45s cubic-bezier(.2,.9,.3,1.15)}
@@ -2422,7 +2436,9 @@ function fillLetter(){if(!$("sigLetter").firstChild)$("sigLetter").innerHTML=doc
 var voiceHome=null;
 /* the Letter tab: #letter, or the bare address once the letter is out (the launch email lands there) */
 function letterTab(){var h=location.hash;return launched()&&(h===""||h==="#"||h==="#letter"||h==="#draft");}
-function markTabs(){var v=route.at==="viewInterest"&&letterTab()?"viewLetter":route.at;document.body.classList.toggle("inttab",launched()&&!letterTab());
+function markTabs(){var v=route.at==="viewInterest"&&letterTab()?"viewLetter":route.at,bc=document.body.classList;
+  if(!markTabs.intro&&v==="viewLetter"){markTabs.intro=1; /* only for a page that opens on the Letter tab, not the release moment or the email link */
+    if(!CALM&&!RELPLAY&&!RELSIM&&performance.now()<6000&&!bc.contains("fromemail")&&!bc.contains("relin")&&!bc.contains("relhold")){bc.add("lintro");setTimeout(function(){bc.remove("lintro");},5000);}}document.body.classList.toggle("inttab",launched()&&!letterTab());
   document.querySelector(".top .brand").setAttribute("href",launched()?"#letter":"#interest"); /* after launch the Letter tab is the home page */
   [["tabInterest","viewInterest"],["tabLetter","viewLetter"],["tabResults","viewResults"],["tabAbout","viewAbout"]].forEach(function(t){
     if(t[1]===v)$(t[0]).setAttribute("aria-current","page");else $(t[0]).removeAttribute("aria-current");});}

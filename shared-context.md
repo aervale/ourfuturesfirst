@@ -766,3 +766,8 @@ that makes it true.
   The row under the button reads "Already signed? Sign in" after launch (still "signed up" before), and "Faculty or
   staff? Endorse us" sits beside it whenever the letter is out: `supOn()` is now `faculty` switch OR `launched()`.
   Same day: Letter is the first tab and the home page after launch (the logo links to `#letter` once launched).
+  Same day: opening the Letter tab plays an entrance (`body.lintro`, set once in `markTabs()`): title and letter first, the
+  sign button at 1.9s, "Already signed?"/"Faculty or staff?" at 2.5s (now centred under the button), then the map and the
+  rest of the page fade in at 3.1s. Skipped for reduced motion, the email link (`fromemail`), the release moment, and a
+  page that took over 6s to learn it is launched. After launch on one column (<=920px) the map is centred with the two
+  counts in a centred row under it.
