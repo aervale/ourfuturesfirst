@@ -670,6 +670,8 @@ that makes it true.
   and "Lastly, thank you! Over N students from N universities (including you!) … We truly believe students can play a
   meaningful role in shaping a safer future." Subject is now "[LETTER RELEASE] Confirm your signature!". Tests of the
   wording went to April from live as one-off sends (no function or row added on live).
+  Later the same night: opening reworded ("…interest in signing an open letter… Now is the time to sign and ask the
+  U.S. government to put our futures first."), and the button is square and slightly larger.
   Pitfall found: never add a column to `signups` (sweep_unconfirmed copies whole rows; every new sign-up then fails).
   Rehearsal: `tools/launch.html` with `supabase/launch-dev.sql` (local only; emails are kept in `dev_launch_mail`, not
   sent). Open: mail scanners that open links would sign for people; comments have no admin hide; Discord milestones and

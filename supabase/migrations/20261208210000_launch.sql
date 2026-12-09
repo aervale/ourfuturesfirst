@@ -176,7 +176,7 @@ declare
   sign text := p_site || '/?sign=' || p_key;
   n_stu integer; n_uni integer;
   td text := 'font-size:17px;line-height:27px;color:#33333A;';
-  p1 text := 'You’re receiving this email because you expressed interest in an open letter for the US government to slow the development of AI. Now is the time to sign the letter, shown below, to ask the U.S. government to put our futures first.';
+  p1 text := 'You’re receiving this email because you expressed interest in signing an open letter for the US government to slow the development of AI. Now is the time to sign and ask the U.S. government to put our futures first.';
   p3 text;
   l1 text := 'As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.';
   l2 text := 'We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.';
@@ -200,7 +200,7 @@ begin
       '<td style="padding:16px 20px;border-left:4px solid #C9A227;background:#FBF8EC;' || f || 'font-size:17px;line-height:27px;color:#17171A;">' ||
       '<p style="' || pr || '">“' || html_escape(l1) || '</p><p style="margin:14px 0 0 0;">' || html_escape(l2) || '”</p></td></tr></table></td></tr>' ||
       '<tr><td align="center" style="padding:28px 36px 0 36px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
-      '<td bgcolor="#A22C29" align="center" style="border-radius:10px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:220px;padding:18px 44px;' || f || 'font-size:16px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:10px;text-align:center;">Click here to sign</a></td>' ||
+      '<td bgcolor="#A22C29" align="center" style="border-radius:0;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:240px;padding:20px 52px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:0;text-align:center;">Click here to sign</a></td>' ||
       '</tr></table></td></tr>' ||
       '<tr><td style="padding:24px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || '</p></td></tr>' ||
       '<tr><td align="center" style="padding:24px 36px 32px 36px;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">' || html_escape(foot) || '</p></td></tr>' ||
