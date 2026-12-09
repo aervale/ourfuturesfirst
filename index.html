@@ -1015,7 +1015,17 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 .sigshare .linkrow .btn{height:42px;flex:none}.sigshare #inInv3,.sigshare #btnInv3,.sigshare #btnCopy3,.sigshare #inv3Msg{display:none!important}
 /* then (April, 2026-12-09): nothing under "Share to three friends!" at all; the words alone sit just above "Help us
    spread the word" */
-.sigshare .linkrow{display:none!important}.sigdone .sigshare{margin-top:56px}#sigSign.sigdone{margin-bottom:0}
+.sigshare .linkrow{display:none!important}.sigdone .sigshare{margin-top:44px}
+/* Share beside Copy: the arrow and the word sit apart, on one line */
+#shMore.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#shMore .ic{width:14px;height:14px;flex:none}
+/* "Edit or remove your sign-up" sits closer to the sharing sections and further from Faculty and staff */
+body.launched .helphere .helpmine{margin-top:-4px;margin-bottom:48px}
+.reach{position:relative;width:100%;max-width:none;justify-self:stretch;box-sizing:border-box}.reach .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.reach .r3 b{display:block;font-family:var(--head);font-weight:400;font-size:2.75rem;line-height:1;letter-spacing:-.02em;color:var(--ink)}.reach .r3 b.gold{color:var(--star)}
+.reach .r3 .rl{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.reach .r3 .dterm{font:inherit;letter-spacing:inherit;text-transform:inherit}.reach .r3 .qtip{text-transform:none;letter-spacing:0;font-weight:400;font-size:.875rem}#sigSign.sigdone{margin-bottom:-22px}
+/* the whole stretch from the signature to the sharing sections is kept tight */
+body.launched .helphere .campus{margin-bottom:6px}body.launched .helphere #spread{margin-bottom:14px}body.launched .helphere #spread .opt{padding-top:6px;padding-bottom:6px}
 #btnQr{display:none!important}
 .btn.psbtn{border-color:var(--line);box-shadow:none}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
@@ -2484,13 +2494,14 @@ var DOWNTIP="Everyone who joined from your link, plus everyone who joined from t
 function paintReach(){var box=$("reach");if(!box)return;
   var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
   clear(box);
-  var top=mk("div","top"),line=mk("p");top.appendChild(mk("b","gold",num(d)));top.appendChild(mk("span",null,"joined from your link"));
+  /* three numbers in a row with small capitals under each, like the thank-you window (April, 2026-12-09) */
+  var top=mk("div","r3"),line=mk("div"),c1=mk("div"),c3=mk("div");c1.appendChild(mk("b","gold",num(d)));c1.appendChild(mk("span","rl","joined from your link"));top.appendChild(c1);
   var w=mk("span","dwrap"),term=mk("button","dterm","total downstream"),tip=mk("span","qtip",DOWNTIP);
   term.type="button";term.setAttribute("aria-controls","downNote");term.setAttribute("aria-expanded",String(DOWNOPEN));
   tip.id="downNote";tip.setAttribute("role","tooltip");tip.hidden=!DOWNOPEN;w.appendChild(term);w.appendChild(tip);
-  line.appendChild(mk("b",null,num(t)));line.appendChild(document.createTextNode(" "));line.appendChild(w);line.appendChild(document.createTextNode(", across "));
-  line.appendChild(mk("b",null,num(n)));line.appendChild(document.createTextNode(n===1?" university.":" universities."));
-  box.appendChild(top);box.appendChild(line);
+  line.appendChild(mk("b",null,num(t)));w.className="dwrap rl";line.appendChild(w);top.appendChild(line);
+  c3.appendChild(mk("b",null,num(n)));c3.appendChild(mk("span","rl",n===1?"university":"universities"));top.appendChild(c3);
+  box.appendChild(top);
   if(REACHWAS>=0&&d>REACHWAS){box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");}
   REACHWAS=d;paintThReach();}
 /* the sidebar beside the share cards (April, 2026-12-08; an experiment): your university, how many have signed and are

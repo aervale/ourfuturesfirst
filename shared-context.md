@@ -842,3 +842,7 @@ that makes it true.
   still in the page.
 - Then (April, 2026-12-09): the whole row under "Share to three friends!" beside the signature is hidden too
   (`.sigshare .linkrow`). Only the words remain, as a small gold label directly above "Help us spread the word".
+- Spacing and reach (April, 2026-12-09): the stretch from the signature to the sharing sections is tight (label, heading,
+  organizer row close together; about 44px between the signature rule and "Share to three friends!"). "Edit or remove
+  your sign-up" sits close under the sharing sections with 48px before Faculty and staff. The reach numbers in "Share your
+  link" are three numbers in a row with small capitals (`.reach .r3`, built in `paintReach`), like the thank-you window.
