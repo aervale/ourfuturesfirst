@@ -850,3 +850,5 @@ that makes it true.
   signature) is the heading of the sharing sections, in the heading serif. The organizer checkbox (`#spread`) and its
   thank-you note (`#leadPop`) are moved by script to the top of "Join the community" (`#bandDsc`, above the Discord line) while `body.launched` is set,
   and moved back when it is not.
+- Then (April, 2026-12-09): a small gold star sits before each section numeral (`.bnum::before`), and the rule under the
+  signed name is one solid 1px gold line (it used to fade out to the right).
