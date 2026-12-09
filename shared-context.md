@@ -866,3 +866,4 @@ that makes it true.
   dawn-dust, night-quad, teal-dust, campus-star, map-blue. The three stories and the two new posters are also on `main`
   (assets, `story-set.js`, `poster.js`, and the script versions and poster grid in `index.html`), pushed there ahead of
   the launch merge at April's request.
+- No Interest page after launch (David, 2026-12-09): once launched, the Interest tab is hidden and `#interest` opens the Letter tab, which already has the map, counts, people and universities. The tabs are Letter, Results, About. Before launch nothing changes.
