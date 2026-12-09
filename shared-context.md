@@ -831,3 +831,7 @@ that makes it true.
 - Signed block (April, 2026-12-09): the name is at the left and the signature number large at the right (`#sigNo`, "No. 51"
   with "Counted for <university>" under it), both on one gold rule; the share row and comment follow below. `#sigNo` is
   filled from the text of `#sigMeta` (`paintNo`), which stays in the page, visually hidden once a number is shown.
+- Sharing (April, 2026-12-09): Text, WhatsApp and Threads are gone from the page and the thank-you window (`#shSms`,
+  `#shWa`, `#shThreads` stay in the page, hidden). The thank-you window leads with the personal link (`#thLink`, Copy, and
+  Share where the browser has a share sheet) in place of the email box (still in the page, hidden), shows a "Join our
+  Discord" button between Instagram and the poster (`.thonly`), and has no "Copy link" at the bottom.

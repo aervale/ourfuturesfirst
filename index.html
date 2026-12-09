@@ -259,7 +259,7 @@ body.lintro .sigletter::before,body.lintro .sigletter::after{animation:lfade .9s
 #sigThanks .threach b{font-family:var(--head);font-weight:400;font-size:40px;line-height:1;color:var(--star)}
 #sigThanks .threach span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.35}
 #sigThanks #thShare .share{margin-top:6px;display:block}
-#sigThanks #thCopy{width:100%;margin-top:6px;text-align:center}
+#sigThanks .thlink{grid-template-columns:minmax(0,1fr) auto}#sigThanks .thlink:has(#thMore:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}#sigThanks #thLink{font-family:var(--mono);font-size:.875rem}#sigThanks .thmail,#sigThanks #inv4Msg{display:none}
 @media (max-width:560px){#sigThanks{margin:auto 0 0;width:100%;max-width:none;border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
 /* after launch the countdown's empty row goes, so what follows the explanation (the public comment) sits close under it */
 /* before the release nobody sees the letter's wording: its section is hidden until the "launch" switch turns on */
@@ -1001,6 +1001,10 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 .signo small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .sigdone .sigshare{flex:0 0 100%;max-width:none;margin-top:22px}
 .sigdone.hasno .sigmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+/* Text, WhatsApp and Threads are gone from the page and the thank-you window (April, 2026-12-09); the links stay in
+   the page, hidden, so nothing that refers to them breaks */
+#shSms,#shWa,#shThreads{display:none!important}
+.stiles .thonly{display:none}#sigThanks .stiles .thonly{display:inline-flex;grid-column:1/-1;flex-direction:row;width:100%}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
@@ -1603,6 +1607,8 @@ footer{padding:22px 0 36px}
                 <a class="btn ghost" id="shSms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Text</span></a>
                 <a class="btn ghost" id="shWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
                 <a class="btn ghost" id="shThreads" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span>Threads</span></a>
+                <!-- only inside the thank-you window (April, 2026-12-09): Discord, where Text / WhatsApp / Threads used to be -->
+                <a class="btn dbtn thonly" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a>
                 <!-- a poster for their campus, with their university's own QR code (assets/poster.js; April, 2026-12-06) -->
                 <button class="btn ghost psbtn" type="button" id="shPoster" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"/></svg><span>Print a campus poster</span></button>
               </div>
@@ -1816,13 +1822,15 @@ footer{padding:22px 0 36px}
   <p class="thmeta" id="thMeta"></p>
   <!-- their reach so far, in big numbers (the same counts as "Your personal link" further down) -->
   <div class="threach" id="thReach" role="group" aria-label="Your reach"><div><b id="thR1">0</b><span>joined from your link</span></div><div><b id="thR2">0</b><span>total downstream</span></div><div><b id="thR3">0</b><span id="thR3l">universities</span></div></div>
-  <label class="thlab" for="inInv4">Send it to three friends!</label>
-  <div class="linkrow"><input type="text" id="inInv4" autocomplete="off" placeholder="friend@gmail.com, another@university.edu, classmate@university.edu"><button class="btn" type="button" id="btnInv4">Send</button></div>
+  <!-- April, 2026-12-09: the window leads with the personal link (copy, share) in place of the email box, which stays
+       in the page, hidden -->
+  <label class="thlab" for="thLink">Send your link to three friends!</label>
+  <div class="linkrow thlink"><input type="text" id="thLink" readonly aria-label="Your personal link"><button type="button" class="btn" id="thCopy">Copy</button><button type="button" class="btn ghost" id="thMore" hidden>Share</button></div>
+  <div class="linkrow thmail" hidden><input type="text" id="inInv4" autocomplete="off" placeholder="friend@gmail.com, another@university.edu, classmate@university.edu"><button class="btn" type="button" id="btnInv4">Send</button></div>
   <p class="hint" id="inv4Msg" role="status"></p>
   <!-- the Instagram stories fanned out and the share buttons under them are the page's own (#shareRow), moved in here
        while the window is open and put back when it closes -->
   <div id="thShare"></div>
-  <button type="button" class="btn ghost" id="thCopy">Copy link</button>
 </dialog>
 <dialog id="story" aria-label="Your Instagram story">
   <button type="button" class="x" id="storyX" aria-label="Close">&times;</button>
@@ -2563,7 +2571,7 @@ function sigStay(){clearTimeout(sigStayT);sigStayT=setTimeout(function(){if(S.si
 /* the thank-you window after signing. Its buttons press the page's own share buttons, so links, tracking and the
    Instagram and poster windows are the same ones; a way to share that this device doesn't offer is left out. */
 function sigThanks(){var d=$("sigThanks");if(!d||d.open||!d.showModal)return;
-  $("inInv4").placeholder="friend@gmail.com, another@university.edu, classmate@"+((S.mine&&S.mine.dom)||"university.edu");var first=(($("inName").value||"").trim().split(/\s+/)[0])||"";
+  $("thLink").value=shareUrl("c").replace(/^https?:\/\//,"").replace(/&s=c$/,"");$("inInv4").placeholder="friend@gmail.com, another@university.edu, classmate@"+((S.mine&&S.mine.dom)||"university.edu");var first=(($("inName").value||"").trim().split(/\s+/)[0])||"";
   $("thHead").textContent="Thank you for signing"+(first?", "+first:"")+".";$("thMeta").textContent=$("sigMeta").textContent;
   var row=$("shareRow"),slot=$("thShare");if(row&&row.parentNode!==slot){shareHome={p:row.parentNode,next:row.nextSibling};slot.appendChild(row);}
   paintThReach();try{d.showModal();}catch(x){}paintFan();}
@@ -3137,7 +3145,8 @@ $("btnInsta3").addEventListener("click",function(){$("shInsta").click();});
 $("thX").addEventListener("click",function(){$("sigThanks").close();});
 $("sigThanks").addEventListener("click",function(e){if(e.target===this)this.close();});
 $("sigThanks").addEventListener("close",function(){var row=$("shareRow");if(shareHome&&row){shareHome.p.insertBefore(row,shareHome.next);paintFan();}});
-$("thCopy").addEventListener("click",function(){var b=this;track("copy",S.ref);try{navigator.clipboard.writeText(shareUrl("c")).then(function(){b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy link";},2200);},function(){});}catch(x){}});
+$("thCopy").addEventListener("click",function(){var b=this;track("copy",S.ref);try{navigator.clipboard.writeText(shareUrl("c")).then(function(){b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";},2200);},function(){});}catch(x){}});
+$("thMore").hidden=!navigator.share;$("thMore").addEventListener("click",function(){$("shMore").click();});$("thLink").addEventListener("focus",function(){this.select();});
 $("btnInv4").addEventListener("click",function(){sendInvites($("inInv4"),$("inv4Msg"),"box");});
 $("inInv4").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("btnInv4").click();}});
 $("btnCopy3").addEventListener("click",function(){var b=this,m=$("inv3Msg");track("copy",S.ref);
