@@ -1,5 +1,5 @@
-/* Posters a signer can print for their campus (April, 2026-12-06). The two designs are April's own Canva posters,
-   used as pictures (assets/poster-bold.webp, 3:4; assets/poster-stars.webp, US Letter), so fonts and artwork are
+/* Posters a signer can print for their campus (April, 2026-12-06). The designs are April's own posters,
+   used as pictures (assets/poster-megaphone.webp, poster-earth.webp, poster-stars.webp, US Letter), so fonts and artwork are
    exactly hers. Only the QR code is drawn here: the one in the picture is painted over and the university's own is
    drawn in its place.
    posterImage(design, url, opt) resolves to a PNG Blob. url is what the QR code opens: the signer's personal link tagged
@@ -14,12 +14,17 @@
      tint: recolour the picture's accent (the colour at `at`; the Canva file is yellow) to `to`, the site's gold #D3993B
      (April, 2026-12-06). Each pixel moves by how much of the accent it holds, so soft edges stay soft. */
   var DESIGNS = {
+    /* April, 2026-12-09: the yellow Canva poster ("bold", poster-bold.webp) is replaced by these two (1530 x 1980).
+       ink: the colour the new QR code is drawn in (black when not given). */
+    /* "bold" is no longer offered on the site; tools/poster-story.html and tools/poster-post.html still draw it */
     bold:  { file: "poster-bold.webp",  w: 1500, h: 2000, cover: [872, 1648, 324, 322], from: [850, 1700], qr: [884, 1660, 300], tint: { at: [500, 30], to: [211, 153, 59] },
              /* April, 2026-12-06: the time is 3PM, not the picture's 4PM. The "4" is painted over and a "3" drawn to the same box. */
              swap: [{ cover: [596, 582, 51, 116], box: [602, 590, 40, 100], text: "3", color: "#FFFFFF" }] },
+    megaphone: { file: "poster-megaphone.webp", w: 1530, h: 1980, cover: [940, 1420, 475, 475], from: [900, 1500], qr: [948, 1428, 459] },
+    earth: { file: "poster-earth.webp", w: 1530, h: 1980, cover: [1086, 1539, 353, 353], from: [1095, 1548], qr: [1124, 1576, 277], ink: "#0E1D4F" },
     stars: { file: "poster-stars.webp", w: 1545, h: 2000, cover: [389, 561, 767, 767], fill: "#FFFFFF", qr: [458, 630, 629] }
   };
-  window.POSTER_DESIGNS = [{ id: "bold", name: "Yellow" }, { id: "stars", name: "Stars" }];
+  window.POSTER_DESIGNS = [{ id: "megaphone", name: "Megaphone" }, { id: "earth", name: "Earthrise" }, { id: "stars", name: "Stars" }];
 
   var pictures = {};
   function picture(src) {
@@ -40,7 +45,7 @@
   }
 
   window.posterImage = function (design, url, opt) {
-    opt = opt || {}; var d = DESIGNS[design] || DESIGNS.bold;
+    opt = opt || {}; var d = DESIGNS[design] || DESIGNS.megaphone;
     return Promise.all([picture((opt.base || "assets/") + d.file), d.swap ? glyphFont() : null]).then(function (both) { var img = both[0];
       var w = opt.width || d.w * 2, cv = document.createElement("canvas"); cv.width = w; cv.height = Math.round(w * d.h / d.w);
       var c = cv.getContext("2d"), k = w / d.w;
@@ -69,7 +74,7 @@
         c.fillText(w.text, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent); c.restore();
       });
       var q = window.qrcode(0, "M"); q.addData(url); q.make();
-      var n = q.getModuleCount(), cell = d.qr[2] / n; c.fillStyle = "#000";
+      var n = q.getModuleCount(), cell = d.qr[2] / n; c.fillStyle = d.ink || "#000";
       for (var r = 0; r < n; r++) for (var x = 0; x < n; x++) if (q.isDark(r, x))
         c.fillRect(d.qr[0] + x * cell, d.qr[1] + r * cell, cell + .3, cell + .3); /* a hair over, so no seams show between squares */
       return new Promise(function (done) { cv.toBlob(done, "image/png"); });

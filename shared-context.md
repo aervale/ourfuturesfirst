@@ -703,3 +703,8 @@ that makes it true.
 
 - 2026-12-08 April: letter wording changed again the same day: "casts a shadow over this future" and "We demand the U.S. government lead a global agreement preventing AI from automating its own development." Story tool "From the letter" follows.
 - 2026-12-08 April: SEO. The page title is "Our Futures First: Student Open Letter for Safer AI"; index.html carries a JSON-LD block (WebSite + Organization, Instagram and X in sameAs) after the canonical link. `robots.txt` and `sitemap.xml` are in the repo root and in the middleware SITE and OPEN lists; update the sitemap's lastmod when the page changes a lot. Cloudflare adds its own content-signal lines to robots.txt. Google Search Console is verified by DNS; Bing Webmaster Tools was imported from it. On launch day, request indexing of https://ourfuturesfirst.org/ in both.
+- Stories and posters (April, 2026-12-09): `main` now has the launch-day story set and posters ahead of the launch
+  merge. Stories offered: dawn-dust, night-quad, teal-dust, campus-star, map-blue ("map-light", "map-dark" and
+  "misty-quad" are no longer offered but still drawn by id). `map-blue` puts a star on a painted map for every university
+  on the live board and prints "N students at M universities". Posters offered: megaphone, earth, stars (the yellow
+  "bold" stays in `assets/poster.js` for tools/ only). `release-day` has the same files, so the merge should be clean.
