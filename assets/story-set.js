@@ -21,12 +21,10 @@
   window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
   var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 
+  /* April, 2026-12-09: "map-light", "map-dark" and "misty-quad" are no longer offered; they are still drawn by id. */
   var SET = [
-    { id: "map-light", name: "Map, light", color: "#F5F0E4", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
-    { id: "map-dark", name: "Map, dark", color: "#0D0E12", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "dawn-dust", name: "Dawn dust", file: "story-bg-dawn-1.jpg", slides: 2, alt: "We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives." },
     { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
-    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     /* April, 2026-12-09: three more on painted backgrounds */
     { id: "teal-dust", name: "Teal dust", file: "story-bg-teal.jpg", slides: 2, alt: "We deserve a say in our futures. AI companies are racing to build superintelligence and gambling with our lives." },
     { id: "campus-star", name: "Campus star", file: "story-campus-star.jpg", slides: 2, alt: "Our Futures First. We call for our government to put our futures first." },

@@ -862,3 +862,7 @@ that makes it true.
 - Posters (April, 2026-12-09): the yellow Canva poster is no longer offered. The poster window shows three designs:
   `megaphone`, `earth` (both 1530 x 1980, new pictures) and `stars`. `bold` stays in `assets/poster.js` only for
   tools/poster-story.html and tools/poster-post.html.
+- Stories (April, 2026-12-09, later): "map-light", "map-dark" and "misty-quad" are no longer offered. Five remain:
+  dawn-dust, night-quad, teal-dust, campus-star, map-blue. The three stories and the two new posters are also on `main`
+  (assets, `story-set.js`, `poster.js`, and the script versions and poster grid in `index.html`), pushed there ahead of
+  the launch merge at April's request.
