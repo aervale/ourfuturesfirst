@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Join students nationwide shaping an open letter for safer AI.">
 <meta name="twitter:description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it.">
 <meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=7">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=gold">
+<link rel="icon" type="image/svg+xml" href="assets/favicon-star.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Public+Sans:wght@400..700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -38,8 +38,8 @@
 }
 :root[data-theme="light"]{
   --bg:#F6F1E7; --card:#ECE4D4; --pop:#FBF8F1; --inset:rgba(20,20,22,.05); --ink:#141416; --mute:rgba(20,20,22,.62); --faint:rgba(20,20,22,.36);
-  --line:rgba(20,20,22,.08); --line2:rgba(20,20,22,.16); --hover:rgba(20,20,22,.06); --accent:#A22C29; --on-accent:#FFFFFF; --tint:rgba(162,44,41,.14); --icon-filter:none; --star:#C68A26;
-  --c1:#A22C29; --c2:#C68A26; --c3:#3A2E28; --c4:#D9776B; --c5:#6B1C1A; --c6:#E8C48A; --c7:#8A8478; --c8:#C2603A; --c9:#BDB6AA; --c-other:#DEDEDE;
+  --line:rgba(20,20,22,.08); --line2:rgba(20,20,22,.16); --hover:rgba(20,20,22,.06); --accent:#4A72C8; --on-accent:#FFFFFF; --tint:rgba(74,114,200,.14); --icon-filter:none; --star:#C68A26;
+  --c1:#4A72C8; --c2:#C68A26; --c3:#3A2E28; --c4:#7C97CF; --c5:#162C63; --c6:#E8C48A; --c7:#8A8478; --c8:#4E6FB8; --c9:#BDB6AA; --c-other:#DEDEDE;
   --con1:#FFFFFF; --con2:#141416; --con3:#FFFFFF; --con4:#141416;
   color-scheme:light;
 }
@@ -168,11 +168,21 @@ body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
 .sigtag{margin:26px 0 0;color:var(--star)}
 .sigletter{quotes:"\201C" "\201D"}
 /* the letter sits in a thin gold frame, as wide as the column; the sign button below it is the same width */
-.sigletter{max-width:none;padding:22px 28px 20px;border:0;border-left:4px solid var(--star);border-radius:0 var(--r) var(--r) 0;background:color-mix(in srgb,var(--star) 6%,transparent)}
+/* no accent bar and no shading behind the letter (April, 2026-12-09): plain text between its quotation marks */
+.sigletter{max-width:none;padding:14px 0 12px;border:0}
 .voiceslot{align-items:stretch}.voiceslot .bigvoice{width:100%}
 .sigletter::before,.sigletter::after{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:3.2em;line-height:1;height:.42em;color:var(--star);opacity:.9;pointer-events:none} /* curly serif quotation marks (David, 2026-12-08) */
 .sigletter::before{content:open-quote;margin:0 0 .1em -.04em}
 .sigletter::after{content:close-quote;text-align:right;margin-top:.06em}
+/* try (April, 2026-12-09): a short gold rule with a star under the title, a wider description, and the letter centred
+   in a fine double gold frame with a star set into its top line (no quotation marks) */
+.sigtitle::after{content:"";display:block;width:min(560px,84%);height:14px;margin:16px auto 0;background:var(--star);
+  -webkit-mask:linear-gradient(#000,#000) left center/calc(50% - 19px) 1px no-repeat,linear-gradient(#000,#000) right center/calc(50% - 19px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z'/%3E%3C/svg%3E") center/14px 14px no-repeat;
+  mask:linear-gradient(#000,#000) left center/calc(50% - 19px) 1px no-repeat,linear-gradient(#000,#000) right center/calc(50% - 19px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z'/%3E%3C/svg%3E") center/14px 14px no-repeat}
+.sigdesc{max-width:54em}
+.sigletter{position:relative;margin:34px 6px 6px;padding:clamp(26px,3.2vw,40px) clamp(20px,2.6vw,34px);border:1px solid var(--star);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--star);text-align:center;text-wrap:balance}
+.sigletter::before{content:"";position:absolute;left:50%;top:-13px;width:44px;height:20px;margin:0 0 0 -22px;background:var(--bg);opacity:1}
+.sigletter::after{content:"";position:absolute;left:50%;top:-12px;width:16px;height:16px;margin:0 0 0 -8px;background:var(--star);opacity:1;clip-path:polygon(50% 0,59.2% 40.8%,100% 50%,59.2% 59.2%,50% 100%,40.8% 59.2%,0 50%,40.8% 40.8%)} /* one star everywhere: the same four-point shape as the map, the logo and the rule under the title */
 /* the map starts level with the title instead of sitting in the middle of the column */
 body.launched:not(.inttab) .banner .wrap{align-items:start}
 /* beside the signature: "Share to three friends!" with a box for their email addresses */
@@ -188,7 +198,7 @@ body.launched:not(.inttab) .banner .wrap{align-items:start}
 .sigshare .linkrow{display:flex;gap:8px}.sigshare .linkrow>*{min-height:46px}
 .sigshare .linkrow input{flex:1 1 0;min-width:0}.sigshare .linkrow .btn{flex:0 0 auto;width:auto}
 /* the same look as the Instagram button under the story fan */
-#btnInsta3{color:#fff;border:0;font-size:12px;letter-spacing:.14em;background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)}
+#btnInsta3{color:#fff;border:0;font-size:12px;letter-spacing:.14em;background:#FFFFFF}
 #btnInsta3:hover{filter:brightness(1.08)}
 /* phones: the box on top, Send and Copy link side by side under it, Instagram across the bottom */
 #btnInsta3{display:inline-flex;align-items:center;justify-content:center;gap:9px}#btnInsta3 .ic{width:18px;height:18px;flex:none}
@@ -224,9 +234,7 @@ body.relhold .sigtitle{opacity:0}
 @keyframes lwords{from{color:transparent}}
 @keyframes lbox{from{background-color:transparent}}
 @keyframes lbar{from{background-size:4px 0}}
-body.lintro .sigletter{border-left-color:transparent;background-image:linear-gradient(var(--star),var(--star));background-repeat:no-repeat;
-  background-position:left top;background-origin:border-box;background-clip:border-box;background-size:4px 100%;
-  animation:lwords .9s ease .15s both,lbox .9s ease 1.1s both,lbar .9s cubic-bezier(.6,0,.2,1) 1.1s both}
+body.lintro .sigletter{animation:lwords .9s ease .15s both}
 body.lintro .sigletter::before,body.lintro .sigletter::after{animation:lfade .9s ease 1.1s both}
 /* one column after launch: the map and the two counts centred, the counts in a row under the map */
 @media (max-width:920px){
@@ -235,7 +243,7 @@ body.lintro .sigletter::before,body.lintro .sigletter::after{animation:lfade .9s
   body.launched .hero .tally{grid-template-columns:auto auto;column-gap:56px;text-align:center}
   body.launched .hero .stat .recent{justify-content:center}}
 /* the thank-you window that opens once the signature is written: every way to share, in one place */
-#sigThanks{position:fixed;border:0;border-radius:14px;background:var(--pop);color:var(--ink);padding:30px 30px 24px;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55);text-align:center}
+#sigThanks{position:fixed;border:0;border-radius:14px;background:var(--pop);color:var(--ink);padding:30px 30px 24px;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.12);text-align:center}
 #sigThanks[open]{animation:storyin .45s cubic-bezier(.2,.9,.3,1.15)}
 #sigThanks::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #sigThanks .x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--inset);border:0;color:var(--mute);font-size:20px;cursor:pointer;line-height:1}
@@ -265,6 +273,10 @@ body.launched #cdWrap{display:none}body.launched .wrap.voice2{padding-top:8px}
 .signame{display:inline-block;font-family:"Mrs Saint Delafield","Snell Roundhand","Apple Chancery",cursive;font-size:clamp(3rem,5vw,4.2rem);line-height:1.2;padding:.05em .4em 0 .12em;white-space:nowrap;
   color:#F6D27A;background:linear-gradient(100deg,#FFF8E1,#F6D27A 30%,#DDA23F 65%,#F6D27A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   clip-path:inset(-25% 100% -25% 0);filter:drop-shadow(0 0 14px rgba(221,162,63,.35))}
+/* the signed name in the page's own serif, in ink, with a plain gold rule under it: no handwriting font, glow or pen
+   (April, 2026-12-09) */
+.signame{font-family:var(--head);font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.25;padding:.1em .3em .15em 0;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;filter:none}
+.sigstroke{margin-top:0;height:1px;background:var(--star)}.sigsign .sigpen{display:none}
 .sigpen{position:absolute;left:0;top:58%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#FFF8E1;box-shadow:0 0 14px 5px rgba(246,210,122,.9),0 0 40px 12px rgba(221,162,63,.35);opacity:0;pointer-events:none}
 .sigstroke{display:block;height:2px;width:100%;margin-top:-6px;border-radius:2px;background:linear-gradient(90deg,#DDA23F,#F6D27A 55%,rgba(246,210,122,0));transform:scaleX(0);transform-origin:left center}
 .sigmeta{flex:0 0 100%;margin:8px 0 0;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
@@ -489,6 +501,9 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 .helphere .bands.bands{gap:30px 18px;padding-top:14px;background:none;overflow:visible}
 .helphere .bands .band.band,.helphere .bands #bandDsc.band{padding:0 28px 24px;background:none;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:20px}
 .helphere .band>.blab{align-self:center;margin:-17px 0 6px;padding:0 14px;background:var(--bg)}
+/* try (April, 2026-12-09): the sharing sections in the letter's fine double gold frame, and no shadows behind the story pictures */
+.helphere .bands .band.band,.helphere .bands #bandDsc.band{border:0;border-top:1px solid var(--star);border-radius:0} /* no boxes (April, 2026-12-09): each sharing section sits under one gold rule, its title set into it */
+.fan.fan button,.fan.fan button[aria-pressed="true"]{box-shadow:none}
 /* the reach numbers open the link box, above the personal link (April, 2026-12-08) */
 .helphere .mylink .linkpart>#reach{order:-1;margin:2px 0 16px}
 @media (max-width:700px){
@@ -556,7 +571,7 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 }
 /* the sign-up popup: a calm card on a blurred page; on phones it fills the screen */
 .signdlg{width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:38px 44px 30px;border:1px solid var(--line2);border-radius:16px;background:var(--bg);color:var(--ink);
-  overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px -20px rgba(0,0,0,.7),0 0 0 1px color-mix(in srgb,var(--star) 14%,transparent)}
+  overflow:auto;overscroll-behavior:contain;box-shadow:0 10px 34px -8px rgba(0,0,0,.14);border-color:var(--line)} /* try (April, 2026-12-09): a light shadow and a faint edge */
 .signdlg[open]{animation:signin .5s var(--ease)}
 .signdlg::backdrop{background:rgba(6,6,8,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 :root[data-theme="light"] .signdlg::backdrop{background:rgba(250,250,247,.72)}
@@ -610,7 +625,7 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 .sel.empty{color:var(--faint)}
 .combo{position:relative;z-index:4}
 .combo:focus-within{z-index:6}
-.menu{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:4px;list-style:none;max-height:248px;overflow:auto;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);animation:fade .18s var(--ease) both}
+.menu{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:4px;list-style:none;max-height:248px;overflow:auto;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 4px 14px rgba(0,0,0,.09);animation:fade .18s var(--ease) both}
 .menu li{padding:9px 10px;border-radius:4px;cursor:pointer;transition:background .12s}
 .menu li:hover,.menu li.on{background:var(--hover)}
 .menu li.on{color:var(--accent)}
@@ -666,7 +681,7 @@ textarea{display:block;min-height:150px;resize:none}
 .btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* the Instagram story window (assets/story.js draws the image): the story tilted on a soft gold glow, three steps, the buttons.
    On phones it rises from the bottom like a share sheet. */
-#story{position:fixed;border:1px solid var(--line2);border-radius:14px;background:var(--pop);color:var(--ink);padding:26px 24px 22px;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+#story{position:fixed;border:1px solid var(--line2);border-radius:14px;background:var(--pop);color:var(--ink);padding:26px 24px 22px;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.12)}
 #story[open]{animation:storyin .45s cubic-bezier(.2,.9,.3,1.15)}
 #story::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @keyframes storyin{from{opacity:0;transform:translateY(24px) scale(.96)}}
@@ -723,7 +738,7 @@ textarea{display:block;min-height:150px;resize:none}
 .saved{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);opacity:0}
 .flash{animation:ring .7s ease-out}
 .flash .saved{animation:saved 1.9s ease both}
-@keyframes ring{from{box-shadow:0 0 0 0 rgba(162,44,41,.55)}to{box-shadow:0 0 0 12px rgba(162,44,41,0)}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(74,114,200,.55)}to{box-shadow:0 0 0 12px rgba(74,114,200,0)}}
 @keyframes saved{0%{opacity:0;transform:translateY(4px)}14%,72%{opacity:1;transform:none}100%{opacity:0}}
 /* what appears after Count me in */
 .pop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease),margin-top .6s var(--ease)}
@@ -792,7 +807,7 @@ textarea{display:block;min-height:150px;resize:none}
 .share .stiles .igbtn{grid-column:1/-1;flex-direction:row;gap:9px;padding:14px 15px;font-size:12px;letter-spacing:.14em}
 .share .stiles .psbtn{grid-column:1/-1;flex-direction:row;gap:9px;padding:13px 15px;font-size:12px;letter-spacing:.14em}
 /* the poster window (assets/poster.js draws the image): the two designs side by side, the chosen one ringed, then Download and Print */
-#poster{position:fixed;border:1px solid var(--line2);border-radius:14px;background:var(--pop);color:var(--ink);padding:26px 24px 22px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+#poster{position:fixed;border:1px solid var(--line2);border-radius:14px;background:var(--pop);color:var(--ink);padding:26px 24px 22px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.12)}
 #poster[open]{animation:storyin .45s cubic-bezier(.2,.9,.3,1.15)}
 #poster::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #poster .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:24px;line-height:1;cursor:pointer;padding:6px}
@@ -815,7 +830,7 @@ textarea{display:block;min-height:150px;resize:none}
 .fan button:not([aria-pressed="true"]) .n2{display:none}
 .fan button .n2{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:9px;background:rgba(12,12,14,.72);color:#ECEAE0;font-size:10px;font-weight:600;letter-spacing:.06em}
 .fan button[aria-pressed="true"]{z-index:2;border-color:var(--star);box-shadow:0 0 0 2px color-mix(in srgb,var(--star) 45%,transparent),0 16px 34px rgba(0,0,0,.6)}
-.igbtn{width:100%;color:#fff;border:0;background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)}
+.igbtn{width:100%;color:#fff;border:0;background:#FFFFFF}
 .igbtn:hover{filter:brightness(1.08)}
 .pop.open #shareRow>*{animation:btnin .6s var(--ease) backwards;animation-delay:var(--d,0ms)}
 @keyframes btnin{from{opacity:0;transform:translateY(10px) scale(.92)}}
@@ -848,7 +863,7 @@ textarea{display:block;min-height:150px;resize:none}
 .qwrap{display:inline-flex;align-items:center}
 .qmark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0 0 1px;border:1px solid var(--line2);border-radius:50%;background:none;color:var(--mute);font-family:var(--mono);font-size:10px;font-weight:600;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
 .qmark:hover,.qmark[aria-expanded="true"]{color:var(--ink);border-color:var(--mute)}
-.qtip{position:absolute;left:0;top:26px;z-index:8;width:max-content;max-width:min(320px,100%);padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);font-family:var(--sans);font-size:.875rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.45;color:var(--ink);animation:fade .15s var(--ease) both}
+.qtip{position:absolute;left:0;top:26px;z-index:8;width:max-content;max-width:min(320px,100%);padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 4px 14px rgba(0,0,0,.09);font-family:var(--sans);font-size:.875rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.45;color:var(--ink);animation:fade .15s var(--ease) both}
 .leadbox textarea{min-height:120px}
 .err{color:var(--accent);margin:12px 0 0;min-height:1.5em;font-size:.9375rem}
 .err.note{color:var(--ink)} /* not a mistake (e.g. already signed up): white, not red */
@@ -874,8 +889,8 @@ textarea{display:block;min-height:150px;resize:none}
 .list .who1{min-width:0}
 .list .info{display:block;margin-top:2px;color:var(--mute);font-size:.8125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* campus organizers: accent name, an explanation on hover or focus, and a link to About */
-.list .lead{position:relative;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:rgba(162,44,41,.5)}
-.list .lead::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:3;width:max-content;max-width:260px;padding:8px 10px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.5);color:var(--ink);font-size:.8125rem;font-weight:400;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s}
+.list .lead{position:relative;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:rgba(74,114,200,.5)}
+.list .lead::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:3;width:max-content;max-width:260px;padding:8px 10px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 4px 14px rgba(0,0,0,.09);color:var(--ink);font-size:.8125rem;font-weight:400;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s}
 .list .lead:hover::after,.list .lead:focus::after{opacity:1}
 .list li:nth-last-child(-n+2) .lead::after{top:auto;bottom:calc(100% + 8px)}
 .list .empty,.bars .empty{color:var(--mute)}
@@ -899,7 +914,7 @@ body.feedback :is(#btnCopy,#shMore,#shSms,#shWa,#shThreads,#shInsta,#btnInvite):
 body.feedback :is(#btnCopy,#shMore,#shSms,#shWa,#shThreads,#shInsta,#btnInvite) .ic{transform:none!important}
 body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .fbtip{position:fixed;z-index:40;max-width:min(280px,calc(100vw - 24px));padding:10px 12px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);
-  box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:.875rem;line-height:1.45;color:var(--ink);pointer-events:none;animation:fade .15s var(--ease) both}
+  box-shadow:0 4px 14px rgba(0,0,0,.09);font-size:.875rem;line-height:1.45;color:var(--ink);pointer-events:none;animation:fade .15s var(--ease) both}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .bars li{display:grid;grid-template-columns:1fr auto;gap:7px 8px;align-items:baseline;padding:8px 10px;border-radius:var(--r);cursor:pointer;transition:background .2s}
 .bars li:hover{background:var(--hover)}
@@ -943,6 +958,29 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .legend li.hot .nm{font-weight:600}
 .legend li.hot i{transform:scale(1.25)}
 .legend li.mine .nm{font-weight:600}
+/* try (April, 2026-12-09): the answers under each chart can be tapped to answer the question */
+.rcard.canpoll .legend{gap:6px 6px}
+.rcard.canpoll .legend li{cursor:pointer;padding:5px 9px;border:1px solid var(--line2);border-radius:99px;transition:border-color .2s,background .2s}
+.rcard.canpoll .legend li:hover,.rcard.canpoll .legend li:focus-visible{border-color:var(--accent);outline:0}
+.rcard.canpoll .legend li.mine{border-color:var(--accent);background:var(--tint)}
+.pollnote{margin:10px 0 0;font-size:.75rem;color:var(--mute)}
+body.launched #pollCard{display:none} /* try (April, 2026-12-09): no questions in the sign-up window once the letter is out; the poll is answered on Results */
+/* try (April, 2026-12-09): every popup window looks the same: a rectangle with one gold line, like the sharing sections,
+   the page's own background, a light shadow, and the same frosted backdrop */
+dialog.signdlg,dialog#sigThanks,dialog#story,dialog#poster,dialog#qrDlg{border:1px solid var(--star);border-radius:0;background:var(--bg);box-shadow:0 10px 34px -8px rgba(0,0,0,.14)}
+dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialog#poster::backdrop,dialog#qrDlg::backdrop{background:rgba(250,250,247,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:560px){dialog.signdlg:not(.mini){border:0}}
+#btnQr{padding:3px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;cursor:pointer;line-height:0;transition:border-color .2s}#btnQr:hover{border-color:var(--star)}#btnQr canvas{display:block;width:40px;height:40px}
+/* the Instagram buttons take their colours from Instagram's own light mode (April, 2026-12-09): white, a fine grey edge,
+   near-black words, the glyph in Instagram pink */
+#btnInsta3.btn,.btn.igbtn{background:#FFFFFF;color:#262626;border:1px solid #DBDBDB}#btnInsta3 .ic,.igbtn .ic{color:#E1306C}
+#btnInsta3:hover,.igbtn:hover{filter:none;background:#FAFAFA;border-color:#C7C7C7}
+#qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
+#qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
+#qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
+#qrDlg .qrlink{margin:12px 0 4px;font-family:var(--mono);font-size:.75rem;word-break:break-all}#qrDlg .hint{margin:0 0 14px}
+#qrDlg .acts{display:flex;gap:8px}#qrDlg .acts .btn{flex:1 1 0;width:auto;text-decoration:none}
+.rcard.canpoll .legend li.mine .nm{color:var(--accent)}.rcard.canpoll .legend li:hover .nm{text-decoration:underline;text-decoration-color:var(--accent)}
 .legend li.mine .nm::after{content:" (you)";font-weight:400;color:var(--mute)}
 .where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:22px;align-items:stretch}
 .piebox{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:start}
@@ -980,6 +1018,9 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 #mapDots .facetlit{fill:#FFF6DC;opacity:.22;pointer-events:none}
 #mapDots .mk{filter:drop-shadow(0 0 2.4px rgba(246,210,122,.5))}
 #mapDots .u:hover .mk,#mapDots .u.on .mk{transform:scale(1.45)}
+/* try (April, 2026-12-09): simple flat gold stars on the map and by the name, no facets, gradient or glow */
+#mapDots .area{fill:var(--star);stroke:none}#mapDots .facet,#mapDots .facetlit{display:none}#mapDots .mk{filter:none}
+.brand .star{display:none}.brand .star2{width:16px;height:16px;flex:none;fill:var(--star)}
 #mapDots .u.pop{transform-box:fill-box;transform-origin:center;animation:arrive .55s var(--ease) var(--d,0ms) backwards}
 #mapDots .u.pop .area{animation:glow .5s ease-out var(--d,0ms) backwards}
 #mapDots .ping{fill:none;stroke:var(--star);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out both}
@@ -998,7 +1039,8 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 .leadbox .lab:first-child{margin-top:0}
 .linkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 /* where the device has a share sheet, the red Share button sits beside the link and Copy steps back */
-.linkrow:has(#shMore:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.linkrow:has(#btnQr){grid-template-columns:minmax(0,1fr) auto auto}
+.linkrow:has(#btnQr):has(#shMore:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto auto}
 .linkrow:has(#shMore:not([hidden])) #btnCopy{background:var(--inset);border-color:var(--line2);color:var(--ink)}
 #shMore{gap:7px}#shMore .ic{width:15px;height:15px}
 .linkrow .btn{padding:0 18px}
@@ -1157,7 +1199,7 @@ footer{padding:22px 0 36px}
 /* Discord's own blue, so the link reads as Discord at a glance */
 .dico{width:17px;height:17px;flex:none}
 /* Discord buttons in the site's own colors (cream on dark, near-black on light) rather than Discord's blue */
-.btn.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#5865F2;border-color:#5865F2;color:#fff}
+.btn.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);border-color:var(--accent);color:#fff} /* try (April, 2026-12-09): the Discord button in the accent colour; was #5865F2 */
 .btn.dbtn:hover{background:#4752C4;border-color:#4752C4;color:#fff} /* Discord's own blurple and its hover shade */
 .dcall{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;color:var(--mute);font-size:.9375rem}
 /* "3 people are already there", under each Discord button, while its switch is on and Discord has answered */
@@ -1178,7 +1220,7 @@ footer{padding:22px 0 36px}
 @media (prefers-reduced-motion:reduce){#dscAfter .dbtn,#afterHelp.leading #dscAfter .dbtn{animation:none;box-shadow:0 0 0 1px rgba(88,101,242,.35),0 4px 16px rgba(88,101,242,.2)}}
 /* the Discord icon at the top right */
 .tabs a.navd{color:var(--mute);border-bottom-color:transparent}
-.tabs a.navd:hover{color:#5865F2}
+.tabs a.navd:hover{color:var(--accent)}
 .navd .dico{width:18px;height:18px;transform:translateY(-.5px)} /* the logo's ink sits half a pixel below the capitals' centre */
 .unsubnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;margin:0;max-width:calc(100% - 32px);padding:12px 16px;background:var(--pop);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.4);color:var(--ink);font-size:.9375rem;transition:opacity .4s}
 .unsubnote.gone{opacity:0;pointer-events:none}
@@ -1318,7 +1360,7 @@ footer{padding:22px 0 36px}
 <body class="cdhead">
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#interest" aria-label="Our Futures First, home"><svg class="star" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="ofs0" gradientUnits="userSpaceOnUse" x1="30.46" y1="29.30" x2="40.58" y2="18.94"><stop offset="0" stop-color="#AE711A"/><stop offset="1" stop-color="#CB8A23"/></linearGradient><linearGradient id="ofs1" gradientUnits="userSpaceOnUse" x1="30.70" y1="29.54" x2="41.06" y2="19.42"><stop offset="0" stop-color="#AE711A"/><stop offset="1" stop-color="#CB8A23"/></linearGradient><linearGradient id="ofs2" gradientUnits="userSpaceOnUse" x1="30.70" y1="30.46" x2="41.06" y2="40.58"><stop offset="0" stop-color="#EFB24D"/><stop offset="1" stop-color="#E39F32"/></linearGradient><linearGradient id="ofs3" gradientUnits="userSpaceOnUse" x1="30.46" y1="30.70" x2="40.58" y2="41.06"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs4" gradientUnits="userSpaceOnUse" x1="29.54" y1="30.70" x2="19.42" y2="41.06"><stop offset="0" stop-color="#4F2A0A"/><stop offset="1" stop-color="#4A2809"/></linearGradient><linearGradient id="ofs5" gradientUnits="userSpaceOnUse" x1="29.30" y1="30.46" x2="18.94" y2="40.58"><stop offset="0" stop-color="#4F2A0A"/><stop offset="1" stop-color="#4A2809"/></linearGradient><linearGradient id="ofs6" gradientUnits="userSpaceOnUse" x1="29.30" y1="29.54" x2="18.94" y2="19.42"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs7" gradientUnits="userSpaceOnUse" x1="29.54" y1="29.30" x2="19.42" y2="18.94"><stop offset="0" stop-color="#EFB24D"/><stop offset="1" stop-color="#E39F32"/></linearGradient><linearGradient id="ofs8" gradientUnits="userSpaceOnUse" x1="29.82" y1="28.62" x2="29.65" y2="2.05"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs9" gradientUnits="userSpaceOnUse" x1="30.18" y1="28.62" x2="30.35" y2="2.05"><stop offset="0" stop-color="#E5A43A"/><stop offset="1" stop-color="#F1C76C"/></linearGradient><linearGradient id="ofs10" gradientUnits="userSpaceOnUse" x1="31.38" y1="29.82" x2="57.95" y2="29.65"><stop offset="0" stop-color="#E5A43A"/><stop offset="1" stop-color="#F1C76C"/></linearGradient><linearGradient id="ofs11" gradientUnits="userSpaceOnUse" x1="31.38" y1="30.18" x2="57.95" y2="30.35"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs12" gradientUnits="userSpaceOnUse" x1="30.18" y1="31.38" x2="30.35" y2="57.95"><stop offset="0" stop-color="#C88621"/><stop offset="1" stop-color="#925914"/></linearGradient><linearGradient id="ofs13" gradientUnits="userSpaceOnUse" x1="29.82" y1="31.38" x2="29.65" y2="57.95"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs14" gradientUnits="userSpaceOnUse" x1="28.62" y1="30.18" x2="2.05" y2="30.35"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs15" gradientUnits="userSpaceOnUse" x1="28.62" y1="29.82" x2="2.05" y2="29.65"><stop offset="0" stop-color="#C88621"/><stop offset="1" stop-color="#925914"/></linearGradient></defs><path d="M30 30L41.5 18.5L30 24Z" fill="url(#ofs0)" stroke="url(#ofs0)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 18.5L36 30Z" fill="url(#ofs1)" stroke="url(#ofs1)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 41.5L36 30Z" fill="url(#ofs2)" stroke="url(#ofs2)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 41.5L30 36Z" fill="url(#ofs3)" stroke="url(#ofs3)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 41.5L30 36Z" fill="url(#ofs4)" stroke="url(#ofs4)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 41.5L24 30Z" fill="url(#ofs5)" stroke="url(#ofs5)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 18.5L24 30Z" fill="url(#ofs6)" stroke="url(#ofs6)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 18.5L30 24Z" fill="url(#ofs7)" stroke="url(#ofs7)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 0L25.6 25.6Z" fill="url(#ofs8)" stroke="url(#ofs8)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 0L34.4 25.6Z" fill="url(#ofs9)" stroke="url(#ofs9)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L60 30L34.4 25.6Z" fill="url(#ofs10)" stroke="url(#ofs10)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L60 30L34.4 34.4Z" fill="url(#ofs11)" stroke="url(#ofs11)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 60L34.4 34.4Z" fill="url(#ofs12)" stroke="url(#ofs12)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 60L25.6 34.4Z" fill="url(#ofs13)" stroke="url(#ofs13)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L0 30L25.6 34.4Z" fill="url(#ofs14)" stroke="url(#ofs14)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L0 30L25.6 25.6Z" fill="url(#ofs15)" stroke="url(#ofs15)" stroke-width=".15" stroke-linejoin="round"/></svg>Our Futures First</a>
+  <a class="brand" href="#interest" aria-label="Our Futures First, home"><svg class="star2" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -12L2.2 -2.2L12 0L2.2 2.2L0 12L-2.2 2.2L-12 0L-2.2 -2.2Z"/></svg><svg class="star" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="ofs0" gradientUnits="userSpaceOnUse" x1="30.46" y1="29.30" x2="40.58" y2="18.94"><stop offset="0" stop-color="#AE711A"/><stop offset="1" stop-color="#CB8A23"/></linearGradient><linearGradient id="ofs1" gradientUnits="userSpaceOnUse" x1="30.70" y1="29.54" x2="41.06" y2="19.42"><stop offset="0" stop-color="#AE711A"/><stop offset="1" stop-color="#CB8A23"/></linearGradient><linearGradient id="ofs2" gradientUnits="userSpaceOnUse" x1="30.70" y1="30.46" x2="41.06" y2="40.58"><stop offset="0" stop-color="#EFB24D"/><stop offset="1" stop-color="#E39F32"/></linearGradient><linearGradient id="ofs3" gradientUnits="userSpaceOnUse" x1="30.46" y1="30.70" x2="40.58" y2="41.06"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs4" gradientUnits="userSpaceOnUse" x1="29.54" y1="30.70" x2="19.42" y2="41.06"><stop offset="0" stop-color="#4F2A0A"/><stop offset="1" stop-color="#4A2809"/></linearGradient><linearGradient id="ofs5" gradientUnits="userSpaceOnUse" x1="29.30" y1="30.46" x2="18.94" y2="40.58"><stop offset="0" stop-color="#4F2A0A"/><stop offset="1" stop-color="#4A2809"/></linearGradient><linearGradient id="ofs6" gradientUnits="userSpaceOnUse" x1="29.30" y1="29.54" x2="18.94" y2="19.42"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs7" gradientUnits="userSpaceOnUse" x1="29.54" y1="29.30" x2="19.42" y2="18.94"><stop offset="0" stop-color="#EFB24D"/><stop offset="1" stop-color="#E39F32"/></linearGradient><linearGradient id="ofs8" gradientUnits="userSpaceOnUse" x1="29.82" y1="28.62" x2="29.65" y2="2.05"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs9" gradientUnits="userSpaceOnUse" x1="30.18" y1="28.62" x2="30.35" y2="2.05"><stop offset="0" stop-color="#E5A43A"/><stop offset="1" stop-color="#F1C76C"/></linearGradient><linearGradient id="ofs10" gradientUnits="userSpaceOnUse" x1="31.38" y1="29.82" x2="57.95" y2="29.65"><stop offset="0" stop-color="#E5A43A"/><stop offset="1" stop-color="#F1C76C"/></linearGradient><linearGradient id="ofs11" gradientUnits="userSpaceOnUse" x1="31.38" y1="30.18" x2="57.95" y2="30.35"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs12" gradientUnits="userSpaceOnUse" x1="30.18" y1="31.38" x2="30.35" y2="57.95"><stop offset="0" stop-color="#C88621"/><stop offset="1" stop-color="#925914"/></linearGradient><linearGradient id="ofs13" gradientUnits="userSpaceOnUse" x1="29.82" y1="31.38" x2="29.65" y2="57.95"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs14" gradientUnits="userSpaceOnUse" x1="28.62" y1="30.18" x2="2.05" y2="30.35"><stop offset="0" stop-color="#3B2007"/><stop offset="1" stop-color="#3B2007"/></linearGradient><linearGradient id="ofs15" gradientUnits="userSpaceOnUse" x1="28.62" y1="29.82" x2="2.05" y2="29.65"><stop offset="0" stop-color="#C88621"/><stop offset="1" stop-color="#925914"/></linearGradient></defs><path d="M30 30L41.5 18.5L30 24Z" fill="url(#ofs0)" stroke="url(#ofs0)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 18.5L36 30Z" fill="url(#ofs1)" stroke="url(#ofs1)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 41.5L36 30Z" fill="url(#ofs2)" stroke="url(#ofs2)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L41.5 41.5L30 36Z" fill="url(#ofs3)" stroke="url(#ofs3)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 41.5L30 36Z" fill="url(#ofs4)" stroke="url(#ofs4)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 41.5L24 30Z" fill="url(#ofs5)" stroke="url(#ofs5)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 18.5L24 30Z" fill="url(#ofs6)" stroke="url(#ofs6)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L18.5 18.5L30 24Z" fill="url(#ofs7)" stroke="url(#ofs7)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 0L25.6 25.6Z" fill="url(#ofs8)" stroke="url(#ofs8)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 0L34.4 25.6Z" fill="url(#ofs9)" stroke="url(#ofs9)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L60 30L34.4 25.6Z" fill="url(#ofs10)" stroke="url(#ofs10)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L60 30L34.4 34.4Z" fill="url(#ofs11)" stroke="url(#ofs11)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 60L34.4 34.4Z" fill="url(#ofs12)" stroke="url(#ofs12)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L30 60L25.6 34.4Z" fill="url(#ofs13)" stroke="url(#ofs13)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L0 30L25.6 34.4Z" fill="url(#ofs14)" stroke="url(#ofs14)" stroke-width=".15" stroke-linejoin="round"/><path d="M30 30L0 30L25.6 25.6Z" fill="url(#ofs15)" stroke="url(#ofs15)" stroke-width=".15" stroke-linejoin="round"/></svg>Our Futures First</a>
   <!-- a small countdown in the top bar on every page, shown while the countdown switch is on (the "cdhead" class on <body>; the countdown tuner can turn it off to compare) -->
   <a class="cdtop" id="cdTop" href="#interest" hidden><span>Letter release</span><b id="cdTopT">0d 00:00:00</b></a>
   <nav class="tabs" aria-label="Sections">
@@ -1504,7 +1546,7 @@ footer{padding:22px 0 36px}
           <div class="mylink">
             <div class="linkpart">
               <p class="lab">Your personal link</p>
-              <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
+              <div class="linkrow"><span class="trace"><input type="text" id="myLink" readonly aria-label="Your personal link"></span><button class="btn" type="button" id="btnCopy">Copy</button><button type="button" id="btnQr" aria-label="Show your QR code" title="Show your QR code"><canvas id="qrMini" width="168" height="168"></canvas></button><button class="btn" type="button" id="shMore" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></div>
               <p class="hint" id="copyMsg" role="status"></p>
               <!-- your reach: who joined from your link, and everyone downstream (David, 2026-12-04) -->
               <div class="reach" id="reach"></div>
@@ -1781,6 +1823,15 @@ footer{padding:22px 0 36px}
   </ol>
   <div class="acts"><button type="button" class="btn wide" id="storyShare">Share to Instagram</button><a class="btn ghost" id="storySave" download="our-futures-first-story.png">Save image</a><button type="button" class="btn ghost" id="storyCopy">Copy link</button></div>
 </dialog>
+<!-- try (April, 2026-12-09): the personal link as a QR code, to show on a phone or save as a picture -->
+<dialog id="qrDlg" aria-label="Your QR code">
+  <button type="button" class="x" id="qrX" aria-label="Close">&times;</button>
+  <p class="lab">Your QR code</p>
+  <canvas id="qrCv" width="720" height="720" aria-label="QR code for your personal link" role="img"></canvas>
+  <p class="qrlink" id="qrLink"></p>
+  <p class="hint">Anyone who scans it and signs is counted as joining through you.</p>
+  <div class="acts"><a class="btn" id="qrSave" download="our-futures-first-qr.png">Save image</a><button type="button" class="btn ghost" id="qrCopy">Copy link</button></div>
+</dialog>
 <dialog id="poster" aria-label="Your campus poster">
   <button type="button" class="x" id="posterX" aria-label="Close">&times;</button>
   <span class="lab">Campus poster</span>
@@ -1941,7 +1992,10 @@ var NEED={name:{el:"inName",say:"name",seen:false},email:{el:"inEmail",say:"univ
 function missing(){var m=[];if(!$("inName").value.trim())m.push("name");if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("inEmail").value.trim()))m.push("email");if(!S.role)m.push("role");return m;}
 function ready(){return !missing().length;}
 /* which slides this person is asked, and the next one in a direction */
-function asked(k){return k>=Q.length||!Q[k].stu||ROLES.indexOf(S.role)<2;}
+/* try (April, 2026-12-09): once the letter is out the sign-up window no longer asks the poll questions; they are
+   answered on the Results page instead (answerHere). askable() is whether a question applies to this person at all. */
+function askable(k){return k>=Q.length||!Q[k].stu||ROLES.indexOf(S.role)<2;}
+function asked(k){return askable(k)&&!(k<Q.length&&launched());}
 function step(i,dir){do{i+=dir;}while(i>=0&&i<slides.length&&!asked(i));return i;}
 function updateBtn(){var b=$("btnSubmit"),was=b.classList.contains("off"),m=missing(),off=!!m.length&&!S.saving,n=$("needs");
   b.disabled=S.saving;b.classList.toggle("off",off);b.setAttribute("aria-disabled",String(off));if(was&&!off&&!S.saving&&!S.submitted)flash(b);
@@ -2188,8 +2242,10 @@ function buildResults(){
       sg.style.background=col;sg.style.color=INK_ON[i]||"var(--ink)";bar.appendChild(sg);
       [sg,li].forEach(function(el){el.addEventListener("mouseenter",function(){li.classList.add("hot");sg.classList.add("on");});
         el.addEventListener("mouseleave",function(){li.classList.remove("hot");sg.classList.remove("on");});});
+      li.addEventListener("click",function(){answerHere(q,o);});li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();answerHere(q,o);}});
       R[q.id].rows[o]={li:li,pc:pc,sg:sg};});
-    card.appendChild(bar);card.appendChild(lg);grid.appendChild(card);
+    var note=mk("p","pollnote");note.setAttribute("role","status");R[q.id].note=note;R[q.id].card=card;
+    card.appendChild(bar);card.appendChild(lg);card.appendChild(note);grid.appendChild(card);
   });
 }
 /* who has signed up: totals by role, year and major, and a circle on the map for each university */
@@ -2241,7 +2297,7 @@ function renderDemo(B){
   /* the project's compass star as one flat shape; R is its outer radius */
   function star(u,rad){var R=rad*1.5,at=document.createElementNS(NS,"g"),mk=document.createElementNS(NS,"g");
     at.setAttribute("transform","translate("+u.x+" "+u.y+") scale("+(R/30).toFixed(3)+")");mk.setAttribute("class","mk");
-    var p=document.createElementNS(NS,"path");p.setAttribute("class","area");p.setAttribute("d",STAR);mk.appendChild(p);
+    var p=document.createElementNS(NS,"path");p.setAttribute("class","area");p.setAttribute("d","M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z"); /* try (April, 2026-12-09): a plain four-point star; was STAR */mk.appendChild(p);
     var fc=document.createElementNS(NS,"path");fc.setAttribute("class","facet");fc.setAttribute("d",FACET);mk.appendChild(fc);
     var fl=document.createElementNS(NS,"path");fl.setAttribute("class","facetlit");fl.setAttribute("d",FACETLIT);mk.appendChild(fl);
     at.appendChild(mk);return at;}
@@ -2272,8 +2328,17 @@ var MAP_LAND="M780,466L787,486L795,500L805,511L806,514L805,517L807,522L822,549L8
     MAP_EDGE="M642,384L689,380M689,380L702,427L708,436L707,439L710,440L707,443L706,450L709,457L708,465L711,469M711,469L661,474L660,477L665,481L665,485L666,486L664,490M646,489L642,455L644,386L642,384M176,313L265,328M265,328L247,456M145,407L149,407L150,405L150,401L147,400L147,399L148,395L147,394L148,392L152,389L154,380L157,377L163,374L159,369L158,363L156,359L157,356M157,356L159,353L160,331L167,331L168,335L170,335L173,331L176,313M277,237L361,247M361,247L395,249L394,272M394,272L390,341M390,341L372,339M372,339L315,334L265,328M265,328L277,237M711,469L714,475L766,471L767,476L770,476L769,466L770,465L780,466M689,380L713,377M713,377L735,374M735,374L732,379L732,382L738,385L741,385L748,396L762,406L762,408L766,412L771,414L774,423L779,426L781,433L786,435M652,228L686,224L686,225M686,225L693,284M693,284L691,286L692,289L694,289L694,292L688,295L683,294L684,298L679,305L677,305L676,311L674,313L670,311L668,308L664,316L660,314L655,319L651,316L648,317L647,315L647,318L645,317L643,318L641,317L642,319L639,320M639,320L638,317L639,318L639,314L640,312L639,310L640,308L642,309L647,297L643,288L645,284L640,230M394,272L454,275L510,275M510,275L513,278L516,278L517,281L516,281L514,286L517,289L519,293L523,294L523,344M523,344L459,344L390,341M910,150L908,149L907,147L904,144L891,102M871,168L884,165M884,165L903,161L906,156L909,155M913,186L912,183L911,183M910,182L908,181L905,176L899,178M899,178L871,184M871,184L871,168M560,121L559,120L556,122L556,136L550,140L548,144L548,147L549,147L551,150L550,154L549,166L554,170L557,170L564,175L565,178L572,182L576,187L576,193M576,193L491,195M491,195L491,154L487,152L484,147L489,142L489,140M489,140L489,131L486,123L485,102L481,89L481,78L479,71M850,244L851,241M851,241L855,239L855,237L861,231L854,226L850,221L852,216L850,214L855,204M855,204L870,209L869,216M869,217L867,218L867,221M756,334L794,329L859,316M823,386L798,368L778,371L777,369L774,365L772,367L772,365L747,367L735,374M713,377L713,371L717,369L717,367L719,364L726,362L732,356L735,356L736,352L737,352L740,348L742,351L746,346L751,346L752,341L756,340L756,334M489,140L432,138L371,134M371,134L377,66M523,344L523,355M523,355L527,381L526,421M526,421L520,418L517,416L512,413L511,415L507,415L506,414L501,416L499,415L496,416L492,420L486,416L487,415L485,415L484,417L479,414L477,419L476,419L475,414L471,417L471,415L467,413L463,416L461,415L462,413L459,412L458,409L458,410L454,409L452,411L449,408L447,409L443,407L439,407L438,404L435,401L435,403L429,403L426,399L424,398L426,354L372,351M372,351L372,339M768,200L769,206L841,192L843,195L846,195L850,202L854,203L855,204M851,241L847,242L845,245M845,245L782,257M782,257L765,260L761,239M761,239L756,209M369,156L371,134M491,195L488,195L489,198L489,202L490,202L491,204L488,212L491,218M491,218L488,218L487,215L478,210L468,209L464,212L457,206L365,201M365,201L369,156M526,421L529,423L532,422L535,423L535,435M535,435L535,458L540,463L540,467L542,469L546,480L546,484L542,491L543,502L539,507L541,510M296,452L294,449L295,447L363,453L372,351M365,201L361,247M277,237L244,232L247,210M247,210L256,154M256,154L258,142L321,151L369,156M874,208L872,206L876,203L874,201L871,184M899,178L902,191L902,193M502,262L531,262L571,260L576,265M576,265L575,271L578,280L590,290L590,294L593,298L595,296L601,298L598,309L598,313L606,319L605,320L607,320L613,324L615,331L614,333L617,339L619,340L619,338L621,340M621,340L621,347L620,349L617,349L617,351M617,351L616,351M616,351L616,350L614,350L615,352M615,352L615,354L614,356L615,357L612,357L614,360L612,363M612,363L600,364L605,357L604,352L523,355M510,275L508,274L507,270L505,268L504,262L502,263L502,262M733,295L738,293L738,290L740,289L739,285L741,280L744,283L746,281L745,278L746,273L748,273L750,269L752,271L754,269L759,263L761,247L759,241L761,239M782,257L784,269L790,261L792,262L794,257L797,259L800,258L800,257L805,253L808,255L811,254L811,256L814,260M814,260L813,265L803,259L803,266L797,277L794,275L790,286L784,283L783,291L776,305L778,306L776,308L777,309L774,312L773,310L769,314L767,313L767,315L761,318L758,316L755,320L753,320L748,317L747,313M747,313L741,311L736,306L737,304L733,301L733,295M576,265L577,261L581,258L581,255L584,252L584,248L581,245L582,241L591,238L596,231L596,224L592,222L587,215M587,215L634,212M639,320L637,323L639,327L632,330L633,337L623,334L621,338L621,340M612,363L614,365L611,366L613,367L608,369L609,371L610,371L608,373L609,374L607,374L607,377L607,376L605,377L607,378L605,380L607,383L603,387M603,387L604,389L601,391L600,389L601,392L599,393L599,391L598,393L600,394L599,395L598,394L599,400L597,402L595,402L594,405L592,405L595,406L592,407L593,409L590,411L592,415L589,415L589,417L591,418L587,418L589,420L588,420L588,422L588,423L589,422L589,425L591,423L589,425L590,428L591,427L591,430L589,431L590,432L589,433M589,433L535,435M33,160L100,179M100,179L83,246L157,356M864,270L853,273L845,245M826,267L827,265L830,267L828,270M828,270L826,267M576,193L577,196L579,199L577,202L580,211L586,212L587,215M502,262L500,259L501,255L499,242L496,240L496,230L494,230L492,226L491,218M693,284L694,283L696,285L699,283L702,285L704,290L710,290L714,293L716,291L721,292L727,288L728,292L733,295M747,313L741,320L735,325L733,330L730,332L729,334L720,339M720,339L645,346L641,345L641,350L617,351M616,351L615,352M850,285L849,285M863,280L855,284M827,274L828,270M826,267L818,264L819,262L817,260L814,260M708,222L686,225M632,153L630,151L630,146L627,147L628,140L625,138L623,138L623,135L612,134L607,131L590,128L588,124L585,123M603,387L642,384M625,495L623,494L621,489L618,485L620,477L583,479L584,478L582,473L585,473L583,470L584,469L585,471L584,467L586,466L584,465L586,465L586,463L589,461L587,461L587,460L592,455L591,455L592,455L593,452L590,453L590,451L594,451L595,448L594,448L593,446L591,445L591,444L593,444L592,443L592,441L591,443L590,441L592,439L590,439L591,436L591,434L590,435L589,435L589,433M256,154L252,147L250,148L249,151L244,151L243,150L239,150L237,148L235,151L228,149L227,152L225,149L224,142L222,140L221,141L219,139L220,134L217,127L217,121L215,118L208,123L205,120L206,117L206,115L209,113L208,107L213,96L209,96L208,93L207,94L201,80L195,74L197,74L196,72L197,69L193,62L198,39M884,165L882,162L883,159L881,146L883,133L882,128L885,126L888,122L886,117L886,111M858,118L859,127L861,131L861,140L864,145L864,150L866,148L867,150L871,168M171,102L172,107L175,109L176,112L167,124L167,126L162,130L157,137L158,140L161,141L162,143L158,150L149,191M149,191L100,179M71,70L73,73L77,74L80,77L79,87L85,91L94,90L101,92L103,95L112,94L115,96L129,94L136,96L139,95L171,102M720,339L756,334M198,201L247,210M176,313L198,201M184,36L170,94L171,98L171,102M198,201L149,191";
 window.redrawWho=function(){demoKey="";updateResults();}; /* for the results tuner */
 function loadMap(){[["land",MAP_LAND],["edge",MAP_EDGE]].forEach(function(a){var p=document.createElementNS(NS,"path");p.setAttribute("class",a[0]);p.setAttribute("d",a[1]);$("mapLand").appendChild(p);});}
+/* answering a poll question from the Results page: someone who has signed up taps an answer under a chart; it is
+   saved to their sign-up at once and can be changed the same way */
+function canPoll(q){return launched()&&!!(S.token||(!S.live&&S.local))&&askable(Q.indexOf(q));}
+function answerHere(q,o){if(!canPoll(q)||S.answers[q.id]===o)return;var was=S.answers[q.id],n=R[q.id].note;pick(q,o);n.dataset.msg="Saving";paintPoll();
+  patch({answers:Object.assign({},S.answers)}).then(function(){n.dataset.msg="";paintPoll();},function(){if(was)S.answers[q.id]=was;else delete S.answers[q.id];n.dataset.msg="We couldn't save that. Please try again.";updateResults();});}
+function paintPoll(){Q.forEach(function(q,k){var x=R[q.id];if(!x||!x.note)return;var on=launched(),can=canPoll(q),a=S.answers[q.id];
+  x.card.classList.toggle("canpoll",can);x.note.hidden=!on||(!can&&!askable(k));
+  x.note.textContent=x.note.dataset.msg||(can?(a?"Your answer: "+a+". Tap another to change it.":"Tap an answer to add yours."):"Sign the letter to add your answer.");
+  q.o.forEach(function(o){var li=x.rows[o].li;if(can){li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",String(a===o));}else{li.removeAttribute("tabindex");li.removeAttribute("role");li.removeAttribute("aria-pressed");}});});}
 function updateResults(){
-  var B=board();renderDemo(B);
+  var B=board();renderDemo(B);paintPoll();
   $("resCount").textContent=B.total?num(B.total)+(B.total===1?" person":" people"):"";
   Q.forEach(function(q){
     var c=B.answers[q.id]||{},tot=0,x=R[q.id],g=x.bar,desc=[];
@@ -2305,7 +2370,7 @@ function renderAfter(){
   if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||(S.live&&!S.verified);
   $("after").classList.toggle("checking",!!(S.live&&S.token&&!S.verified));if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
   var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students nationwide are shaping an open letter for safer AI and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
-  $("myLink").value=url.replace(/^https?:\/\//,"");
+  $("myLink").value=url.replace(/^https?:\/\//,"");try{drawQr($("qrMini"),shareUrl("q"),2);}catch(x){}
   paintReach();
   paintFan();
   paintDproof();paintInvLeft();
@@ -2842,6 +2907,16 @@ function copy(note,from){var url=shareUrl("c"),m=$("copyMsg"),b=$("btnCopy");$("
   try{navigator.clipboard.writeText(url).then(function(){m.textContent=note;sparkle(from||b);var tr=$("myLink").parentNode;tr.classList.remove("copied");void tr.offsetWidth;tr.classList.add("copied");
     b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";},2200);},function(){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";});}catch(x){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";}}
 $("btnCopy").addEventListener("click",function(){copy("Link copied. Paste it anywhere.");track("copy",S.ref);});
+/* the personal link as a QR code (try, April 2026-12-09). The link is tagged s=q so scans can be told apart. */
+function drawQr(cv,url,pad){if(!window.qrcode||!cv)return;var q=window.qrcode(0,"M");q.addData(url);q.make();
+  var c=cv.getContext("2d"),n=q.getModuleCount(),cell=cv.width/(n+pad*2);c.fillStyle="#FFFFFF";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#141416";
+  for(var r=0;r<n;r++)for(var x=0;x<n;x++)if(q.isDark(r,x))c.fillRect((x+pad)*cell,(r+pad)*cell,cell+.4,cell+.4);}
+$("btnQr").addEventListener("click",function(){if(!window.qrcode)return;var url=shareUrl("q"),cv=$("qrCv");drawQr(cv,url,4);
+  $("qrLink").textContent=url.replace(/^https?:\/\//,"");try{$("qrSave").href=cv.toDataURL("image/png");}catch(e){}
+  var d=$("qrDlg");if(d.showModal)d.showModal();else d.setAttribute("open","");});
+$("qrX").addEventListener("click",function(){$("qrDlg").close();});
+$("qrDlg").addEventListener("click",function(e){if(e.target===this)this.close();});
+$("qrCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(shareUrl("q")).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy link";},1500);});}catch(e){}});
 [["shSms","text"],["shWa","whatsapp"],["shThreads","threads"]].forEach(function(p){$(p[0]).addEventListener("click",function(){track(p[1],S.ref);});});
 /* phones and some browsers have their own share sheet */
 $("shMore").addEventListener("click",function(){track("share",S.ref);
@@ -3040,7 +3115,7 @@ $("shInsta").addEventListener("click",function(){var b=this;track("instagram",S.
 var FAIL={busy:"A lot of people are signing up from your network right now. Please try again in a few minutes.",not_university:NOTUS,mail:"Your answers are saved, but we couldn't send the email. Wait a minute and try again.",save:"That didn't save. Check your connection and try again.",
   already:"You've already signed up with this address. Use Sign in above to see your sign-up."};
 function formRow(){return {name:$("inName").value.trim(),show_name:S.show,show_info:S.info,major:$("inMajor").value.trim(),role:S.role,year:S.year,title:S.role==="faculty"||S.role==="staff"?$("inTitle").value.trim():"",
-  answers:Q.reduce(function(a,q,k){if(asked(k)&&S.answers[q.id])a[q.id]=S.answers[q.id];return a;},{}),concern:$("inConcern").value.trim(),letter:$("inLetter").value.trim(),spread:spreadList(),ref_by:REF};}
+  answers:Q.reduce(function(a,q,k){if(askable(k)&&S.answers[q.id])a[q.id]=S.answers[q.id];return a;},{}),concern:$("inConcern").value.trim(),letter:$("inLetter").value.trim(),spread:spreadList(),ref_by:REF};}
 /* first submit: stores the entry, then emails the confirmation link. Returns the university and an edit token. */
 function save(row){
   if(!S.live){var u=uniFromEmail(row.email);if(!u)return Promise.reject("not_university");

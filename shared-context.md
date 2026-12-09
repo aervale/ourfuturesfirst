@@ -805,3 +805,16 @@ that makes it true.
   quotation marks fade in (`body.lintro`, done by about 2s). The big sign button has no shadow, on hover either.
   Then (David, 12-09): the sign button no longer lifts on hover; it turns a darker red instead.
 - Look (David, 2026-12-09): the site now opens in the light theme on the "Paper" background (`--bg:#F6F1E7`, `--card:#ECE4D4`, `--pop:#FBF8F1`, set on `<html data-theme="light">`). Titles, headings and the letter are in Source Serif 4, everything else in Public Sans; Prata, Tenor Sans, EB Garamond and Nunito Sans are gone. Provisional while David keeps iterating on the design.
+- Look (April, 2026-12-09, release-day only): the accent is blue (`--accent:#4A72C8`, chart colours `--c1/4/5/8` to match; the
+  Discord button uses it too). One flat four-point gold star everywhere: logo (`.star2`), map markers, favicon
+  (`assets/favicon-star.svg`), and set into a gold rule under the title (`.sigtitle::after`). The letter is centred in a fine
+  double gold frame with the star in its top line; no left bar, shading or quotation marks. The signed name is in Source
+  Serif in ink over a plain gold rule (no handwriting font, glow or pen). Sharing sections sit under one gold rule each,
+  no boxes. Every popup is a rectangle with one gold line, light shadow, frosted cream backdrop. Instagram buttons are
+  white with a grey edge and a pink glyph (Instagram's light mode).
+- Poll (April, 2026-12-09): after launch the sign window shows no question card at all (`body.launched #pollCard`), the two
+  written questions included. Signed-in people answer or change poll answers on Results by tapping an answer under a
+  chart (`answerHere`, saved with the existing `update_interest`; no schema change). `askable(k)` is the old role rule;
+  `asked(k)` is false for poll questions once launched.
+- QR (April, 2026-12-09): beside Copy in "Share your link" is a small picture of the person's QR code; tapping it opens it
+  large with Save image. The link carries `s=q`; admin Sources has no label for `q` yet.
