@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,7 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=gold">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Tenor+Sans&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Nunito+Sans:wght@400..700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Public+Sans:wght@400..700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0C0C0E; --card:#111113; --inset:rgba(236,234,224,.035); --ink:#ECEAE0; --mute:rgba(236,234,224,.62); --faint:rgba(236,234,224,.36);
@@ -32,12 +32,12 @@
   /* results colours (April, 2026-12-05): red to yellow, from the Coolors palette "Warm Autumn Glow" (red, orange, yellow, cream) with a deep red added at the start so the five steps stay well apart; umber, dusty rose, navy and stone are the off colours */
   --c1:#8E1616; --c2:#D62828; --c3:#F77F00; --c4:#FCBF49; --c5:#EAE2B7; --c6:#8D4B06; --c7:#E07F7B; --c8:#274E62; --c9:#A9A08C; --c-other:#2C2C2F;
   --con1:#FFFFFF; --con2:#FFFFFF; --con3:#141416; --con4:#141416;
-  --head:"Tenor Sans",Georgia,serif; --hw:500; --hx:400; --hs:100%; --hc:none; --sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:"Source Serif 4",Georgia,serif; --hw:500; --hx:400; --hs:100%; --hc:none; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:6px; --rc:10px; --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#FFFFFF; --card:#F4F4F2; --pop:#FFFFFF; --inset:rgba(20,20,22,.05); --ink:#141416; --mute:rgba(20,20,22,.62); --faint:rgba(20,20,22,.36);
+  --bg:#F6F1E7; --card:#ECE4D4; --pop:#FBF8F1; --inset:rgba(20,20,22,.05); --ink:#141416; --mute:rgba(20,20,22,.62); --faint:rgba(20,20,22,.36);
   --line:rgba(20,20,22,.08); --line2:rgba(20,20,22,.16); --hover:rgba(20,20,22,.06); --accent:#A22C29; --on-accent:#FFFFFF; --tint:rgba(162,44,41,.14); --icon-filter:none; --star:#C68A26;
   --c1:#A22C29; --c2:#C68A26; --c3:#3A2E28; --c4:#D9776B; --c5:#6B1C1A; --c6:#E8C48A; --c7:#8A8478; --c8:#C2603A; --c9:#BDB6AA; --c-other:#DEDEDE;
   --con1:#FFFFFF; --con2:#141416; --con3:#FFFFFF; --con4:#141416;
@@ -117,8 +117,8 @@ body.launched .hero-art{display:none}body.launched .hero-art+.banner{margin-top:
   .banner .formnote-m{display:block;margin-top:20px}
 }
 .banner h1 br.t3{display:none} /* line breaks used only for the three-line headline on tablets (below) */
-/* each page's title (the home headline, About, Privacy, the Letter page, Results) is in Prata; other headings in Tenor Sans */
-.banner h1,.about h1,#resPart>h2{font-family:"Prata",Georgia,serif}
+/* each page's title (the home headline, About, Privacy, the Letter page, Results) and every other heading are in Source Serif 4, body text in Public Sans (David, 2026-12-09) */
+.banner h1,.about h1,#resPart>h2{font-family:"Source Serif 4",Georgia,serif}
 .banner h1{font-size:clamp(2rem,4vw,3.1rem)} /* Prata runs wider than Garamond: this keeps the headline to three lines */ /* "Join students nationwide" / "shaping an open letter" / "for safer AI." */
 .banner .sub{margin-top:28px;max-width:none;font-size:1rem;color:var(--mute)}
 .banner .sub b{color:var(--ink);font-weight:600}
@@ -162,7 +162,7 @@ body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
   body.launched:not(.inttab) .sigshare{max-width:none}
   body.launched:not(.inttab) .sigtitle{grid-row:1}body.launched:not(.inttab) .sigview>.sigdesc{grid-row:2;grid-column:1/-1}body.launched:not(.inttab) .sigletter{grid-row:3}body.launched:not(.inttab) .voiceslot{grid-row:4}body.launched:not(.inttab) .sigview>#sigSign{grid-row:5}
   body.launched:not(.inttab) .bhead>.sub{grid-column:1/-1;max-width:none}}
-.sigletter{margin:26px 0 0;padding:0;border:0;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--ink);text-align:left}
+.sigletter{margin:26px 0 0;padding:0;font-family:var(--head);border:0;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--ink);text-align:left}
 .sigletter .lp{display:block;height:.9em}
 /* it is the letter: a small label, and the same gold quotation marks the letter had further down the page */
 .sigtag{margin:26px 0 0;color:var(--star)}
@@ -170,7 +170,7 @@ body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
 /* the letter sits in a thin gold frame, as wide as the column; the sign button below it is the same width */
 .sigletter{max-width:none;padding:22px 28px 20px;border:0;border-left:4px solid var(--star);border-radius:0 var(--r) var(--r) 0;background:color-mix(in srgb,var(--star) 6%,transparent)}
 .voiceslot{align-items:stretch}.voiceslot .bigvoice{width:100%}
-.sigletter::before,.sigletter::after{display:block;font-family:"Prata",Georgia,serif;font-size:3.2em;line-height:1;height:.42em;color:var(--star);opacity:.9;pointer-events:none} /* curly serif quotation marks (David, 2026-12-08) */
+.sigletter::before,.sigletter::after{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:3.2em;line-height:1;height:.42em;color:var(--star);opacity:.9;pointer-events:none} /* curly serif quotation marks (David, 2026-12-08) */
 .sigletter::before{content:open-quote;margin:0 0 .1em -.04em}
 .sigletter::after{content:close-quote;text-align:right;margin-top:.06em}
 /* the map starts level with the title instead of sitting in the middle of the column */
@@ -210,7 +210,7 @@ body.launched:not(.inttab) .banner .wrap{align-items:start}
 .relov canvas{position:absolute;inset:0;width:100%;height:100%}
 .relcd{position:absolute;left:50%;top:50%;display:flex;align-items:baseline;gap:.2em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;letter-spacing:-.02em;will-change:transform}
 .relcd b{font-weight:inherit;min-width:1.2ch;text-align:center}.relcd i{font-style:normal;color:var(--star);opacity:.85}
-.reltitle{position:absolute;left:50%;top:50%;margin:0;white-space:nowrap;font-family:"Prata",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,6.4vw,4.8rem);line-height:1.1;color:var(--ink);opacity:0;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform,opacity}
+.reltitle{position:absolute;left:50%;top:50%;margin:0;white-space:nowrap;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,6.4vw,4.8rem);line-height:1.1;color:var(--ink);opacity:0;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform,opacity}
 .relsub{position:absolute;left:0;right:0;top:50%;text-align:center;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--star);opacity:0;transition:opacity .6s ease}
 .relsub{transition-duration:1s}.relsub.on{opacity:1}
 @keyframes relup{from{opacity:0;transform:translateY(22px)}}
@@ -360,7 +360,7 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 .helphere .band{display:flex;flex-direction:column;gap:18px;min-width:0;padding:26px 26px 28px;background:var(--card);border:0;border-radius:14px}
 /* the numeral and the title share one baseline, the numeral a little larger than the title beside it */
 .blab{display:flex;align-items:baseline;gap:12px}
-.bnum{font-family:"Prata",Georgia,serif;font-size:1.75rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums}
+.bnum{font-family:"Source Serif 4",Georgia,serif;font-size:1.75rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums}
 .btitle{margin:0;font-family:var(--head);font-weight:var(--hw);font-size:1.5rem;line-height:1.2;color:var(--ink)}
 .bdesc{display:none}
 .helphere .mylink{margin:0}
@@ -398,9 +398,9 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 #statSide .suni{margin:0 0 10px;font-family:var(--head);font-weight:var(--hw);font-size:1.375rem;line-height:1.2;color:var(--ink)}
 .srow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0}
 .srow span{color:var(--mute);font-size:.9375rem;line-height:1.35}
-.srow b{font-family:"Prata",Georgia,serif;font-weight:400;font-size:1.625rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums tabular-nums}
+.srow b{font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:1.625rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums tabular-nums}
 #statSide .sgap{margin-top:14px}
-#statSide .sname{margin:2px 0 0;font-family:"Prata",Georgia,serif;font-size:1.5rem;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+#statSide .sname{margin:2px 0 0;font-family:"Source Serif 4",Georgia,serif;font-size:1.5rem;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
 #statSide .sno{margin:6px 0 0;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 #statSide .scopy{width:100%;margin:6px 0 12px;grid-column:1/-1}
 #statSide .suni{font-size:1.125rem}

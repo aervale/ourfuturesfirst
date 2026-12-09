@@ -804,3 +804,4 @@ that makes it true.
   at once, the letter's words fade in, then the gold bar draws down the left of the box while the box fills in and the
   quotation marks fade in (`body.lintro`, done by about 2s). The big sign button has no shadow, on hover either.
   Then (David, 12-09): the sign button no longer lifts on hover; it turns a darker red instead.
+- Look (David, 2026-12-09): the site now opens in the light theme on the "Paper" background (`--bg:#F6F1E7`, `--card:#ECE4D4`, `--pop:#FBF8F1`, set on `<html data-theme="light">`). Titles, headings and the letter are in Source Serif 4, everything else in Public Sans; Prata, Tenor Sans, EB Garamond and Nunito Sans are gone. Provisional while David keeps iterating on the design.
