@@ -140,7 +140,7 @@ body:not(.launched) .postlaunch,body.launched .prelaunch{display:none!important}
 .sigview{margin-top:0}
 /* the Letter tab: the title centred, with a line under it that leads into the letter (David, 2026-12-08) */
 .sigtitle{text-align:center}
-.sigdesc{margin:14px auto 0;max-width:34em;text-align:center;font-size:1rem;line-height:1.6;color:var(--mute)}
+.sigdesc{margin:14px auto 0;max-width:40em;text-align:center;text-wrap:balance;font-size:1rem;line-height:1.6;color:var(--mute)}.sigdesc b{color:var(--ink);font-weight:inherit}
 @media (max-width:560px){.sigdesc{font-size:.9375rem}}
 /* until the database has answered, nothing invites this person to sign up */
 body.sigwait #btnVoice,body.sigwait .signcue,body.sigwait .signrow{visibility:hidden}
@@ -1342,7 +1342,7 @@ footer{padding:22px 0 36px}
              has their name written where the button would be (signMoment). -->
         <div class="sigview" id="sigView">
           <h1 class="sigtitle">Our Futures First</h1>
-          <p class="sigdesc">Students at universities across the country wrote this open letter to the U.S. government. Read it, then add your name.</p>
+          <p class="sigdesc"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the pace of AI development. Our first initiative is an open letter asking the U.S. government to lead a global agreement preventing AI from automating its own development.</p>
           <blockquote class="sigletter" id="sigLetter"></blockquote>
           <div class="voiceslot" id="voiceSlot"></div>
           <div class="sigdone" id="sigSign" hidden>

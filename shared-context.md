@@ -797,3 +797,6 @@ that makes it true.
   add your name." On wide screens it spans both columns and the letter, button and map move down a grid row.
   Then (David): after launch the star banner picture (`.hero-art`) is hidden on every tab and the banner's negative top
   margin is reset (`body.launched .hero-art`). Before launch it still shows.
+  Then (David): the line under the Letter tab title is now his text: "Our Futures First is a growing network of university
+  students nationwide united by concern about the pace of AI development. Our first initiative is an open letter asking
+  the U.S. government to lead a global agreement preventing AI from automating its own development."
