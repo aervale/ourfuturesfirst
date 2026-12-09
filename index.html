@@ -144,6 +144,8 @@ body:not(.launched) .postlaunch,body.launched .prelaunch{display:none!important}
 @media (max-width:560px){.sigdesc{font-size:.9375rem}}
 /* until the database has answered, nothing invites this person to sign up */
 body.sigwait #btnVoice,body.sigwait .signcue,body.sigwait .signrow{visibility:hidden}
+/* before the release nobody sees the letter's wording: its section is hidden until the "launch" switch turns on */
+body:not(.launched) #letter{display:none}
 body:not(.launched) .sigview,body.inttab .sigview,body.launched:not(.inttab) .bhead>h1:not(.sigtitle),body.launched #letter{display:none}
 /* after launch the letter, the sign button and the signature have their own Letter tab; the Interest tab keeps the headline and the explanation (David, 2026-12-08) */
 body.launched:not(.inttab) .bhead>.sub{display:none}
@@ -161,7 +163,11 @@ body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
   body.launched:not(.inttab) .sigview>#sigSign{grid-column:1/-1}
   body.launched:not(.inttab) .sigshare{max-width:none}
   body.launched:not(.inttab) .sigtitle{grid-row:1}body.launched:not(.inttab) .sigview>.sigdesc{grid-row:2;grid-column:1/-1}body.launched:not(.inttab) .sigletter{grid-row:3}body.launched:not(.inttab) .voiceslot{grid-row:4}body.launched:not(.inttab) .sigview>#sigSign{grid-row:5}
-  body.launched:not(.inttab) .bhead>.sub{grid-column:1/-1;max-width:none}}
+  body.launched:not(.inttab) .bhead>.sub{grid-column:1/-1;max-width:none}
+  /* April, 2026-12-09: the one-line description spans the page under the gold bar, with more room before the letter and map */
+  body.launched:not(.inttab) .sigview>.sigdesc{max-width:36em;margin-bottom:22px;text-wrap:balance}
+
+  body.launched:not(.inttab) .sigletter{margin-top:38px}body.launched:not(.inttab) .banner .hero{margin-top:38px}} /* 80% of the earlier room under the description (April, 2026-12-09) */
 .sigletter{margin:26px 0 0;padding:0;font-family:var(--head);border:0;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--ink);text-align:left}
 .sigletter .lp{display:block;height:.9em}
 /* it is the letter: a small label, and the same gold quotation marks the letter had further down the page */
@@ -180,6 +186,16 @@ body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
   -webkit-mask:linear-gradient(#000,#000) left center/calc(50% - 19px) 1px no-repeat,linear-gradient(#000,#000) right center/calc(50% - 19px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z'/%3E%3C/svg%3E") center/14px 14px no-repeat;
   mask:linear-gradient(#000,#000) left center/calc(50% - 19px) 1px no-repeat,linear-gradient(#000,#000) right center/calc(50% - 19px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z'/%3E%3C/svg%3E") center/14px 14px no-repeat}
 .sigdesc{max-width:54em}
+/* April, 2026-12-09: no description under the gold bar once the letter is out */
+body.launched:not(.inttab):not(.slide) .sigview>.sigdesc{display:none} /* with the scroll animation it fades in as you scroll */
+/* April, 2026-12-09: no rule under the title once the letter is out */
+body.launched:not(.slide) .sigtitle::after{display:none}
+body.slide .sigtitle::after{opacity:var(--rulea,1)} /* the gold rule with its star fades in as you scroll */
+/* April, 2026-12-09: no drop shadows anywhere on the page (fine frames drawn with shadows stay) */
+#sigThanks,body>#statSide,.menu,#story,#poster,.qtip,.list .lead::after,dialog.signdlg,dialog#sigThanks,dialog#story,dialog#poster,dialog#qrDlg,.unsubnote,.themebtn,#story img{box-shadow:none!important}
+.fan button[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb,var(--star) 45%,transparent)!important}
+#dscAfter .dbtn,#afterHelp.leading #dscAfter .dbtn{animation:none!important;box-shadow:none!important}
+
 .sigletter{position:relative;margin:34px 6px 6px;padding:clamp(26px,3.2vw,40px) clamp(20px,2.6vw,34px);border:1px solid var(--star);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--star);text-align:center;text-wrap:balance}
 .sigletter::before{content:"";position:absolute;left:50%;top:-13px;width:44px;height:20px;margin:0 0 0 -22px;background:var(--bg);opacity:1}
 .sigletter::after{content:"";position:absolute;left:50%;top:-12px;width:16px;height:16px;margin:0 0 0 -8px;background:var(--star);opacity:1;clip-path:polygon(50% 0,59.2% 40.8%,100% 50%,59.2% 59.2%,50% 100%,40.8% 59.2%,0 50%,40.8% 40.8%)} /* one star everywhere: the same four-point shape as the map, the logo and the rule under the title */
@@ -234,8 +250,7 @@ body.relhold .sigtitle{opacity:0}
 @keyframes lwords{from{color:transparent}}
 @keyframes lbox{from{background-color:transparent}}
 @keyframes lbar{from{background-size:4px 0}}
-body.lintro .sigletter{animation:lwords .9s ease .15s both}
-body.lintro .sigletter::before,body.lintro .sigletter::after{animation:lfade .9s ease 1.1s both}
+/* April, 2026-12-09: the entrance is off; the letter is simply there when the page opens */
 /* one column after launch: the map and the two counts centred, the counts in a row under the map */
 @media (max-width:920px){
   body.launched .hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
@@ -262,8 +277,7 @@ body.lintro .sigletter::before,body.lintro .sigletter::after{animation:lfade .9s
 #sigThanks .thlink{grid-template-columns:minmax(0,1fr) auto}#sigThanks .thlink:has(#thMore:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}#sigThanks #thLink{font-family:var(--mono);font-size:.875rem}#sigThanks .thmail,#sigThanks #inv4Msg{display:none}
 @media (max-width:560px){#sigThanks{margin:auto 0 0;width:100%;max-width:none;border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
 /* after launch the countdown's empty row goes, so what follows the explanation (the public comment) sits close under it */
-/* before the release nobody sees the letter's wording: its section is hidden until the "launch" switch turns on */
-body:not(.launched) #letter{display:none}
+/* before the release the page looks as the live page does now, the draft letter and "Suggest a change" included (April, 2026-12-08) */
 body.launched #cdWrap{display:none}body.launched .wrap.voice2{padding-top:8px}
 .sigshare .hint{margin:0}.sigshare .hint.ok{color:var(--star)}
 .sigview.done .sigshare,.sigview.still .sigshare{opacity:1;transform:none}
@@ -502,8 +516,35 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 .helphere .bands .band.band,.helphere .bands #bandDsc.band{padding:0 28px 24px;background:none;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:20px}
 .helphere .band>.blab{align-self:center;margin:-17px 0 6px;padding:0 14px;background:var(--bg)}
 /* try (April, 2026-12-09): the sharing sections in the letter's fine double gold frame, and no shadows behind the story pictures */
-.helphere .bands .band.band,.helphere .bands #bandDsc.band{border:0;border-top:1px solid var(--star);border-radius:0} /* no boxes (April, 2026-12-09): each sharing section sits under one gold rule, its title set into it */
+.helphere .bands .band.band,.helphere .bands #bandDsc.band{border:1px solid var(--star);border-radius:0} /* April, 2026-12-09: each sharing section in a fine gold box, its title set into the top line (was a gold rule above only) */
 .fan.fan button,.fan.fan button[aria-pressed="true"]{box-shadow:none}
+/* try (April, 2026-12-09): other borders for the three sharing sections and outlined buttons in place of filled ones.
+   Chosen from the small panel at the bottom right on your own machine (html[data-bandlook], html[data-btnlook]);
+   with neither set the page is unchanged. */
+html[data-bandlook="box"] .helphere .bands .band.band,html[data-bandlook="box"] .helphere .bands #bandDsc.band{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:20px}
+html[data-bandlook="gold"] .helphere .bands .band.band,html[data-bandlook="gold"] .helphere .bands #bandDsc.band{border:1px solid var(--star);border-radius:0}
+html[data-bandlook="round"] .helphere .bands .band.band,html[data-bandlook="round"] .helphere .bands #bandDsc.band{border:1px solid var(--star);border-radius:20px}
+html[data-bandlook="double"] .helphere .bands .band.band,html[data-bandlook="double"] .helphere .bands #bandDsc.band{border:1px solid var(--star);border-radius:0;outline:1px solid var(--star);outline-offset:4px}
+html[data-bandlook="dashed"] .helphere .bands .band.band,html[data-bandlook="dashed"] .helphere .bands #bandDsc.band{border:1px dashed var(--star);border-radius:14px}
+html[data-bandlook="dotted"] .helphere .bands .band.band,html[data-bandlook="dotted"] .helphere .bands #bandDsc.band{border:0;border-top:2px dotted var(--star);border-radius:0}
+html[data-bandlook="rails"] .helphere .bands .band.band,html[data-bandlook="rails"] .helphere .bands #bandDsc.band{border:0;border-top:1px solid var(--star);border-bottom:1px solid var(--star);border-radius:0}
+html[data-bandlook="thick"] .helphere .bands .band.band,html[data-bandlook="thick"] .helphere .bands #bandDsc.band{border:0;border-top:3px double var(--star);border-radius:0}
+html[data-bandlook="ink"] .helphere .bands .band.band,html[data-bandlook="ink"] .helphere .bands #bandDsc.band{border:1.5px solid var(--ink);border-radius:0}
+html[data-bandlook="corners"] .helphere .bands .band.band,html[data-bandlook="corners"] .helphere .bands #bandDsc.band{border:0;border-radius:0;--k:var(--star);
+  background:linear-gradient(var(--k),var(--k)) 0 0/22px 1px,linear-gradient(var(--k),var(--k)) 0 0/1px 22px,linear-gradient(var(--k),var(--k)) 100% 0/22px 1px,linear-gradient(var(--k),var(--k)) 100% 0/1px 22px,
+    linear-gradient(var(--k),var(--k)) 0 100%/22px 1px,linear-gradient(var(--k),var(--k)) 0 100%/1px 22px,linear-gradient(var(--k),var(--k)) 100% 100%/22px 1px,linear-gradient(var(--k),var(--k)) 100% 100%/1px 22px;background-repeat:no-repeat}
+html[data-bandlook="left"] .helphere .bands .band.band,html[data-bandlook="left"] .helphere .bands #bandDsc.band{border:0;border-left:2px solid var(--star);border-radius:0;padding-top:4px}
+html[data-bandlook="left"] .helphere .band>.blab{align-self:flex-start;margin:0 0 6px;padding:0;background:none}
+html[data-bandlook="none"] .helphere .bands .band.band,html[data-bandlook="none"] .helphere .bands #bandDsc.band{border:0}
+html[data-bandlook="none"] .helphere .band>.blab{align-self:flex-start;padding-left:0}
+html[data-btnlook="line"] .helphere .bands .btn{background:transparent;color:var(--accent);border:1px solid var(--accent);box-shadow:none}
+html[data-btnlook="line"] .helphere .bands .btn:hover{background:var(--tint)}
+html[data-btnlook="line"] .helphere .bands .btn.psbtn{color:var(--ink);border-color:var(--line2)}
+html[data-btnlook="line"] .helphere .bands .btn.igbtn{color:var(--ink);border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#F9C24C,#F0665A 45%,#D95BA8 75%,#A96BE0) border-box}
+html[data-btnlook="line"] .helphere .bands input[type="text"]{background:transparent;box-shadow:inset 0 0 0 1px var(--line2)}
+html[data-btnlook="gold"] .helphere .bands .btn{background:transparent;color:var(--ink);border:1px solid var(--star);box-shadow:none}
+html[data-btnlook="gold"] .helphere .bands .btn:hover{background:color-mix(in srgb,var(--star) 12%,transparent)}
+html[data-btnlook="gold"] .helphere .bands input[type="text"]{background:transparent;box-shadow:inset 0 0 0 1px var(--star)}
 /* the reach numbers open the link box, above the personal link (April, 2026-12-08) */
 .helphere .mylink .linkpart>#reach{order:-1;margin:2px 0 16px}
 @media (max-width:700px){
@@ -517,6 +558,7 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 .helphere h2{margin:0 0 6px;font-family:var(--head);font-weight:var(--hw);font-size:clamp(2rem,4vw,2.6rem);line-height:1.1}
 .helphere .helptop>.muted{margin:0 0 28px}
 /* "You're counted for <university>": a small grey heading at the top of the People and Universities counts, once confirmed */
+body.launched #countedTop{display:none!important} /* April, 2026-12-09: no "Your signature is counted for …" line once the letter is out */
 .counted{grid-column:1/-1;margin:0 0 4px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;color:var(--mute)}
 /* right after confirming, "You're in" shows for a moment, then fades while its line flies up to the counts
    and the help below rises into the space (thankYou() in the script) */
@@ -732,9 +774,9 @@ textarea{display:block;min-height:150px;resize:none}
 .err:empty{min-height:0;margin:0}
 .field.miss input,.field.miss .sel{box-shadow:inset 0 0 0 1.5px var(--accent)}
 /* "Count me in" glows softly once it can be pressed */
-#btnSubmit.lit{animation:lit 2.6s ease-in-out infinite}
+#btnSubmit.lit{animation:none} /* April, 2026-12-09: no glow on the button */
 @keyframes lit{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 26px 3px color-mix(in srgb,var(--accent) 55%,transparent)}}
-@media (prefers-reduced-motion:reduce){#btnSubmit.lit{animation:none;box-shadow:0 0 18px 2px color-mix(in srgb,var(--accent) 45%,transparent)}}
+
 .saved{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);opacity:0}
 .flash{animation:ring .7s ease-out}
 .flash .saved{animation:saved 1.9s ease both}
@@ -753,7 +795,7 @@ textarea{display:block;min-height:150px;resize:none}
 .opt.full,.opt.full:hover{opacity:.45;background:var(--inset);color:var(--mute)}
 #leadFull{margin:2px 0 6px;padding-left:2px}
 #leadFull a{color:var(--ink)}
-#showWrap{display:grid;gap:8px}
+#showWrap{display:flex;flex-wrap:wrap;gap:8px 28px}#showWrap>.opt{width:auto;flex:0 1 auto} /* April, 2026-12-09: the two choices side by side when they fit */
 #showWrap [hidden]{display:none}
 .resend{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:16px 0 0}
 #resendMsg{margin-top:6px}
@@ -814,7 +856,7 @@ textarea{display:block;min-height:150px;resize:none}
 #poster .lab{display:block;text-align:center;color:var(--star);margin-bottom:10px}
 #poster .pfor{margin:0 0 18px;text-align:center;font-size:.9375rem;line-height:1.45;color:var(--mute)}
 #poster .pfor b{color:var(--ink);font-weight:600}
-#poster .pair{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:center;margin:0 0 18px}
+#poster .pair{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center;margin:0 0 18px}
 #poster .pair button{display:block;padding:0;border:2px solid var(--line2);border-radius:8px;background:#000;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
 #poster .pair button[aria-pressed="true"]{border-color:var(--star)}
 #poster .pair button:hover{transform:translateY(-2px)}
@@ -997,11 +1039,14 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 /* the signed block (April, 2026-12-09): the name at the left and the signature number, large, at the right, both
    standing on one gold rule across the column; sharing and the comment follow underneath, nothing boxed */
 .sigdone .sigsign{flex:0 0 100%;width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;justify-items:start;column-gap:20px}
-.sigdone .sigsign .sigby{grid-column:1;grid-row:1}.sigdone .sigsign .sigrow{grid-column:1;grid-row:2}
+.sigdone .sigsign .sigby{grid-column:1;grid-row:1}
+/* April, 2026-12-09: a small gold star before "Signed", and the label sits closer to the name */
+.sigdone .sigsign .sigby{display:inline-flex;align-items:center;gap:8px;margin-bottom:-15px;line-height:1}
+.sigdone .sigsign .sigby::before{content:"";width:14px;height:14px;flex:none;margin-top:-1px;background:var(--star);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z'/%3E%3C/svg%3E") center/contain no-repeat}.sigdone .sigsign .sigrow{grid-column:1;grid-row:2}
 .sigdone .sigsign .sigstroke{grid-column:1/-1;grid-row:3;width:100%;height:1px;margin-top:0;border-radius:0;background:var(--star)} /* one solid gold line, no fade */
 .signo{grid-column:2;grid-row:1/3;justify-self:end;text-align:right;padding-bottom:12px}
 .signo b{display:block;font-family:var(--head);font-weight:var(--hw,400);font-size:clamp(2.1rem,3.4vw,3rem);line-height:1;color:var(--ink)}
-.signo small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.signo small{display:block;margin-top:8px;font-family:var(--sans);font-size:.9375rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute)} /* April, 2026-12-09: just the university, in grey */
 .sigdone .sigshare{flex:0 0 100%;max-width:none;margin-top:22px}
 .sigdone.hasno .sigmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 /* Text, WhatsApp and Threads are gone from the page and the thank-you window (April, 2026-12-09); the links stay in
@@ -1018,11 +1063,11 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 .sigshare .linkrow .btn{height:42px;flex:none}.sigshare #inInv3,.sigshare #btnInv3,.sigshare #btnCopy3,.sigshare #inv3Msg{display:none!important}
 /* then (April, 2026-12-09): nothing under "Share to three friends!" at all; the words alone sit just above "Help us
    spread the word" */
-.sigshare .linkrow{display:none!important}.sigdone .sigshare{margin-top:44px}
+.sigshare .linkrow{display:none!important}.sigdone .sigshare{margin-top:80px}
 /* Share beside Copy: the arrow and the word sit apart, on one line */
 #shMore.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#shMore .ic{width:14px;height:14px;flex:none}
 /* "Edit or remove your sign-up" sits closer to the sharing sections and further from Faculty and staff */
-body.launched .helphere .helpmine{margin-top:-4px;margin-bottom:48px}
+body.launched .helphere .helpmine{margin-top:22px;margin-bottom:48px} /* April, 2026-12-09: a bit further below Share your link (was -4px) */
 .reach{position:relative;width:100%;max-width:none;justify-self:stretch;box-sizing:border-box}.reach .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .reach .r3 b{display:block;font-family:var(--head);font-weight:400;font-size:2.75rem;line-height:1;letter-spacing:-.02em;color:var(--ink)}.reach .r3 b.gold{color:var(--star)}
 .reach .r3 .rl{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
@@ -1375,8 +1420,55 @@ footer{padding:22px 0 36px}
 /* phones and computers: while the big button is off screen and you haven't signed up, a red pill at the bottom brings it to the middle of the screen */
 .signcue{display:flex;align-items:center;gap:7px;position:fixed;left:50%;bottom:calc(20px + var(--pillup,0px));z-index:19;transform:translate(-50%,0);padding:11px 22px 12px;border:0;border-radius:10px;background:var(--accent);color:#FFFFFF;font-family:var(--head);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease);animation:cuein .5s var(--ease) 1.2s backwards}
 .signcue svg{width:13px;height:13px;transition:transform .3s var(--ease)}
+/* April, 2026-12-09: the pill as a paper tag in the letter's fine double gold frame (was a filled accent pill) */
+.signcue{gap:10px;padding:11px 20px 12px;border:1px solid var(--star);border-radius:2px;background:var(--pop);color:var(--ink);font-size:1.15rem;
+  box-shadow:0 0 0 3px var(--pop),0 0 0 4px var(--star)}
+.signcue svg{color:var(--star)}
+/* try (April, 2026-12-09): other looks for the pill, chosen from the small panel on your own machine (html[data-cuelook]);
+   these add to whichever look the "Pill" menu (html[data-pill]) has; with none set nothing changes */
+html[data-cuelook="dcapsule"] .signcue{border-radius:999px;padding:11px 24px 12px}
+html[data-cuelook="thick"] .signcue{border-width:2px}
+html[data-cuelook="caps"] .signcue{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px}
+html[data-cuelook="star"] .signcue::before{content:"\2726";color:var(--star);font-size:.8em;margin-right:2px}
+html[data-cuelook="goldtext"] .signcue{color:var(--star);font-style:italic}
+html[data-cuelook="inkgold"] .signcue{background:var(--ink);color:#F3E3BF;border-color:var(--star);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--star)}
+html[data-cuelook="corner"] .signcue{left:auto;right:24px;transform:none}
+html[data-cuelook="corner"] .signcue.gone{transform:translateY(14px)}
+/* April, 2026-12-09: the pill is the accent colour with small capitals and cut corners, no shadow */
+.signcue{background:var(--accent);color:#fff;border:0;border-radius:0;box-shadow:none;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:14px 24px;
+  clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+.signcue svg{color:#fff}
 .signcue.up svg{transform:rotate(180deg)} /* the button is above: the arrow points up */
 .signcue.gone{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+/* try (April, 2026-12-09): other looks for the pill, picked from the local panel (html[data-pill]); none has a drop shadow */
+html[data-pill="fill"] .signcue{background:var(--accent);color:#fff;border:0;border-radius:2px;box-shadow:none}html[data-pill="fill"] .signcue svg{color:#fff}
+html[data-pill="round"] .signcue{background:var(--accent);color:#fff;border:0;border-radius:999px;box-shadow:none;padding:12px 26px 13px}html[data-pill="round"] .signcue svg{color:#fff}
+html[data-pill="ink"] .signcue{background:var(--ink);color:var(--bg);border:0;border-radius:2px;box-shadow:none}html[data-pill="ink"] .signcue svg{color:var(--star)}
+html[data-pill="gold"] .signcue{background:var(--star);color:var(--ink);border:0;border-radius:2px;box-shadow:none}html[data-pill="gold"] .signcue svg{color:var(--ink)}
+html[data-pill="line"] .signcue{background:var(--bg);color:var(--accent);border:1px solid var(--accent);border-radius:999px;box-shadow:none}html[data-pill="line"] .signcue svg{color:var(--accent)}
+html[data-pill="goldline"] .signcue{background:var(--bg);color:var(--ink);border:1px solid var(--star);border-radius:999px;box-shadow:none}
+html[data-pill="single"] .signcue{background:var(--pop);color:var(--ink);border:1px solid var(--star);border-radius:0;box-shadow:none}
+html[data-pill="text"] .signcue{background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid var(--star);border-radius:0;box-shadow:none;padding:10px 6px 9px}
+html[data-pill="bar"] .signcue{left:0;right:0;bottom:var(--pillup,0px);transform:none;justify-content:center;background:var(--pop);color:var(--ink);border:0;border-top:1px solid var(--star);border-radius:0;box-shadow:none;padding:15px 20px 16px}
+html[data-pill="bar"] .signcue.gone{transform:translateY(14px)}html[data-pill="bar"] .signcue>*{flex:0 0 auto;margin:0}html[data-pill="bar"] .signcue{animation:none}
+/* try (April, 2026-12-09): more looks in the accent colour (names start "a"); none has a drop shadow */
+html[data-pill="aframe"] .signcue{background:var(--pop);color:var(--accent);border:1px solid var(--accent);border-radius:2px;box-shadow:0 0 0 3px var(--pop),0 0 0 4px var(--accent)}html[data-pill="aframe"] .signcue svg{color:var(--accent)}
+html[data-pill="asq"] .signcue{background:var(--bg);color:var(--accent);border:1px solid var(--accent);border-radius:2px;box-shadow:none}html[data-pill="asq"] .signcue svg{color:var(--accent)}
+html[data-pill="athick"] .signcue{background:var(--bg);color:var(--accent);border:2px solid var(--accent);border-radius:999px;box-shadow:none;padding:11px 25px 12px}html[data-pill="athick"] .signcue svg{color:var(--accent)}
+html[data-pill="asoft"] .signcue{background:color-mix(in srgb,var(--accent) 14%,var(--bg));color:var(--accent);border:0;border-radius:999px;box-shadow:none;padding:12px 26px 13px}html[data-pill="asoft"] .signcue svg{color:var(--accent)}
+html[data-pill="asoftline"] .signcue{background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--accent);border:1px solid var(--accent);border-radius:2px;box-shadow:none}html[data-pill="asoftline"] .signcue svg{color:var(--accent)}
+html[data-pill="aring"] .signcue{background:var(--accent);color:#fff;border:0;border-radius:2px;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent)}html[data-pill="aring"] .signcue svg{color:#fff}
+html[data-pill="aringround"] .signcue{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 26px 13px;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent)}html[data-pill="aringround"] .signcue svg{color:#fff}
+html[data-pill="agold"] .signcue{background:var(--accent);color:#fff;border:0;border-radius:2px;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--star)}html[data-pill="agold"] .signcue svg{color:#F0CF8E}
+html[data-pill="agoldround"] .signcue{background:var(--accent);color:#fff;border:1px solid var(--star);border-radius:999px;padding:12px 26px 13px;box-shadow:none}html[data-pill="agoldround"] .signcue svg{color:#F0CF8E}
+html[data-pill="acaps"] .signcue{background:var(--accent);color:#fff;border:0;border-radius:999px;box-shadow:none;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:14px 26px}html[data-pill="acaps"] .signcue svg{color:#fff}
+html[data-pill="acapssq"] .signcue{background:var(--accent);color:#fff;border:0;border-radius:8px;box-shadow:none;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:14px 24px}html[data-pill="acapssq"] .signcue svg{color:#fff}
+html[data-pill="atext"] .signcue{background:var(--bg);color:var(--accent);border:0;border-bottom:1px solid var(--accent);border-radius:0;box-shadow:none;padding:10px 6px 9px}html[data-pill="atext"] .signcue svg{color:var(--accent)}
+html[data-pill="abar"] .signcue{left:0;right:0;bottom:var(--pillup,0px);transform:none;justify-content:center;background:var(--accent);color:#fff;border:0;border-radius:0;box-shadow:none;padding:15px 20px 16px;animation:none}html[data-pill="abar"] .signcue svg{color:#fff}
+html[data-pill="abar"] .signcue.gone{transform:translateY(14px)}html[data-pill="abar"] .signcue>*{flex:0 0 auto;margin:0}html[data-pillshow][data-pill="abar"] .signcue.gone{transform:none}
+html[data-pill="abarline"] .signcue{left:0;right:0;bottom:var(--pillup,0px);transform:none;justify-content:center;background:var(--pop);color:var(--accent);border:0;border-top:2px solid var(--accent);border-radius:0;box-shadow:none;padding:15px 20px 16px;animation:none}html[data-pill="abarline"] .signcue svg{color:var(--accent)}
+html[data-pill="abarline"] .signcue.gone{transform:translateY(14px)}html[data-pill="abarline"] .signcue>*{flex:0 0 auto;margin:0}html[data-pillshow][data-pill="abarline"] .signcue.gone{transform:none}
+html[data-pillshow] .signcue.gone{opacity:1;transform:translate(-50%,0);pointer-events:auto}html[data-pillshow][data-pill="bar"] .signcue.gone{transform:none}
 @keyframes cuein{from{opacity:0;transform:translate(-50%,14px)}}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(2px)}}
 @media (max-width:520px){.themebtn{width:34px;height:34px;left:12px;bottom:12px}}
@@ -1417,6 +1509,15 @@ footer{padding:22px 0 36px}
   .helphere #dscAfter{margin-top:28px}
 }
 </style>
+<script>/* April, 2026-12-09: the page waits (at most 2.5 s) for the launch switch before showing, unless this browser already
+   knows the letter is out from its last visit; otherwise the pre-release page flashed before the released one */
+(function(){var w=true;try{var c=JSON.parse(localStorage.getItem("ofs_sw")||"null");w=!(c&&c.launch);}catch(e){}
+  if(w)document.documentElement.removeAttribute("data-theme"); /* dark until the letter is out, as the site was before it */
+  /* the page always opens at the top, on the full letter: the browser does not put you back where you were scrolled */
+  try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
+  if(w){document.documentElement.classList.add("swwait");setTimeout(function(){document.documentElement.classList.remove("swwait");},2500);}})();</script>
+<style>html.swwait main,html.swwait .signcue,html.swwait footer{visibility:hidden}
+html.themefade body,html.themefade header,html.themefade .banner,html.themefade footer{transition:background-color 1.1s ease,color 1.1s ease,border-color 1.1s ease}</style>
 </head>
 <body class="cdhead">
 
@@ -1444,7 +1545,7 @@ footer{padding:22px 0 36px}
              has their name written where the button would be (signMoment). -->
         <div class="sigview" id="sigView">
           <h1 class="sigtitle">Our Futures First</h1>
-          <p class="sigdesc"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the pace of AI development. Our first initiative is an open letter asking the U.S. government to lead a global agreement preventing AI from automating its own development.</p>
+          <p class="sigdesc"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the pace of AI development.</p>
           <blockquote class="sigletter" id="sigLetter"></blockquote>
           <div class="voiceslot" id="voiceSlot"></div>
           <div class="sigdone" id="sigSign" hidden>
@@ -1516,7 +1617,7 @@ footer{padding:22px 0 36px}
         <textarea id="inComment" maxlength="280" placeholder="Why did you sign?"></textarea>
         <p class="sugrow"><button type="button" class="btn" id="btnComment">Save comment</button><span class="hint" id="commentMsg" role="status"></span></p></div>
             <div id="helpSlot"></div>
-      <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your sign-up</button></p>
+      <p class="hint helpmine"><button type="button" class="link" id="btnMine">Edit or remove your <span class="prelaunch">sign-up</span><span class="postlaunch">signature</span></button></p>
     </section></div>
   <div class="wrap" id="confirmBox" hidden><div class="confirmbox"><p>Press the button to confirm your university email and count your answers.</p><button type="button" class="btn" id="btnConfirm">Confirm my email</button></div></div>
   <div class="wrap"><p class="note" id="previewNote" hidden><b>Preview mode.</b> No backend is connected: the people and numbers are sample data, and entries are not saved.</p></div>
@@ -1544,9 +1645,9 @@ footer{padding:22px 0 36px}
             <div class="field combo" id="yearField"><span class="lab" id="yearLab">Year</span><button type="button" class="sel" id="selYear" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="yearLab selYear"></button><ul class="menu" role="listbox" aria-labelledby="yearLab" hidden></ul></div>
           </div>
           <!-- friends to invite: sent with the person's name once their own email is confirmed (sendPending) -->
-          <div class="field" id="knowField"><label class="lab" for="inKnow">Someone else who'd be interested?</label><input type="text" id="inKnow" autocomplete="off" placeholder="them@university.edu">
+          <div class="field" id="knowField"><label class="lab" for="inKnow"><span class="prelaunch">Someone else who'd be interested?</span><span class="postlaunch">Someone else who'd sign?</span></label><input type="text" id="inKnow" autocomplete="off" placeholder="them@university.edu">
             <p class="hint">Separate addresses with commas.</p></div>
-          <div id="showWrap"><button type="button" class="opt pick" id="pkShow" aria-pressed="true"><span class="key"></span><span id="showText">Show my first name and last initial on the public list</span></button>
+          <div id="showWrap"><button type="button" class="opt pick" id="pkShow" aria-pressed="true"><span class="key"></span><span id="showText">Show my name on the public list</span></button>
             <button type="button" class="opt pick" id="pkInfo" aria-pressed="true"><span class="key"></span><span id="infoText"></span></button></div>
         </div>
 
@@ -1616,7 +1717,7 @@ footer{padding:22px 0 36px}
             </div>
           <!-- email friends an invitation: always shown, under the link -->
             <div class="invbox sharebit" id="sharePop">
-              <p class="invhead"><span class="invlab"><label class="lab" for="inInvites">Email your friends</label><span class="qwrap" id="invQ"><button type="button" class="qmark" aria-label="How inviting works" aria-expanded="false" aria-controls="inviteNote">?</button><span class="qtip" id="inviteNote" role="tooltip" hidden>We'll send each of them one email with your name and your link. If someone is already invited or signed up, we'll skip them and let you know.</span></span></span><span class="lab invleft" id="invLeft">0/20 people</span></p>
+              <p class="invhead"><span class="invlab"><label class="lab" for="inInvites">Email your friends</label><span class="qwrap" id="invQ"><button type="button" class="qmark" aria-label="How inviting works" aria-expanded="false" aria-controls="inviteNote">?</button><span class="qtip" id="inviteNote" role="tooltip" hidden>We'll send each of them one email with your name and your link. <span class="prelaunch">If someone is already invited or signed up, we'll skip them</span><span class="postlaunch">If someone is already invited or signed, we'll skip them</span> and let you know.</span></span></span><span class="lab invleft" id="invLeft">0/20 people</span></p>
               <div class="linkrow"><input type="text" id="inInvites" autocomplete="off" placeholder="friend@gmail.com, classmate@university.edu"><button class="btn" type="button" id="btnInvite">Send</button></div>
               <button type="button" class="opt pick" id="pkInvName" aria-pressed="true"><span class="key"></span><span>Mention my name in the email</span></button>
               <p class="hint" id="inviteMsg" role="status"></p>
@@ -1733,11 +1834,12 @@ footer{padding:22px 0 36px}
   <div class="wrap about">
     <h1>About</h1>
     <h2 id="plan">Our plan</h2>
-    <p>Starting Dec 3, we&rsquo;ve been collecting initial interest while finalizing the wording of the letter.</p>
-    <p>On launch day, Dec 9 at 3pm ET, we&rsquo;ll release the letter and notify everyone that it&rsquo;s ready to sign. This is the most important day: we expect to greatly amplify our reach through a coordinated push, and we&rsquo;ll be relying on all of you to help make this happen! We hope to kick off cascades of sharing between friends and within communities.</p>
+    <p class="prelaunch">Starting Dec 3, we&rsquo;ve been collecting initial interest while finalizing the wording of the letter.</p><p class="postlaunch">From Dec 3 we gathered early supporters while finalizing the wording of the letter. On Dec 9 at 3pm ET the letter opened for signatures.</p>
+    <p class="postlaunch">The letter is now open for signatures, and every signature counts more when it brings in the next one. We&rsquo;re relying on all of you to share it with friends and in your communities, so it spreads from campus to campus.</p>
+    <p class="prelaunch">On launch day, Dec 9 at 3pm ET, we&rsquo;ll release the letter and notify everyone that it&rsquo;s ready to sign. This is the most important day: we expect to greatly amplify our reach through a coordinated push, and we&rsquo;ll be relying on all of you to help make this happen! We hope to kick off cascades of sharing between friends and within communities.</p>
     <div class="vt" id="tline" aria-label="Timeline">
       <div class="vtc"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
-      <div class="vts"><span class="vtn down" style="left:30%"><span class="lbl"><b>Spread interest</b></span></span><span class="vtn down lo" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
+      <div class="vts"><span class="vtn down" style="left:30%"><span class="lbl"><b>Spread the word</b></span></span><span class="vtn down lo" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
       <div class="vtc"><div><span class="vtd">Dec 9<em>, 3 PM ET</em></span><b>Letter release</b></div></div>
       <div class="vts end"><span class="vtn down last" style="left:42%"><span class="lbl"><b>Sign the letter</b></span></span></div>
     </div>
@@ -1767,9 +1869,9 @@ footer{padding:22px 0 36px}
     <h2 id="organizers">What is a campus organizer?</h2>
     <p>A campus organizer is anyone who has offered to help spread the word at their university. A university can have many organizers.</p>
     <p>If you volunteer, we'll connect you with other organizers at your university. Organizers are marked publicly on <a href="#interest">the list</a>. We'll coordinate with organizers about spreading the word through university mailing lists, campus outreach with flyers/posters, and possible engagements with faculty and staff.</p>
-    <h2 id="launch-day">What happens on launch day?</h2>
-    <p>On December 9 at 3pm ET, everyone who expressed interest will receive an email with the finalized wording of the letter and a single button for signing. You can optionally attach a public comment to your signature. We will also ask everyone to spread the word on launch day.</p>
-    <p>We anticipate many signatures from people who are hearing about this for the first time, so we'll be counting on everyone to help spread the word leading up to and especially on launch day. We currently plan launch day to be in early December, and we'll notify everyone by email the day before.</p>
+    <h2 id="launch-day" class="prelaunch">What happens on launch day?</h2>
+    <p class="prelaunch">On December 9 at 3pm ET, everyone who expressed interest will receive an email with the finalized wording of the letter and a single button for signing. We will also ask everyone to spread the word on launch day.</p>
+    <p class="prelaunch">We anticipate many signatures from people who are hearing about this for the first time, so we'll be counting on everyone to help spread the word leading up to and especially on launch day. We currently plan launch day to be in early December, and we'll notify everyone by email the day before.</p>
     <h2>What happens to my information?</h2>
     <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. Poll answers are anonymously shown as totals. Your answer to &ldquo;What concerns you most about AI?&rdquo; won't be displayed publicly. You can find more details on our <a href="#privacy">privacy page</a>.</p>
     <h2 id="contact">Contact</h2>
@@ -1787,7 +1889,7 @@ footer{padding:22px 0 36px}
     <div class="rgrid" id="resGrid"></div>
     </div>
     <div id="whoPart" hidden>
-    <h2 class="h2b">Who has signed up</h2>
+    <h2 class="h2b">Who has <span class="prelaunch">signed up</span><span class="postlaunch">signed</span></h2>
     <div class="where">
       <div class="card demo"><h3>Role</h3><div class="piebox" id="dRole"></div></div>
       <div class="card demo"><h3>Undergraduate year</h3><div class="piebox" id="dYear"></div></div>
@@ -1802,7 +1904,7 @@ footer{padding:22px 0 36px}
     <h1>Privacy</h1>
     <p class="lab" style="margin-bottom:14px">Last updated November 24, 2026.</p>
     <h2>Who we are</h2>
-    <p>Our Futures First is a project run by students at U.S. universities. It is collecting interest in an open letter on AI. You can reach us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
+    <p>Our Futures First is a project run by students at U.S. universities. <span class="prelaunch">It is collecting interest in an open letter on AI.</span><span class="postlaunch">It is collecting signatures for an open letter on AI.</span> You can reach us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
     <h2>What we collect</h2>
     <p>What you enter in the form: your name, your university email, your role and year or title, your major or field, your answers to the poll questions, your written answers, and whether you offered to help.</p>
     <p>We also record whether and when you confirmed your email, and, if you arrived through someone's share link, that their link brought you. The services that host this website and its database receive your IP address and basic browser details when your browser loads the page. A code saved in your browser lets you reopen your own entry from the same device. We do not use advertising trackers, and the only counting we do is described under Analytics below.</p>
@@ -1913,7 +2015,7 @@ footer{padding:22px 0 36px}
 <script src="assets/story.js?v=24"></script>
 <script src="assets/story-set.js?v=12"></script>
 <script src="assets/qrcode.js?v=1"></script>
-<script src="assets/poster.js?v=7"></script>
+<script src="assets/poster.js?v=8"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
@@ -1979,7 +2081,9 @@ var EMPTY={total:0,named:0,unis:[],people:[],answers:{}};
 /* show3: the parts an admin switches on or off. Without a backend everything shows; in the admin preview the page follows the
    switches as they stand on the admin page in this browser, including changes that have not been saved yet. */
 function draftSwitches(){var d=null;try{if(PREVIEW||PLIVE)d=JSON.parse(localStorage.getItem("off_draft"));}catch(x){}return d||{ticker:true,results:true,who:true,sharing:true,letter:true,about:true,list:true,discord:true,countdown:true,faculty:true};}
-var S={show3:sb&&!PLIVE?{}:draftSwitches(),live:!!sb,rows:[],remote:EMPTY,answers:{},spread:{},show:true,info:true,mine:null,panel:"people",slide:0,email:"",verified:false,submitted:false,editing:false,token:null,chain:{},saving:false,role:"",year:""};
+var SWC=null;try{SWC=JSON.parse(localStorage.getItem("ofs_sw")||"null");}catch(x){}
+if(!sb||PLIVE)document.documentElement.classList.remove("swwait"); /* no backend to wait for */
+var S={show3:sb&&!PLIVE?(SWC||{}):draftSwitches(),live:!!sb,rows:[],remote:EMPTY,answers:{},spread:{},show:true,info:true,mine:null,panel:"people",slide:0,email:"",verified:false,submitted:false,editing:false,token:null,chain:{},saving:false,role:"",year:""};
 
 /* sample rows so the page can be reviewed without a backend; never used when connected */
 function sample(){
@@ -2140,7 +2244,7 @@ function paintShow(){var lead=!!S.spread.lead,b=$("pkShow");if(lead)S.show=true;
   var fac=S.role==="faculty"||S.role==="staff",ug=S.role===ROLES[0],maj=$("inMajor").value.trim();
   $("infoText").textContent="Show my "+(fac?"title":ug?"year":"role")+(maj?(ug?" and major":" and field"):"")+" beside my name";
   $("pkInfo").hidden=!S.show||!S.role;$("pkInfo").setAttribute("aria-pressed",String(S.info));
-  $("showText").textContent=lead?"Campus organizers are listed by first name and last initial":"Show my first name and last initial on the public list";}
+  $("showText").textContent=lead?"Campus organizers are listed by first name and last initial":"Show my name on the public list";}
 $("pkShow").addEventListener("click",function(){S.show=!S.show;paintShow();});
 $("pkInfo").addEventListener("click",function(){S.info=!S.info;paintShow();});
 $("inMajor").addEventListener("input",paintShow);$("inMajor").addEventListener("change",paintShow);
@@ -2398,7 +2502,7 @@ window.redrawWho=function(){demoKey="";updateResults();}; /* for the results tun
 function loadMap(){[["land",MAP_LAND],["edge",MAP_EDGE]].forEach(function(a){var p=document.createElementNS(NS,"path");p.setAttribute("class",a[0]);p.setAttribute("d",a[1]);$("mapLand").appendChild(p);});}
 /* answering a poll question from the Results page: someone who has signed up taps an answer under a chart; it is
    saved to their sign-up at once and can be changed the same way */
-function canPoll(q){return launched()&&!!(S.token||(!S.live&&S.local))&&askable(Q.indexOf(q));}
+function canPoll(q){return false;} /* April, 2026-12-09: no answering the poll after the fact on About (was: signed-in people could tap an answer) */
 function answerHere(q,o){if(!canPoll(q)||S.answers[q.id]===o)return;var was=S.answers[q.id],n=R[q.id].note;pick(q,o);n.dataset.msg="Saving";paintPoll();
   patch({answers:Object.assign({},S.answers)}).then(function(){n.dataset.msg="";paintPoll();},function(){if(was)S.answers[q.id]=was;else delete S.answers[q.id];n.dataset.msg="We couldn't save that. Please try again.";updateResults();});}
 function paintPoll(){Q.forEach(function(q,k){var x=R[q.id];if(!x||!x.note)return;var on=launched(),can=canPoll(q),a=S.answers[q.id];
@@ -2429,10 +2533,10 @@ function renderAfter(){
   $("inEmail").readOnly=on&&!PREVIEW;if(!S.saving)b.textContent=on?"Save changes":launched()?"Sign the letter":"Count me in";
   $("btnCancel").hidden=!S.editing;fold($("formPop"),!on||S.editing);paintVoice();updateBtn();
   if(!on||S.editing){$("pop").classList.remove("open");return;}
-  $("afterMine").hidden=!S.token;$("shPoster").hidden=!(S.mine&&(S.verified||!S.live));$("mineText").textContent="Signed up as "+S.email;
+  $("afterMine").hidden=!S.token;$("shPoster").hidden=!(S.mine&&(S.verified||!S.live));$("mineText").textContent=(launched()?"Signed as ":"Signed up as ")+S.email;
   var u=S.mine;
   $("afterLab").textContent=S.verified?(launched()?"Signed":"Confirmed"):"One step left";
-  $("afterHead").textContent=S.reveal?"Thank you!":S.verified?(launched()?"You signed":"You're in"):"Check your email.";
+  $("afterHead").textContent=S.reveal?"Thank you!":S.verified?(launched()?"You signed":"You're in"):"Check your email";
   $("afterSub").textContent=S.reveal?countedLine():S.verified?countedLine()
     :S.live?"We sent a 6-digit code to "+S.email+". The email can take up to two minutes to arrive. Type it below to "+(launched()?"sign the letter":"be counted")+".":"Preview mode: no email is sent.";
   if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||(S.live&&!S.verified);
@@ -2543,7 +2647,7 @@ if(SIDEMQ.addEventListener)SIDEMQ.addEventListener("change",placeSide);
 /* the signature number, large, at the right end of the signed line (April, 2026-12-09). It is read from the line of
    text in #sigMeta, which stays in the page for screen readers and for the code that reads it. */
 function paintNo(){var t=$("sigMeta").textContent||"",m=/Signature no\. ([\d,]+)(?: \u00B7 counted for (.+))?/.exec(t),e=$("sigNo");if(!e)return;
-  e.hidden=!m;$("sigSign").classList.toggle("hasno",!!m);if(m){e.firstChild.textContent="No. "+m[1];e.lastChild.textContent=m[2]?"Counted for "+m[2]:"";}}
+  e.hidden=!m;$("sigSign").classList.toggle("hasno",!!m);if(m){e.firstChild.textContent="No. "+m[1];e.lastChild.textContent=m[2]||"";}}
 if(window.MutationObserver&&$("sigMeta"))new MutationObserver(paintNo).observe($("sigMeta"),{childList:true,characterData:true,subtree:true});
 if(window.MutationObserver&&$("sigMeta"))new MutationObserver(function(){paintSide();placeSide();}).observe($("sigMeta"),{childList:true,characterData:true,subtree:true});
 (function(){var a=paintReach,b=paintDproof;paintReach=function(){a();paintSide();placeSide();};paintDproof=function(){b();paintSide();placeSide();};})();
@@ -2557,8 +2661,13 @@ function fold(el,open){
    a tap scrolls the button to the middle of the screen. It reads "Express your interest"; the arrow points down, or up once you've scrolled past. */
 (function(){var cue=$("signCue"),btn=$("btnVoice");
   document.body.appendChild(cue); /* fixed position needs to sit outside the animated sections */
-  cue.addEventListener("click",function(){btn.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
-  function check(){var r=btn.getBoundingClientRect(),off=!btn.hidden&&(!signed()||needSign())&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
+  /* on your own machine (April, 2026-12-09): the pill shows even when this browser has already signed, so its look can
+     be judged; it then points at the letter, since the sign button is hidden. Never on the live site. */
+  var DEVCUE=false; /* off again (April, 2026-12-09): the pill only shows to people who have not signed, here too */
+  function tgt(){return btn.hidden&&DEVCUE?($("sigLetter")||btn):btn;}
+  if(DEVCUE)cue.style.marginBottom="72px"; /* clear of the local test pills along the bottom */
+  cue.addEventListener("click",function(){tgt().scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
+  function check(){var t=tgt(),show=DEVCUE&&btn.hidden,r=t.getBoundingClientRect(),off=(!btn.hidden||show)&&(!signed()||needSign()||show)&&!document.body.classList.contains("confirming")&&(r.bottom<0||r.top>innerHeight)&&!$("signDlg").open;
     cue.classList.toggle("up",r.bottom<0);cue.classList.toggle("gone",!off);}
   window.paintCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();
 function toTop(){setTimeout(function(){var d=$("signDlg");if(d.open)d.scrollTo({top:0,behavior:CALM?"auto":"smooth"});},60);}
@@ -2586,7 +2695,7 @@ var voiceHome=null;
 function letterTab(){var h=location.hash;return launched()&&(h===""||h==="#"||h==="#letter"||h==="#draft"||h==="#interest");} /* after launch the Interest page is gone: #interest opens the Letter tab (David, 2026-12-09) */
 function markTabs(){var v=route.at==="viewInterest"&&letterTab()?"viewLetter":route.at,bc=document.body.classList;
   if(!markTabs.intro&&v==="viewLetter"){markTabs.intro=1; /* only for a page that opens on the Letter tab, not the release moment or the email link */
-    if(!CALM&&!RELPLAY&&!RELSIM&&performance.now()<6000&&!bc.contains("fromemail")&&!bc.contains("relin")&&!bc.contains("relhold")){bc.add("lintro");setTimeout(function(){bc.remove("lintro");},2300);}}document.body.classList.toggle("inttab",launched()&&!letterTab());
+    if(!CALM&&!RELPLAY&&!RELSIM&&performance.now()<6000&&!bc.contains("fromemail")&&!bc.contains("relin")&&!bc.contains("relhold")){/* entrance off (April, 2026-12-09) */}}document.body.classList.toggle("inttab",launched()&&!letterTab());
   document.querySelector(".top .brand").setAttribute("href",launched()?"#letter":"#interest"); /* after launch the Letter tab is the home page */
   [["tabInterest","viewInterest"],["tabLetter","viewLetter"],["tabResults","viewResults"],["tabAbout","viewAbout"]].forEach(function(t){
     if(t[1]===v)$(t[0]).setAttribute("aria-current","page");else $(t[0]).removeAttribute("aria-current");});}
@@ -2772,7 +2881,9 @@ function thankYou(){
    same either way, so the box can't be used to find out who has signed. The browser that asked remembers it for an hour,
    so the link signs in straight away there; anywhere else (a mail scanner included) there's a button to press first. */
 var IN={busy:false,email:"",checking:false,sub:$("inSub").textContent};
-function openSignin(){var d=$("inDlg");closeVoice();$("inMsg").textContent="";$("inSend").disabled=false;
+/* after the release the sign-in window talks about signatures, not sign-ups */
+function inSubText(){return launched()?"Type the university email you signed with. We'll email you a 6-digit code that opens your signature here, so you can see who signed through you.":IN.sub;}
+function openSignin(){var d=$("inDlg");closeVoice();$("inMsg").textContent="";$("inSend").disabled=false;if(!IN.email)$("inSub").textContent=inSubText();
   if(!$("inAddr").value)$("inAddr").value=$("inEmail").value.trim();
   if(d.showModal)d.showModal();else d.setAttribute("open","");setTimeout(function(){$("inAddr").focus();},80);}
 function closeSignin(){var d=$("inDlg");if(d.open){if(d.close)d.close();else d.removeAttribute("open");}}
@@ -2792,7 +2903,7 @@ function sendSignin(email){var m=$("inPinBox").hidden?$("inMsg"):$("inPinMsg");
       if(err){m.classList.add("bad");m.textContent=err==="slow_down"?"You just asked for a code. Wait a minute and try again.":"That didn't send. Check your connection and try again.";return;}
       var again=!$("inPinBox").hidden;IN.email=email;
       $("inHead").textContent="Check your email";
-      $("inSub").textContent="If "+email+" has a sign-up, a 6-digit code is on its way from contact@ourfuturesfirst.org. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
+      $("inSub").textContent="If "+email+(launched()?" has signed":" has a sign-up")+", a 6-digit code is on its way from contact@ourfuturesfirst.org. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
       $("inForm").hidden=true;$("inPinBox").hidden=false;$("inPin").value="";
       $("inMsg").textContent="";m=$("inPinMsg");m.classList.remove("bad");m.textContent=again?"A new code is on its way.":"";
       setTimeout(function(){$("inPin").focus();},80);
@@ -2805,7 +2916,7 @@ $("inForm").addEventListener("submit",function(e){e.preventDefault();var m=$("in
   sendSignin(email);});
 $("inAgain").addEventListener("click",function(){if(!IN.busy&&IN.email)sendSignin(IN.email);});
 $("inOther").addEventListener("click",function(){$("inPinBox").hidden=true;$("inForm").hidden=false;$("inMsg").textContent="";$("inPinMsg").textContent="";
-  $("inHead").textContent="Sign in";$("inSub").textContent=IN.sub;$("inAddr").focus();});
+  $("inHead").textContent="Sign in";$("inSub").textContent=inSubText();$("inAddr").focus();});
 $("inPin").addEventListener("input",function(){var el=this,v=el.value.replace(/\D/g,"").slice(0,6),m=$("inPinMsg");el.value=v;
   if(v.length<6||IN.checking||!IN.email)return;IN.checking=true;m.classList.remove("bad");m.textContent="Checking";
   sb.rpc("signin_with_code",{p_email:IN.email,p_code:v}).then(function(r){IN.checking=false;var d=r.data||{},e=r.error?(/slow_down/.test(r.error.message||"")?"slow":"x"):d.error;
@@ -2886,7 +2997,7 @@ $("inCode").addEventListener("input",function(){var el=this,v=el.value.replace(/
       e==="too_many"?"Too many tries. Press Send it again for a new code.":"That didn't go through. Check your connection and try again.";
   },function(){CODEBUSY=false;m.classList.add("bad");m.textContent="That didn't go through. Check your connection and try again.";});});
 /* a mistyped address can't be changed, so the way out is to remove the sign-up and fill the form in again */
-$("btnWrong").addEventListener("click",function(){var r=$("removeRow");r.firstChild.textContent="Typed the wrong email? Remove this sign-up, then fill in the form again with the right one.";
+$("btnWrong").addEventListener("click",function(){var r=$("removeRow");r.firstChild.textContent=launched()?"Typed the wrong email? Remove this signature, then sign again with the right one.":"Typed the wrong email? Remove this sign-up, then fill in the form again with the right one.";
   r.hidden=false;r.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});});
 /* each person's link carries their code, so we can tell them how many people it brought in */
 /* links sent through a share button also say which button (s=), so the admin page can tell which ones get opened */
@@ -2967,7 +3078,7 @@ function sendLink(email){if(TESTMAIL.test(email))return testLink(email,false);va
 /* the question appears below the card's last line: bring it into view and onto its button, so it can't be missed */
 function askRemove(text){var r=$("removeRow");r.firstChild.textContent=text;r.hidden=false;
   r.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});$("btnRemoveYes").focus({preventScroll:true});}
-$("btnRemove").addEventListener("click",function(){askRemove(REMOVE_ASK);});
+$("btnRemove").addEventListener("click",function(){askRemove(launched()?"Remove your signature? This takes your name off the letter and can't be undone.":REMOVE_ASK);});
 $("btnRemoveNo").addEventListener("click",function(){$("removeRow").hidden=true;});
 $("btnRemoveYes").addEventListener("click",function(){
   function gone(){try{if(!PREVIEW)localStorage.removeItem("off_token");}catch(x){}location.href=location.href.split(/[?#]/)[0];}
@@ -3020,7 +3131,7 @@ function sendInvites(box,m,src){var list=box.value.split(/[\s,;]+/).filter(Boole
     var d=r.data,sent=d.sent||[],skip=d.skipped_emails||[],over=d.over||[],out=[];box.value="";
     S.invitesSent=d.total;paintInvLeft();
     if(sent.length)out.push("Sent! Invitations are on their way to "+andList(sent)+".");
-    if(skip.length)out.push(andList(skip)+(skip.length===1?" is":" are")+" already invited or signed up, so we skipped them. Skips don't count toward your "+INVMAX+".");
+    if(skip.length)out.push(andList(skip)+(skip.length===1?" is":" are")+" already invited or "+(launched()?"signed":"signed up")+", so we skipped them. Skips don't count toward your "+INVMAX+".");
     if(over.length)out.push("You've used all "+INVMAX+" invitations, so "+andList(over)+(over.length===1?" wasn't":" weren't")+" sent.");
     if(!out.length)out.push("Nobody new to invite.");
     m.textContent=out.join(" ");m.classList.toggle("ok",sent.length>0);});}
@@ -3037,7 +3148,7 @@ $("inInv3").addEventListener("keydown",function(e){if(e.key==="Enter"){e.prevent
 /* invitations go out with the sender's full name, or without it */
 var INVNAMED=true;
 $("pkInvName").addEventListener("click",function(){INVNAMED=!INVNAMED;this.setAttribute("aria-pressed",String(INVNAMED));
-  $("inviteNote").textContent="We'll send each of them one email with "+(INVNAMED?"your name and your link":"your link, without your name")+". If someone is already invited or signed up, we'll skip them and let you know.";});
+  $("inviteNote").textContent="We'll send each of them one email with "+(INVNAMED?"your name and your link":"your link, without your name")+". If someone is already invited or "+(launched()?"signed":"signed up")+", we'll skip them and let you know.";});
 /* Instagram: once confirmed, a story image with their signer number (assets/story.js). It is made ahead, as soon
    as they are confirmed. A window shows it with the steps; its Share button opens the phone's share sheet
    (Instagram, then Story), and Save image works everywhere. Before confirming, the link is copied as before. */
@@ -3269,7 +3380,7 @@ $("form").addEventListener("submit",function(e){
     /* on your own machine the sign-up confirms itself, as if the emailed link had been opened in this browser:
        the popup closes and the thank-you plays (dev_confirm exists only in the local database) */
     if(S.quick)setTimeout(devConfirm,1200);
-  },function(x){idle();if(x==="already"){$("err").textContent=FAIL.already;$("err").classList.add("note");return;} /* already signed up: a plain white note, and the page stays put */
+  },function(x){idle();if(x==="already"){$("err").textContent=launched()?"You've already signed with this address. Use Sign in above to see your signature.":FAIL.already;$("err").classList.add("note");return;} /* already signed up: a plain white note, and the page stays put */
     fail(FAIL[x]||FAIL.save,x==="not_university"?$("inEmail"):null);});
 });
 /* on your own machine a sign-up confirms itself, as if the emailed link had been opened in this browser: right after
@@ -3485,6 +3596,21 @@ addEventListener("scroll",fbHide,{passive:true});
 var RELPLAY=false,RELSIM=false,SWSEEN=false;
 function releaseMoment(swap){if(RELPLAY)return;
   if(CALM||!document.body.animate){swap();return;}
+  /* April, 2026-12-09: a quieter release. The countdown page fades away, the released page fades in at the top and the
+     letter's words appear one paragraph after another. (The earlier star-and-title show is kept below: localStorage
+     ofs_relfx = "full" plays it, for comparing on a local copy.) */
+  var FULL=false;try{FULL=localStorage.getItem("ofs_relfx")==="full";}catch(x){}
+  if(!FULL){RELPLAY=true;var mn=document.querySelector("main")||document.body;
+    mn.animate([{opacity:1},{opacity:0}],{duration:700,easing:"ease-in",fill:"forwards"}).onfinish=function(){
+      var R=document.documentElement;R.classList.add("themefade");setTimeout(function(){R.classList.remove("themefade");},2200);
+      swap();window.scrollTo({top:0,behavior:"instant"});
+      /* the background turns from dark to light first, then the released page fades in on it */
+      var a=mn.animate([{opacity:0},{opacity:1}],{duration:1100,delay:1000,easing:"ease-out",fill:"both"});a.onfinish=function(){a.cancel();};
+      mn.getAnimations().forEach(function(x){if(x!==a)x.cancel();});
+      var L=$("sigLetter");if(L){[].slice.call(L.childNodes).forEach(function(t){if(t.nodeType===3&&t.textContent.trim()){var w=document.createElement("span");w.className="lfadep";L.insertBefore(w,t);w.appendChild(t);}});}
+      if(L)[].forEach.call(L.querySelectorAll(".lfadep").length?L.querySelectorAll(".lfadep"):L.children,function(c,i){c.animate([{opacity:0},{opacity:1}],{duration:1500,delay:1500+i*450,easing:"cubic-bezier(.45,0,.25,1)",fill:"backwards"});});
+      setTimeout(function(){RELPLAY=false;},2200);};
+    return;}
   RELPLAY=true;var row=document.querySelector("#countdown .cdrow"),src=$("cdS"),vw=innerWidth,vh=innerHeight,
       rr=row&&!$("countdown").hidden?row.getBoundingClientRect():null,cs=src?getComputedStyle(src):null;
   var ov=mk("div","relov"),cd=mk("div","relcd"),cv=mk("canvas"),ti=mk("div","reltitle","Our Futures First"),sub=mk("div","relsub","Letter Released");
@@ -3552,9 +3678,11 @@ function releaseMoment(swap){if(RELPLAY)return;
       ti.animate([{opacity:1},{opacity:0}],{duration:350,fill:"both"});},FLY-40);
     setTimeout(function(){cancelAnimationFrame(raf);ov.remove();RELPLAY=false;},FLY+420);
     setTimeout(function(){document.body.classList.remove("relin");},FLY+1900);},TFLY);}
-function loadSwitches(){if(!S.live||PLIVE){paintSupporters();return;}if(RELPLAY||RELSIM)return;sb.rpc("page_switches").then(function(r){if(r.error||!r.data||RELPLAY||RELSIM)return;
-  var turning=SWSEEN&&!launched()&&!!r.data.launch;SWSEEN=true;
-  if(turning)releaseMoment(function(){S.show3=r.data;renderAll();});else{S.show3=r.data;renderAll();}},function(){});}
+function swShow(){document.documentElement.classList.remove("swwait");}
+function loadSwitches(){if(!S.live||PLIVE){swShow();paintSupporters();return;}if(RELPLAY||RELSIM)return;sb.rpc("page_switches").then(function(r){if(r.error||!r.data||RELPLAY||RELSIM){swShow();return;}
+  try{localStorage.setItem("ofs_sw",JSON.stringify(r.data));}catch(x){}
+  var turning=SWSEEN&&!launched()&&!!r.data.launch;SWSEEN=true;setTimeout(swShow,0);
+  if(turning)releaseMoment(function(){S.show3=r.data;renderAll();});else{S.show3=r.data;renderAll();}},function(){swShow();});}
 /* around the release hour the switch is asked for every 10 seconds (every 30 otherwise), so the moment arrives promptly */
 setInterval(function(){if(!launched()&&Math.abs(RELEASE-Date.now())<600000)loadSwitches();},10000);
 function renderAll(){$("previewNote").hidden=S.live&&!PLIVE;paintSwitches();paintSupporters();paintSuggest();renderWidget();updateResults();renderAfter();}
@@ -3594,7 +3722,7 @@ else{
       signKey=qs.get("sign"),signedNow=false,
       signingIn=qs.get("signin")==="1",
       sameBrowser=false;try{sameBrowser=!!localStorage.getItem("off_token")||Date.now()-(+localStorage.getItem("off_asked")||0)<3600000;}catch(x){}
-  if(th&&signingIn){$("confirmBox").querySelector("p").textContent="Press the button to sign in and open your sign-up.";$("btnConfirm").textContent="Sign in";}
+  if(th&&signingIn){$("confirmBox").querySelector("p").textContent=launched()?"Press the button to sign in and open your signature.":"Press the button to sign in and open your sign-up.";$("btnConfirm").textContent="Sign in";}
   var verified=th?new Promise(function(done){
         var box=$("confirmBox"),b=$("btnConfirm");box.hidden=false;document.body.classList.add("confirming");
         function go(){b.disabled=true;b.textContent="Confirming";
@@ -3624,10 +3752,129 @@ else{
   }).then(function(c){if(c){applyEntry(c);loadBoard();if(signedNow||(th&&S.verified&&!signingIn&&S.signedLetter))setTimeout(signMoment,200);else if(th&&S.verified&&!signingIn)setTimeout(thankYou,300);
       else if(th&&signingIn)setTimeout(function(){$("helpHere").scrollIntoView({block:"start",behavior:CALM?"auto":"smooth"});},300);}
     /* signed in, but that address has no sign-up (it was removed, say) */
-    else if(th&&signingIn){var n=$("signinNote");n.textContent="You're signed in, but we couldn't find a sign-up for that email. Add your voice above to make one.";n.hidden=false;}});
+    else if(th&&signingIn){var n=$("signinNote");n.textContent=launched()?"You're signed in, but we couldn't find a signature for that email. Sign the letter above.":"You're signed in, but we couldn't find a sign-up for that email. Add your voice above to make one.";n.hidden=false;}});
 }
 })();
 </script>
 <!-- dark only for now: the light-mode switch is gone (its light colours stay in the CSS, unused) -->
+<script>/* try (April, 2026-12-09), local only: a small panel to pick the accent and star colours */
+(function(){if(!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)||window.top!==window)return;var R=document.documentElement,K="ofsTryCols",v={};try{v=JSON.parse(localStorage.getItem(K)||"{}");}catch(e){}
+function hex(n){return getComputedStyle(R).getPropertyValue(n).trim();}
+function put(n,c){R.style.setProperty(n,c);if(n==="--accent"){R.style.setProperty("--c1",c);var m=/^#(..)(..)(..)$/.exec(c);if(m)R.style.setProperty("--tint","rgba("+parseInt(m[1],16)+","+parseInt(m[2],16)+","+parseInt(m[3],16)+",.14)");}}
+Object.keys(v).forEach(function(n){put(n,v[n]);});
+var p=document.createElement("div");p.style.cssText="position:fixed;right:14px;bottom:14px;z-index:60;display:flex;gap:10px;align-items:center;padding:7px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--pop);font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)";
+[["--accent","Accent"],["--star","Stars"]].forEach(function(a){var l=document.createElement("label"),i=document.createElement("input");l.style.cssText="display:flex;gap:6px;align-items:center;cursor:pointer";l.textContent=a[1];i.type="color";i.value=(v[a[0]]||hex(a[0])).toLowerCase();i.style.cssText="width:26px;height:22px;padding:0;border:0;background:none;cursor:pointer";
+  i.addEventListener("input",function(){put(a[0],i.value);v[a[0]]=i.value;localStorage.setItem(K,JSON.stringify(v));});l.appendChild(i);p.appendChild(l);});
+/* try (April, 2026-12-09): accent swatches that sit well with the gold, and the border looks for the sharing sections */
+p.style.flexWrap="wrap";p.style.maxWidth="min(560px,calc(100vw - 28px))";p.style.justifyContent="flex-end";
+var L="ofsTryLook",lk={};try{lk=JSON.parse(localStorage.getItem(L)||"{}");}catch(e){}
+function pick(label,attr,opts){var l=document.createElement("label"),se=document.createElement("select");l.style.cssText="display:flex;gap:6px;align-items:center";l.textContent=label;se.style.cssText="font:inherit;letter-spacing:.04em;text-transform:none;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:5px;padding:3px 4px";
+  opts.forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1];se.appendChild(e);});se.value=lk[attr]||"";if(lk[attr])R.setAttribute(attr,lk[attr]);
+  se.addEventListener("change",function(){if(se.value)R.setAttribute(attr,se.value);else R.removeAttribute(attr);lk[attr]=se.value;localStorage.setItem(L,JSON.stringify(lk));});l.appendChild(se);p.appendChild(l);}
+pick("Sharing borders","data-bandlook",[["","Gold rule (now)"],["thick","Double gold rule"],["dotted","Dotted gold rule"],["rails","Rule above and below"],["gold","Gold box"],["round","Gold box, rounded"],["double","Double gold frame"],["dashed","Dashed gold"],["corners","Gold corners only"],["left","Gold bar on the left"],["box","Thin grey box"],["ink","Black box"],["none","No border"]]);
+pick("Pill","data-pill",[["","Gold frame (now)"],["single","Single gold line"],["goldline","Gold outline, round"],["line","Accent outline, round"],["fill","Accent, square"],["round","Accent, round"],["ink","Black"],["gold","Gold"],["text","Underline only"],["bar","Bar along the bottom"],["aframe","Accent: double frame"],["asq","Accent: outline, square"],["athick","Accent: heavy outline, round"],["asoft","Accent: soft tint, round"],["asoftline","Accent: soft tint with outline"],["aring","Accent: filled with a ring"],["aringround","Accent: filled with a ring, round"],["agold","Accent: filled, gold ring"],["agoldround","Accent: round, gold edge"],["acaps","Accent: small capitals, round"],["acapssq","Accent: small capitals, soft corners"],["atext","Accent: underline only"],["abar","Accent: bar along the bottom"],["abarline","Accent: bar, outline only"]]);
+pick("Buttons","data-btnlook",[["","Filled (now)"],["line","Outlined, accent"],["gold","Outlined, gold"]]);
+pick("Pill extras","data-cuelook",[["","None"],["star","With a star"],["caps","Small capitals"],["goldtext","Gold italic words"],["thick","Heavier line"],["dcapsule","Double line, round"],["inkgold","Black with gold frame"],["corner","In the corner"]]);
+var sw=document.createElement("span");sw.style.cssText="display:flex;gap:5px;align-items:center";sw.appendChild(document.createTextNode("With gold"));
+[["#4A72C8","Blue (now)"],["#1F3A6E","Navy"],["#16324F","Midnight"],["#1F6F78","Teal"],["#2F5D50","Forest green"],["#8C2F39","Oxblood"],["#5B3A6B","Plum"],["#1B1B1F","Ink black"]].forEach(function(c){var b=document.createElement("button");b.type="button";b.title=c[1]+" "+c[0];b.setAttribute("aria-label",c[1]);b.style.cssText="width:18px;height:18px;padding:0;border:1px solid var(--line2);border-radius:50%;cursor:pointer;background:"+c[0];
+  b.addEventListener("click",function(){put("--accent",c[0]);v["--accent"]=c[0];localStorage.setItem(K,JSON.stringify(v));var i=p.querySelector('input[type="color"]');if(i)i.value=c[0].toLowerCase();});sw.appendChild(b);});p.appendChild(sw);
+var x=document.createElement("button");x.type="button";x.textContent="Reset";x.style.cssText="font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0";x.addEventListener("click",function(){localStorage.removeItem(K);localStorage.removeItem("ofsTryLook");location.reload();});p.appendChild(x);
+document.body.appendChild(p);})();</script>
+<!-- April, 2026-12-09: "Slide" on computers after the release. The page opens with the title on top and the letter shown
+     larger in the middle of the screen, the sign button under it; scrolling shrinks the letter into its usual place on the
+     left (it is only scaled, so its lines never re-wrap) and slides the map and counts in from the right. The end of the
+     scroll is the page exactly as it is laid out, so the spacing between title, letter and map is unchanged.
+     Off on phones, with reduced motion, before the release, on the Interest/Results tabs and during the release reveal. -->
+<style>
+@media (min-width:921px){
+  body.slide .banner{overflow:clip}
+  body.slide .banner>.wrap{position:sticky;top:var(--slhh,46px)}
+  body.slide #sigLetter{transform-origin:0 0;will-change:transform;position:relative;z-index:2;background:var(--bg)}
+  body.slide #voiceSlot{position:relative;z-index:3;will-change:transform}
+  body.slide .banner .hero,body.slide #sigSign{will-change:transform,opacity}
+  .slcue{position:absolute;left:0;right:0;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);pointer-events:none;z-index:2}
+}
+</style>
+<script>
+(function(){
+  var mq=matchMedia("(min-width:921px)"),rm=matchMedia("(prefers-reduced-motion: reduce)");
+  var B=document.querySelector(".banner"),W=B&&B.querySelector(".wrap"),L=document.getElementById("sigLetter"),V=document.getElementById("voiceSlot"),
+      H=B&&B.querySelector(".hero"),S=document.getElementById("sigSign"),T=document.querySelector(".sigtitle"),D=document.querySelector(".sigview>.sigdesc");
+  if(!B||!W||!L||!V||!H||!T)return;
+  var bc=document.body.classList,on=false,spacer,cue,hh=46,raf=0,pc=-1,pt=0,last=0,GAP=40,BG=44,n,v,t,s0=1,x0=0,y0=0,tw=null,quiet=false,lastW=0,lastY=0,dir=1,idleT=0;
+  function want(){return mq.matches&&!rm.matches&&bc.contains("launched")&&!bc.contains("inttab")&&!bc.contains("relin")&&!bc.contains("relhold");}
+  function cl(x){return x<0?0:x>1?1:x;}
+  function ease(t){return .3*t+.7*t*t*t*(t*(t*6-15)+10);} /* mostly smootherstep, with a little straight line so it starts moving at once */
+  function rel(el){var a=el.getBoundingClientRect(),b=W.getBoundingClientRect();return{l:a.left-b.left,t:a.top-b.top,w:a.width,h:a.height};}
+  function run(){return Math.round(innerHeight*1.35);}
+  function start(){
+    on=true;hh=(document.querySelector("header")||{offsetHeight:46}).offsetHeight;document.body.style.setProperty("--slhh",hh+"px");
+    spacer=document.createElement("div");spacer.style.cssText="pointer-events:none";B.appendChild(spacer);
+    cue=document.createElement("div");cue.className="slcue";cue.textContent="Scroll to see who is signing";W.appendChild(cue);
+    bc.add("slide");measure();pc=-1;paint();
+  }
+  function stop(){
+    on=false;bc.remove("slide");[spacer,cue].forEach(function(x){if(x&&x.parentNode)x.parentNode.removeChild(x);});
+    [L,V,H,S,D].forEach(function(x){if(x){x.style.transform="";x.style.opacity="";}});T.style.removeProperty("--rulea");
+  }
+  /* where everything sits in the page's own layout, and how large the letter can start: as large as fits, title and button included */
+  function measure(){
+    if(!on)return;var lt=L.style.transform,vt=V.style.transform;L.style.transform=V.style.transform="";
+    n=rel(L);v=rel(V);t=rel(T);var ra=getComputedStyle(T,"::after"),rh=ra.display==="none"?0:(parseFloat(ra.height)||0)+(parseFloat(ra.marginTop)||0);
+    var Ww=W.clientWidth,top0=t.t+t.h-rh+GAP,avail=(innerHeight-hh)-top0-(v.h+BG)-110; /* clear of the pills along the bottom of the screen */
+    s0=Math.max(.8,Math.min((Math.min(1000,Ww-56))/n.w,avail/n.h,1.6));x0=(Ww-n.w*s0)/2;y0=top0;
+    L.style.transform=lt;V.style.transform=vt;spacer.style.height=run()+"px";
+  }
+  /* the scroll sets a target; the drawing glides toward it, so wheel steps come out as one smooth motion */
+  function target(){return cl((scrollY-Math.max(0,B.getBoundingClientRect().top+scrollY-hh))/(run()*.85));}
+  function tick(now){
+    raf=0;if(!on)return;var dt=last?Math.min(64,now-last):16;last=now;pt=target();
+    if(pc<0||tw)pc=pt;else pc+=(pt-pc)*(1-Math.exp(-dt/180));
+    if(Math.abs(pt-pc)<.0005)pc=pt;
+    paint(pc);if(pc!==pt)raf=requestAnimationFrame(tick);else last=0;
+  }
+  function paint(p){
+    if(!on)return;if(p==null)p=pc<0?target():pc;var e=ease(p),k=1-e;
+    var sc=s0+(1-s0)*e,dx=(x0-n.l)*k,dy=(y0-n.t)*k;
+    L.style.transform=p>=1?"":"translate("+dx.toFixed(2)+"px,"+dy.toFixed(2)+"px) scale("+sc.toFixed(4)+")";
+    /* the button sits under the large letter, centred, then goes back to its usual place */
+    var gx=((W.clientWidth-v.w)/2-v.l)*k,gy=(n.t+dy+n.h*sc)+BG*k+(v.t-n.t-n.h)*e-v.t;
+    V.style.transform=p>=1?"":"translate("+gx.toFixed(2)+"px,"+gy.toFixed(2)+"px)";
+    var m=cl((e-.15)/.85);H.style.opacity=Math.max(.004,m); /* never quite 0, so the map is already drawn when the glide starts (no stall on the first frame) */H.style.transform=m<1?"translateX("+((1-m)*120).toFixed(1)+"px)":"";
+    if(S)S.style.opacity=Math.max(.004,m);
+    /* the gold rule and the description come in as the letter makes room for them */
+    var q=cl((e-.35)/.5);T.style.setProperty("--rulea",Math.max(.004,q).toFixed(3));if(D){D.style.opacity=Math.max(.004,q);D.style.transform=q<1?"translateY("+((1-q)*10).toFixed(1)+"px)":"";}
+    cue.style.top=(innerHeight-hh-34)+"px";cue.style.opacity=1-cl(p*4);
+  }
+  function req(){if(on&&!raf)raf=requestAnimationFrame(tick);}
+  /* free scrolling (April, 2026-12-09): the page is never held. The wheel and trackpad scroll it normally and the slide
+     follows with a little weight (see tick). If you stop part-way between the full letter and letter-and-map, the page
+     drifts gently on to the side you were heading for; any new scroll, key or touch takes over at once. */
+  function endY(){return Math.round(Math.max(0,B.getBoundingClientRect().top+scrollY-hh)+run()*.85);}
+  var cur=0,tgt=0,tl=0;
+  function halt(){if(tw){cancelAnimationFrame(tw.id);tw=null;}}
+  function drift(to){halt();tgt=to;tw={id:0};cur=scrollY;tl=performance.now();
+    (function step(now){var dt=Math.min(64,Math.max(0,now-tl));tl=now;cur+=(tgt-cur)*(1-Math.exp(-dt/220));
+      if(Math.abs(tgt-cur)<.5){window.scrollTo({top:tgt,behavior:"instant"});req();tw=null;return;}
+      window.scrollTo({top:cur,behavior:"instant"});req();tw.id=requestAnimationFrame(step);})(tl);}
+  ["wheel","touchstart","keydown","mousedown"].forEach(function(n){addEventListener(n,halt,{passive:true});});
+  addEventListener("scroll",function(){if(!on||tw)return;var y=scrollY;dir=y>lastY?1:y<lastY?-1:dir;lastY=y;clearTimeout(idleT);
+    idleT=setTimeout(function(){if(tw||!on)return;var E=endY(),y=scrollY;if(y>2&&y<E-2)drift(dir>0?E:0);},350);},{passive:true});
+  function theme(){var R=document.documentElement,l=bc.contains("launched");if(l!==(R.getAttribute("data-theme")==="light")){if(l)R.setAttribute("data-theme","light");else R.removeAttribute("data-theme");}}
+  function sync(){theme();var w=want();if(w&&!on)start();else if(!w&&on)stop();}
+  addEventListener("scroll",req,{passive:true});
+  addEventListener("resize",function(){sync();if(on){measure();paint();}});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(on){measure();paint();}});
+  sync();
+  if(!rm.matches&&L.animate&&performance.now()<8000){var tries=0;(function fade(){
+    if(bc.contains("launched")&&!bc.contains("relin")&&!bc.contains("relhold")){/* the frame is there at once; the words come in a moment later, one paragraph after another, slowly enough to see */
+      /* the letter is plain text with a spacer between paragraphs: each run of text gets its own span so it can fade on its own */
+      [].slice.call(L.childNodes).forEach(function(t){if(t.nodeType===3&&t.textContent.trim()){var w=document.createElement("span");w.className="lfadep";L.insertBefore(w,t);w.appendChild(t);}});
+      var ps=L.querySelectorAll(".lfadep");if(!ps.length)ps=L.children;
+      [].forEach.call(ps,function(c,i){c.animate([{opacity:0},{opacity:1}],{duration:1600,delay:600+i*450,easing:"cubic-bezier(.45,0,.25,1)",fill:"backwards"});});return;}
+    if(++tries<20)setTimeout(fade,100);})();}
+})();
+</script>
 </body>
 </html>

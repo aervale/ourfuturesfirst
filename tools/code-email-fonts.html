@@ -35,15 +35,17 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:32px 0 4px}
 .name{font-weight:700;font-size:15px}
 .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .tag.all{color:var(--ok)}.tag.apple{color:var(--warn)}.tag.cur{color:var(--red)}
-.codebox{align-self:center;padding:18px 30px 18px 40px;border-radius:10px;background:var(--fill);font-size:40px;line-height:44px;letter-spacing:10px;color:var(--red);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;max-width:100%;overflow-x:auto}
+.codebox{align-self:center;padding:4px 0 4px 10px;font-size:40px;line-height:44px;letter-spacing:10px;color:var(--red);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;max-width:100%;overflow-x:auto}
 .note{font-size:13px;color:var(--mute);margin:0}
+.eh{font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:28px;margin:0;color:var(--ink)}
+.el{font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:22px;margin:0;color:#33333A}
 .stack{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--faint);margin:0;overflow-wrap:anywhere}
-@media (max-width:420px){.codebox{font-size:32px;letter-spacing:7px;padding:14px 18px 14px 25px}}
+@media (max-width:420px){.codebox{font-size:32px;letter-spacing:7px;padding:4px 0 4px 7px}}
 </style>
 
 <div class="page">
   <h1>Which font for the code?</h1>
-  <p class="lede">Each card draws the code the way the confirmation email does: 40px, spaced out, in the site's red on the soft fill. The first group works in every mail app. The second only shows in Apple Mail and the iPhone Mail app; Gmail and Outlook fall back to the font named underneath.</p>
+  <p class="lede">Each card draws the code the way the new confirmation email does: under "Thanks for signing!", 40px, spaced out, in the site's red, with no fill behind it. The first group works in every mail app. The second only shows in Apple Mail and the iPhone Mail app; Gmail and Outlook fall back to the font named underneath.</p>
 
   <div class="bar">
     <label for="codeIn">Code <input type="text" id="codeIn" value="482913" maxlength="6" inputmode="numeric"></label>
@@ -61,7 +63,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:32px 0 4px}
 
 <script>
 var SAFE=[
-  ["Helvetica / Arial","'Helvetica Neue',Helvetica,Arial,sans-serif","In use now",1],
+  ["Helvetica / Arial","'Helvetica Neue',Helvetica,Arial,sans-serif","",0],
   ["Arial","Arial,Helvetica,sans-serif","",0],
   ["Verdana","Verdana,Geneva,sans-serif","Wide and very clear at small sizes",0],
   ["Tahoma","Tahoma,Verdana,sans-serif","Narrower than Verdana",0],
@@ -69,7 +71,7 @@ var SAFE=[
   ["Georgia","Georgia,'Times New Roman',serif","The email's own text font; its 3, 4, 5, 7 and 9 drop below the line",0],
   ["Times New Roman","'Times New Roman',Times,serif","",0],
   ["Courier New","'Courier New',Courier,monospace","Typewriter look, thin strokes",0],
-  ["Menlo / Consolas","Menlo,Consolas,'Courier New',monospace","Code-style digits, every one the same width",0]
+  ["Menlo / Consolas","Menlo,Consolas,'Courier New',monospace","In use now. Code-style digits, every one the same width",1]
 ];
 var WEB=[
   ["Nunito Sans","'Nunito Sans',Helvetica,Arial,sans-serif","The site's body font","Helvetica / Arial"],
@@ -85,6 +87,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function card(name,stack,note,tagText,tagCls,now){
   var c=el("div","card"+(now?" now":"")),h=el("div","head");
   h.appendChild(el("span","name",name));h.appendChild(el("span","tag "+tagCls,tagText));c.appendChild(h);
+  c.appendChild(el("p","eh","Thanks for signing!"));c.appendChild(el("p","el","Confirm your email by typing this code on the site."));
   var b=el("div","codebox");b.style.fontFamily=stack;b.dataset.code="1";c.appendChild(b);
   if(note)c.appendChild(el("p","note",note));
   c.appendChild(el("p","stack",stack.replace(/'/g,"")));return c;}
