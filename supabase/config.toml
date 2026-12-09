@@ -382,7 +382,8 @@ s3_access_key = "env(S3_ACCESS_KEY)"
 # Configures AWS_SECRET_ACCESS_KEY for S3 bucket
 s3_secret_key = "env(S3_SECRET_KEY)"
 
-# Sent to an address that already has an account: someone signing in from another browser (and admins signing in).
+# Sent to an address that already has an account. Since 2026-12-04 only admins signing in on admin.html get it
+# (the main page's Sign in sends a code), so it is worded for the admin page.
 # The first email, when a student submits the interest form, is the confirmation template below.
 [auth.email.template.magic_link]
 subject = "Your sign-in link for Our Futures First"

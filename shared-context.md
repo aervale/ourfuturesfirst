@@ -49,6 +49,23 @@ that makes it true.
 - 2026-12-09 David: the launch email link no longer signs on page load. The page shows a fixed "Sign the letter"
   button (`sigPerson`, `#sigTap`) and only a real click signs, because Microsoft's mail scanner opens links in a real
   browser and moves the mouse but never clicks.
+- 2026-12-09 David: the link card (what a text message or post shows for the site's address) is `og.png?v=8`: the light page with "Sign the student open letter on AI.", the starred map and a strip of university names; its title is "Students at 100+ universities are calling for safer AI. Add your name." The tags live twice, in `index.html` and in `functions/_middleware.js`: change both and bump `?v=` so apps fetch the new picture. The descriptions were left as they were.
+- 2026-12-08 April (evening): "Help us spread the word" on the live page is the launch-day draft's share section,
+  brought over on its own (nothing else from `release-day`): the organize offer as a gold-barred strip, then three
+  outlined sections, "1. Join the community", "2. Share your link", "3. Post a story", each numbered title centred on
+  the top line of its outline (layout "F4": 1px outline at 20% of `--ink`, `.band>.blab` pulled up over it with
+  `background:var(--bg)`). The CSS and markup are copied line for line from `release-day` (48e992e) so the merge
+  tomorrow sees the same text. `#statSide` and `#reachRows` are in the markup but stay empty and hidden on main (their
+  script is launch-day only). `buildForm()` no longer moves `#dscAfter` into `#spread`: it lives in the first section.
+  Pitfall: `#bandDsc` has its own padding rule in the desktop media query, so a rule that resets `.band` padding must
+  name `#bandDsc` too.
+  Later the same evening: in "2. Share your link" the reach numbers open the box, above the personal link, and are
+  larger on computers (52px number). The story cards on main stay at 126px; `release-day` has them at 154px (April
+  chose not to bring that to main), so expect that one difference in `#storyFan` when merging.
+- 2026-12-09 April: `assets/email/poll-<id>.png` (six files) are the pie charts the launch email shows under "Poll
+  results". They are on main ahead of the launch so the email's pictures load; nothing on the page uses them. Drawn
+  from the live counts on 2026-12-09 (PIL, 240px, colours red/gold/black/grey in the page's answer order); redraw
+  before the send if the poll has moved.
 - 2026-12-08 David: the admin page's Sharing tab opens with "From visit to sharing", a Sankey drawn in admin.html
   (`renderFlow`, no migration): new visitors by the first way they arrived, the part that signed up, and how those
   sign-ups shared onward (share-button presses, invitation emails sent, or the channel someone joined through their link
@@ -542,11 +559,40 @@ that makes it true.
 - **Writing style:** say "university", not "school"; U.S. only; no middle dot (U+00B7) anywhere on the site or admin page.
 - **Bot voice** (2026-11-29, David): friendly and casual, with contractions ("couldn't", "you're"), sentences joined with "since" or "so" rather than chopped short, "we" for the core team. No stiff "could not" or "There is nothing more to do".
 
+- **Bulk email takes the site down if it goes out at once** (2026-12-08, David's session). The reminder went to 664
+  people inside one minute (seven `send_reminder_emails` calls in a row). The email service reported about 1,300
+  events in the same seconds, and university mail systems opened the links in every copy to check them (about 2,000
+  page requests in 20 seconds, nearly all from Microsoft, Amazon and Cisco addresses). The backend's 20 database
+  connections ran out and the page showed 0 people for two minutes (20:06:37 to 20:08:43 UTC). The database itself
+  was fine. So: **never call a `send_*_emails` function in a loop.** Start it with
+  `select public.mail_drip_start('launch')` (migrations `mail_pacing`, `mail_pacing_rate`): first batch now, then a
+  batch every 30 seconds by itself until nobody is left. Speed is per minute: the launch goes at 200 a minute (David,
+  for 2026-12-09; the fastest there is, about three minutes for 600 people), anything else at 100;
+  `mail_drip_start('launch', 100)` to give another. `mail_drip_status()`, `mail_drip_stop('launch')`.
+  A new kind of bulk email needs a line in `mail_drip_sender()` (and in `mail_drip_rate()` for its own speed).
+- **Mail scanners move the mouse** (measured 2026-12-09 with a temporary probe page, since removed): Microsoft's
+  link scanner opened 3 of 3 test emails within 35 seconds in a real 1920x1080 Chrome, fired trusted
+  mousemove/pointermove within half a second and ran 40-second timers after 2 seconds, but fired no click,
+  pointerdown, touch, key or scroll. Anything a link in an email does must wait for a click, tap or key, never for
+  load, mouse movement or a timer.
+- **The page keeps the last counts it saw** (`off_board_v1` in the browser, 2026-12-08). If `board()` cannot be
+  reached, a returning visitor sees those, not 0, and the page keeps asking (3 s, 6 s, 12 s... up to 30 s). A
+  first-time visitor still sees 0 until it answers. **If `board()`'s shape changes, change `BOARD_KEY`'s number in
+  `index.html`** so an old copy is never drawn by new code.
+
 ## Open
 
-- 2026-11-30 David: paste `supabase/templates/signin.html` into the Supabase dashboard (Authentication > Emails >
-  Magic Link), subject "Your sign-in link for Our Futures First". For now, only admin sign-in still uses that email
-  (the main page's Sign in sends a code since 2026-12-04), so until then admin sign-in gets the old wording.
+- 2026-12-08 David's session: live since 20:46 UTC and on `main`: migrations `mail_pacing` and `mail_pacing_rate`,
+  `resend-webhook` v4 (tries once more after one to four seconds when the database is busy), the page keeping its
+  last counts. No bulk email has been started; David: send nothing before the launch. The launch email is started
+  with `select public.mail_drip_start('launch')` once the `launch` migration is live.
+- Live has a migration `reminder_email` (2026-12-08 20:05 UTC) whose file is not on `main`.
+
+- 2026-12-08 David: the admin sign-in email (Supabase dashboard, Authentication > Emails > Magic link or OTP) is now
+  `supabase/templates/signin.html`, worded for the admin page: subject "Your sign-in link for Our Futures First", button
+  "Sign in". Saved live 2026-12-08 20:46 UTC. Before, it had the sign-up wording ("Count my answers"), which made David
+  miss three sign-in emails. Only admins get this email. The link opens the main page, where one more button has to be
+  pressed. Change the file and the dashboard together.
 
 - Should joining Discord need a confirmed sign-up on the site? Today any U.S. university email gets in, and
   people who have not signed are pointed to the site.
@@ -899,3 +945,22 @@ that makes it true.
 - 2026-12-09 April (pushed to `release-day`, ~2:45pm ET): after launch the site and sign-in speak of signing, not interest/sign-up: "Edit or remove your signature", "Someone else who'd sign?", sign-in window ("the university email you signed with… opens your signature"), "Signed as", remove/wrong-email/already-signed/invite-skip notes, About plan + help copy (launch-day section is prelaunch-only), "Who has signed", footer "collecting signatures", timeline "Spread the word". Pre-launch wording is unchanged (`.prelaunch`/`.postlaunch` spans or `launched()`). The migration `20261209200000_confirm_code_email_signing.sql` also rewords the sign-in code email ("open your signature"); still NOT applied to live. Restored `body:not(.launched) #letter{display:none}` (the draft had dropped it).
 - 2026-12-09 April (~2:55pm ET): APPLIED TO LIVE `20261209200000_confirm_code_email_signing` (recorded in schema_migrations under that version/name): confirmation-code email "Thanks for signing!" / "Confirm your email by typing this code on the site.", sign-in code email "open your signature"; both codes in Arial (Arial,Helvetica,sans-serif), no fill behind the code. Also committed to `release-day`: the afternoon launch-email file `20261208210000_launch.sql` (shorter opening, plain margins, no Instagram line; still NOT applied to live, the release order owns that) and `20261208200500_reminder_email.sql` (already on live, file was uncommitted). Not pushed on purpose: `_*.html`/`_mock/` scratch pages, `social/`, `tools/eclipse-post.html`, and `assets/email/poll-*.png` (release-day has newer pie images; the afternoon launch email no longer uses them).
 - About copy for release (David, 2026-12-09, from the "About Page" tab of his planning doc): "Our plan" is now "Timeline" in past tense (the `#plan` id is kept), new Who are we and pacing text (heading now "…stopping AI from automating its own development?"; the aistatement sentence is gone, the graduation chart stays), "What happens on launch day?" removed, and the information paragraph no longer mentions poll answers. "on Discord" in the first paragraph has a hover card (`#dpv`, `.dcard`, computers only; on phones it is a plain link) in the same box as the "total downstream" note; its member count is Discord's own, asked for on first open. The "total downstream" note now ends "and so on."
+
+- 2026-12-08 April: letter wording changed again the same day: "casts a shadow over this future" and "We demand the U.S. government lead a global agreement preventing AI from automating its own development." Story tool "From the letter" follows.
+- 2026-12-08 April: SEO. The page title is "Our Futures First: Student Open Letter for Safer AI"; index.html carries a JSON-LD block (WebSite + Organization, Instagram and X in sameAs) after the canonical link. `robots.txt` and `sitemap.xml` are in the repo root and in the middleware SITE and OPEN lists; update the sitemap's lastmod when the page changes a lot. Cloudflare adds its own content-signal lines to robots.txt. Google Search Console is verified by DNS; Bing Webmaster Tools was imported from it. On launch day, request indexing of https://ourfuturesfirst.org/ in both.
+- Stories and posters (April, 2026-12-09): `main` now has the launch-day story set and posters ahead of the launch
+  merge. Stories offered: dawn-dust, night-quad, teal-dust, campus-star, map-blue ("map-light", "map-dark" and
+  "misty-quad" are no longer offered but still drawn by id). `map-blue` puts a star on a painted map for every university
+  on the live board and prints "N students at M universities". Posters offered: megaphone, earth, stars (the yellow
+  "bold" stays in `assets/poster.js` for tools/ only). `release-day` has the same files, so the merge should be clean.
+- 2026-12-09 David: a fourth campus poster, "The letter" (`letter`, last in the poster window, which now shows four
+  across). It is the site's dark page with the whole letter, "680+ signups", "100+ U.S. universities", a plain gold
+  star and a "Sign the letter" button. Unlike April's Canva posters it is drawn in code: `tools/poster-letter.html`
+  is the source and `assets/poster-letter.webp` (3060 x 3960, QR box left empty) is its export; `assets/poster.js`
+  draws the signer's own QR code into the box as for the others. Pitfall: the letter wording and the two counts are
+  baked into the picture, so when either changes, edit the tools page, export again (steps in its first comment) and
+  bump `poster.js?v=`. `release-day` does not have this yet: its merge needs `poster.js?v=8` and the four-column
+  `#poster .pair` rule from `main`.
+- 2026-12-09 David: the About page no longer says "You can optionally attach a public comment to your signature."
+  (`index.html` on `main`; the comment box is gone from the page). Pitfall: `release-day` still has this sentence in
+  its About text, so drop it there too or it comes back at the launch merge.

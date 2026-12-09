@@ -16,25 +16,25 @@ const DAYS = 30;
 const GATED = false;
 
 // The paths the site serves. "/admin" and "/index" are how Cloudflare Pages names the .html pages.
-const SITE = new Set(["/", "/index", "/index.html", "/admin", "/admin.html", "/config.js", "/og.png"]);
+const SITE = new Set(["/", "/index", "/index.html", "/admin", "/admin.html", "/config.js", "/og.png", "/robots.txt", "/sitemap.xml"]);
 const siteFile = (path) => SITE.has(path) || /^\/assets\/[A-Za-z0-9_.\/-]+$/.test(path);
 
 // Shown without the password, so a link sent in a message (iMessage, WhatsApp, Slack, Discord) still gets its
 // picture and title. Keep these in step with the <meta> tags at the top of index.html.
-const OPEN = new Set(["/og.png", "/assets/star.svg", "/assets/favicon.svg"]);
+const OPEN = new Set(["/robots.txt", "/sitemap.xml", "/og.png", "/assets/star.svg", "/assets/favicon.svg"]);
 const PREVIEW = `<meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Futures First">
-<meta property="og:title" content="Join students nationwide shaping an open letter for safer AI.">
+<meta property="og:title" content="Students at 100+ universities are calling for safer AI. Add your name.">
 <meta property="og:description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it. Open to anyone at a U.S. university.">
-<meta property="og:image" content="https://ourfuturesfirst.org/og.png?v=7">
+<meta property="og:image" content="https://ourfuturesfirst.org/og.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A gold compass star beside the words: One letter. Every campus. Our voice on the future of AI.">
+<meta property="og:image:alt" content="A map of the United States with a gold star on each university, beside the words: Sign the student open letter on AI.">
 <meta property="og:url" content="https://ourfuturesfirst.org/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Join students nationwide shaping an open letter for safer AI.">
+<meta name="twitter:title" content="Students at 100+ universities are calling for safer AI. Add your name.">
 <meta name="twitter:description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it.">
-<meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=7">
+<meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=8">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=gold">`;
 
 function notFound() {

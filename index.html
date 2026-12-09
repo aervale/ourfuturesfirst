@@ -4,22 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Our Futures First</title>
+<title>Our Futures First: Student Open Letter for Safer AI</title>
 <meta name="description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it. Open to anyone at a U.S. university.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Join students nationwide shaping an open letter for safer AI.">
+<meta property="og:title" content="Students at 100+ universities are calling for safer AI. Add your name.">
 <meta property="og:site_name" content="Our Futures First">
 <meta property="og:description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it. Open to anyone at a U.S. university.">
-<meta property="og:image" content="https://ourfuturesfirst.org/og.png?v=7">
+<meta property="og:image" content="https://ourfuturesfirst.org/og.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A gold compass star beside the words: One letter. Every campus. Our voice on the future of AI.">
+<meta property="og:image:alt" content="A map of the United States with a gold star on each university, beside the words: Sign the student open letter on AI.">
 <meta property="og:url" content="https://ourfuturesfirst.org/">
 <link rel="canonical" href="https://ourfuturesfirst.org/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://ourfuturesfirst.org/#website","name":"Our Futures First","alternateName":["OurFuturesFirst","Our Futures First student AI letter"],"url":"https://ourfuturesfirst.org/","publisher":{"@id":"https://ourfuturesfirst.org/#org"}},
+{"@type":"Organization","@id":"https://ourfuturesfirst.org/#org","name":"Our Futures First","url":"https://ourfuturesfirst.org/","logo":"https://ourfuturesfirst.org/og.png","description":"A network of U.S. university students shaping an open letter for safer AI.","email":"contact@ourfuturesfirst.org","sameAs":["https://www.instagram.com/ourfuturesfirst/","https://x.com/ourfuturesfirst"]}
+]}
+</script>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Join students nationwide shaping an open letter for safer AI.">
+<meta name="twitter:title" content="Students at 100+ universities are calling for safer AI. Add your name.">
 <meta name="twitter:description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it.">
-<meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=7">
+<meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=8">
 <link rel="icon" type="image/svg+xml" href="assets/favicon-star.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3705,7 +3711,21 @@ function loadSwitches(){if(!S.live||PLIVE){swShow();paintSupporters();return;}if
 /* around the release hour the switch is asked for every 10 seconds (every 30 otherwise), so the moment arrives promptly */
 setInterval(function(){if(!launched()&&Math.abs(RELEASE-Date.now())<600000)loadSwitches();},10000);
 function renderAll(){$("previewNote").hidden=S.live&&!PLIVE;paintSwitches();paintSupporters();paintSuggest();renderWidget();updateResults();renderAfter();}
-function loadBoard(){return sb.rpc("board").then(function(r){if(!r.error&&r.data){S.remote=r.data;renderAll();}else if(!S.remote.total)setTimeout(loadBoard,3000);});}
+/* The counts. Each good answer is also kept in this browser. If the backend cannot answer (2026-12-08: it showed
+   0 to everyone for two minutes), the page shows the last numbers this browser saw, not 0, and keeps asking:
+   after 3 s, 6 s, 12 s... up to 30 s, each a little off so a crowd does not ask in step.
+   BOARD_KEY: change the number when board()'s shape changes, so an old copy is never drawn by new code. */
+var BOARD_KEY="off_board_v1",boardFresh=false,boardTries=0;
+function keptBoard(){var b=null;try{b=JSON.parse(localStorage.getItem(BOARD_KEY)||"null");}catch(x){}
+  return b&&b.total>0&&Array.isArray(b.unis)&&Array.isArray(b.people)&&b.answers&&typeof b.answers==="object"?b:null;}
+function boardFailed(){
+  if(boardFresh)return; /* real numbers are showing; the 30-second refresh asks again */
+  if(!S.remote.total){var old=keptBoard();if(old){S.remote=old;try{renderAll();}catch(x){S.remote=EMPTY;renderAll();}}}
+  setTimeout(loadBoard,Math.min(30000,3000*Math.pow(2,boardTries++))*(0.7+Math.random()*0.6));}
+function loadBoard(){return sb.rpc("board").then(function(r){
+  if(r.error||!r.data){boardFailed();return;}
+  boardFresh=true;boardTries=0;S.remote=r.data;renderAll();
+  try{localStorage.setItem(BOARD_KEY,JSON.stringify(r.data));}catch(x){}},boardFailed);}
 buildForm();buildResults();showUni(null,false);route();paintShow();loadMap();
 if(PREVIEW||PLIVE){
   var pn=$("previewNote"),off=mk("button","link","Turn off preview");off.type="button";clear(pn);pn.appendChild(mk("b",null,PLIVE?"Preview with live data.":"Preview with sample data."));
