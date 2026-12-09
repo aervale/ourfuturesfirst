@@ -1013,7 +1013,9 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
    the word". The QR picture is off for now. The poster button has a fainter edge. */
 .sigshare .linkrow{display:flex;gap:8px;align-items:center}.sigshare #sigLink{flex:1 1 0;min-width:0;height:42px;font-family:var(--mono);font-size:.875rem}
 .sigshare .linkrow .btn{height:42px;flex:none}.sigshare #inInv3,.sigshare #btnInv3,.sigshare #btnCopy3,.sigshare #inv3Msg{display:none!important}
-#sigSign.sigdone{margin-bottom:64px}
+/* then (April, 2026-12-09): nothing under "Share to three friends!" at all; the words alone sit just above "Help us
+   spread the word" */
+.sigshare .linkrow{display:none!important}.sigdone .sigshare{margin-top:56px}#sigSign.sigdone{margin-bottom:0}
 #btnQr{display:none!important}
 .btn.psbtn{border-color:var(--line);box-shadow:none}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}

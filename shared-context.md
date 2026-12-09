@@ -840,3 +840,5 @@ that makes it true.
   still show on the list. Then "Share to three friends" beside the signature became the personal link with Copy, Share and Instagram too (`#sigLink`, `#sigCopy`, `#sigMore`), so the page now has NO visible email-invite box; `send_invites` is unused from the page, the boxes are only hidden.
 - QR (April, 2026-12-09): the QR picture beside Copy is hidden for now (`#btnQr{display:none}`); the code and window are
   still in the page.
+- Then (April, 2026-12-09): the whole row under "Share to three friends!" beside the signature is hidden too
+  (`.sigshare .linkrow`). Only the words remain, as a small gold label directly above "Help us spread the word".
