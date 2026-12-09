@@ -44,6 +44,8 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 3:20pm ET David: launch email text in a narrow centered 460px column, letter left-aligned, font Source
+  Serif 4 like the site's letter (Georgia where a mail app blocks web fonts); applied to live. Still NOT sent.
 - 2026-12-09 David (3:15pm ET): the launch email has no poll results and sets the letter like the site's (large gold
   quote marks top left and bottom right, justified text). APPLIED TO LIVE as `launch_email_no_poll_gold_quotes`
   (only `launch_email` replaced; it matches `20261208210000_launch.sql` in the repo, which now carries this version).
