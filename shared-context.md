@@ -44,6 +44,7 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 David: the link card (what a text message or post shows for the site's address) is `og.png?v=8`: the light page with "Sign the student open letter on AI.", the starred map and a strip of university names; its title is "Students at 100+ universities are calling for safer AI. Add your name." The tags live twice, in `index.html` and in `functions/_middleware.js`: change both and bump `?v=` so apps fetch the new picture. The descriptions were left as they were.
 - 2026-12-08 April (evening): "Help us spread the word" on the live page is the launch-day draft's share section,
   brought over on its own (nothing else from `release-day`): the organize offer as a gold-barred strip, then three
   outlined sections, "1. Join the community", "2. Share your link", "3. Post a story", each numbered title centred on
