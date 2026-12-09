@@ -47,7 +47,8 @@ that makes it true.
 - 2026-12-09 David (3:15pm ET): the launch email has no poll results and sets the letter like the site's (large gold
   quote marks top left and bottom right, justified text). APPLIED TO LIVE as `launch_email_no_poll_gold_quotes`
   (only `launch_email` replaced; it matches `20261208210000_launch.sql` in the repo, which now carries this version).
-  The header, button and link are still red `#A22C29`. The launch email is still NOT sent.
+  Colours (David, 3:15pm ET, applied to live): the Our Futures First label is gold `#C68A26`, the button and About
+  link are the site's blue `#4A72C8`; no red left. The launch email is still NOT sent.
 - 2026-12-09 David (3:11pm ET): LAUNCHED. APPLIED TO LIVE `20261208210000_launch.sql` (recorded in schema_migrations as
   `launch`, with the time it was applied as its version; every function body matches the file) and the page switch
   `launch` is on. The launch email has NOT been sent by this step (`select public.mail_drip_start('launch')` is still

@@ -165,7 +165,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- The launch email for one person (April's wording, 2026-12-08, reworded that evening: why they got it, the letter,
--- the button, then the thank-you with the counts; 12-09 3 PM David: no poll results, the letter set like the site's (big gold quote marks); revised again 2026-12-09, subject "[LETTER RELEASE]"; 12-09 afternoon: shorter opening, letter in plain margins, no Instagram line, About link, ruled-off poll results). p_site is where the links lead (the live site unless
+-- the button, then the thank-you with the counts; 12-09 3 PM David: no poll results, the letter set like the site's (big gold quote marks); 3:15 PM David: the Our Futures First label is gold #C68A26, the button and About link are the site's blue #4A72C8; revised again 2026-12-09, subject "[LETTER RELEASE]"; 12-09 afternoon: shorter opening, letter in plain margins, no Instagram line, About link, ruled-off poll results). p_site is where the links lead (the live site unless
 -- a test says otherwise). The counts are everyone confirmed who is not a test row: students rounded down to the
 -- nearest 50 ("Over 650 students"), universities exact.
 create or replace function public.launch_email(s signups, p_key uuid, p_site text default 'https://ourfuturesfirst.org') returns jsonb
@@ -196,7 +196,7 @@ begin
       '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">' || html_escape(p1) || '</div>' ||
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;"><tr><td align="center" style="padding:32px 16px;">' ||
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background:#FFFFFF;border-radius:10px;">' ||
-      '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;"><p style="' || pr || '">Our Futures First</p></td></tr>' ||
+      '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#C68A26;"><p style="' || pr || '">Our Futures First</p></td></tr>' ||
       '<tr><td style="padding:16px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p1) || '</p></td></tr>' ||
       '<tr><td style="padding:20px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
       '<td align="left" style="padding:0 28px;text-align:justify;' || f || 'font-size:17px;line-height:28px;color:#17171A;">' ||
@@ -204,10 +204,10 @@ begin
       '<p style="' || pr || '">' || html_escape(l1) || '</p><p style="margin:14px 0 0 0;">' || html_escape(l2) || '</p>' ||
       '<p style="margin:10px 0 0 0;height:34px;font-family:Georgia,serif;font-size:72px;line-height:72px;color:#C68A26;text-align:right;">”</p></td></tr></table></td></tr>' ||
       '<tr><td align="center" style="padding:28px 36px 0 36px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
-      '<td bgcolor="#A22C29" align="center" style="border-radius:4px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:240px;padding:20px 52px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:4px;text-align:center;">Click here to sign</a></td>' ||
+      '<td bgcolor="#4A72C8" align="center" style="border-radius:4px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:240px;padding:20px 52px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:4px;text-align:center;">Click here to sign</a></td>' ||
       '</tr></table></td></tr>' ||
       '<tr><td style="padding:28px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || '</p></td></tr>' ||
-      '<tr><td style="padding:14px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p4) || ' <a href="' || p_site || '/#about" style="color:#A22C29;">About page</a>.</p></td></tr>' || ph ||
+      '<tr><td style="padding:14px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p4) || ' <a href="' || p_site || '/#about" style="color:#4A72C8;">About page</a>.</p></td></tr>' || ph ||
       '<tr><td align="center" style="padding:24px 36px 32px 36px;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">' || html_escape(foot) || '</p></td></tr>' ||
       '</table></td></tr></table></body></html>');
 end $$;
