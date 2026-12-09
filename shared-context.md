@@ -1065,3 +1065,8 @@ that makes it true.
 - 2026-12-09 April: the redrawn "The letter" story above was taken back off the site at April's word ("unpush for
   now"); the story is as it was before it (`?v=22`). The redrawn version is kept in `_mock/story-set-try.js` on April's
   machine and in commit 91fdadb.
+- 2026-12-09 April: the redrawn "The letter" story is back on the site (`assets/story-set.js`). Slide 1: "SIGN OUR
+  STUDENT OPEN LETTER" (no star), the early sign-up map at 90%, "Students from 100+ universities helped to shape this
+  letter:" (`LDT`), then the sentence in gold quote marks (`L_FACT`; `|` forces a line break, `{…}` is bold). Slide 2:
+  the demand on the site's blue (`L_D1`, `L_D2`), with the tap line when there are two slides. Every slide has
+  OURFUTURESFIRST.ORG and its count at the foot (`letterFoot`). The tap line and slide 3's reason sit higher.

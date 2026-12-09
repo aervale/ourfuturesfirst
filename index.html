@@ -2044,7 +2044,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="assets/story.js?v=26"></script>
-<script src="assets/story-set.js?v=22"></script>
+<script src="assets/story-set.js?v=23"></script>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/poster.js?v=8"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
@@ -3257,7 +3257,7 @@ function paintStory(b){var many=Array.isArray(b),list=many?b:[b],two=list.length
   if(many)$("storyImg2").src=STORY_URLS[1];if(three)$("storyImg3").src=STORY_URLS[2];
   var bk=(window.STORY_BACKGROUNDS||[])[STORY.k]||{},L=window.STORY_LETTER||[],why="Why I signed. "+(STORY.quote||window.STORY_QUOTE||"");
   $("storyImg").alt=many?"Slide 1: "+(bk.alt||"Our Futures First."):"Our Futures First.";
-  $("storyImg2").alt=!many?"":bk.letter?"Slide 2: An open letter from students. "+(three?L.join(" "):L[0]||""):"Slide 2: "+why;
+  $("storyImg2").alt=!many?"":bk.letter?"Slide 2: Sign our student open letter. "+(L[1]||""):"Slide 2: "+why;
   $("storyImg3").alt=three?"Slide 3: "+why:"";
   var fr=$("story").querySelector(".frame");fr.classList.toggle("two",two);fr.classList.toggle("three",three);
   /* the reason box only when the reason is on a slide: the third slide of "The letter", or slide 2 of the older stories */
