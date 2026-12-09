@@ -757,3 +757,11 @@ that makes it true.
     three reach numbers sit above "Send it to three friends!".
   - Pitfall: `.fan button` cards are positioned absolutely, so lowering `#storyFan`'s min-height without shrinking
     the cards makes them overlap the Instagram button.
+- 2026-12-08 David (on `release-day`, local commit, not pushed): after launch the letter has its own **Letter** tab
+  (`#tabLetter`, `.postlaunch`) next to Interest. The Letter tab (`#letter`, or the bare address after launch, so the
+  launch email lands there) shows the title, the letter, the sign button and the signature; the Interest tab
+  (`body.inttab`) shows the "Join students nationwide signing an open letter" headline and explanation with the button
+  under them. `letterTab()`/`markTabs()` decide this; `placeVoice()` moves the button by tab; the launched grid CSS is
+  keyed on `body.launched:not(.inttab)`. Signing from the Interest tab jumps to the Letter tab for the signature.
+  The row under the button reads "Already signed? Sign in" after launch (still "signed up" before), and "Faculty or
+  staff? Endorse us" sits beside it whenever the letter is out: `supOn()` is now `faculty` switch OR `launched()`.

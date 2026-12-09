@@ -139,22 +139,24 @@ body:not(.launched) .postlaunch,body.launched .prelaunch{display:none!important}
 .sigview{margin-top:0}
 /* until the database has answered, nothing invites this person to sign up */
 body.sigwait #btnVoice,body.sigwait .signcue,body.sigwait .signrow{visibility:hidden}
-body:not(.launched) .sigview,body.launched .bhead>h1:not(.sigtitle),body.launched #letter{display:none}
+body:not(.launched) .sigview,body.inttab .sigview,body.launched:not(.inttab) .bhead>h1:not(.sigtitle),body.launched #letter{display:none}
+/* after launch the letter, the sign button and the signature have their own Letter tab; the Interest tab keeps the headline and the explanation (David, 2026-12-08) */
+body.launched:not(.inttab) .bhead>.sub{display:none}
 .voiceslot{display:flex;flex-direction:column;align-items:flex-start;margin-top:26px}.voiceslot:empty{display:none}
 .voiceslot .signrow{justify-content:flex-start}.voiceslot .signinnote{text-align:left}
-body.launched .bhead>.sub:not(.sub2){margin-top:36px}
+body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
 /* after launch the explanation, and the written signature once there is one, run under both the letter and the map */
-@media (min-width:921px){body.launched .banner .wrap{row-gap:0}
-  body.launched .bhead{display:contents}
+@media (min-width:921px){body.launched:not(.inttab) .banner .wrap{row-gap:0}
+  body.launched:not(.inttab) .bhead{display:contents}
   /* the map is centred on the letter's box, with the counts hanging under it */
-  body.launched .sigview{display:contents}
-  body.launched .sigview>*{grid-column:1}
-  body.launched .banner .hero{grid-column:2;grid-row:2;align-self:center;margin-top:26px}
-  body.launched:not(:has(#sigSign:not([hidden]))) .banner .hero .tally{position:absolute;top:100%;left:0;right:0}
-  body.launched .sigview>#sigSign{grid-column:1/-1}
-  body.launched .sigshare{max-width:none}
-  body.launched .sigtitle{grid-row:1}body.launched .sigletter{grid-row:2}body.launched .voiceslot{grid-row:3}body.launched .sigview>#sigSign{grid-row:4}
-  body.launched .bhead>.sub{grid-column:1/-1;max-width:none}}
+  body.launched:not(.inttab) .sigview{display:contents}
+  body.launched:not(.inttab) .sigview>*{grid-column:1}
+  body.launched:not(.inttab) .banner .hero{grid-column:2;grid-row:2;align-self:center;margin-top:26px}
+  body.launched:not(.inttab):not(:has(#sigSign:not([hidden]))) .banner .hero .tally{position:absolute;top:100%;left:0;right:0}
+  body.launched:not(.inttab) .sigview>#sigSign{grid-column:1/-1}
+  body.launched:not(.inttab) .sigshare{max-width:none}
+  body.launched:not(.inttab) .sigtitle{grid-row:1}body.launched:not(.inttab) .sigletter{grid-row:2}body.launched:not(.inttab) .voiceslot{grid-row:3}body.launched:not(.inttab) .sigview>#sigSign{grid-row:4}
+  body.launched:not(.inttab) .bhead>.sub{grid-column:1/-1;max-width:none}}
 .sigletter{margin:26px 0 0;padding:0;border:0;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--ink);text-align:left}
 .sigletter .lp{display:block;height:.9em}
 /* it is the letter: a small label, and the same gold quotation marks the letter had further down the page */
@@ -167,7 +169,7 @@ body.launched .bhead>.sub:not(.sub2){margin-top:36px}
 .sigletter::before{content:open-quote;margin:0 0 .1em -.04em}
 .sigletter::after{content:close-quote;text-align:right;margin-top:.06em}
 /* the map starts level with the title instead of sitting in the middle of the column */
-body.launched .banner .wrap{align-items:start}
+body.launched:not(.inttab) .banner .wrap{align-items:start}
 /* beside the signature: "Share to three friends!" with a box for their email addresses */
 .sigdone{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 32px}
 .sigshare{flex:1 1 230px;min-width:0;max-width:420px;margin-top:34px;display:grid;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .7s ease .25s,transform .7s ease .25s}
@@ -391,7 +393,7 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
   body.hasside main .wrap,body.hasside footer .wrap{margin-left:max(256px,calc((100% - 1200px)/2));margin-right:0;max-width:min(1200px,calc(100% - 256px))}
 }
 /* the page title keeps to one line: it runs across both columns instead of breaking in the narrower page */
-@media (min-width:921px){body.launched .sigtitle{grid-column:1/-1;white-space:nowrap}}
+@media (min-width:921px){body.launched:not(.inttab) .sigtitle{grid-column:1/-1;white-space:nowrap}}
 @media (max-width:1239px) and (min-width:700px){
   #statSide{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:26px;padding-bottom:16px}
   #statSide .shead,#statSide .suni{grid-column:1/-1}
@@ -1299,6 +1301,7 @@ footer{padding:22px 0 36px}
   <a class="cdtop" id="cdTop" href="#interest" hidden><span>Letter release</span><b id="cdTopT">0d 00:00:00</b></a>
   <nav class="tabs" aria-label="Sections">
     <a href="#interest" id="tabInterest">Interest</a>
+    <a href="#letter" id="tabLetter" class="postlaunch">Letter</a>
     <a href="#results" id="tabResults">Results</a>
     <a href="#about" id="tabAbout">About</a>
     <a class="navd dsc" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
@@ -1374,7 +1377,7 @@ footer{padding:22px 0 36px}
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
     <!-- "Already signed up? Sign in" and "Faculty or staff? Endorse us" side by side; they wrap onto two lines on a narrow phone -->
     <div class="signrow">
-      <p class="signinline" id="signinLine">Already signed up? <button type="button" class="link" id="btnSignin">Sign in</button></p>
+      <p class="signinline" id="signinLine">Already <span class="prelaunch">signed up</span><span class="postlaunch">signed</span>? <button type="button" class="link" id="btnSignin">Sign in</button></p>
       <p class="signinline" id="supportLine" hidden>Faculty or staff? <button type="button" class="link" id="btnSupport">Endorse us</button></p>
     </div>
     <p class="signinnote" id="signinNote" role="status" hidden></p>
@@ -1396,7 +1399,7 @@ footer{padding:22px 0 36px}
     <dialog class="signdlg" id="signDlg" aria-labelledby="signHead">
       <button type="button" class="dx" id="signX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="signHead">Add your voice</h2>
-        <p class="signinalt">Already signed up? <button type="button" class="link" id="btnSignin2">Sign in</button></p></header>
+        <p class="signinalt">Already <span class="prelaunch">signed up</span><span class="postlaunch">signed</span>? <button type="button" class="link" id="btnSignin2">Sign in</button></p></header>
     <div class="signin">
       <div class="pop open settled" id="formPop"><div><form id="form" class="stack" novalidate>
         <div class="card">
@@ -2407,7 +2410,7 @@ function countedLine(){var at=S.mine?" for "+S.mine.name:"";return launched()?"Y
 function signNow(){var b=$("btnVoice");if(S.signing)return;S.signing=true;b.disabled=true;
   sb.rpc("sign_letter",{p_token:S.token}).then(function(r){S.signing=false;b.disabled=false;var d=r.data||{};
     if(r.error||!d.entry){var n=$("signinNote");n.textContent="That didn't go through. Check your connection and press the button again.";n.hidden=false;return;}
-    $("signinNote").hidden=true;applyEntry(d.entry);loadBoard();setTimeout(signMoment,200);},function(){S.signing=false;b.disabled=false;});}
+    $("signinNote").hidden=true;if(!letterTab())location.hash="#letter"; /* signed from the Interest tab: the signature is written on the Letter tab */applyEntry(d.entry);loadBoard();setTimeout(signMoment,200);},function(){S.signing=false;b.disabled=false;});}
 /* the moment of signing, for someone arriving from the launch email: the letter fades in under "Put our futures first.", their
    name is written in gold with a point of light for the pen, a line is drawn under it, and the ink lifts off as gold dust
    that flies to their university's star; the star lights and the signature count ticks up as it lands. */
@@ -2417,9 +2420,14 @@ function sigUndo(){document.body.classList.remove("fromemail","sigwait");$("sigS
 function fillLetter(){if(!$("sigLetter").firstChild)$("sigLetter").innerHTML=document.querySelector("#letter .draft").innerHTML;}
 /* after launch the big button, the "Already signed up?" row and its note sit under the letter at the top; before, where they always were */
 var voiceHome=null;
+/* the Letter tab: #letter, or the bare address once the letter is out (the launch email lands there) */
+function letterTab(){var h=location.hash;return launched()&&(h===""||h==="#"||h==="#letter"||h==="#draft");}
+function markTabs(){var v=route.at==="viewInterest"&&letterTab()?"viewLetter":route.at;document.body.classList.toggle("inttab",launched()&&!letterTab());
+  [["tabInterest","viewInterest"],["tabLetter","viewLetter"],["tabResults","viewResults"],["tabAbout","viewAbout"]].forEach(function(t){
+    if(t[1]===v)$(t[0]).setAttribute("aria-current","page");else $(t[0]).removeAttribute("aria-current");});}
 function placeVoice(){var slot=$("voiceSlot"),b=$("btnVoice"),row=document.querySelector(".signrow"),note=$("signinNote");
-  if(!voiceHome)voiceHome={p:b.parentNode,next:note.nextSibling};
-  if(launched()){fillLetter();if(b.parentNode!==slot){slot.appendChild(b);slot.appendChild(row);slot.appendChild(note);}}
+  if(!voiceHome)voiceHome={p:b.parentNode,next:note.nextSibling};markTabs();
+  if(letterTab()){fillLetter();if(b.parentNode!==slot){slot.appendChild(b);slot.appendChild(row);slot.appendChild(note);}}
   else if(b.parentNode===slot){[b,row,note].forEach(function(el){voiceHome.p.insertBefore(el,voiceHome.next);});}}
 /* someone who has already signed keeps their written signature, with the share box beside it, on every later visit
    (no animation). It waits a moment so that a signature being made right now gets signMoment() instead. */
@@ -3164,13 +3172,12 @@ function route(){
   var h=location.hash,v=(h==="#results")?"viewResults":(h==="#privacy"||h==="#texts"||h==="#discord"||h==="#cookies")?"viewPrivacy":(h==="#about"||ANCH[h])?"viewAbout":"viewInterest",el,about;
   /* a page an admin has switched off cannot be opened, whatever the address says */
   if((v==="viewAbout"&&S.show3.about===false)||(v==="viewResults"&&!S.show3.results&&!S.show3.who))v="viewInterest";
-  if(!$(v).hidden&&v===route.at)return;route.at=v;el=$(v);about=v!=="viewInterest";
+  if(!$(v).hidden&&v===route.at){if(typeof placeVoice==="function")placeVoice();return;}route.at=v;el=$(v);about=v!=="viewInterest";
   ["viewInterest","viewResults","viewAbout","viewPrivacy"].forEach(function(id){$(id).hidden=id!==v;});
   el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
-  [["tabInterest","viewInterest"],["tabResults","viewResults"],["tabAbout","viewAbout"]].forEach(function(t){
-    if(t[1]===v)$(t[0]).setAttribute("aria-current","page");else $(t[0]).removeAttribute("aria-current");});
+  if(typeof placeVoice==="function")placeVoice();
 }
-window.addEventListener("hashchange",function(){route();var t=(location.hash==="#draft"||location.hash==="#letter")?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
+window.addEventListener("hashchange",function(){route();var t=(!launched()&&(location.hash==="#draft"||location.hash==="#letter"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
 /* an old link to the Letter page (#draft) opens the main page at the letter */
 if(location.hash==="#draft")window.addEventListener("load",function(){$("letter").scrollIntoView();});
 /* ---------- boot ---------- */
@@ -3197,7 +3204,7 @@ function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&le
   if(!cdTimer)cdTimer=setInterval(paintCountdown,1000);}
 /* ---------- faculty and staff: endorse the letter instead of signing (switch "faculty") ---------- */
 var SUP={list:null,token:null,busy:false,email:"",done:false};
-function supOn(){return !!S.show3.faculty;}
+function supOn(){return !!S.show3.faculty||launched();} /* after launch faculty and staff can always endorse (David, 2026-12-08) */
 /* the public list: only people an admin has approved. Preview mode shows made-up ones. */
 function loadSupporters(){if(!supOn()){SUP.list=null;return;}
   if(!S.live){SUP.list={total:3,unis:3,people:[
