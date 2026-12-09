@@ -49,6 +49,8 @@ header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 86
 .atabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 .pane>h2:first-child{margin-top:8px}
 .pane>.svcs{margin-bottom:18px}
+.period{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:-10px 0 20px;font-size:.875rem;color:var(--mute)}
+.period .rng button{padding:6px 12px}
 .fnote{margin:-8px 0 18px;font-size:.875rem;color:var(--mute)}
 .fnote button{margin-left:12px;background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .unipick{margin-bottom:6px}
@@ -382,6 +384,7 @@ td{overflow-wrap:break-word}
     <button role="tab" id="atab-people" aria-selected="false">People</button>
     <button role="tab" id="atab-settings" aria-selected="false">Settings</button>
   </nav>
+  <div class="period"><div class="rng" id="period" role="group" aria-label="Before or after the launch"><button type="button" data-k="all">All time</button><button type="button" data-k="before">Before launch</button><button type="button" data-k="after">After launch</button></div><span id="periodNote"></span></div>
   <p class="fnote" id="fnote" hidden></p>
 
   <!-- Overview: how the project and its systems are doing -->
@@ -402,7 +405,7 @@ td{overflow-wrap:break-word}
   </span></p>
   </div>
 
-  <h2>Sign-ups <small id="sum"></small></h2>
+  <h2><span id="sumHead">Sign-ups</span> <small id="sum"></small></h2>
   <div class="tools">
     <div class="dd" id="ddUni"></div>
     <div class="dd" id="ddRole"></div>
@@ -623,7 +626,7 @@ if(!C.url){$("signin").hidden=false;$("msg").textContent="No backend is configur
 var sb=window.supabase.createClient(C.url,C.key);
 /* the Discord server (its id is public: it is in every invite link) and what the bot has recorded about it */
 var GUILD="1575762632462307399",DSC=null;
-var TAB="overview",TABS=["overview","sharing","analytics","universities","people","settings"],BIOS={},CLOSED=[],SHOWN={},SUGS=null,SUGOPEN=true,EV={events:[],invites:[],ok:false},ROWS=[],F={uni:"",role:"",confirmed:true,mode:"total",range:"all",allUnis:false};try{F.range=localStorage.getItem("off_range")||"all";}catch(x){}
+var TAB="overview",TABS=["overview","sharing","analytics","universities","people","settings"],BIOS={},CLOSED=[],SHOWN={},SUGS=null,SUGOPEN=true,EV={events:[],invites:[],ok:false},ROWS=[],F={uni:"",role:"",confirmed:true,mode:"total",range:"all",allUnis:false,period:"all"};try{F.range=localStorage.getItem("off_range")||"all";var fp=localStorage.getItem("off_period");if(/^(before|after)$/.test(fp))F.period=fp;}catch(x){}
 var ROLES=["an undergraduate","a graduate student","a postdoc","faculty","staff"],YEARS=["Freshman","Sophomore","Junior","Senior"];
 var RLAB={"an undergraduate":"Undergraduates","a graduate student":"Graduate students","a postdoc":"Postdocs","faculty":"Faculty","staff":"Staff"};
 var QS={feel:"How do you feel about where AI is headed?",plans:"Has AI changed your plans?",job:"When can AI do an entry-level job in your field?",
@@ -674,7 +677,30 @@ var ALLROWS=[];
 function isTest(r){return /^(david|april)\.test$/.test(r.dom||"");}
 /* test sign-ups never show on the admin page (David, 2026-12-06) */
 function setRows(){ROWS=ALLROWS.filter(function(r){return !isTest(r);});}
-function scope(o){o=o||{};return ROWS.filter(function(r){return (!F.role||r.role===F.role)&&(o.noUni||!F.uni||r.dom===F.uni)&&(o.all||!F.confirmed||r.verified_at);});}
+/* ---------- before / after launch (David, 2026-12-09) ----------
+   One switch under the tabs. "Before launch" is the page as it stood when the launch switch went on: sign-ups, visits
+   and sharing up to then. "After launch" counts signatures by when each was made (admin_signatures), and visits,
+   sharing and NEW sign-ups since then. Where a section is about how people arrive (flow, sources, personal links) it
+   asks scope() for su: sign-ups by when they were made, never signatures. */
+/* the release, to the millisecond: when the launch switch went on (released_at() in the database, which wins if it answers) */
+var LAUNCH=Date.parse("2026-12-09T20:11:23.585Z"),SIG=null;
+function pIn(ms){return F.period==="all"||(F.period==="before"?ms<LAUNCH:ms>=LAUNCH);}
+function pNow(){return F.period==="before"?LAUNCH:Date.now();}
+function sigs(){return F.period==="after"&&!!SIG;}
+function at(r){return sigs()&&r.signed_at?r.signed_at:r.created_at;}
+/* a list of [epoch seconds, ...] narrowed to the period */
+function pSec(a){return F.period==="all"?a:a.filter(function(e){return pIn(e[0]*1000);});}
+function inP(r,o){if(F.period==="all")return true;var c=Date.parse(r.created_at);if(F.period==="before")return c<LAUNCH;
+  return sigs()&&!o.su?(r.signed_at?true:!r.verified_at&&c>=LAUNCH):c>=LAUNCH;}
+function conf(r){return r.verified_at&&(F.period!=="before"||Date.parse(r.verified_at)<LAUNCH);}
+function unit(n){return sigs()?(n===1?"signature":"signatures"):(n===1?"sign-up":"sign-ups");}
+function paintPeriod(){var box=$("period"),n=$("periodNote"),w=new Date(LAUNCH).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit",timeZoneName:"short"});
+  [].forEach.call(box.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.k===F.period));});
+  n.textContent=F.period==="all"?"":F.period==="before"?"Sign-ups, visits and sharing up to the launch ("+w+"). Discord, email delivery and Settings are not narrowed."
+    :SIG?"Signatures, visits and sharing since the launch ("+w+"). Discord, email delivery and Settings are not narrowed."
+    :"Signature times are not available yet (the database change has not been applied), so this shows new sign-ups since the launch ("+w+").";}
+function setPeriod(k){F.period=k;try{localStorage.setItem("off_period",k);}catch(x){}paintPeriod();render();renderVisits();}
+function scope(o){o=o||{};return ROWS.filter(function(r){return inP(r,o)&&(!F.role||r.role===F.role)&&(o.noUni||!F.uni||r.dom===F.uni)&&(o.all||!F.confirmed||conf(r));});}
 
 /* ---------- dropdown filters ---------- */
 var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -717,16 +743,18 @@ var RANGES=[{k:"1h",lab:"1H",span:HR,step:5*MIN,per:"Per 5 min",that:"those 5 mi
   {k:"24h",lab:"24H",span:DAY,step:HR,per:"Per hour",that:"that hour",last:"the last 24 hours"},
   {k:"5d",lab:"5D",span:5*DAY,step:3*HR,per:"Per 3 hours",that:"those 3 hours",last:"the last 5 days"},
   {k:"all",lab:"All",span:0,step:DAY,per:"Per day",that:"that day",last:"all"}];
-function rangeOf(){for(var i=0;i<RANGES.length;i++)if(RANGES[i].k===F.range)return RANGES[i];return RANGES[RANGES.length-1];}
+function rangeOf(){var r=RANGES[RANGES.length-1];for(var i=0;i<RANGES.length;i++)if(RANGES[i].k===F.range)r=RANGES[i];
+  /* right after the launch "All" is only hours long, so it steps by the hour until three days in */
+  if(!r.span&&F.period==="after"&&Date.now()-LAUNCH<3*DAY)r={k:"all",lab:"All",span:0,step:HR,per:"Per hour",that:"that hour",last:"all"};return r;}
 /* the start of the step that holds t, counted from local midnight */
 function floorStep(t,step){var d=new Date(t);d.setHours(0,0,0,0);var m=d.getTime();return step>=DAY?m:m+Math.floor((t-m)/step)*step;}
 function series(rows){
-  var ts=rows.map(function(r){return Date.parse(r.created_at);}).sort(function(a,b){return a-b;});if(!ts.length)return null;
-  var rg=rangeOf(),now=Date.now(),step=rg.step,start=rg.span?floorStep(now-rg.span,step):floorStep(ts[0],DAY);
+  var ts=rows.map(function(r){return Date.parse(at(r));}).sort(function(a,b){return a-b;});if(!ts.length)return null;
+  var rg=rangeOf(),now=pNow(),step=rg.step,start=rg.span?floorStep(now-rg.span,step):floorStep(F.period==="after"?Math.min(LAUNCH,ts[0]):ts[0],Math.min(step,DAY));
   var t=start,days=[],i=0,cum=0;while(i<ts.length&&ts[i]<start){i++;cum++;}var base=cum;
   while(t<=now){var nx=step>=DAY?(function(){var d=new Date(t);d.setDate(d.getDate()+1);return d.getTime();})():t+step,n=0;
     while(i<ts.length&&ts[i]<nx){i++;n++;}cum+=n;days.push({t:t,e:nx,n:n,cum:cum});t=nx;}
-  return {ts:ts,days:days,t0:days[0].t,t1:Math.max(now,days[0].t+(rg.span?step:DAY)),now:now,base:base,rg:rg};
+  return {ts:ts,days:days,t0:days[0].t,t1:Math.max(now,days[0].t+(rg.span||step<DAY?step:DAY)),now:now,base:base,rg:rg};
 }
 function bucketAt(t){var a=SER.days,k=a.length-1;while(k>0&&a[k].t>t)k--;return a[k];}
 /* axis labels: dates at midnight, clock times otherwise */
@@ -784,7 +812,7 @@ function hover(e){
   c.setAttribute("x1",x);c.setAttribute("x2",x);c.setAttribute("visibility","visible");o.setAttribute("cx",x);o.setAttribute("cy",y);o.setAttribute("visibility","visible");
   clear(tip);tip.appendChild(mk("b",null,fmtSpan(d)));
   function line(n,text,hot){var l=mk("div");l.appendChild(mk(hot?"em":"span",null,num(n)));l.appendChild(document.createTextNode(text));tip.appendChild(l);}
-  var day=[d.n,(d.n===1?" sign-up ":" sign-ups ")+(SER.rg.that==="that day"?"that day":"in "+SER.rg.that)],tot=[upTo(t)," in total by then"];
+  var day=[d.n," "+unit(d.n)+" "+(SER.rg.that==="that day"?"that day":"in "+SER.rg.that)],tot=[upTo(t)," in total by then"];
   F.mode==="total"?(line(tot[0],tot[1],true),line(day[0],day[1])):(line(day[0],day[1],true),line(tot[0],tot[1]));
   var card=tip.parentNode.getBoundingClientRect(),was=tip.hidden;tip.hidden=false;var half=tip.offsetWidth/2+6;
   if(was)tip.style.transition="none";
@@ -793,19 +821,20 @@ function hover(e){
 }
 /* beside the chart: how many came in the chosen range */
 function paintPlotNote(){var n=$("plotNote");clear(n);if(!SER)return;var rg=SER.rg,k=SER.ts.length-SER.base;
-  if(!rg.span){n.textContent="Hover for any day";return;}
+  if(!rg.span){n.textContent="Hover for any "+(rg.step<DAY?"hour":"day");return;}
   n.appendChild(mk("em",null,(k?"+":"")+num(k)));n.appendChild(document.createTextNode(" in "+rg.last));}
 function unhover(){$("tip").hidden=true;["cross","dot"].forEach(function(id){var e=document.getElementById(id);if(e)e.setAttribute("visibility","hidden");});}
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(!$("dash").hidden){plot();renderDch();}},150);});
 
 /* ---------- everything on the page ---------- */
 function render(){
-  var rows=scope(),org=rows.filter(isLead),now=Date.now(),who=F.role?RLAB[F.role].toLowerCase():"sign-ups",uni=uniName();
+  var rows=scope(),org=rows.filter(isLead),now=pNow(),who=F.role?RLAB[F.role].toLowerCase():unit(2),uni=uniName();
+  $("sumHead").textContent=sigs()?"Signatures":"Sign-ups";
   $("chConfirmed").setAttribute("aria-pressed",String(F.confirmed));if(paintUni)paintUni();if(paintUni2)paintUni2();paintFnote();
 
   /* the count, as a note beside the section heading */
   var nUni=count(rows,function(r){return r.dom;}).length;
-  $("sum").textContent=num(rows.length)+" "+(F.confirmed?"confirmed":"in all")+(F.role?" "+who:"")+(F.uni?" at "+uni:" at "+plural(nUni,"university","universities"));
+  $("sum").textContent=num(rows.length)+(sigs()?"":F.confirmed?" confirmed":" in all")+(F.role?" "+who:"")+(F.uni?" at "+uni:" at "+plural(nUni,"university","universities"));
   /* what used to sit on Overview now sits beside the lists it describes */
   var heldN=rows.filter(function(r){return r.name_hidden;}).length,waiting=scope({all:true}).filter(function(r){return !r.verified_at;}).length;
   $("heldNote").textContent=heldN?plural(heldN,"name","names")+" to look at":"none at the moment";
@@ -815,13 +844,13 @@ function render(){
   paintPlotNote();plot();
 
   /* universities: ignores the university filter, so the list stays put while one is selected */
-  var all=scope({noUni:true}),by={};all.forEach(function(r){var u=by[r.dom]||(by[r.dom]={dom:r.dom,name:r.uni,n:0,org:0,wk:0});u.n++;if(isLead(r))u.org++;if(Date.parse(r.created_at)>now-7*DAY)u.wk++;});
+  var all=scope({noUni:true}),by={};all.forEach(function(r){var u=by[r.dom]||(by[r.dom]={dom:r.dom,name:r.uni,n:0,org:0,wk:0});u.n++;if(isLead(r))u.org++;if(Date.parse(at(r))>now-7*DAY)u.wk++;});
   var unis=Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return b.n-a.n||(a.name<b.name?-1:1);}),box=$("byUni"),max=unis.length?unis[0].n:1;clear(box);
   $("uniNote").textContent=plural(unis.length,"university","universities")+", "+plural(unis.filter(function(u){return u.org;}).length,"has","have")+" an organizer";
   if(!unis.length)box.appendChild(mk("p","mute","Nothing yet."));
   unis.slice(0,F.allUnis?unis.length:12).forEach(function(u){var b=mk("button","urow");b.type="button";b.setAttribute("aria-pressed",String(F.uni===u.dom));
     var on=all.filter(function(r){return r.dom===u.dom&&isLead(r);}).map(function(r){return r.name;});
-    b.title=u.name+": "+plural(u.n,"sign-up","sign-ups")+", "+num(u.wk)+" in the past 7 days"+(on.length?"\nOrganizers: "+on.join(", "):"");
+    b.title=u.name+": "+num(u.n)+" "+unit(u.n)+", "+num(u.wk)+" in the past 7 days"+(on.length?"\nOrganizers: "+on.join(", "):"");
     b.appendChild(mk("span","nm",u.name));var tr=mk("span","tr"),fl=mk("span","fl"),og=mk("span","og");
     fl.style.width=Math.max(1,u.n/max*100)+"%";og.style.width=u.org?"max("+u.org/u.n*100+"%,"+Math.min(u.org*5,40)+"px)":"0";fl.appendChild(og);tr.appendChild(fl);b.appendChild(tr);
     b.appendChild(mk("span","n",num(u.n)));b.appendChild(mk("span","wk","+"+num(u.wk)+" this week"));b.appendChild(mk("span","oc",u.org?plural(u.org,"organizer","organizers"):""));
@@ -844,16 +873,16 @@ function render(){
 
   /* share links: who brought people in, directly and further down the chain. Counted over everyone under the
      role and confirmed filters, so a chain that leaves the selected university still counts. */
-  var pool=scope({noUni:true}),kids={},byRef={};ROWS.forEach(function(r){byRef[r.ref]=r;});
+  var pool=scope({noUni:true,su:true}),kids={},byRef={};ROWS.forEach(function(r){byRef[r.ref]=r;});
   pool.forEach(function(r){if(r.ref_by&&byRef[r.ref_by])(kids[r.ref_by]||(kids[r.ref_by]=[])).push(r);});
   function down(ref,seen){var n=0;(kids[ref]||[]).forEach(function(c){if(seen[c.ref])return;seen[c.ref]=1;n+=1+down(c.ref,seen);});return n;}
   /* sharing counts: link opens and share-button presses, for links owned by people at the selected university */
-  var evs=EV.events.filter(function(e){var o=byRef[e[2]];return o&&(!F.uni||o.dom===F.uni);}),opens={},presses={},pressers={},nOpen=0,nPress=0,days={};
+  var evs=pSec(EV.events).filter(function(e){var o=byRef[e[2]];return o&&(!F.uni||o.dom===F.uni);}),opens={},presses={},pressers={},nOpen=0,nPress=0,days={};
   var oby={};evs.forEach(function(e){if(e[1]==="open"){nOpen++;opens[e[2]]=(opens[e[2]]||0)+1;if(e[3]){var m=oby[e[2]]||(oby[e[2]]={});m[e[3]]=(m[e[3]]||0)+1;}var d=etKey(e[0]*1000);days[d]=(days[d]||0)+1;}
     else{nPress++;presses[e[2]]=(presses[e[2]]||0)+1;pressers[e[2]]=1;}});
-  var inv=EV.invites.filter(function(i){var o=byRef[i[1]];return o&&(!F.uni||o.dom===F.uni);}),sent=inv.filter(function(i){return i[2];}).length,
+  var inv=pSec(EV.invites).filter(function(i){var o=byRef[i[1]];return o&&(!F.uni||o.dom===F.uni);}),sent=inv.filter(function(i){return i[2];}).length,
       via=pool.filter(function(r){return r.ref_by&&byRef[r.ref_by]&&(!F.uni||byRef[r.ref_by].dom===F.uni);}).length,
-      owners=ROWS.filter(function(r){return !F.uni||r.dom===F.uni;}).length,sf=$("shareFacts");
+      owners=ROWS.filter(function(r){return (F.period!=="before"||Date.parse(r.created_at)<LAUNCH)&&(!F.uni||r.dom===F.uni);}).length,sf=$("shareFacts");
   clear(sf);function sfact(l,v){var d=mk("div");d.appendChild(mk("span","lab",l));d.appendChild(mk("span",null,v));sf.appendChild(d);}
   $("shareNote").textContent=!EV.ok?"Not available yet: the database change for sharing counts has not been applied.":uni?"Links owned by people at "+uni:"";
   sfact("Personal links opened",num(nOpen)+(nOpen?", from "+plural(Object.keys(opens).length,"person's link","people's links"):""));
@@ -872,8 +901,8 @@ function render(){
 
   var refs=Object.keys(byRef).filter(function(k){return kids[k]||opens[k];}).map(function(k){return {r:byRef[k],direct:(kids[k]||[]).length,down:down(k,{}),opens:opens[k]||0,press:presses[k]||0};}).filter(function(x){return !F.uni||x.r.dom===F.uni;})
     .sort(function(a,b){return b.down-a.down||b.direct-a.direct||b.opens-a.opens;});
-  var viaAll=rows.filter(function(r){return r.ref_by&&byRef[r.ref_by];}).length,bring=refs.filter(function(x){return x.direct;}).length;
-  $("refNote").textContent=rows.length?num(viaAll)+" of "+num(rows.length)+" joined through someone's link ("+Math.round(viaAll/rows.length*100)+"%), from "+plural(bring,"person's link","people's links"):"";
+  var surows=scope({su:true}),viaAll=surows.filter(function(r){return r.ref_by&&byRef[r.ref_by];}).length,bring=refs.filter(function(x){return x.direct;}).length;
+  $("refNote").textContent=surows.length?num(viaAll)+" of "+num(surows.length)+(sigs()?" new sign-ups":"")+" joined through someone's link ("+Math.round(viaAll/surows.length*100)+"%), from "+plural(bring,"person's link","people's links"):"";
   /* a leaderboard: ranked, seven columns so it stays a table on a laptop (emails are under People) */
   function bestCh(ref){var m=oby[ref];if(!m)return "";var k=Object.keys(m).sort(function(a,b){return m[b]-m[a];})[0],n=SRCN[SRCW[k]]||k;return Object.keys(m).length>1?hov(n,Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(c){return (SRCN[SRCW[c]]||c)+" "+m[c];}).join(", ")):n;}
   table($("tRef"),["#","Name","University","Direct","Downstream","Opens","Buttons","Most opened from"],refs.slice(0,50).map(function(x,i){x.rank=i+1;return x;}),function(x){return [String(x.rank),x.r.name+(isLead(x.r)?" (organizer)":""),x.r.uni,num(x.direct),num(x.down),num(x.opens),num(x.press),bestCh(x.r.ref)];});
@@ -891,13 +920,13 @@ function render(){
   table($("tConcern"),["Answer","Question","University","Role"],written,function(w){var s=mk("span",null,w.t);s.wide=true;return [s,w.q,w.r.uni,w.r.role];});
   var calls=rows.filter(function(r){return r.letter&&r.letter.trim();}).sort(function(a,b){return (b.created_at||"").localeCompare(a.created_at||"");});
   $("letterNote").textContent=rows.length?plural(calls.length,"person","people")+" of "+num(rows.length)+" wrote something ("+Math.round(calls.length/rows.length*100)+"%)":"";
-  table($("tLetterAns"),["Answer","University","Role","Signed up"],calls,function(r){var s=mk("span",null,r.letter.trim());s.wide=true;return [s,r.uni,r.role,day(r.created_at)];});
+  table($("tLetterAns"),["Answer","University","Role",sigs()?"Signed":"Signed up"],calls,function(r){var s=mk("span",null,r.letter.trim());s.wide=true;return [s,r.uni,r.role,day(at(r))];});
 
   var q=$("inSearch").value.trim().toLowerCase(),hit=rows.filter(function(r){return !q||(r.name+" "+r.email+" "+r.uni).toLowerCase().indexOf(q)>-1;});
   $("count").textContent=num(hit.length)+(hit.length>300?" matches, showing 300":" shown");
   var onD={};if(DSC)DSC.members.forEach(function(m){if(m.signup)onD[m.signup]=1;});
-  table($("tAll"),["Name","Public","University","Email","Role","Year","Major","Confirmed","Discord","Signed up",""],hit.slice(0,300),function(r){
-    return [r.name,r.name_hidden?"Hidden":r.show_name?"Yes":"No",r.uni,r.email,r.role,r.year,r.major,r.verified_at?"Yes":"No",onD[r.id]?"Yes":"",day(r.created_at),hideBtn(r)];});
+  table($("tAll"),["Name","Public","University","Email","Role","Year","Major","Confirmed","Discord",sigs()?"Signed":"Signed up",""],hit.slice(0,300),function(r){
+    return [r.name,r.name_hidden?"Hidden":r.show_name?"Yes":"No",r.uni,r.email,r.role,r.year,r.major,r.verified_at?"Yes":"No",onD[r.id]?"Yes":"",day(at(r)),hideBtn(r)];});
 }
 
 /* Named links: made here, handed out by the team, each with its own counts. Narrowed by the university picker. */
@@ -1217,13 +1246,13 @@ function renderFlow(){var box=$("flow");if(!box)return;var rb=$("flowRng");
     b.addEventListener("click",function(){FLOW=x[0];try{localStorage.setItem("off_flow",FLOW);}catch(e){}renderFlow();});rb.appendChild(b);});
   [].forEach.call(rb.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.k===FLOW));});
   if(!VIS||!ROWS.length){$("flowNote").textContent=VIS===false?"Visits aren't available":"Loading";return;}
-  var R=FLOWR.filter(function(x){return x[0]===FLOW;})[0],t0=R[2]?Date.now()/1000-R[2]:0,pool=scope({noUni:true}),C={},first={},kids={},press={},CH={},NS=0,NSH=0,NB=0,NK=0;
+  var R=FLOWR.filter(function(x){return x[0]===FLOW;})[0],t0=R[2]?pNow()/1000-R[2]:0,pool=scope({noUni:true,su:true}),C={},first={},kids={},press={},CH={},NS=0,NSH=0,NB=0,NK=0;
   function get(k){return C[k]||(C[k]={k:k,v:0,su:0});}
   /* new visitors in the window: not signed up yet, each counted once under the first way they arrived with a source */
-  VIS.visits.forEach(function(e){if(e[0]<t0||e[9])return;var k=flowCat(srcOf(e[8],e[6],e[7],e[5])),p=first[e[1]];if(!p||(p==="direct"&&k!=="direct"))first[e[1]]=k;});
+  pSec(VIS.visits).forEach(function(e){if(e[0]<t0||e[9])return;var k=flowCat(srcOf(e[8],e[6],e[7],e[5])),p=first[e[1]];if(!p||(p==="direct"&&k!=="direct"))first[e[1]]=k;});
   Object.keys(first).forEach(function(h){get(first[h]).v++;});
   pool.forEach(function(r){if(r.ref_by)(kids[r.ref_by]||(kids[r.ref_by]=[])).push(r);});
-  if(EV.ok){EV.events.forEach(function(e){if(FSH[e[1]]&&e[2])(press[e[2]]||(press[e[2]]={}))[e[1]]=1;});EV.invites.forEach(function(i){if(i[2])(press[i[1]]||(press[i[1]]={})).email=1;});}
+  if(EV.ok){pSec(EV.events).forEach(function(e){if(FSH[e[1]]&&e[2])(press[e[2]]||(press[e[2]]={}))[e[1]]=1;});pSec(EV.invites).forEach(function(i){if(i[2])(press[i[1]]||(press[i[1]]={})).email=1;});}
   /* sign-ups in the window, and how each has shared onward so far */
   pool.forEach(function(r){if(Date.parse(r.created_at)/1000<t0)return;
     var x=SRC&&SRC[r.id],k=!x||!x[5]?"other":flowCat(x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3])),o=get(k),ways={},kk=kids[r.ref]||[],unk=false;
@@ -1235,7 +1264,8 @@ function renderFlow(){var box=$("flow");if(!box)return;var rb=$("flowRng");
   list.forEach(function(o){o.t=Math.max(o.v,o.su);NV+=o.t;});list.sort(function(a,b){return (a.k==="other")-(b.k==="other")||b.t-a.t;});
   var chs=Object.keys(CH).map(function(k){return CH[k];}).sort(function(a,b){return b.n-a.n;});
   function pc(a,b){return b?Math.round(a/b*100)+"%":"";}
-  $("flowNote").textContent=plural(NV,"new visitor","new visitors")+", "+plural(NS,"sign-up","sign-ups")+", "+num(NSH)+" shared onward "+R[3];
+  var span=!R[2]&&F.period==="after"?"since the launch":R[3]+(F.period==="before"?" before the launch":"");
+  $("flowNote").textContent=plural(NV,"new visitor","new visitors")+", "+plural(NS,"sign-up","sign-ups")+", "+num(NSH)+" shared onward "+span;
   $("flowFoot").textContent="New visitors are people not yet signed up, each counted once under the first way they arrived. Bands that fade out are people who stopped there: visitors who left without signing up, and sign-ups with no sharing recorded yet. "
     +"Shared onward means they pressed a share button, sent invitation emails, or someone joined through their link; a link passed on by hand shows only once someone joins through it."
     +(NB?" "+plural(NB,"person","people")+" who shared "+(NB===1?"has":"have")+" already brought "+plural(NK,"more sign-up","more sign-ups")+".":"")+" Visits are counted from Dec 3 and sign-up sources from late on Dec 5.";
@@ -1278,7 +1308,7 @@ function renderSources(){
   renderFlow();
   var el=$("srcList");if(!el)return;clear(el);clear($("srcFacts"));
   if(!VIS||!ROWS.length){$("srcNote").textContent=VIS===false?"Visits aren't available":"Loading";return;}
-  var now=Date.now()/1000,d14=etDay(now*1000)-13,pool=scope({noUni:true}),kids={},byRef={},S={};
+  var now=pNow()/1000,d14=etDay(now*1000)-13,pool=scope({noUni:true,su:true}),kids={},byRef={},S={};
   ROWS.forEach(function(r){byRef[r.ref]=r;});pool.forEach(function(r){if(r.ref_by&&byRef[r.ref_by])(kids[r.ref_by]||(kids[r.ref_by]=[])).push(r);});
   function down(ref,seen){var n=0;(kids[ref]||[]).forEach(function(c){if(seen[c.ref])return;seen[c.ref]=1;n+=1+down(c.ref,seen);});return n;}
   function get(a){return S[a[0]]||(S[a[0]]={k:a[0],n:a[1],kind:a[2],note:a[3],visits:0,people:0,peopleT:0,su:0,exact:0,guess:0,suT:0,down:0,all:0,conf:0,shares:null,vd:[],sd:[]});}
@@ -1286,7 +1316,7 @@ function renderSources(){
   /* when sign-ups started saying where they came from: the first one that did */
   var TRK=null;if(SRC)pool.forEach(function(r){var x=SRC[r.id];if(x&&(x[5]==="page"||x[5]==="visit")){var c=Date.parse(r.created_at)/1000;if(TRK==null||c<TRK)TRK=c;}});
   /* visitors: each person counted once, under the first way they arrived with a source (as a sign-up is) */
-  var first={};VIS.visits.forEach(function(e){var a=srcOf(e[8],e[6],e[7],e[5]);get(a).visits++;if(e[9])return;
+  var first={};pSec(VIS.visits).forEach(function(e){var a=srcOf(e[8],e[6],e[7],e[5]);get(a).visits++;if(e[9])return;
     var p=first[e[1]];if(!p)p=first[e[1]]={a:a,t:e[0]};else if(p.a[0]==="direct"&&a[0]!=="direct")p.a=a;});
   Object.keys(first).forEach(function(h){var p=first[h],o=get(p.a);o.people++;bump(o.vd,p.t);if(TRK!=null&&p.t>=TRK)o.peopleT++;});
   /* sign-ups */
@@ -1297,11 +1327,11 @@ function renderSources(){
     if(x&&SKNOWN[x[5]]){o.exact++;known++;if(TRK!=null&&c>=TRK)o.suT++;}else if(x&&x[5]){o.guess++;guessed++;}});
   /* confirmed share: over every sign-up, whatever the Confirmed filter says */
   function keyOf(r){var x=SRC&&SRC[r.id];return !x||!x[5]?["unknown","Not recorded","Before late Dec 5",""]:x[5]==="ref"?srcOf("",x[1],"",""):srcOf(x[0],x[1],x[2],x[3]);}
-  scope({noUni:true,all:true}).forEach(function(r){var o=get(keyOf(r));o.all++;if(r.verified_at)o.conf++;});
+  scope({noUni:true,all:true,su:true}).forEach(function(r){var o=get(keyOf(r));o.all++;if(r.verified_at)o.conf++;});
   /* shares: share-button presses for each tagged channel, and invitation emails sent */
   var PK={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n",poster:"p"};
-  if(EV.ok){EV.events.forEach(function(e){if(PK[e[1]]){var o=get(srcOf(PK[e[1]],"x","",""));o.shares=(o.shares||0)+1;}});
-    var ie=get(srcOf("e","x","",""));ie.shares=EV.invites.filter(function(i){return i[2];}).length;}
+  if(EV.ok){pSec(EV.events).forEach(function(e){if(PK[e[1]]){var o=get(srcOf(PK[e[1]],"x","",""));o.shares=(o.shares||0)+1;}});
+    var ie=get(srcOf("e","x","",""));ie.shares=pSec(EV.invites).filter(function(i){return i[2];}).length;}
   var list=Object.keys(S).map(function(k){return S[k];}).filter(function(o){return o.people||o.su||o.shares;});
   list.sort(function(a,b){return (a.k==="unknown")-(b.k==="unknown")||b.su-a.su||b.people-a.people;});
   function conv(o){return TRK!=null&&o.peopleT>=1?o.suT/o.peopleT:null;}
@@ -1315,7 +1345,7 @@ function renderSources(){
   fact("Most sign-ups",most&&most.su?most.n+", "+num(most.su):"None yet");
   fact("Best conversion",best?best.n+", "+pct(conv(best))+" of "+plural(best.peopleT,"new visitor","new visitors"):TRK==null?"From late on Dec 5, once sign-ups record their source":"Needs 10 new visitors from one source");
   fact("Most reach per sign-up",far?far.n+", "+((far.su+far.down)/far.su).toFixed(1)+" people each":"Needs 3 sign-ups from one source");
-  $("srcNote").textContent=plural(real.length,"source","sources")+", "+plural(Object.keys(first).length,"new visitor","new visitors")+" in 90 days"+(F.uni?" (all universities)":"");
+  $("srcNote").textContent=plural(real.length,"source","sources")+", "+plural(Object.keys(first).length,"new visitor","new visitors")+(F.period==="after"?" since the launch":F.period==="before"?" before the launch":" in 90 days")+(F.uni?" (all universities)":"");
 
   /* sign-ups per day, stacked by source: the five biggest of the last 14 days, the rest together, and the unrecorded */
   (function(){var el=$("srcDays");clear(el);function s14(o){var n=0;for(var i=0;i<14;i++)n+=o.sd[i]||0;return n;}
@@ -1334,7 +1364,7 @@ function renderSources(){
       sp.addEventListener("mouseenter",function(){clear(note);note.appendChild(mk("b",null,lab));
         note.appendChild(document.createTextNode(": "+(tot[k]?series.filter(function(s){return s.d[k];}).map(function(s){return s.n+" "+s.d[k];}).join(", "):"no sign-ups")));});
       sp.addEventListener("mouseleave",rest0);box.appendChild(sp);})(k);
-    var x=mk("div","colx");x.appendChild(mk("span",null,fmtDay(d14*DAY+DAY/2)));x.appendChild(mk("span",null,"Today"));
+    var x=mk("div","colx");x.appendChild(mk("span",null,fmtDay(d14*DAY+DAY/2)));x.appendChild(mk("span",null,F.period==="before"?"Launch":"Today"));
     var lg=mk("div","stkleg");series.forEach(function(s){var e=mk("span"),i=mk("i");i.style.background=s.c;e.appendChild(i);e.appendChild(document.createTextNode(s.n));lg.appendChild(e);});
     el.appendChild(box);el.appendChild(x);el.appendChild(lg);el.appendChild(note);rest0();})();
   /* the rows */
@@ -1360,7 +1390,7 @@ function renderSources(){
       for(var k=0;k<14;k++){var lab=fmtDay((d14+k)*DAY+DAY/2);va.push([lab,o.vd[k]||0]);sa.push([lab,o.sd[k]||0]);}
       a.appendChild(mk("h3",null,"New visitors per day"));var ac=mk("div");a.appendChild(ac);z.appendChild(mk("h3",null,"Sign-ups per day"));var zc=mk("div");z.appendChild(zc);
       dt.appendChild(a);dt.appendChild(z);
-      var line=[plural(o.visits,"visit","visits")+" in 90 days"];if(o.shares)line.unshift(o.k==="s:e"?plural(o.shares,"invitation sent","invitations sent"):plural(o.shares,"button press","button presses"));if(o.su)line.push(num(o.exact)+" sign-ups recorded"+(o.guess?", "+num(o.guess)+" best guess":""));if(o.down)line.push(num(o.down)+" more joined through their links");if(o.note)line.push(o.note);
+      var line=[plural(o.visits,"visit","visits")+(F.period==="after"?" since the launch":F.period==="before"?" before the launch":" in 90 days")];if(o.shares)line.unshift(o.k==="s:e"?plural(o.shares,"invitation sent","invitations sent"):plural(o.shares,"button press","button presses"));if(o.su)line.push(num(o.exact)+" sign-ups recorded"+(o.guess?", "+num(o.guess)+" best guess":""));if(o.down)line.push(num(o.down)+" more joined through their links");if(o.note)line.push(o.note);
       dt.appendChild(mk("p","sline",line.join(". ")+"."));el.appendChild(dt);
       cols(ac,va,function(t){return plural(t,"new visitor","new visitors")+" in 14 days";});cols(zc,sa,function(t){return plural(t,"sign-up","sign-ups")+" in 14 days";});}
   });
@@ -1401,15 +1431,14 @@ function renderGeo(v){var NS="http://www.w3.org/2000/svg",land=$("geoLand"),dots
 function renderVisits(){
   var f=$("visFacts");clear(f);
   if(!VIS){$("visNote").textContent=VIS===false?"Not available yet: the database change for visits has not been applied.":"Loading";["visDays","visFrom","visDevice","visTz","geoPlaces","geoCountries"].forEach(function(id){clear($(id));});table($("tVisitors"),["Visitor"],[],null);return;}
-  renderGeo(VIS.visits);renderSources();
-  var v=VIS.visits,now=Date.now()/1000,d1=now-86400,d7=now-7*86400;
-  $("visNote").textContent=VIS.since?"since "+fmtDay(VIS.since)+"; filters above don't apply":"none yet";
+  var v=pSec(VIS.visits),now=pNow()/1000,d1=now-86400,d7=now-7*86400;renderGeo(v);renderSources();
+  $("visNote").textContent=VIS.since?(F.period==="after"?"since the launch":"since "+fmtDay(VIS.since)+(F.period==="before"?", up to the launch":""))+"; filters above don't apply":"none yet";
   function fact(l,val){var x=mk("div");x.appendChild(mk("span","lab",l));x.appendChild(mk("span",null,val));f.appendChild(x);}
   function uniq(a){var m={};a.forEach(function(e){m[e[1]]=1;});return Object.keys(m).length;}
   var w7=v.filter(function(e){return e[0]>d7;}),per={};
   v.forEach(function(e){var p=per[e[1]]||(per[e[1]]={id:e[1],n:0,first:e[0],last:e[0],dev:{},tz:"",signed:false,from:""});p.n++;p.last=e[0];if(e[4])p.dev[e[4]]=1;if(e[3])p.tz=e[3];if(e[9])p.signed=true;if(!p.from)p.from=e[5]||(e[6]?"personal link":e[7]?"?l="+e[7]:"");});
   var people=Object.keys(per).map(function(k){return per[k];}),back=people.filter(function(p){return p.n>1;}).length;
-  var su7=ROWS.filter(function(r){return Date.parse(r.created_at)/1000>d7;}).length,u7=uniq(w7);
+  var su7=ROWS.filter(function(r){var c=Date.parse(r.created_at);return c/1000>d7&&pIn(c);}).length,u7=uniq(w7);
   var hrs={};v.forEach(function(e){var h=+new Date(e[0]*1000).toLocaleString("en-US",{timeZone:"America/New_York",hour:"numeric",hour12:false})%24;hrs[h]=(hrs[h]||0)+1;});
   var peak=Object.keys(hrs).sort(function(a,b){return hrs[b]-hrs[a];})[0];
   function hr(h){h=+h;return (h%12||12)+(h<12?" am":" pm");}
@@ -1449,6 +1478,10 @@ function start(session){
     paintUni2=dropdown($("ddUni2"),function(){var c=count(scope({noUni:true}),function(r){return r.dom;}),nm={};ROWS.forEach(function(r){nm[r.dom]=r.uni;});
       return [["","All universities",null]].concat(c.map(function(p){return [p[0],nm[p[0]],p[1]];}));},function(){return F.uni;},function(v){F.uni=v;},true);
     TABS.forEach(function(k){$("atab-"+k).addEventListener("click",function(){showTab(k);});});
+    [].forEach.call($("period").querySelectorAll("button"),function(b){b.addEventListener("click",function(){setPeriod(b.dataset.k);});});paintPeriod();
+    /* who has signed and when ([sign-up id, epoch seconds]); loads separately, so the page still opens without it */
+    sb.rpc(C.dev?"dev_admin_signatures":"admin_signatures").then(function(o){if(o.error||!o.data||!o.data.sigs)return;var by={};ALLROWS.forEach(function(r){by[r.id]=r;});SIG={};if(o.data.released_at)LAUNCH=Math.round(o.data.released_at*1000);
+      o.data.sigs.forEach(function(x){SIG[x[0]]=x[1];if(by[x[0]])by[x[0]].signed_at=new Date(x[1]*1000).toISOString();});paintPeriod();if(F.period!=="all"){render();renderVisits();}},function(){});
     sb.rpc(C.dev?"dev_admin_bios":"admin_bios").then(function(o){if(!o.error&&o.data){BIOS=o.data;render();}},function(){});
     sb.rpc(C.dev?"dev_admin_discord":"admin_discord").then(function(o){if(!o.error&&o.data){DSC=o.data;render();}},function(){});
     sb.rpc(C.dev?"dev_admin_discord_chart":"admin_discord_chart").then(function(o){DCH=o.error?null:o.data;renderDch();},function(){renderDch();});

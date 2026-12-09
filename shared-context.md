@@ -44,6 +44,15 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 4:20pm ET David: the admin page has an "All time / Before launch / After launch" switch under the tabs
+  (`F.period`, kept in localStorage `off_period`). Before launch is the page as it stood at the release: sign-ups, the
+  chart, universities, visits, sources, the Sankey and sharing up to then. After launch counts SIGNATURES by when each
+  was made (heading says Signatures), and visits, sources, the Sankey and sharing since then; sections about how people
+  arrive (Sankey, sources, personal links) count NEW sign-ups there, never signatures. Discord, email delivery and
+  Settings are not narrowed. The exact release moment is recorded as `released_at()`: 2026-12-09 20:11:23.585 UTC
+  (3:11:23 PM ET), the `launch` switch's own changed_at; the first signature came 17 seconds later. `reach_start()`
+  (April, 3 PM) is untouched. Migration `20261209234500_admin_signatures.sql` (read-only `admin_signatures()`,
+  NOT YET APPLIED TO LIVE): until it is, After launch says so and shows new sign-ups since the release instead.
 - 2026-12-09 3:50pm ET David: QR window picture has slightly rounded corners (10px).
 - 2026-12-09 3:50pm ET David: removed the hidden 'Five backgrounds, ready to post.' line under Spread the word.
 - 2026-12-09 3:45pm ET David: section 3 renamed Spread the word; QR code button between Instagram and the poster opens

@@ -330,3 +330,10 @@ create or replace function public.dev_admin_sources() returns jsonb language sql
     from signups s left join signup_sources ss on ss.signup_id = s.id left join link_signups ls on ls.signup_id = s.id), '[]'::jsonb);
 $$;
 grant execute on function public.dev_admin_sources() to anon, authenticated;
+
+-- Before / after launch on the admin page (migration admin_signatures), local test mode.
+create or replace function public.dev_admin_signatures() returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('released_at', extract(epoch from released_at()),
+    'sigs', coalesce((select jsonb_agg(jsonb_build_array(g.signup_id, extract(epoch from g.signed_at)::bigint) order by g.signed_at) from signatures g), '[]'::jsonb));
+$$;
+grant execute on function public.dev_admin_signatures() to anon, authenticated;
