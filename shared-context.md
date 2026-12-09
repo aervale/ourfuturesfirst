@@ -775,3 +775,6 @@ that makes it true.
   shaded box, gold bar and quotation marks at 3.3s, button 4.8s, links 5.6s, rest 6.4s. The quotation marks are curly
   Prata ones (were Tenor Sans, which looked like slashes).
   Then faster again (David): title 0s, words 0.25s, box 1.2s, button 1.8s, links 2.2s, rest 2.6s; done by about 3.6s.
+  Then (David): the Letter tab title is "Our Futures First" (no "Put"), centred, with a centred grey line under it
+  (`.sigdesc`): "Students at universities across the country wrote this open letter to the U.S. government. Read it, then
+  add your name." On wide screens it spans both columns and the letter, button and map move down a grid row.
