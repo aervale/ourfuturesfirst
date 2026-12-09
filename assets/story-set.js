@@ -33,7 +33,7 @@
     { id: "map-blue", name: "Map, blue", file: "story-map-blue.jpg", slides: 2, alt: "Students everywhere are adding their voice. A star for every university that has signed." }
   ];
 
-  var L_ALT = "An open letter from students. Join students at universities nationwide and sign our open letter on safer AI.";
+  var L_ALT = "An open letter from students. 700+ students at 100+ U.S. universities signed up early and helped shape this letter.";
   /* file: the picture a tile shows before its story is drawn. wash: how the ground is made (see letterGround). */
   var LETTER_SET = [
     { id: "letter-paper", name: "Paper" },
@@ -327,7 +327,7 @@
   var L_INK = "#17171A", L_RED = "#4A72C8", L_GOLD = "#C68A26", L_PAPER = "#F6F2E8", LX0 = 80, LX1 = 1000,
       L_P1 = "As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.",
       L_P2 = "We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.",
-      L_FACT = "Join students at universities nationwide and sign our open letter on safer AI.",
+      L_FACT = "{700+} students at {100+} U.S. universities signed up early and helped shape this letter.",
       L_STAR = "M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z", GROUNDS = {};
   window.STORY_LETTER = [L_P1, L_P2];
   /* April, 2026-12-09: slide 1's map shows the early sign-ups its sentence is about (every university with a verified
