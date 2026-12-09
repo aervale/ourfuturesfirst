@@ -408,6 +408,16 @@ that makes it true.
   `signups` pokes the `discord-milestones` function (verify JWT off, empty body; posts only what `claim_updates()`
   hands it). Thresholds crossed before go-live are recorded as skipped and never posted
   anywhere: no #updates, campus or DM backfill (David).
+- 2026-12-09 David (release day): the bot's updates now count signatures. #updates was renamed **#interest** and moved
+  to a new **Archive** category (last); a new **#signatures** (same permissions, same place in Community) gets
+  "First signature from X! We've now reached N universities.", "X just hit N signatures!" and recaps; campus channels get
+  "We just hit N signatures from X! ..." with Top sharers and the role ping, as before. Signatures start from zero, so
+  every university posts its first signature again. Recaps on release day at 3:30, 4, 5, 6, 8, 10 PM and 12 AM ET, counted
+  since the 3 PM release ("N signatures from M universities in the past 2 hours!"), then 12 PM, 6 PM, 12 AM (since the release
+  until it is 24 hours old, then "new ... in the last 24 hours"). Migration `signature_milestones` (apply after `launch`;
+  tables `sig_milestones`, `sig_recaps`, trigger on `signatures`, `claim_sig_updates()`, `discord-recap` cron now every
+  half hour); sign-up milestones stop once `launched()`, link milestone DMs go on. `discord-milestones` finds #interest by
+  id and #signatures by name and never makes a channel any more.
 - 2026-12-06 David: bot milestone DMs are sent without link previews (`flags: 4`, SUPPRESS_EMBEDS).
 - 2026-12-06 Pitfall: `discord_members.signup_id` is only set when someone verifies in Discord, so anyone who joined
   the server before their site sign-up was confirmed has none (6 people on 12-06, April included). Match a sign-up
