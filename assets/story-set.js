@@ -17,7 +17,7 @@
       PRATA = '"Prata", Georgia, serif', CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", LIGHT = "#F2ECDF",
       LABEL = "#D3993C", LABEL_LIGHT = "#A8731C";
   window.STORY_LABEL = { dark: LABEL, light: LABEL_LIGHT };
-  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in the future. If you’re concerned too, read the letter and add your name!";
   window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
   var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 
@@ -403,15 +403,11 @@
       if (n === 3) { f = fitParas(c, ["“" + L_P1, L_P2 + "”"], "400 #px " + HEAD, LX1 - LX0, 1735 - topEnd - 30, 1.16, 96, 40, .55, true); block(c, f, topEnd + 30, 1735); }
       else { f = fitParas(c, ["“" + L_P1 + "”"], "400 #px " + HEAD, LX1 - LX0, 1441 - topEnd - 30, 1.16, 104, 40, .55, true); block(c, f, topEnd + 30, 1441); tapLine(c, tap); }
       out.push(A[0]);
-      /* slide 3: their reason, left aligned beside a red bar, centred as a block, and the link line */
+      /* slide 3: their reason, left aligned beside a red bar, and the link line */
       if (n === 3) { A = page(); c = A[1]; topEnd = letterLabel(c, "WHY I SIGNED", 185, false);
-        /* the reason and its bar as one block in the middle of the room between the label and the link line, and in the
-           middle of the slide's width when the lines are short (David, 2026-12-09: "center the blockquote more") */
-        f = fit(c, quote, "500 #px " + HEAD, LX1 - LX0 - 50, 1400 - topEnd - 120, 1.2, 76, 40); lh = Math.round(f.s * 1.2);
-        c.font = "500 " + f.s + "px " + HEAD; var bw = 50 + Math.max.apply(null, f.lines.map(function (l) { return c.measureText(l).width; })), bh = (f.lines.length - 1) * lh + f.s * 1.14,
-            bx = Math.round((W - bw) / 2), by = topEnd + 60 + Math.max(0, (1400 - topEnd - 60 - bh) / 2);
-        y = by + f.s * .86; c.fillStyle = L_INK; lines(c, f.lines, bx + 50, y, lh);
-        c.fillStyle = L_RED; c.fillRect(bx, by, 10, bh);
+        f = fit(c, quote, "500 #px " + HEAD, LX1 - LX0 - 50, 1441 - topEnd - 110, 1.2, 76, 40); lh = Math.round(f.s * 1.2); y = topEnd + 100 + f.s;
+        c.fillStyle = L_INK; lines(c, f.lines, LX0 + 50, y, lh);
+        c.fillStyle = L_RED; c.fillRect(LX0, y - f.s * .86, 10, (f.lines.length - 1) * lh + f.s * 1.14);
         tapLine(c, tap); out.push(A[0]); }
       return out;
     });
