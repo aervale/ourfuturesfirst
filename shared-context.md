@@ -771,3 +771,6 @@ that makes it true.
   rest of the page fade in at 3.1s. Skipped for reduced motion, the email link (`fromemail`), the release moment, and a
   page that took over 6s to learn it is launched. After launch on one column (<=920px) the map is centred with the two
   counts in a centred row under it.
+  Later (David): slower, and the letter's words come in before its box: title 0s, words 0.7s (2.4s long), then the
+  shaded box, gold bar and quotation marks at 3.3s, button 4.8s, links 5.6s, rest 6.4s. The quotation marks are curly
+  Prata ones (were Tenor Sans, which looked like slashes).
