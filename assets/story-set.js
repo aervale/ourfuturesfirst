@@ -330,6 +330,9 @@
       L_FACT = "{700+} students at {100+} U.S. universities signed up early and helped shape this letter.",
       L_STAR = "M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z", GROUNDS = {};
   window.STORY_LETTER = [L_P1, L_P2];
+  /* April, 2026-12-09: slide 1's map shows the early sign-ups its sentence is about (every university with a verified
+     sign-up before the release, as [x, y, people] in the site map's coordinates), not the signatures so far */
+  var L_EARLY = [[908,167,88],[884,198,64],[653,258,44],[908,167,40],[715,405,37],[854,237,25],[607,201,19],[99,394,18],[772,242,17],[870,215,16],[464,497,16],[38,260,15],[60,348,15],[92,374,13],[214,431,13],[702,210,12],[906,180,12],[861,226,11],[829,265,11],[885,173,10],[37,270,10],[820,186,10],[83,362,10],[885,173,9],[908,167,9],[639,228,9],[864,222,8],[908,168,8],[805,341,8],[637,222,8],[721,260,7],[632,267,6],[806,292,5],[510,510,5],[881,143,5],[867,216,5],[491,490,5],[688,201,4],[870,213,4],[887,192,4],[89,362,4],[864,170,4],[94,54,3],[909,168,3],[807,339,3],[812,343,3],[542,161,3],[854,237,2],[777,360,2],[465,496,2],[153,330,2],[775,316,1],[774,260,1],[215,431,1],[791,340,1],[780,181,1],[827,268,1],[782,340,1],[717,354,1],[486,256,1],[638,226,1],[851,239,1],[97,364,1],[835,169,1],[866,194,1],[826,267,1],[864,186,1],[231,247,1],[50,325,1],[830,264,1],[840,361,1],[559,119,1],[729,257,1],[908,168,1],[781,525,1],[37,272,1],[171,64,1],[911,161,1],[668,272,1],[58,247,1],[638,223,1],[631,200,1],[662,228,1],[730,229,1],[618,400,1],[90,362,1],[51,248,1],[906,180,1],[102,397,1],[863,170,1],[898,154,1],[671,416,1],[698,283,1],[831,258,1],[498,246,1],[90,234,1],[103,369,1],[64,121,1],[906,188,1],[86,364,1],[863,129,1],[632,199,1],[602,168,1],[563,163,1]];
   /* the ground for one background, made once: paper, a picture as it is (wash.plain), a watercolour laid lower or
      fainter, or the watercolour repainted in two colours (warm where the picture is orange, cool where it is blue-grey) */
   function letterGround(bk, base) {
@@ -389,7 +392,7 @@
       if (board && board.land) { c.save(); c.setTransform(sc, 0, 0, sc, (W - 945 * sc) / 2 - 16 * sc, mt - 8 * sc); c.lineJoin = "round"; c.lineWidth = 1;
         var land = new Path2D(board.land); c.fillStyle = "rgba(23,23,26,.04)"; c.fill(land); c.strokeStyle = "rgba(23,23,26,.22)"; c.stroke(land);
         if (board.edge) { c.strokeStyle = "rgba(23,23,26,.11)"; c.stroke(new Path2D(board.edge)); }
-        var unis = (board.unis || []).filter(function (u) { return u.x != null; }).sort(function (a, b) { return b.n - a.n; }), most = unis.length ? unis[0].n : 1, star = new Path2D(L_STAR);
+        var unis = L_EARLY.map(function (u) { return { x: u[0], y: u[1], n: u[2] }; }).sort(function (a, b) { return b.n - a.n; }), most = unis.length ? unis[0].n : 1, star = new Path2D(L_STAR);
         c.fillStyle = L_GOLD; unis.forEach(function (u) { var k = 1.5 * (5 + 17 * Math.sqrt(u.n / most)) / 30; c.save(); c.translate(u.x, u.y); c.scale(k, k); c.fill(star); c.restore(); });
         c.restore(); }
       y = mt + mh + 70 + S * .8;
