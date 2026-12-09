@@ -979,8 +979,12 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 #btnInsta3:hover,.igbtn:hover{filter:brightness(1.05)}
 /* "Share your link": Copy and the QR picture are exactly as tall as the link box */
 .linkrow{align-items:center}.linkrow #myLink,.linkrow .btn{height:42px;min-height:0;box-sizing:border-box}.linkrow .btn{padding-top:0;padding-bottom:0}
-#btnQr{box-sizing:border-box;width:42px;height:42px;padding:3px}#btnQr canvas{width:100%;height:100%}
-#btnComment{display:none}
+#btnQr{box-sizing:border-box;width:42px;height:42px;padding:2px;border-radius:4px}#btnQr canvas{width:36px;height:36px;image-rendering:pixelated}
+/* Save comment sits to the right of the box (April, 2026-12-09); the comment still saves itself as well */
+.sigcomment{grid-template-columns:minmax(0,1fr) auto;column-gap:8px}.sigcomment>.lab{grid-column:1/-1}
+.sigcomment .sugrow{display:contents}.sigcomment #btnComment{grid-column:2;grid-row:2;align-self:start;height:42px;padding-top:0;padding-bottom:0}
+.sigcomment #commentMsg{grid-column:1/-1}.sigcomment textarea{grid-column:1;grid-row:2}
+@media (max-width:560px){.sigcomment{grid-template-columns:minmax(0,1fr)}.sigcomment #btnComment{grid-column:1;grid-row:auto;justify-self:start}}
 /* your own row in the lists (April, 2026-12-09): no box; the name, count and bar in the accent blue, and a gold star
    before the name */
 .bars li.me{background:none;box-shadow:none}.bars li.me:hover{background:var(--hover)}
@@ -2382,7 +2386,7 @@ function renderAfter(){
   if(S.verified&&S.token)prepStory();$("afterHelp").hidden=!S.token||(S.live&&!S.verified);
   $("after").classList.toggle("checking",!!(S.live&&S.token&&!S.verified));if(S.reveal)$("afterMine").hidden=true;$("resendRow").hidden=S.verified||!S.live;$("codeBox").hidden=S.verified||!S.live||!S.token;$("waitNote").hidden=true;paintResend();
   var url=shareUrl(),via=function(c){return e(msg+shareUrl(c));},msg="Students nationwide are shaping an open letter for safer AI and asking what should be in it. It takes two minutes: ",e=encodeURIComponent;
-  $("myLink").value=url.replace(/^https?:\/\//,"");try{drawQr($("qrMini"),shareUrl("q"),2);}catch(x){}
+  $("myLink").value=url.replace(/^https?:\/\//,"");try{drawQr($("qrMini"),shareUrl("q"),0,true);}catch(x){}
   paintReach();
   paintFan();
   paintDproof();paintInvLeft();
@@ -2925,9 +2929,12 @@ function copy(note,from){var url=shareUrl("c"),m=$("copyMsg"),b=$("btnCopy");$("
     b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";},2200);},function(){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";});}catch(x){m.textContent="The link is selected. Press Ctrl+C or Cmd+C to copy it.";}}
 $("btnCopy").addEventListener("click",function(){copy("Link copied. Paste it anywhere.");track("copy",S.ref);});
 /* the personal link as a QR code (try, April 2026-12-09). The link is tagged s=q so scans can be told apart. */
-function drawQr(cv,url,pad){if(!window.qrcode||!cv)return;var q=window.qrcode(0,"M");q.addData(url);q.make();
-  var c=cv.getContext("2d"),n=q.getModuleCount(),cell=cv.width/(n+pad*2);c.fillStyle="#FFFFFF";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#141416";
-  for(var r=0;r<n;r++)for(var x=0;x<n;x++)if(q.isDark(r,x))c.fillRect((x+pad)*cell,(r+pad)*cell,cell+.4,cell+.4);}
+/* every square of the code is a whole number of pixels, so it stays sharp at any size. The small picture is drawn at
+   the screen's own pixel size (fit=true) with the lightest error correction, which gives the fewest, largest squares. */
+function drawQr(cv,url,pad,fit){if(!window.qrcode||!cv)return;var q=window.qrcode(0,fit?"L":"M");q.addData(url);q.make();var n=q.getModuleCount();
+  if(fit){var box=Math.round((cv.clientWidth||36)*(window.devicePixelRatio||1));cv.width=cv.height=box;}
+  var c=cv.getContext("2d"),cell=Math.max(1,Math.floor(cv.width/(n+pad*2))),off=Math.floor((cv.width-cell*n)/2);c.fillStyle="#FFFFFF";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#141416";
+  for(var r=0;r<n;r++)for(var x=0;x<n;x++)if(q.isDark(r,x))c.fillRect(off+x*cell,off+r*cell,cell,cell);}
 $("btnQr").addEventListener("click",function(){if(!window.qrcode)return;var url=shareUrl("q"),cv=$("qrCv");drawQr(cv,url,4);
   $("qrLink").textContent=url.replace(/^https?:\/\//,"");try{$("qrSave").href=cv.toDataURL("image/png");}catch(e){}
   var d=$("qrDlg");if(d.showModal)d.showModal();else d.setAttribute("open","");});

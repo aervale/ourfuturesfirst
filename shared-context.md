@@ -822,7 +822,9 @@ that makes it true.
   When an admin has closed a university to new organizers the option is hidden; the page never says "We aren't taking
   on campus organizers" (`renderLead`).
 - Comment (April, 2026-12-09): the public comment under the signature saves itself about a second after typing stops and
-  on leaving the box (`comSave`). The Save button is still in the page, hidden; the timer presses it.
+  on leaving the box (`comSave`). The Save button is back, to the right of the box; the timer presses it too.
 - Lists (April, 2026-12-09): your own row in the bar lists (`.bars li.me`) has no box; name, count and bar are the accent
   blue and a 16px gold star sits before the name. In "Share your link" the link box, Copy and the QR picture are all 42px
   tall.
+- QR (April, 2026-12-09): `drawQr` draws every square on whole pixels; the small picture is drawn at the screen's pixel
+  size with error correction L (fewest squares) so it stays sharp at 36px.
