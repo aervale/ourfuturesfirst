@@ -1174,6 +1174,17 @@ body.launched .helphere #bandDsc #spread{margin:0 0 -10px}body.launched .helpher
 .reach .dterm{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--faint);text-underline-offset:4px;transition:text-decoration-color .15s}
 .reach .dterm:hover,.reach .dterm[aria-expanded="true"]{text-decoration-color:var(--mute)}
 .reach .qtip{left:50%;top:calc(100% + 8px);width:280px;max-width:none;margin-left:-140px;text-align:left} /* centred under the whole block (.reach is the box it sits in) */
+/* About, "on Discord": hovering (computers) or focusing the words shows a small card about the server, in the same box as the "total downstream" note (David, 2026-12-09). On phones the words are just the link. */
+.dpv{position:relative}
+.about .dpv .dterm{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--faint);text-underline-offset:4px;transition:text-decoration-color .15s}
+.about .dpv .dterm:hover,.about .dpv.on .dterm{text-decoration-color:var(--mute)}
+.dpv .dcard{left:0;top:calc(100% + 8px);width:300px;max-width:none;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.dpv .dcard[hidden]{display:none}
+.dpv .dcard::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px} /* so the pointer can cross the gap to the card */
+.dcard .dchead{display:flex;align-items:center;gap:8px;font-size:.9375rem}.dcard .dchead .dico{width:18px;height:18px;flex:none;color:#5865F2}
+.dcard .dcnum{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.dcard .dctext{color:var(--mute)}
+.about .dcard .dcjoin{color:var(--ink);font-weight:600;text-decoration:none;align-self:flex-start}.about .dcard .dcjoin:hover{text-decoration:underline;text-underline-offset:4px}
 .reach.bump b.gold{animation:rbump .7s var(--ease)}
 @keyframes rbump{40%{color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.reach.bump b.gold{animation:none}}
@@ -1530,7 +1541,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
     <a href="#interest" id="tabInterest" class="prelaunch">Interest</a>
     <a href="#poll" id="tabResults">Poll</a>
     <a href="#about" id="tabAbout">About</a>
-    <a class="navd dsc" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+    <a class="navd dsc" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="dicoPath" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
   </nav>
 </div></header>
 
@@ -1833,26 +1844,24 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
 <div id="viewAbout" hidden>
   <div class="wrap about">
     <h1>About</h1>
-    <h2 id="plan">Our plan</h2>
-    <p class="prelaunch">Starting Dec 3, we&rsquo;ve been collecting initial interest while finalizing the wording of the letter.</p><p class="postlaunch">From Dec 3 we gathered early supporters while finalizing the wording of the letter. On Dec 9 at 3pm ET the letter opened for signatures.</p>
-    <p class="postlaunch">The letter is now open for signatures, and every signature counts more when it brings in the next one. We&rsquo;re relying on all of you to share it with friends and in your communities, so it spreads from campus to campus.</p>
-    <p class="prelaunch">On launch day, Dec 9 at 3pm ET, we&rsquo;ll release the letter and notify everyone that it&rsquo;s ready to sign. This is the most important day: we expect to greatly amplify our reach through a coordinated push, and we&rsquo;ll be relying on all of you to help make this happen! We hope to kick off cascades of sharing between friends and within communities.</p>
+    <h2 id="plan">Timeline</h2>
+    <p>From Dec 3 until letter release, we started building our community <span class="dpv" id="dpv"><a class="dterm" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-describedby="dpvCard">on Discord</a><span class="qtip dcard" id="dpvCard" role="tooltip" hidden><span class="dchead"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dicoPath"/></svg><b>Our Futures First</b></span><span class="dcnum" id="dpvNum" hidden></span><span class="dctext">Talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><a class="dcjoin" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">Join the server &rarr;</a></span></span> and collected interest and feedback to help shape the letter. During this time, 700+ students from 100+ universities signed up. You can see their polling responses <a href="#poll">here</a>.</p>
+    <p>We officially launched our open letter on Dec 9 at 3pm ET, and are actively collecting signatures.</p>
     <div class="vt" id="tline" aria-label="Timeline">
       <div class="vtc"><div><span class="vtd">Dec 3</span><b>Pre-release</b></div></div>
       <div class="vts"><span class="vtn down" style="left:30%"><span class="lbl"><b>Spread the word</b></span></span><span class="vtn down lo" style="left:70%"><span class="lbl"><b>Collect opinions</b></span></span></div>
       <div class="vtc"><div><span class="vtd">Dec 9<em>, 3 PM ET</em></span><b>Letter release</b></div></div>
       <div class="vts end"><span class="vtn down last" style="left:42%"><span class="lbl"><b>Sign the letter</b></span></span></div>
     </div>
-    <p>We may see signature count following a slower trend a few days after letter release. Or, our joint efforts could lead to a more explosive social media presence, where we see runaway peer-to-peer sharing that brings in a large number of signatures. Either way, we plan to leave the letter open for some time and to continue outreach efforts.</p>
-    <p>Afterwards, we plan to attract media coverage, both from mainstream sources and independent creators: thousands of students across the country, all saying AI is moving too fast and asking the U.S. government to slow it down. We hope this will further amplify our message and catalyze diffusion of these concerns into public discourse, ultimately adding pressure on the U.S. government to prioritize our futures.</p>
-    <p>Later, we hope to continue expanding our network through further initiatives. The best way to stay up to date and help us coordinate is to join <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">our Discord</a>.</p>
+    <p>In the coming days, we&rsquo;ll work with our community on staff/faculty endorsements, social media engagement, and attracting media coverage from mainstream sources and independent creators. We hope these efforts will further amplify our message and add to public discourse, ultimately contributing to pressure on the U.S. government to take action.</p>
+    <p>Later, we hope to continue expanding our network through further coordinated initiatives. The best way to stay up to date and help us coordinate is to join <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">our Discord</a>.</p>
     <h2 id="who">Who are we?</h2>
-    <p>Our Futures First was started by a group of students at MIT. Like many of you, we&rsquo;ve watched AI reshape our futures at an extraordinary pace, and we&rsquo;re concerned that the next few years of AI development could prove incredibly dangerous if not handled well. We&rsquo;re growing a network of students who care about this issue on our Discord server, where we plan to coordinate future events.</p>
-    <p>Currently, we are drafting an open letter with people at universities across the nation and want to hear from as many students as possible&mdash;you included!&mdash;so the letter reflects the views of students across the nation. We are not funded by or affiliated with any company, political party, or organization.</p>
-    <p>If you&rsquo;re interested in our mission, please join us on our <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">Discord server</a>&mdash;we&rsquo;d love to hear your thoughts and have your help organizing. You can also contact us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
-    <h2 id="pacing">Why does the letter center around stopping AI from building more advanced AI?</h2>
-    <p>We believe the pace at which AI is developed is too quick. As leadership at frontier AI companies have <a href="https://x.com/DarioAmodei/status/2098773920774074715" target="_blank" rel="noopener">already</a> <a href="https://x.com/sama/status/2098811563415150910" target="_blank" rel="noopener">publicly</a> <a href="https://x.com/elonmusk/status/2098789109980332057" target="_blank" rel="noopener">said</a>, the industry should <a href="https://x.com/demishassabis/status/2098909516582490602" target="_blank" rel="noopener">slow down</a>. As industry leaders have also said, a promising way to do this is to <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">regulate the use of frontier models to develop the next generation of models</a>. As AI increasingly drives its own development and begins &ldquo;recursive self improvement&rdquo;, we could lose control over humanity&rsquo;s future.</p>
-    <p>Currently, <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/#our-conclusions-on-risk" target="_blank" rel="noopener">METR estimates</a> AI has sped up its own development by 1.9-3x, with employees at Anthropic self-reporting a 12x speedup in their work. The heads of the leading AI labs have <a href="https://aistatement.com/" target="_blank" rel="noopener">signed a statement</a> that &ldquo;mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.&rdquo;</p>
+    <p>Our Futures First was started by a group of students at MIT. Like many of you, we&rsquo;ve watched AI reshape our futures at an extraordinary pace, and we&rsquo;re concerned that the next few years of AI development could prove incredibly dangerous if not handled carefully. We&rsquo;re building a network of students who care about this issue on our <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">Discord server</a>, where we plan to coordinate future events.</p>
+    <p>We are not funded by or affiliated with any company, political party, or organization.</p>
+    <p>If you&rsquo;re a U.S. university student interested in our mission, please join us on our <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">Discord server</a>&mdash;we&rsquo;d love to hear your thoughts and have your help organizing. You can also contact us at <a href="mailto:contact@ourfuturesfirst.org">contact@ourfuturesfirst.org</a>.</p>
+    <h2 id="pacing">Why does the letter center around stopping AI from automating its own development?</h2>
+    <p>We believe AI is advancing faster than our ability to understand or control it. As leadership at frontier AI companies has <a href="https://x.com/sama/status/2098811563415150910" target="_blank" rel="noopener">already</a> <a href="https://x.com/demishassabis/status/2098909516582490602" target="_blank" rel="noopener">publicly</a> <a href="https://x.com/elonmusk/status/2098789109980332057" target="_blank" rel="noopener">said</a>, the industry should <a href="https://x.com/DarioAmodei/status/2098773920774074715" target="_blank" rel="noopener">slow down</a>. As industry leaders have also said, a promising way to do this is to <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">regulate the use of frontier models to develop the next generation of models</a>.</p>
+    <p>AI is increasingly accelerating R&amp;D at AI companies, a process known as recursive self-improvement. <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/#our-conclusions-on-risk" target="_blank" rel="noopener">An independent evaluation by METR</a> estimates AI research and development has sped up by 1.9x, with employees at Anthropic self-reporting a 12x speedup in their work. If AI companies are allowed to fully automate their research, the result could be an intelligence explosion unlike anything in human history.</p>
     <figure class="gradfig" id="gradFig" aria-labelledby="gradTitle">
       <h3 id="gradTitle">How many times more capable AI could be by the time we graduate</h3>
       <div class="gfrows" id="gradRows"></div>
@@ -1869,11 +1878,8 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
     <h2 id="organizers">What is a campus organizer?</h2>
     <p>A campus organizer is anyone who has offered to help spread the word at their university. A university can have many organizers.</p>
     <p>If you volunteer, we'll connect you with other organizers at your university. Organizers are marked publicly on <a href="#interest">the list</a>. We'll coordinate with organizers about spreading the word through university mailing lists, campus outreach with flyers/posters, and possible engagements with faculty and staff.</p>
-    <h2 id="launch-day" class="prelaunch">What happens on launch day?</h2>
-    <p class="prelaunch">On December 9 at 3pm ET, everyone who expressed interest will receive an email with the finalized wording of the letter and a single button for signing. We will also ask everyone to spread the word on launch day.</p>
-    <p class="prelaunch">We anticipate many signatures from people who are hearing about this for the first time, so we'll be counting on everyone to help spread the word leading up to and especially on launch day. We currently plan launch day to be in early December, and we'll notify everyone by email the day before.</p>
     <h2>What happens to my information?</h2>
-    <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. Poll answers are anonymously shown as totals. Your answer to &ldquo;What concerns you most about AI?&rdquo; won't be displayed publicly. You can find more details on our <a href="#privacy">privacy page</a>.</p>
+    <p>We use your email just to confirm your affiliation with your university and to notify you when the letter is ready to sign. Your first name and last initial are on the public list only if you choose to show them. You can find more details on our <a href="#privacy">privacy page</a>.</p>
     <h2 id="contact">Contact</h2>
     <ul class="contact" id="contactList"></ul>
   </div>
@@ -2596,7 +2602,7 @@ function refreshReach(){if(!S.live||!S.token||!S.submitted||document.hidden)retu
 /* one line under the personal link: who joined from it, everyone downstream, how many universities. Only confirmed sign-ups count (entry_json). */
 var REACHWAS=-1;
 /* what "total downstream" counts; stays open across the 30-second refresh */
-var DOWNTIP="Everyone who joined from your link, plus everyone who joined from their links, and so on down the line.",DOWNOPEN=false;
+var DOWNTIP="Everyone who joined from your link, plus everyone who joined from their links, and so on.",DOWNOPEN=false;
 (function(){var box=$("reach");if(!box)return;
   function show(on){DOWNOPEN=on;var t=box.querySelector(".dterm"),n=$("downNote");if(!t||!n)return;n.hidden=!on;t.setAttribute("aria-expanded",String(on));}
   var hover=!!(window.matchMedia&&window.matchMedia("(hover:hover)").matches);
@@ -2606,6 +2612,17 @@ var DOWNTIP="Everyone who joined from your link, plus everyone who joined from t
   box.addEventListener("click",function(e){if(e.target.closest(".dterm"))show(hover||!DOWNOPEN);});
   document.addEventListener("click",function(e){if(DOWNOPEN&&!e.target.closest("#reach .dwrap"))show(false);});
   box.addEventListener("keydown",function(e){if(e.key==="Escape"&&DOWNOPEN){show(false);var t=box.querySelector(".dterm");if(t)t.focus();}});})();
+/* About, "on Discord": the card opens on hover or keyboard focus (computers only) and closes a moment after the pointer
+   leaves, so it can be reached and its link pressed. The member count is Discord's own, asked for once, on first open. */
+(function(){var w=$("dpv"),c=$("dpvCard");if(!w||!c||!(window.matchMedia&&window.matchMedia("(hover:hover)").matches))return;
+  var tm=0,asked=false;
+  function show(on){clearTimeout(tm);if(!on){tm=setTimeout(function(){c.hidden=true;w.classList.remove("on");},140);return;}
+    c.hidden=false;w.classList.add("on");c.style.left="0px";var r=c.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-12);if(over>0)c.style.left=-over+"px";
+    if(!asked&&S.live){asked=true;fetch("https://discord.com/api/v10/invites/NqcenEuMFR?with_counts=true").then(function(x){return x.json();})
+      .then(function(j){var n=+j.approximate_member_count||0,el=$("dpvNum");if(n>=20&&el){el.textContent=num(n)+" members";el.hidden=false;}},function(){});}}
+  w.addEventListener("mouseenter",function(){show(true);});w.addEventListener("mouseleave",function(){show(false);});
+  w.addEventListener("focusin",function(){show(true);});w.addEventListener("focusout",function(e){if(!w.contains(e.relatedTarget))show(false);});
+  w.addEventListener("keydown",function(e){if(e.key==="Escape"){clearTimeout(tm);c.hidden=true;w.classList.remove("on");}});})();
 function paintReach(){var box=$("reach");if(!box)return;
   var d=S.invited||0,t=Math.max(S.downstream||0,d),n=Object.keys(S.chain||{}).length;
   clear(box);
