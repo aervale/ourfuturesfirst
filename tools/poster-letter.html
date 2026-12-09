@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Source of the "letter" campus poster (assets/poster-letter.webp; David, 2026-12-09): the whole letter, the sign-up
+     counts, and an empty QR box that assets/poster.js fills with the signer's own code.
+     Serve the repo and open /tools/poster-letter.html (4:5, with a sample QR code) or ?print=1 (US Letter shape, QR box
+     empty). To export again: screenshot #p of ?print=1 at 1080 wide, scale to 3060 x 3960, save as WebP.
+     When the letter wording or the counts change, change them here and export again. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Nunito+Sans:wght@400..800&display=swap">
+<style>
+html,body{margin:0}
+#p{width:1080px;height:1350px;background:#0C0C0E;color:#ECEAE0;position:relative;overflow:hidden;font-family:"Nunito Sans",sans-serif;box-sizing:border-box;padding:88px 88px 0}
+.top{display:flex;align-items:center;font-size:21px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.top img{width:26px;margin-right:14px}.top b{font-weight:500;font-size:24px}.top span{color:#B9B6AA;border-left:1px solid #444;margin-left:22px;padding-left:22px;font-weight:700;font-size:19px;letter-spacing:.14em}
+h1{font-family:Prata,serif;font-weight:400;margin:62px 0 0;line-height:1.08;letter-spacing:-.01em;position:relative;z-index:2}
+.sub{font-size:31px;line-height:1.42;color:#C9C6BA;margin:40px 0 0;max-width:780px;position:relative;z-index:2}
+.sub i{font-family:Prata,serif;font-style:normal;color:#ECEAE0}
+.stats{display:flex;gap:110px;margin-top:52px}.stats div b{font-family:Prata,serif;font-weight:400;font-size:84px;line-height:1;display:block}.stats em{font-style:normal;color:#D3993B}
+.stats span{display:block;margin-top:16px;font-size:18px;letter-spacing:.17em;text-transform:uppercase;color:#A9A69A;font-weight:700}
+.bot{position:absolute;left:88px;right:88px;bottom:176px;display:flex;gap:56px;align-items:center}
+#qr{width:300px;height:300px;background:#ECEAE0;border-radius:6px;flex:none}
+.k{font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:#A9A69A;font-weight:700}
+.url{font-size:56px;margin:14px 0 18px;letter-spacing:-.01em}
+.btn{display:inline-block;background:#A81E1E;color:#fff;font-weight:800;font-size:21px;letter-spacing:.11em;text-transform:uppercase;padding:13px 20px;border-radius:4px}
+.note{font-size:22px;color:#C9C6BA;margin-top:22px}
+.foot{position:absolute;left:88px;right:88px;bottom:86px;display:flex;justify-content:space-between;font-size:18px;color:#A9A69A}
+.glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(211,153,59,.38),rgba(211,153,59,0) 68%)}
+.star{position:absolute;width:128px}
+svg.arc{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.letter{font-family:Prata,serif;font-size:36px;line-height:1.38;text-wrap:pretty;margin-top:56px;position:relative;z-index:2}.letter p{margin:0 0 24px}
+.cap{font-size:25px;margin-top:6px;color:#A9A69A}
+.stats.sm{margin-top:48px}.stats.sm div b{font-size:70px}.stats.sm span{margin-top:12px}
+</style></head><body><div id="p">
+<svg class="arc" viewBox="0 0 1080 1350"><path d="M600 620 Q860 500 1080 440" stroke="#D3993B" stroke-opacity=".3" fill="none"/><path d="M670 660 Q880 530 1080 522" stroke="#D3993B" stroke-opacity=".18" fill="none"/><circle cx="980" cy="380" r="2" fill="#777"/><circle cx="1030" cy="592" r="1.6" fill="#D3993B" fill-opacity=".7"/></svg>
+<div class="glow" id="glow"></div><img class="star" id="star" src="../assets/star.svg">
+<div class="top"><img src="../assets/star.svg"><b>Our Futures First</b><span id="tag"></span></div>
+<h1 id="h"></h1><p class="sub" id="sub"></p>
+<div class="stats"><div><b>650<em>+</em></b><span>students so far</span></div><div><b>110<em>+</em></b><span>U.S. universities</span></div></div>
+<div class="bot"><canvas id="qr" width="600" height="600"></canvas><div><div class="k">Scan or go to</div><div class="url">ourfuturesfirst.org</div><div class="btn" id="btn"></div><div class="note" id="note"></div></div></div>
+<div class="foot"><span>contact@ourfuturesfirst.org</span><span id="foot"></span></div>
+</div>
+<script src="../assets/qrcode.js"></script><script>
+var V={};
+V.d={tag:"An open letter from students",letter:1,btn:"Sign the letter",note:"It takes about a minute. You need a university email.",foot:"Written and run by students.",star:[850,720],simple:1};
+var Q=new URLSearchParams(location.search);if(Q.get('print')){document.getElementById('p').style.height='1398px';document.querySelector('svg.arc').style.top='20px'}
+var v=V[new URLSearchParams(location.search).get("v")||"d"];
+tag.textContent=v.tag;if(v.letter){h.outerHTML='<div class="letter"><p>As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.</p><p>We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.</p></div>';sub.style.display="none";document.querySelector(".stats").classList.add("sm");document.querySelector(".stats span").textContent="signups";}else{h.innerHTML=v.h;h.style.fontSize=v.hs+"px";sub.textContent=v.sub;}
+if(v.simple){document.querySelectorAll("img").forEach(function(i){i.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C53 36 64 47 100 50C64 53 53 64 50 100C47 64 36 53 0 50C36 47 47 36 50 0Z' fill='%23D9A040'/%3E%3C/svg%3E"});document.querySelectorAll(".stats b").forEach(function(b,i){b.innerHTML=(i?"100":"680")+"<em>+</em>"});star.style.width="96px";}btn.textContent=v.btn;note.textContent=v.note;foot.textContent=v.foot;
+star.style.left=v.star[0]+"px";star.style.top=v.star[1]+"px";glow.style.left=(v.star[0]-66)+"px";glow.style.top=(v.star[1]-66)+"px";
+var q=qrcode(0,"M");q.addData("https://ourfuturesfirst.org/?s=p");q.make();var n=q.getModuleCount(),c=qr.getContext("2d"),m=56,cell=(600-2*m)/n;c.fillStyle="#ECEAE0";c.fillRect(0,0,600,600);c.fillStyle="#0C0C0E";
+if(!Q.get("print"))for(var r=0;r<n;r++)for(var x=0;x<n;x++)if(q.isDark(r,x))c.fillRect(m+x*cell,m+r*cell,cell+.3,cell+.3);
+</script></body></html>

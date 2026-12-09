@@ -708,3 +708,11 @@ that makes it true.
   "misty-quad" are no longer offered but still drawn by id). `map-blue` puts a star on a painted map for every university
   on the live board and prints "N students at M universities". Posters offered: megaphone, earth, stars (the yellow
   "bold" stays in `assets/poster.js` for tools/ only). `release-day` has the same files, so the merge should be clean.
+- 2026-12-09 David: a fourth campus poster, "The letter" (`letter`, last in the poster window, which now shows four
+  across). It is the site's dark page with the whole letter, "680+ signups", "100+ U.S. universities", a plain gold
+  star and a "Sign the letter" button. Unlike April's Canva posters it is drawn in code: `tools/poster-letter.html`
+  is the source and `assets/poster-letter.webp` (3060 x 3960, QR box left empty) is its export; `assets/poster.js`
+  draws the signer's own QR code into the box as for the others. Pitfall: the letter wording and the two counts are
+  baked into the picture, so when either changes, edit the tools page, export again (steps in its first comment) and
+  bump `poster.js?v=`. `release-day` does not have this yet: its merge needs `poster.js?v=8` and the four-column
+  `#poster .pair` rule from `main`.

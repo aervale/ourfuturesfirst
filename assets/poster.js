@@ -1,5 +1,5 @@
 /* Posters a signer can print for their campus (April, 2026-12-06). The designs are April's own posters,
-   used as pictures (assets/poster-megaphone.webp, poster-earth.webp, poster-stars.webp, US Letter), so fonts and artwork are
+   used as pictures (assets/poster-megaphone.webp, poster-earth.webp, poster-stars.webp, US Letter; poster-letter.webp is David's, drawn in code), so fonts and artwork are
    exactly hers. Only the QR code is drawn here: the one in the picture is painted over and the university's own is
    drawn in its place.
    posterImage(design, url, opt) resolves to a PNG Blob. url is what the QR code opens: the signer's personal link tagged
@@ -22,9 +22,13 @@
              swap: [{ cover: [596, 582, 51, 116], box: [602, 590, 40, 100], text: "3", color: "#FFFFFF" }] },
     megaphone: { file: "poster-megaphone.webp", w: 1530, h: 1980, cover: [940, 1420, 475, 475], from: [900, 1500], qr: [948, 1428, 459] },
     earth: { file: "poster-earth.webp", w: 1530, h: 1980, cover: [1086, 1539, 353, 353], from: [1095, 1548], qr: [1124, 1576, 277], ink: "#0E1D4F" },
+    /* David, 2026-12-09: the whole letter on the site's dark page with a plain gold star. Not from Canva: drawn from
+       tools/poster-letter.html (see its first comment for how to export it again). The picture is twice the size of
+       the numbers here and its QR box is empty. */
+    letter: { file: "poster-letter.webp", w: 1530, h: 1980, cover: [132, 1314, 410, 410], fill: "#ECEAE0", qr: [162, 1344, 350], ink: "#0C0C0E" },
     stars: { file: "poster-stars.webp", w: 1545, h: 2000, cover: [389, 561, 767, 767], fill: "#FFFFFF", qr: [458, 630, 629] }
   };
-  window.POSTER_DESIGNS = [{ id: "megaphone", name: "Megaphone" }, { id: "earth", name: "Earthrise" }, { id: "stars", name: "Stars" }];
+  window.POSTER_DESIGNS = [{ id: "megaphone", name: "Megaphone" }, { id: "earth", name: "Earthrise" }, { id: "stars", name: "Stars" }, { id: "letter", name: "The letter" }];
 
   var pictures = {};
   function picture(src) {
