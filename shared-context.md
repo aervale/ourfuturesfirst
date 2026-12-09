@@ -870,3 +870,4 @@ that makes it true.
 - Poll tab (David, 2026-12-09): the Results tab is now labelled "Poll" and links to `#poll`; `#results` still opens it.
 - Poll explainer (David, 2026-12-09): after launch the Poll tab opens with a short paragraph (`.resintro`) saying the answers were collected from December 3 until the letter release.
 - Poll on About (David, 2026-12-09, replaces the Poll tab): after launch there is no Poll/Results tab. The poll section (`#viewResults`, now placed after `#viewAbout` in the page) shows at the bottom of About under the heading "Poll", with the explainer under it; `#poll` and `#results` open About scrolled to it. Before launch the Results view works as before.
+- No demographics after launch (David, 2026-12-09): the "Who has signed up" charts (`#whoPart`) are hidden once launched; the Poll section on About shows only the poll answers.
