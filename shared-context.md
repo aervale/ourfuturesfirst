@@ -868,3 +868,4 @@ that makes it true.
   the launch merge at April's request.
 - No Interest page after launch (David, 2026-12-09): once launched, the Interest tab is hidden and `#interest` opens the Letter tab, which already has the map, counts, people and universities. The tabs are Letter, Results, About. Before launch nothing changes.
 - Poll tab (David, 2026-12-09): the Results tab is now labelled "Poll" and links to `#poll`; `#results` still opens it.
+- Poll explainer (David, 2026-12-09): after launch the Poll tab opens with a short paragraph (`.resintro`) saying the answers were collected from December 3 until the letter release.
