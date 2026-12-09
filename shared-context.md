@@ -821,3 +821,5 @@ that makes it true.
 - Organizers (April, 2026-12-09): the "I'd like to help organize this at my university" row has no gold bar or shading.
   When an admin has closed a university to new organizers the option is hidden; the page never says "We aren't taking
   on campus organizers" (`renderLead`).
+- Comment (April, 2026-12-09): the public comment under the signature saves itself about a second after typing stops and
+  on leaving the box (`comSave`). The Save button is still in the page, hidden; the timer presses it.

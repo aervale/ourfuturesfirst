@@ -976,6 +976,7 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 /* the Instagram buttons match the quiet buttons beside them; only the glyph carries Instagram's colour */
 #btnInsta3.btn,.btn.igbtn{background:var(--inset);color:var(--ink);border:1px solid var(--line2);font-weight:500}#btnInsta3 .ic,.igbtn .ic{color:#D62976}
 #btnInsta3:hover,.igbtn:hover{filter:none;background:var(--hover);border-color:var(--line2)}
+#btnComment{display:none}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
@@ -2756,6 +2757,11 @@ if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",function(){if(needSign())signNow();else openVoice();});
 $("inComment").addEventListener("input",function(){S.commentDirty=true;$("commentMsg").textContent="";});
+/* the comment saves itself (April, 2026-12-09): a moment after typing stops, and on leaving the box. The Save button
+   stays in the page, hidden, and is what the timer presses. */
+var comT=0;function comSave(){clearTimeout(comT);if($("inComment").value.trim()===(S.comment||"").trim()){if($("commentMsg").textContent==="Saving\u2026")$("commentMsg").textContent="";return;}var b=$("btnComment");if(b.disabled){comT=setTimeout(comSave,600);return;}b.click();}
+$("inComment").addEventListener("input",function(){clearTimeout(comT);comT=setTimeout(comSave,1200);$("commentMsg").textContent="Saving\u2026";});
+$("inComment").addEventListener("blur",comSave);
 $("btnComment").addEventListener("click",function(){var b=$("btnComment"),m=$("commentMsg"),v=$("inComment").value;b.disabled=true;m.classList.remove("bad");m.textContent="";
   sb.rpc("sign_letter",{p_token:S.token,p_comment:v}).then(function(r){b.disabled=false;var d=r.data||{};
     if(r.error||!d.entry){m.classList.add("bad");m.textContent="That didn't save. Try again.";return;}
