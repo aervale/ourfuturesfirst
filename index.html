@@ -1120,6 +1120,16 @@ body.launched .helphere #bandDsc #spread{margin:0 0 -10px}body.launched .helpher
 /* April, 2026-12-09: one text style through the "Join the community" box: the tick box's label, the thank-you, the Discord sentence and the member counts share a size, line height and colour */
 #bandDsc #spread>.opt,#bandDsc #leadPop .hint,#bandDsc #dscAfter .dgen,#bandDsc #dscAfter .dproof{font-size:1rem!important;line-height:1.5!important;color:var(--mute)!important;font-weight:400}
 #bandDsc #spread>.opt{text-align:left}#bandDsc #dscAfter .dproof b{font-weight:600;color:inherit}#bandDsc #leadPop .hint a{color:inherit}
+/* April, 2026-12-09: the story's slides are fanned like a hand of cards (slide 1 in front at the left, the others
+   peeking out to the right), not laid side by side; the one under the pointer comes to the front */
+#story .frame.two,#story .frame.three{display:flex;justify-content:center;align-items:flex-start;gap:0;width:100%;max-width:340px;padding:18px 0 14px}
+#story .frame.two img,#story .frame.three img{flex:none;width:46%;border-radius:10px;transform-origin:50% 110%}
+#story .frame.three img+img{margin-left:-21%}#story .frame.two img+img{margin-left:-14%}
+#story .frame.three #storyImg{transform:rotate(-9deg);z-index:3}#story .frame.three #storyImg2{transform:none;z-index:2}#story .frame.three #storyImg3{transform:rotate(9deg);z-index:1}
+#story .frame.two #storyImg{transform:rotate(-6deg);z-index:2}#story .frame.two #storyImg2{transform:rotate(6deg);z-index:1}
+#story .frame.two:hover img,#story .frame.three:hover img{scale:1}#story .frame.three:hover #storyImg{transform:rotate(-9deg)}#story .frame.three:hover #storyImg2{transform:none}#story .frame.three:hover #storyImg3{transform:rotate(9deg)}
+#story .frame.two:hover #storyImg{transform:rotate(-6deg)}#story .frame.two:hover #storyImg2{transform:rotate(6deg)}
+#story .frame.two img:hover,#story .frame.three img:hover{z-index:5!important;translate:0 -8px}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:10px}

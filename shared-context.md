@@ -1091,3 +1091,5 @@ that makes it true.
 
 - 2026-12-09 April: the test page moved to `assets/story-order-test.html`: the site serves only its own pages and
   `assets/` (`functions/_middleware.js`), so a page under `tools/` answers 404 on the live site.
+- 2026-12-09 April: in the story window the slides are fanned like a hand of cards (slide 1 in front at the left), not
+  side by side; the one under the pointer comes forward (CSS on `#story .frame.two/.three`, just before `#qrDlg`).
