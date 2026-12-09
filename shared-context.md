@@ -571,6 +571,9 @@ that makes it true.
 
 ## Open
 
+- 2026-12-09 David's session: `assets/p.html` is a TEMPORARY probe page on live (David's go-ahead, 1:35 PM ET). It
+  records whether mail link checkers move the mouse, tap or press keys (beacons show up in the Supabase API log as
+  /rest/v1/rpc/zprobe_...; nothing is stored). No page links to it. Remove it today after the measurement.
 - 2026-12-08 David's session: live since 20:46 UTC and on `main`: migrations `mail_pacing` and `mail_pacing_rate`,
   `resend-webhook` v4 (tries once more after one to four seconds when the database is busy), the page keeping its
   last counts. No bulk email has been started; David: send nothing before the launch. The launch email is started
