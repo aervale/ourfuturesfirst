@@ -984,3 +984,6 @@ that makes it true.
     the system font. `story-set.js` now fetches the story fonts itself the first time a story is drawn.
   - On your own machine, `http://localhost:PORT/?story` opens the story window without signing.
   - Default reason is now "I signed because …" (`STORY_QUOTE` in `assets/story.js`).
+- 2026-12-09 April: the scrolling list of universities (`#ticker`) is hidden in the page's CSS on `main` and
+  `release-day`, whatever the admin page's `ticker` switch says. Remove the `#ticker{display:none!important}` rule to
+  bring it back.
