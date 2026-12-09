@@ -1000,3 +1000,7 @@ that makes it true.
   has its gold outline again: it was invisible after the row moved out of `.helphere`.
 - 2026-12-09 April: "The letter" story's map shows the early sign-ups (a fixed list of 104 universities, `L_EARLY` in
   `assets/story-set.js`, read from live on release day), not the board's signatures so far (`?v=17`).
+
+- 2026-12-09 April (applied to live): the confirmation-code and sign-in-code emails use the site's blue `#4A72C8` for the
+  label and the code instead of dark red (`20261209230000_code_emails_blue.sql`). The faculty code, reminder and
+  invite emails still use the red. No test email was sent.
