@@ -324,7 +324,7 @@
      The slide with the link line keeps its foot clear for Instagram's link sticker; no button is drawn.
      The letter's wording and the two figures are written here: change them when the letter or the wording changes.
      "700+" and "100+" are the early sign-ups before the release, so they are fixed and do not follow the live board. ---- */
-  var L_INK = "#17171A", L_RED = "#A22C29", L_GOLD = "#C68A26", L_PAPER = "#F6F2E8", LX0 = 80, LX1 = 1000,
+  var L_INK = "#17171A", L_RED = "#4A72C8", L_GOLD = "#C68A26", L_PAPER = "#F6F2E8", LX0 = 80, LX1 = 1000,
       L_P1 = "As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.",
       L_P2 = "We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.",
       L_FACT = "{700+} students at {100+} U.S. universities signed up early and helped shape this letter.",
