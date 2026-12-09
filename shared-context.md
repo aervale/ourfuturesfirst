@@ -1005,3 +1005,5 @@ that makes it true.
   `uni_top_sharers` count only sign-ups confirmed at or after it (`20261209233000_reach_from_launch.sql`). Nothing was
   erased: `signups.ref_by` is untouched. Link milestones someone already reached before the release will not be sent
   to them a second time.
+- 2026-12-09 April: all text in the "Join the community" box (tick-box label, thank-you, Discord sentence, member
+  counts) has one size, line height and colour (rule on `#bandDsc …` just before `#qrDlg`).

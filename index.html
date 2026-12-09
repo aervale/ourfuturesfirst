@@ -1104,6 +1104,9 @@ body.launched #sigSign.sigdone{margin-bottom:-6px}
 body.launched .helphere #bandDsc #spread{margin:0 0 -10px}body.launched .helphere #bandDsc #dscAfter{margin-top:0} /* checkbox sits close above the Discord line */
 /* April, 2026-12-09: the organizer tick box keeps its gold outline wherever the row sits (it lost it once the row moved out of .helphere) */
 #spread>.opt .key{border:1.5px solid var(--star);background:none;border-radius:5px}#spread>.opt[aria-pressed="true"] .key{background:var(--accent);border-color:var(--accent)}
+/* April, 2026-12-09: one text style through the "Join the community" box: the tick box's label, the thank-you, the Discord sentence and the member counts share a size, line height and colour */
+#bandDsc #spread>.opt,#bandDsc #leadPop .hint,#bandDsc #dscAfter .dgen,#bandDsc #dscAfter .dproof{font-size:1rem!important;line-height:1.5!important;color:var(--mute)!important;font-weight:400}
+#bandDsc #spread>.opt{text-align:left}#bandDsc #dscAfter .dproof b{font-weight:600;color:inherit}#bandDsc #leadPop .hint a{color:inherit}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
