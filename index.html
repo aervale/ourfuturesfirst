@@ -2687,7 +2687,15 @@ function signNow(){var b=$("btnVoice");if(S.signing)return;S.signing=true;b.disa
    that flies to their university's star; the star lights and the signature count ticks up as it lands. */
 /* shown at once when the page opens from the email link, before the database has answered */
 function sigPrep(){S.show3.launch=true;document.body.classList.add("launched","fromemail","sigwait");fillLetter();}
-function sigUndo(){document.body.classList.remove("fromemail","sigwait");$("sigSign").hidden=true;}
+function sigUndo(){document.body.classList.remove("fromemail","sigwait");$("sigSign").hidden=true;var b=$("sigTap");if(b)b.remove();}
+/* University mail scanners open every link in a real browser and run the page, so opening the link alone must not sign.
+   Measured 2026-12-09 with a probe page: Microsoft's scanner fired a trusted mousemove and pointermove within half a
+   second on 3 of 3 emails (and ran timers early), but never a click, tap or key. David's choice: the page opens with
+   the person's details in place and a "Sign the letter" button; only pressing that button sends the signature. */
+function sigPerson(){return new Promise(function(done){var b=document.createElement("button");b.type="button";b.id="sigTap";b.className="bigvoice";b.textContent="Sign the letter";
+    b.style.cssText="position:fixed;left:50%;bottom:28px;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:max-content;max-width:88vw;min-height:56px;box-shadow:0 8px 28px rgba(0,0,0,.35)";
+    b.addEventListener("click",function(e){if(e.isTrusted===false)return;b.remove();done();});
+    if(document.body)document.body.appendChild(b);else document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(b);});});}
 function fillLetter(){if(!$("sigLetter").firstChild)$("sigLetter").innerHTML=document.querySelector("#letter .draft").innerHTML;}
 /* after launch the big button, the "Already signed up?" row and its note sit under the letter at the top; before, where they always were */
 var voiceHome=null;
@@ -3738,11 +3746,11 @@ else{
         else{setTimeout(function(){box.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});},400);b.addEventListener("click",go,{once:true});}
       }):Promise.resolve(null);
   if(th){qs.delete("token_hash");qs.delete("type");qs.delete("signin");try{localStorage.removeItem("off_asked");}catch(x){}try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
-  if(signKey&&!th)sigPrep();
+  var sigP=null;if(signKey&&!th){sigPrep();sigP=sigPerson();} /* the "Sign the letter" button is up from now */
   if(signKey){qs.delete("sign");try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
   verified.then(function(){return sb.auth.getSession();}).then(function(r){
     /* from the launch email: the signature is counted now, and the entry that comes back signs this browser in */
-    if(signKey&&!th)return sb.rpc("sign_with_key",{p_key:signKey}).then(function(m){var d=m.data||{};
+    if(signKey&&!th)return sigP.then(function(){return sb.rpc("sign_with_key",{p_key:signKey});}).then(function(m){var d=m.data||{};
       if(d.entry){signedNow=true;S.show3.launch=true;return d.entry;}
       sigUndo();var n=$("signinNote");n.textContent=d.error==="not_yet"?"The letter isn't open for signatures yet. Come back at 3 PM ET on December 9.":"That link didn't work. Press Sign in below and we'll email you a code.";n.hidden=false;
       var t0=null;try{t0=localStorage.getItem("off_token");}catch(x){}return t0?sb.rpc("get_interest",{p_token:t0}).then(function(g){return g.data;}):null;},function(){sigUndo();return null;});

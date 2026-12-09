@@ -44,6 +44,9 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 David: the launch email link no longer signs on page load. The page shows a fixed "Sign the letter"
+  button (`sigPerson`, `#sigTap`) and only a real click signs, because Microsoft's mail scanner opens links in a real
+  browser and moves the mouse but never clicks.
 - 2026-12-08 David: the admin page's Sharing tab opens with "From visit to sharing", a Sankey drawn in admin.html
   (`renderFlow`, no migration): new visitors by the first way they arrived, the part that signed up, and how those
   sign-ups shared onward (share-button presses, invitation emails sent, or the channel someone joined through their link
