@@ -25,7 +25,7 @@ const OPEN = new Set(["/robots.txt", "/sitemap.xml", "/og.png", "/assets/star.sv
 const PREVIEW = `<meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Futures First">
 <meta property="og:title" content="Students at 100+ universities are calling for safer AI. Add your name.">
-<meta property="og:description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it. Open to anyone at a U.S. university.">
+<meta property="og:description" content="Students nationwide are signing an open letter for safer AI.">
 <meta property="og:image" content="https://ourfuturesfirst.org/og.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@ const PREVIEW = `<meta property="og:type" content="website">
 <meta property="og:url" content="https://ourfuturesfirst.org/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Students at 100+ universities are calling for safer AI. Add your name.">
-<meta name="twitter:description" content="Students nationwide are shaping an open letter for safer AI and asking what belongs in it.">
+<meta name="twitter:description" content="Students nationwide are signing an open letter for safer AI.">
 <meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=8">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=gold">`;
 
