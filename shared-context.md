@@ -1020,3 +1020,8 @@ that makes it true.
   counts) has one size, line height and colour (rule on `#bandDsc …` just before `#qrDlg`).
 - 2026-12-09 April: "The letter" story's first slide says "Join students at universities nationwide and sign our open
   letter on safer AI." in place of the 700+/100+ sentence (`L_FACT`, `?v=18`).
+- Story window tidy (David, 2026-12-09, after launch): the two-or-three-slides choice is the site's own tick row
+  (`button.opt.pick#storyThree` with `aria-pressed`, like "Mention my name in the email") without the filled box; it was a
+  native checkbox in a bordered grey box and looked out of place. Pitfall: the site's global `.opt` rule gives anything
+  with class `opt` a filled box, so the first version picked that up by accident. On slide 3 the reason and its accent-colour bar
+  are centred as a block between "WHY I SIGNED" and the link line.

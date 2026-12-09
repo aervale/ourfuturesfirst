@@ -751,11 +751,11 @@ textarea{display:block;min-height:150px;resize:none}
 #story .frame.three #storyImg2{transform:none}
 #story .frame.three #storyImg3{transform:rotate(3deg)}
 #story .frame:not(.three) #storyImg3{display:none}
-/* the choice between two and three slides: one ticked row, in the window's own field colours */
-#story .opt{display:flex;align-items:center;gap:11px;margin:0 0 16px;padding:11px 13px;border:1px solid var(--line2);border-radius:6px;cursor:pointer;font-size:14.5px;line-height:1.35;color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--pop))}
-#story .opt:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line2))}
-#story .opt input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--accent)}
-#story .opt small{display:block;font-size:12.5px;color:var(--mute)}
+/* the choice between two and three slides: the site's own tick row (.opt.pick, as "Mention my name in the email"),
+   without the filled box, so it sits in the window like a line of text (David, 2026-12-09: the boxed one looked out of place) */
+#story .opt.pick{width:auto;gap:10px;margin:0 0 14px;padding:2px 0;background:none;border:0;font-size:14.5px;line-height:1.35}
+#story .opt.pick:hover,#story .opt.pick[aria-pressed="true"]{background:none}
+#story .opt.pick .key{width:18px;height:18px}
 #story .why{display:grid;gap:6px;margin:4px 0 18px}
 #story .why .lab{text-align:left;margin-bottom:0;color:var(--mute)} /* April, 2026-12-06: the label sits on the left, right above its box, like the site's other fields */
 #story .why textarea{min-height:92px;line-height:1.45;background:color-mix(in srgb,var(--ink) 8%,var(--pop))}
@@ -1997,7 +1997,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
   <span class="lab">Instagram</span>
   <div class="frame"><img id="storyImg" alt="Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first. Add your voice: ourfuturesfirst.org"><img id="storyImg2" alt=""><img id="storyImg3" alt=""></div>
   <div class="pick" id="storyPick" role="group" aria-label="Background"></div>
-  <label class="opt" for="storyThree"><input type="checkbox" id="storyThree"><span>Add a third slide with why you signed</span></label>
+  <button type="button" class="opt pick" id="storyThree" aria-pressed="true"><span class="key"></span><span>Add a third slide with why you signed</span></button>
   <div class="why" id="storyWhy" hidden>
     <label class="lab" for="storyQuote">Why you signed</label>
     <textarea id="storyQuote" maxlength="240" rows="3"></textarea>
@@ -3248,7 +3248,7 @@ function paintStory(b){var many=Array.isArray(b),list=many?b:[b],two=list.length
   $("storyImg3").alt=three?"Slide 3: "+why:"";
   var fr=$("story").querySelector(".frame");fr.classList.toggle("two",two);fr.classList.toggle("three",three);
   /* the reason box only when the reason is on a slide: the third slide of "The letter", or slide 2 of the older stories */
-  $("storyThree").parentNode.hidden=!bk.letter;$("storyWhy").hidden=bk.letter?!STORY.three:!many;
+  $("storyThree").hidden=!bk.letter;$("storyWhy").hidden=bk.letter?!STORY.three:!many;
   $("storySave").textContent=many?"Save images":"Save image";$("storySave").download=(many?"our-futures-first-story-1":"our-futures-first-story")+storyExt(list[0]);
   var share=canShareFile(storyFile(b));$("stepShare").hidden=!share||many;$("stepShare2").hidden=!share||!many;}
 /* every slide as a PNG file: one for a single story, two for the two-slide one */
@@ -3257,7 +3257,7 @@ function storyFile(b){if(!b)return null;try{return (Array.isArray(b)?b:[b]).map(
 function canShareFile(f){try{return !!(f&&navigator.canShare&&navigator.canShare({files:f}));}catch(x){return false;}}
 function showStory(b){var d=$("story"),f=storyFile(b);
   var share=canShareFile(f);/* our wording shows as the box's grey example text (April, 2026-12-06); what the person types is in the normal colour */
-  $("storyQuote").value=STORY.quote||window.STORY_QUOTE||"";$("storyQuote").placeholder=window.STORY_QUOTE||"";$("storyThree").checked=STORY.three;paintStory(b);paintPick();$("storyShare").hidden=!share;
+  $("storyQuote").value=STORY.quote||window.STORY_QUOTE||"";$("storyQuote").placeholder=window.STORY_QUOTE||"";$("storyThree").setAttribute("aria-pressed",String(STORY.three));paintStory(b);paintPick();$("storyShare").hidden=!share;
   $("stepSave").hidden=share;
   /* a phone browser without a share sheet would save a downloaded file to Files, where Instagram can't see it: say how to put it in Photos */
   var two=Array.isArray(b);$("stepSave").firstChild.innerHTML=two?"<b>Save</b> the images, then open Instagram and add them to your story in order.":"<b>Save</b> the image, then open Instagram and add it to your story.";
@@ -3316,7 +3316,7 @@ function setQuote(v){v=v.replace(/\s+/g," ").trim();if(v===(window.STORY_QUOTE||
   (window.STORY_BACKGROUNDS||[]).forEach(function(bk,i){if(bk.slides)delete STORY.blobs[i];});
   if(isSlides(STORY.k)){var k=STORY.k;drawStory(k).then(function(bl){if(STORY.k===k&&STORY.quote===v)paintStory(bl);},function(){});}}
 /* two or three slides: every story is drawn again, the one on show first */
-$("storyThree").addEventListener("change",function(){STORY.three=this.checked;try{if(STORY.three)localStorage.removeItem("off_story_three");else localStorage.setItem("off_story_three","0");}catch(x){}
+$("storyThree").addEventListener("click",function(){STORY.three=!STORY.three;this.setAttribute("aria-pressed",String(STORY.three));try{if(STORY.three)localStorage.removeItem("off_story_three");else localStorage.setItem("off_story_three","0");}catch(x){}
   STORY.blobs={};$("storyWhy").hidden=!STORY.three;var k=STORY.k,n=storyN();drawStory(k).then(function(bl){if(STORY.k===k&&n===storyN())paintStory(bl);},function(){});});
 $("storyQuote").addEventListener("input",function(){var t=this;clearTimeout(QUOTE_T);QUOTE_T=setTimeout(function(){setQuote(t.value);},450);});
 $("storyQuoteReset").addEventListener("click",function(){clearTimeout(QUOTE_T);$("storyQuote").value=window.STORY_QUOTE||"";setQuote("");$("storyQuote").focus(); /* our wording goes into the box as real text, ready to edit (April, 2026-12-06) */});
