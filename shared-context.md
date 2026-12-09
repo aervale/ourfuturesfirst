@@ -680,6 +680,8 @@ that makes it true.
   Then (same night): the poll results are pie charts, not bars: one picture per question from
   `assets/email/poll-<id>.png` on the live site (drawn from the counts that night; redraw before the send if the poll
   moved), with a colour legend and percentages counted when the email is built.
+  Then: the email is 700px wide (was 560px) and the pies sit in two columns (inline blocks, 312px each) that stack
+  to one on a phone.
   Pitfall found: never add a column to `signups` (sweep_unconfirmed copies whole rows; every new sign-up then fails).
   Rehearsal: `tools/launch.html` with `supabase/launch-dev.sql` (local only; emails are kept in `dev_launch_mail`, not
   sent). Open: mail scanners that open links would sign for people; comments have no admin hide; Discord milestones and

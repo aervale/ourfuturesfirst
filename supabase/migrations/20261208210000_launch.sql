@@ -206,12 +206,12 @@ begin
     select coalesce(sum((cnt ->> ((qq ->> 'id') || '|' || v))::integer), 0) into tot from jsonb_array_elements_text(qq -> 'o') v;
     continue when tot = 0;
     pt := pt || E'\n\n' || (qq ->> 'q');
-    -- the pie is a picture drawn from the counts on 2026-12-09 (assets/email/poll-<id>.png, same colours in the same order);
-    -- the percentages beside it are counted now
-    ph := ph || '<tr><td style="padding:20px 36px 0 36px;' || f || 'font-size:15px;line-height:22px;font-weight:600;color:#17171A;"><p style="' || pr || '">' || html_escape(qq ->> 'q') || '</p></td></tr>' ||
-      '<tr><td style="padding:8px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
-      '<td width="112" valign="middle" style="padding:0 18px 0 0;"><img src="' || p_site || '/assets/email/poll-' || (qq ->> 'id') || '.png" width="112" height="112" alt="" style="display:block;border:0;width:112px;height:112px;"></td>' ||
-      '<td valign="middle"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
+    -- two columns that stack on a narrow screen (inline blocks). The pie is a picture drawn from the counts on 2026-12-09
+    -- (assets/email/poll-<id>.png, same colours in the same order); the percentages under it are counted now
+    ph := ph || '<div style="display:inline-block;width:100%;max-width:312px;vertical-align:top;text-align:left;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' ||
+      '<tr><td height="44" valign="top" style="padding:22px 8px 0 8px;' || f || 'font-size:15px;line-height:22px;font-weight:600;color:#17171A;">' || html_escape(qq ->> 'q') || '</td></tr>' ||
+      '<tr><td align="center" style="padding:12px 8px 8px 8px;"><img src="' || p_site || '/assets/email/poll-' || (qq ->> 'id') || '.png" width="120" height="120" alt="" style="display:block;margin:0 auto;border:0;width:120px;height:120px;"></td></tr>' ||
+      '<tr><td style="padding:0 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
     for opt, ci in select v, ord from jsonb_array_elements_text(qq -> 'o') with ordinality t(v, ord) loop
       pct := round(100.0 * coalesce((cnt ->> ((qq ->> 'id') || '|' || opt))::integer, 0) / tot);
       pt := pt || E'\n  ' || opt || ': ' || pct || '%';
@@ -219,12 +219,13 @@ begin
         '<td style="padding:3px 8px 3px 0;' || f || 'font-size:14px;line-height:20px;color:#33333A;">' || html_escape(opt) || '</td>' ||
         '<td width="46" align="right" style="padding:3px 0;' || f || 'font-size:14px;line-height:20px;font-weight:600;color:#17171A;">' || pct || '%</td></tr>';
     end loop;
-    ph := ph || '</table></td></tr></table></td></tr>';
+    ph := ph || '</table></td></tr></table></div>';
   end loop;
   if ph <> '' then
     pt := E'\n\n' || 'POLL RESULTS' || pt;
     ph := '<tr><td style="padding:28px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #E4E2D8;padding-top:22px;' || f ||
-      'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;">Poll results</td></tr></table></td></tr>' || ph;
+      'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;">Poll results</td></tr></table></td></tr>' ||
+      '<tr><td align="center" style="padding:0 28px;font-size:0;line-height:0;text-align:center;">' || ph || '</td></tr>';
   end if;
   return jsonb_build_object(
     'to', mail_to(s.email::text),
@@ -234,7 +235,7 @@ begin
       '<!doctype html><html><body style="margin:0;padding:0;background:#F4F3EE;">' ||
       '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">You’re one click away from signing our open letter.</div>' ||
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;"><tr><td align="center" style="padding:32px 16px;">' ||
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#FFFFFF;border-radius:10px;">' ||
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:700px;background:#FFFFFF;border-radius:10px;">' ||
       '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;"><p style="' || pr || '">Our Futures First</p></td></tr>' ||
       '<tr><td style="padding:16px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p1) || '</p></td></tr>' ||
       '<tr><td style="padding:20px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
