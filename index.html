@@ -996,7 +996,8 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 /* results */
 .results{padding:32px 0 56px}
 .results h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
-body.launched .results{padding:0}.about #viewResults .wrap{padding:0;max-width:none}.about .results h2{font-size:1.4rem;margin:36px 0 10px}.about .resintro{margin:0 0 20px;font-size:inherit;color:inherit}
+body.launched .results{padding:0}.about #viewResults .wrap{padding:0;max-width:none}.about .results h2{font-size:1.4rem;margin:36px 0 10px}.about .resintro{margin:0 0 20px;max-width:none} /* same size and grey as the other About paragraphs (David, 2026-12-09) */
+#pollHead{scroll-margin-top:80px} /* "here" in the first About paragraph lands with the Poll heading just under the top bar */
 body.launched #whoPart{display:none} /* no demographics on About after launch (David, 2026-12-09) */
 .resintro{margin:10px 0 28px;max-width:42em;font-size:1.0625rem;line-height:1.6;color:var(--mute)} /* Poll tab explainer (David, 2026-12-09) */
 .results h2 .count{margin-left:.35em;color:var(--mute);font-family:var(--head);font-style:italic;font-weight:400;font-size:.8em;letter-spacing:0;font-variant-numeric:lining-nums}
@@ -1905,7 +1906,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
   <!-- both parts stay off the page until an admin switches them on (admin page, "Public page") -->
   <section class="results" id="resSection" hidden><div class="wrap">
     <div id="resPart" hidden>
-    <h2><span class="prelaunch">Results so far</span><span class="postlaunch">Poll</span> <span class="count" id="resCount"></span></h2>
+    <h2 id="pollHead"><span class="prelaunch">Results so far</span><span class="postlaunch">Poll</span> <span class="count" id="resCount"></span></h2>
     <p class="resintro postlaunch">From December 3 until the letter's release, we asked everyone who signed up a few questions about AI and the future. Here are their answers.</p>
     <div class="rgrid" id="resGrid"></div>
     </div>
@@ -3510,13 +3511,14 @@ function route(){
   /* a page an admin has switched off cannot be opened, whatever the address says */
   if((v==="viewAbout"&&S.show3.about===false)||(v==="viewResults"&&!S.show3.results&&!S.show3.who))v="viewInterest";
   /* after launch the poll sits at the bottom of About: #poll and #results open About there */
-  if(v==="viewResults"&&launched()&&S.show3.about!==false){v="viewAbout";if(!route.rs&&!$("resSection").hidden){route.rs=1;setTimeout(function(){$("viewResults").scrollIntoView({behavior:"instant"});},0);}}var both=launched()&&v==="viewAbout",rv=$("viewResults"),rh=launched()?$("contact"):$("viewPrivacy");if(rv.nextSibling!==rh)rh.parentNode.insertBefore(rv,rh); /* after launch the poll moves inside About, above Contact */if(v!=="viewResults")$("viewResults").hidden=!both;
+  if(v==="viewResults"&&launched()&&S.show3.about!==false){v="viewAbout";if(!route.rs&&!$("resSection").hidden){route.rs=1;setTimeout(function(){$("pollHead").scrollIntoView({behavior:"instant"});},0);}}var both=launched()&&v==="viewAbout",rv=$("viewResults"),rh=launched()?$("contact"):$("viewPrivacy");if(rv.nextSibling!==rh)rh.parentNode.insertBefore(rv,rh); /* after launch the poll moves inside About, above Contact */if(v!=="viewResults")$("viewResults").hidden=!both;
   if(!$(v).hidden&&v===route.at){if(typeof placeVoice==="function")placeVoice();return;}route.at=v;el=$(v);about=v!=="viewInterest";
   ["viewInterest","viewResults","viewAbout","viewPrivacy"].forEach(function(id){$(id).hidden=id!==v&&!(id==="viewResults"&&both);});
   el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
   if(typeof placeVoice==="function")placeVoice();
 }
-window.addEventListener("hashchange",function(){route();var t=(launched()&&(location.hash==="#results"||location.hash==="#poll"))?$("viewResults"):(!launched()&&(location.hash==="#draft"||location.hash==="#letter"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#poll"]');if(a&&launched()&&location.hash==="#poll"&&!$("viewResults").hidden){e.preventDefault();$("pollHead").scrollIntoView({behavior:"instant"});}});
+window.addEventListener("hashchange",function(){route();var t=(launched()&&(location.hash==="#results"||location.hash==="#poll"))?$("pollHead"):(!launched()&&(location.hash==="#draft"||location.hash==="#letter"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
 /* an old link to the Letter page (#draft) opens the main page at the letter */
 if(location.hash==="#draft")window.addEventListener("load",function(){$("letter").scrollIntoView();});
 /* ---------- boot ---------- */

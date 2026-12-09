@@ -55,6 +55,7 @@ that makes it true.
   `launch`, with the time it was applied as its version; every function body matches the file) and the page switch
   `launch` is on. The launch email has NOT been sent by this step (`select public.mail_drip_start('launch')` is still
   to run). To close signing again: `update page_switches set shown = false where name = 'launch'`.
+- 2026-12-09 David: "here" in the first About paragraph (`#poll`) scrolls to the Poll heading (`#pollHead`, 80px scroll margin so it sits under the top bar; before it landed past the heading), also on a second press. The Poll explainer on About (`.about .resintro`) is in the same size and grey as the other About paragraphs.
 - 2026-12-09 David: the timeline graphic on About (`#tline`) is removed; the "Timeline" heading and its text stay.
   The first Timeline paragraph gives the sign-up numbers as "717 students from 105 universities": confirmed, non-test
   sign-ups when the launch switch went on (about 3:11 PM ET), the same pair as the bot's farewell post in #interest (was 714 / 103, the 3:00 PM count).
