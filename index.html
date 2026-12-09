@@ -877,7 +877,7 @@ textarea{display:block;min-height:150px;resize:none}
 .colh{font-size:1.6rem;margin:0 0 14px}
 .campushead,#suggest h2{font-size:1.6rem} /* "Help us spread the word", "Suggest a change", "People" and "Universities" all one size */
 @media (max-width:760px){#widget{grid-template-columns:minmax(0,1fr);gap:36px}}
-.noresview #tabResults{display:none}
+.noresview #tabResults,body.launched #tabResults{display:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--inset);border:1px solid var(--line);border-radius:var(--r);padding:4px;margin-bottom:14px}
 .seg button{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:transparent;border:0;border-radius:4px;padding:9px;cursor:pointer;transition:color .2s,background .2s}
 .seg button:hover{color:var(--ink)}
@@ -934,7 +934,8 @@ body.feedback #storyFan{filter:grayscale(.85);opacity:.6}
 /* results */
 .results{padding:32px 0 56px}
 .results h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
-.resintro{margin:0 0 28px;max-width:42em;font-size:1.0625rem;line-height:1.6;color:var(--mute)} /* Poll tab explainer (David, 2026-12-09) */
+body.launched .results{padding-top:0}
+.resintro{margin:10px 0 28px;max-width:42em;font-size:1.0625rem;line-height:1.6;color:var(--mute)} /* Poll tab explainer (David, 2026-12-09) */
 .results h2 .count{margin-left:.35em;color:var(--mute);font-family:var(--head);font-style:italic;font-weight:400;font-size:.8em;letter-spacing:0;font-variant-numeric:lining-nums}
 .rgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 36px;margin-top:28px}
 .rcard{grid-column:span 2;grid-row:span 3;display:grid;grid-template-rows:subgrid;margin-bottom:34px}
@@ -1727,25 +1728,6 @@ footer{padding:22px 0 36px}
 </div>
 
 <!-- Results: the poll answers and who has signed, on their own page -->
-<div id="viewResults" hidden>
-  <!-- both parts stay off the page until an admin switches them on (admin page, "Public page") -->
-  <section class="results" id="resSection" hidden><div class="wrap">
-    <p class="resintro postlaunch">From December 3 until the letter's release, we asked everyone who signed up for updates a few questions about AI and their plans. Here are their answers, and a breakdown of who they are.</p>
-    <div id="resPart" hidden>
-    <h2>Results so far <span class="count" id="resCount"></span></h2>
-    <div class="rgrid" id="resGrid"></div>
-    </div>
-    <div id="whoPart" hidden>
-    <h2 class="h2b">Who has signed up</h2>
-    <div class="where">
-      <div class="card demo"><h3>Role</h3><div class="piebox" id="dRole"></div></div>
-      <div class="card demo"><h3>Undergraduate year</h3><div class="piebox" id="dYear"></div></div>
-      <div class="card demo"><h3>Most common majors and fields</h3><div class="piebox" id="dMajor"></div></div>
-    </div>
-    </div>
-  </div></section>
-</div>
-
 <div id="viewAbout" hidden>
   <div class="wrap about">
     <h1>About</h1>
@@ -1792,6 +1774,26 @@ footer{padding:22px 0 36px}
     <h2 id="contact">Contact</h2>
     <ul class="contact" id="contactList"></ul>
   </div>
+</div>
+
+<!-- after launch the poll has no tab: it shows at the bottom of About (David, 2026-12-09) -->
+<div id="viewResults" hidden>
+  <!-- both parts stay off the page until an admin switches them on (admin page, "Public page") -->
+  <section class="results" id="resSection" hidden><div class="wrap">
+    <div id="resPart" hidden>
+    <h2><span class="prelaunch">Results so far</span><span class="postlaunch">Poll</span> <span class="count" id="resCount"></span></h2>
+    <p class="resintro postlaunch">From December 3 until the letter's release, we asked everyone who signed up for updates a few questions about AI and their plans. Here are their answers, and a breakdown of who they are.</p>
+    <div class="rgrid" id="resGrid"></div>
+    </div>
+    <div id="whoPart" hidden>
+    <h2 class="h2b">Who has signed up</h2>
+    <div class="where">
+      <div class="card demo"><h3>Role</h3><div class="piebox" id="dRole"></div></div>
+      <div class="card demo"><h3>Undergraduate year</h3><div class="piebox" id="dYear"></div></div>
+      <div class="card demo"><h3>Most common majors and fields</h3><div class="piebox" id="dMajor"></div></div>
+    </div>
+    </div>
+  </div></section>
 </div>
 
 <div id="viewPrivacy" hidden>
@@ -3363,12 +3365,14 @@ function route(){
   var h=location.hash,v=(h==="#results"||h==="#poll")?"viewResults":(h==="#privacy"||h==="#texts"||h==="#discord"||h==="#cookies")?"viewPrivacy":(h==="#about"||ANCH[h])?"viewAbout":"viewInterest",el,about;
   /* a page an admin has switched off cannot be opened, whatever the address says */
   if((v==="viewAbout"&&S.show3.about===false)||(v==="viewResults"&&!S.show3.results&&!S.show3.who))v="viewInterest";
+  /* after launch the poll sits at the bottom of About: #poll and #results open About there */
+  if(v==="viewResults"&&launched()&&S.show3.about!==false){v="viewAbout";if(!route.rs&&!$("resSection").hidden){route.rs=1;setTimeout(function(){$("viewResults").scrollIntoView({behavior:"instant"});},0);}}var both=launched()&&v==="viewAbout";if(v!=="viewResults")$("viewResults").hidden=!both;
   if(!$(v).hidden&&v===route.at){if(typeof placeVoice==="function")placeVoice();return;}route.at=v;el=$(v);about=v!=="viewInterest";
-  ["viewInterest","viewResults","viewAbout","viewPrivacy"].forEach(function(id){$(id).hidden=id!==v;});
+  ["viewInterest","viewResults","viewAbout","viewPrivacy"].forEach(function(id){$(id).hidden=id!==v&&!(id==="viewResults"&&both);});
   el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
   if(typeof placeVoice==="function")placeVoice();
 }
-window.addEventListener("hashchange",function(){route();var t=(!launched()&&(location.hash==="#draft"||location.hash==="#letter"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
+window.addEventListener("hashchange",function(){route();var t=(launched()&&(location.hash==="#results"||location.hash==="#poll"))?$("viewResults"):(!launched()&&(location.hash==="#draft"||location.hash==="#letter"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
 /* an old link to the Letter page (#draft) opens the main page at the letter */
 if(location.hash==="#draft")window.addEventListener("load",function(){$("letter").scrollIntoView();});
 /* ---------- boot ---------- */
