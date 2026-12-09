@@ -1086,3 +1086,6 @@ that makes it true.
 - 2026-12-09 April: the 2,1,3 hand-over did not fix the story order (it posted 3,2,1). Three trials now show the
   hand-over order does not decide it; slide 1 (the heaviest picture) came last each time. `tools/story-order-test.html`
   is a phone test page (four buttons, plain numbered pictures) to find the rule. Delete it once the order is settled.
+
+- 2026-12-09 April: the test page moved to `assets/story-order-test.html`: the site serves only its own pages and
+  `assets/` (`functions/_middleware.js`), so a page under `tools/` answers 404 on the live site.
