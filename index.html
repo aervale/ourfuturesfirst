@@ -95,6 +95,7 @@ body.attop .cdtop{opacity:0;pointer-events:none} /* the main page's first screen
 .hero-art+.banner{margin-top:clamp(-150px,-9vw,-60px)} /* the headline rises well into the picture */
 /* the headline and map always sit above the banner; the map's land is solid, so the banner never shows through it */
 .hero-art+.banner .wrap{z-index:1}
+body.launched .hero-art{display:none}body.launched .hero-art+.banner{margin-top:0} /* no star picture once the letter is out (David, 2026-12-08) */
 :root[data-theme="light"] .hero-art{background-image:url(assets/banner-light.jpg)}
 /* phones: a taller strip with the headline sliding well up into it; the picture is cut off on a diagonal, from
    upper right down to lower left, fading out just before it reaches the words */

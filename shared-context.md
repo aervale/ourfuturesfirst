@@ -795,3 +795,5 @@ that makes it true.
   Then (David): the Letter tab title is "Our Futures First" (no "Put"), centred, with a centred grey line under it
   (`.sigdesc`): "Students at universities across the country wrote this open letter to the U.S. government. Read it, then
   add your name." On wide screens it spans both columns and the letter, button and map move down a grid row.
+  Then (David): after launch the star banner picture (`.hero-art`) is hidden on every tab and the banner's negative top
+  margin is reset (`body.launched .hero-art`). Before launch it still shows.
