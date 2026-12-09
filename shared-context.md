@@ -44,6 +44,7 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 3:50pm ET David: QR window picture has slightly rounded corners (10px).
 - 2026-12-09 3:50pm ET David: removed the hidden 'Five backgrounds, ready to post.' line under Spread the word.
 - 2026-12-09 3:45pm ET David: section 3 renamed Spread the word; QR code button between Instagram and the poster opens
   the QR window with the personal link tagged s=q; admin labels q as QR code. No migration: the Sharing tab does not
