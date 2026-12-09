@@ -821,10 +821,13 @@ that makes it true.
 - Organizers (April, 2026-12-09): the "I'd like to help organize this at my university" row has no gold bar or shading.
   When an admin has closed a university to new organizers the option is hidden; the page never says "We aren't taking
   on campus organizers" (`renderLead`).
-- Comment (April, 2026-12-09): the public comment under the signature saves itself about a second after typing stops and
-  on leaving the box (`comSave`). The Save button is back, to the right of the box; the timer presses it too.
+- Comment (April, 2026-12-09): the public comment under the signature saves itself on leaving the box, never while
+  typing (`comSave`). The Save button is back, to the right of the box; it does the same save.
 - Lists (April, 2026-12-09): your own row in the bar lists (`.bars li.me`) has no box; name, count and bar are the accent
   blue and a 16px gold star sits before the name. In "Share your link" the link box, Copy and the QR picture are all 42px
   tall.
 - QR (April, 2026-12-09): `drawQr` draws every square on whole pixels; the small picture is drawn at the screen's pixel
   size with error correction L (fewest squares) so it stays sharp at 36px.
+- Signed block (April, 2026-12-09): the name is at the left and the signature number large at the right (`#sigNo`, "No. 51"
+  with "Counted for <university>" under it), both on one gold rule; the share row and comment follow below. `#sigNo` is
+  filled from the text of `#sigMeta` (`paintNo`), which stays in the page, visually hidden once a number is shown.

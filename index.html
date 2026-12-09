@@ -991,6 +991,16 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 .bars li.me .nm,.bars li.me .n{color:var(--accent);font-weight:600}
 .bars li.me .nm::before{content:"";display:inline-block;width:16px;height:16px;margin:0 8px -2px 0;background:var(--star);clip-path:polygon(50% 0,59.2% 40.8%,100% 50%,59.2% 59.2%,50% 100%,40.8% 59.2%,0 50%,40.8% 40.8%)}
 .bars li.me.new{animation:none}
+/* the signed block (April, 2026-12-09): the name at the left and the signature number, large, at the right, both
+   standing on one gold rule across the column; sharing and the comment follow underneath, nothing boxed */
+.sigdone .sigsign{flex:0 0 100%;width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;justify-items:start;column-gap:20px}
+.sigdone .sigsign .sigby{grid-column:1;grid-row:1}.sigdone .sigsign .sigrow{grid-column:1;grid-row:2}
+.sigdone .sigsign .sigstroke{grid-column:1/-1;grid-row:3;width:100%}
+.signo{grid-column:2;grid-row:1/3;justify-self:end;text-align:right;padding-bottom:12px}
+.signo b{display:block;font-family:var(--head);font-weight:var(--hw,400);font-size:clamp(2.1rem,3.4vw,3rem);line-height:1;color:var(--ink)}
+.signo small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sigdone .sigshare{flex:0 0 100%;max-width:none;margin-top:22px}
+.sigdone.hasno .sigmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
@@ -1405,6 +1415,7 @@ footer{padding:22px 0 36px}
           <div class="sigdone" id="sigSign" hidden>
             <div class="sigsign"><span class="lab sigby">Signed</span>
               <span class="sigrow"><span class="signame" id="sigName"></span><i class="sigpen" aria-hidden="true"></i></span>
+              <span class="signo" id="sigNo" hidden><b></b><small></small></span>
               <i class="sigstroke" aria-hidden="true"></i></div>
             <!-- invitations go out by email from the project's address, like "Email your friends" further down (send_invites) -->
             <div class="sigshare"><label class="lab" for="inInv3">Share to three friends!</label>
@@ -2487,6 +2498,11 @@ function placeSide(){var b=$("statSide");if(!b)return;if(!SIDEHOME)SIDEHOME={p:b
   else if(!wide&&b.parentNode===document.body)SIDEHOME.p.insertBefore(b,SIDEHOME.next);
   document.body.classList.toggle("hasside",wide);}
 if(SIDEMQ.addEventListener)SIDEMQ.addEventListener("change",placeSide);
+/* the signature number, large, at the right end of the signed line (April, 2026-12-09). It is read from the line of
+   text in #sigMeta, which stays in the page for screen readers and for the code that reads it. */
+function paintNo(){var t=$("sigMeta").textContent||"",m=/Signature no\. ([\d,]+)(?: \u00B7 counted for (.+))?/.exec(t),e=$("sigNo");if(!e)return;
+  e.hidden=!m;$("sigSign").classList.toggle("hasno",!!m);if(m){e.firstChild.textContent="No. "+m[1];e.lastChild.textContent=m[2]?"Counted for "+m[2]:"";}}
+if(window.MutationObserver&&$("sigMeta"))new MutationObserver(paintNo).observe($("sigMeta"),{childList:true,characterData:true,subtree:true});
 if(window.MutationObserver&&$("sigMeta"))new MutationObserver(function(){paintSide();placeSide();}).observe($("sigMeta"),{childList:true,characterData:true,subtree:true});
 (function(){var a=paintReach,b=paintDproof;paintReach=function(){a();paintSide();placeSide();};paintDproof=function(){b();paintSide();placeSide();};})();
 /* the form folds away once submitted; Edit my answers brings it back */
@@ -2771,10 +2787,9 @@ if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",function(){if(needSign())signNow();else openVoice();});
 $("inComment").addEventListener("input",function(){S.commentDirty=true;$("commentMsg").textContent="";});
-/* the comment saves itself (April, 2026-12-09): a moment after typing stops, and on leaving the box. The Save button
-   stays in the page, hidden, and is what the timer presses. */
+/* the comment saves itself on leaving the box (April, 2026-12-09), never while typing; the Save button beside the box
+   does the same thing */
 var comT=0;function comSave(){clearTimeout(comT);if($("inComment").value.trim()===(S.comment||"").trim()){if($("commentMsg").textContent==="Saving\u2026")$("commentMsg").textContent="";return;}var b=$("btnComment");if(b.disabled){comT=setTimeout(comSave,600);return;}b.click();}
-$("inComment").addEventListener("input",function(){clearTimeout(comT);comT=setTimeout(comSave,1200);$("commentMsg").textContent="Saving\u2026";});
 $("inComment").addEventListener("blur",comSave);
 $("btnComment").addEventListener("click",function(){var b=$("btnComment"),m=$("commentMsg"),v=$("inComment").value;b.disabled=true;m.classList.remove("bad");m.textContent="";
   sb.rpc("sign_letter",{p_token:S.token,p_comment:v}).then(function(r){b.disabled=false;var d=r.data||{};
