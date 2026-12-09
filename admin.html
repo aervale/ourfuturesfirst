@@ -1187,7 +1187,7 @@ function loadSug(){sb.rpc(C.dev?"dev_admin_suggestions":"admin_suggestions").the
    Visits (admin_visits) know how each visit arrived. Sign-ups (admin_sources) know it from late on Dec 5 (Eastern) on, when the public
    page started sending the first source it saw; older sign-ups carry a best guess or nothing. */
 var SRC=null,SOPEN={},SALL=false;
-var SRCN={c:"Copy link",t:"Text message",w:"WhatsApp",h:"Threads",i:"Instagram story",n:"Phone share sheet",e:"Invitation email",d:"Discord DM",p:"Campus poster"};
+var SRCN={c:"Copy link",t:"Text message",w:"WhatsApp",h:"Threads",i:"Instagram story",n:"Phone share sheet",e:"Invitation email",d:"Discord DM",p:"Campus poster",q:"QR code"};
 var SRCW={copy:"c",text:"t",whatsapp:"w",threads:"h",instagram:"i",share:"n",email:"e",discord:"d",poster:"p"};
 var SRCH=[[/(^|\.)instagram\.com$/,"instagram","Instagram","Posts, bio links and DMs, not a personal story link"],[/^mail\.google\.com$/,"gmail","Gmail",""],[/(^|\.)google\./,"google","Google","Search"],
   [/(^|\.)(bing|duckduckgo|yahoo|ecosia|search\.brave)\./,"search","Other search engines","Search"],[/(^|\.)facebook\.com$/,"facebook","Facebook",""],[/^(t\.co|x\.com|twitter\.com)$/,"x","X",""],
@@ -1372,7 +1372,7 @@ function renderSources(){
 var VIS=null;
 var TZN={"America/New_York":"Eastern","America/Detroit":"Eastern","America/Indiana/Indianapolis":"Eastern","America/Kentucky/Louisville":"Eastern","America/Chicago":"Central",
   "America/Denver":"Mountain","America/Phoenix":"Mountain (Arizona)","America/Boise":"Mountain","America/Los_Angeles":"Pacific","America/Anchorage":"Alaska","Pacific/Honolulu":"Hawaii","America/Puerto_Rico":"Puerto Rico"};
-var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copy link",d:"Discord DM",p:"Campus poster"};
+var VSRC={t:"Text",w:"WhatsApp",h:"Threads",i:"Instagram",e:"Invitation email",n:"Phone share sheet",c:"Copy link",d:"Discord DM",p:"Campus poster",q:"QR code"};
 /* ---------- where visitors are: the place Cloudflare gives each visit (migration visit_location), on the site's U.S. map ---------- */
 /* d3.geoAlbersUsa().scale(1300).translate([487.5,305]), the projection the site map was drawn with */
 var albersUsa=(function(){var R=Math.PI/180;

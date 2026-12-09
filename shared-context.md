@@ -44,6 +44,9 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 3:45pm ET David: section 3 renamed Spread the word; QR code button between Instagram and the poster opens
+  the QR window with the personal link tagged s=q; admin labels q as QR code. No migration: the Sharing tab does not
+  log QR presses (log_event has no q).
 - 2026-12-09 3:40pm ET David: signed block on phones, name full width and number + university under the rule; Signed
   no longer overlaps the name.
 - 2026-12-09 3:35pm ET David: reach numbers in Share your link centred across the box.
