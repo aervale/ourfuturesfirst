@@ -852,3 +852,5 @@ that makes it true.
   and moved back when it is not.
 - Then (April, 2026-12-09): the rule under the
   signed name is one solid 1px gold line (it used to fade out to the right). Stars before the section numerals were tried and removed.
+- Then (April, 2026-12-09): the organizer checkbox in "Join the community" sits close above the Discord line (the 28px
+  top margin on `#dscAfter` is dropped there).
