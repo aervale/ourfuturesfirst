@@ -178,6 +178,18 @@ declare
   td text := 'font-size:17px;line-height:27px;color:#33333A;';
   p1 text := 'Thanks for your interest in our open letter calling on the US government to slow AI development! It’s ready to be signed below:';
   p3 text;
+  ig1 text := 'Remember to share an Instagram story from a template on ';
+  ig2 text := '! It takes 30 seconds and shows that students demand a say in our future.';
+  -- the poll questions, worded and ordered as on the page (index.html, var Q)
+  qs jsonb := '[
+    {"id":"feel","q":"When you think about where AI is headed, how do you feel?","o":["Mostly excited","A mix of both","Mostly worried","Haven''t thought about it"]},
+    {"id":"plans","q":"Has AI changed what you plan to study or do after you graduate?","o":["Yes, I changed my plans","I am reconsidering","No","Not sure yet"]},
+    {"id":"job","q":"When do you think AI will be able to do most of an entry-level job in your field?","o":["It already can","Before I graduate","Within ten years","Later, or never"]},
+    {"id":"control","q":"How likely is it that humans lose meaningful control of advanced AI in your lifetime?","o":["Very likely","Somewhat likely","Not very likely","Not at all likely"]},
+    {"id":"risk","q":"Which worries you more about AI?","o":["Misuse of AI","Loss of control over AI","Both equally","Neither"]},
+    {"id":"say","q":"How much say do people your age have in how AI is developed?","o":["A lot","Some","Very little","None"]}]';
+  cnt jsonb; qq jsonb; opt text; tot integer; pct integer;
+  ph text := ''; pt text := '';
   l1 text := 'As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.';
   l2 text := 'We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.';
   foot text := 'You got this email because you previously signed up at ourfuturesfirst.org.';
@@ -185,10 +197,35 @@ begin
   select count(*), count(distinct o.uni) into n_stu, n_uni from signups o where o.verified_at is not null and not is_test_dom(o.dom);
   p3 := 'Again, thank you! Over ' || to_char(greatest(n_stu / 50 * 50, 50), 'FM999,999') || ' students from ' || n_uni ||
         ' universities (including you!) have expressed interest, and helped shape the final letter. We truly believe students can play a meaningful role in shaping a safer future.';
+  -- the poll results: every confirmed answer, as a share of those who answered that question
+  select coalesce(jsonb_object_agg(k, n), '{}'::jsonb) into cnt
+  from (select e.key || '|' || e.value k, count(*) n from signups x, jsonb_each_text(x.answers) e
+        where x.verified_at is not null and not is_test_dom(x.dom) group by 1) t;
+  for qq in select * from jsonb_array_elements(qs) loop
+    select coalesce(sum((cnt ->> ((qq ->> 'id') || '|' || v))::integer), 0) into tot from jsonb_array_elements_text(qq -> 'o') v;
+    continue when tot = 0;
+    pt := pt || E'\n\n' || (qq ->> 'q');
+    ph := ph || '<tr><td style="padding:18px 36px 0 36px;' || f || 'font-size:15px;line-height:22px;font-weight:600;color:#17171A;"><p style="' || pr || '">' || html_escape(qq ->> 'q') || '</p></td></tr>' ||
+      '<tr><td style="padding:6px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
+    for opt in select * from jsonb_array_elements_text(qq -> 'o') loop
+      pct := round(100.0 * coalesce((cnt ->> ((qq ->> 'id') || '|' || opt))::integer, 0) / tot);
+      pt := pt || E'\n  ' || opt || ': ' || pct || '%';
+      ph := ph || '<tr><td width="42%" style="padding:3px 10px 3px 0;' || f || 'font-size:14px;line-height:20px;color:#33333A;">' || html_escape(opt) || '</td>' ||
+        '<td style="padding:3px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
+        '<td width="' || greatest(pct, 1) || '%" bgcolor="#A22C29" style="height:10px;line-height:10px;font-size:1px;">&nbsp;</td><td style="height:10px;line-height:10px;font-size:1px;">&nbsp;</td></tr></table></td>' ||
+        '<td width="46" align="right" style="padding:3px 0 3px 8px;' || f || 'font-size:14px;line-height:20px;color:#17171A;">' || pct || '%</td></tr>';
+    end loop;
+    ph := ph || '</table></td></tr>';
+  end loop;
+  if ph <> '' then
+    pt := E'\n\n' || 'POLL RESULTS' || pt;
+    ph := '<tr><td style="padding:28px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #E4E2D8;padding-top:22px;' || f ||
+      'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;">Poll results</td></tr></table></td></tr>' || ph;
+  end if;
   return jsonb_build_object(
     'to', mail_to(s.email::text),
     'subject', '[LETTER RELEASE] Confirm your signature!',
-    'text', p1 || E'\n\n' || '“' || l1 || E'\n\n' || l2 || '”' || E'\n\n' || 'Click here to sign: ' || sign || E'\n\n' || p3 || E'\n\n' || foot,
+    'text', p1 || E'\n\n' || '“' || l1 || E'\n\n' || l2 || '”' || E'\n\n' || 'Click here to sign: ' || sign || E'\n\n' || ig1 || 'our website' || ig2 || ' ' || p_site || E'/\n\n' || p3 || pt || E'\n\n' || foot,
     'html',
       '<!doctype html><html><body style="margin:0;padding:0;background:#F4F3EE;">' ||
       '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">You’re one click away from signing our open letter.</div>' ||
@@ -202,7 +239,8 @@ begin
       '<tr><td align="center" style="padding:28px 36px 0 36px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
       '<td bgcolor="#A22C29" align="center" style="border-radius:4px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:240px;padding:20px 52px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:4px;text-align:center;">Click here to sign</a></td>' ||
       '</tr></table></td></tr>' ||
-      '<tr><td style="padding:24px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || '</p></td></tr>' ||
+      '<tr><td style="padding:24px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(ig1) || '<a href="' || p_site || '/" style="color:#A22C29;">our website</a>' || html_escape(ig2) || '</p></td></tr>' ||
+      '<tr><td style="padding:14px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || '</p></td></tr>' || ph ||
       '<tr><td align="center" style="padding:24px 36px 32px 36px;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">' || html_escape(foot) || '</p></td></tr>' ||
       '</table></td></tr></table></body></html>');
 end $$;

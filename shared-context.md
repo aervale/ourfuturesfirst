@@ -674,6 +674,9 @@ that makes it true.
   U.S. government to put our futures first."), and the button is slightly larger with a 4px corner radius.
   Then: opening is "Thanks for your interest in our open letter calling on the US government to slow AI development!
   It’s ready to be signed below:" and the last paragraph starts "Again, thank you!".
+  Then: a line after the button asking for an Instagram story ("…from a template on our website!"), and a "Poll results"
+  section at the end: all six questions with bars and percentages, counted when each email is built (confirmed,
+  non-test answers, as a share of those who answered that question). The question list is copied from `var Q` in index.html.
   Pitfall found: never add a column to `signups` (sweep_unconfirmed copies whole rows; every new sign-up then fails).
   Rehearsal: `tools/launch.html` with `supabase/launch-dev.sql` (local only; emails are kept in `dev_launch_mail`, not
   sent). Open: mail scanners that open links would sign for people; comments have no admin hide; Discord milestones and
