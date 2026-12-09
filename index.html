@@ -973,10 +973,20 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 #btnQr{padding:3px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;cursor:pointer;line-height:0;transition:border-color .2s}#btnQr:hover{border-color:var(--star)}#btnQr canvas{display:block;width:40px;height:40px}
 /* the "help organize" row without its gold bar and shading (April, 2026-12-09) */
 .helphere #spread{border-left:0;background:none;border-radius:0}.helphere #spread .opt{padding-left:0}
-/* the Instagram buttons match the quiet buttons beside them; only the glyph carries Instagram's colour */
-#btnInsta3.btn,.btn.igbtn{background:var(--inset);color:var(--ink);border:1px solid var(--line2);font-weight:500}#btnInsta3 .ic,.igbtn .ic{color:#D62976}
-#btnInsta3:hover,.igbtn:hover{filter:none;background:var(--hover);border-color:var(--line2)}
+/* the Instagram buttons are colourful again (April, 2026-12-09), in the brighter, lighter end of Instagram's own
+   colours: warm yellow through orange and pink to a light violet, white words */
+#btnInsta3.btn,.btn.igbtn{background:linear-gradient(90deg,#FFC55A,#FF8A4C 30%,#F4538F 65%,#B46BE6);color:#fff;border:0}
+#btnInsta3:hover,.igbtn:hover{filter:brightness(1.05)}
+/* "Share your link": Copy and the QR picture are exactly as tall as the link box */
+.linkrow{align-items:center}.linkrow #myLink,.linkrow .btn{height:42px;min-height:0;box-sizing:border-box}.linkrow .btn{padding-top:0;padding-bottom:0}
+#btnQr{box-sizing:border-box;width:42px;height:42px;padding:3px}#btnQr canvas{width:100%;height:100%}
 #btnComment{display:none}
+/* your own row in the lists (April, 2026-12-09): no box; the name, count and bar in the accent blue, and a gold star
+   before the name */
+.bars li.me{background:none;box-shadow:none}.bars li.me:hover{background:var(--hover)}
+.bars li.me .nm,.bars li.me .n{color:var(--accent);font-weight:600}
+.bars li.me .nm::before{content:"";display:inline-block;width:16px;height:16px;margin:0 8px -2px 0;background:var(--star);clip-path:polygon(50% 0,59.2% 40.8%,100% 50%,59.2% 59.2%,50% 100%,40.8% 59.2%,0 50%,40.8% 40.8%)}
+.bars li.me.new{animation:none}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}

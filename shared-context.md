@@ -810,8 +810,8 @@ that makes it true.
   (`assets/favicon-star.svg`), and set into a gold rule under the title (`.sigtitle::after`). The letter is centred in a fine
   double gold frame with the star in its top line; no left bar, shading or quotation marks. The signed name is in Source
   Serif in ink over a plain gold rule (no handwriting font, glow or pen). Sharing sections sit under one gold rule each,
-  no boxes. Every popup is a rectangle with one gold line, light shadow, frosted cream backdrop. Instagram buttons look like the
-  quiet grey buttons beside them, with only the glyph in Instagram pink.
+  no boxes. Every popup is a rectangle with one gold line, light shadow, frosted cream backdrop. Instagram buttons are a light
+  yellow-orange-pink-violet gradient with white words (the quiet grey version was tried and dropped).
 - Poll (April, 2026-12-09): after launch the sign window shows no question card at all (`body.launched #pollCard`), the two
   written questions included. Signed-in people answer or change poll answers on Results by tapping an answer under a
   chart (`answerHere`, saved with the existing `update_interest`; no schema change). `askable(k)` is the old role rule;
@@ -823,3 +823,6 @@ that makes it true.
   on campus organizers" (`renderLead`).
 - Comment (April, 2026-12-09): the public comment under the signature saves itself about a second after typing stops and
   on leaving the box (`comSave`). The Save button is still in the page, hidden; the timer presses it.
+- Lists (April, 2026-12-09): your own row in the bar lists (`.bars li.me`) has no box; name, count and bar are the accent
+  blue and a 16px gold star sits before the name. In "Share your link" the link box, Copy and the QR picture are all 42px
+  tall.
