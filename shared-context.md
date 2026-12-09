@@ -765,3 +765,4 @@ that makes it true.
   keyed on `body.launched:not(.inttab)`. Signing from the Interest tab jumps to the Letter tab for the signature.
   The row under the button reads "Already signed? Sign in" after launch (still "signed up" before), and "Faculty or
   staff? Endorse us" sits beside it whenever the letter is out: `supOn()` is now `faculty` switch OR `launched()`.
+  Same day: Letter is the first tab and the home page after launch (the logo links to `#letter` once launched).
