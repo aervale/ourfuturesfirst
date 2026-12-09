@@ -999,3 +999,9 @@ that makes it true.
 - 2026-12-09 April: the text under the ticked organizer box is one paragraph: "Thank you. Your name will be marked as a
   campus organizer on the public list. We'll be in touch through Discord, where you'll meet campus organizers at other
   universities!" (the separate "Next step: join our Discord server" paragraph is gone).
+
+- 2026-12-09 April (applied to live): reach counts start from the release. `reach_start()` returns 3 PM Eastern on
+  2026-12-09, and `entry_json` (joined from your link, downstream, chain), `link_downstream` (link milestones) and
+  `uni_top_sharers` count only sign-ups confirmed at or after it (`20261209233000_reach_from_launch.sql`). Nothing was
+  erased: `signups.ref_by` is untouched. Link milestones someone already reached before the release will not be sent
+  to them a second time.
