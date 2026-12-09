@@ -564,6 +564,11 @@ that makes it true.
   for 2026-12-09; the fastest there is, about three minutes for 600 people), anything else at 100;
   `mail_drip_start('launch', 100)` to give another. `mail_drip_status()`, `mail_drip_stop('launch')`.
   A new kind of bulk email needs a line in `mail_drip_sender()` (and in `mail_drip_rate()` for its own speed).
+- **Mail scanners move the mouse** (measured 2026-12-09 with a temporary probe page, since removed): Microsoft's
+  link scanner opened 3 of 3 test emails within 35 seconds in a real 1920x1080 Chrome, fired trusted
+  mousemove/pointermove within half a second and ran 40-second timers after 2 seconds, but fired no click,
+  pointerdown, touch, key or scroll. Anything a link in an email does must wait for a click, tap or key, never for
+  load, mouse movement or a timer.
 - **The page keeps the last counts it saw** (`off_board_v1` in the browser, 2026-12-08). If `board()` cannot be
   reached, a returning visitor sees those, not 0, and the page keeps asking (3 s, 6 s, 12 s... up to 30 s). A
   first-time visitor still sees 0 until it answers. **If `board()`'s shape changes, change `BOARD_KEY`'s number in
@@ -571,9 +576,6 @@ that makes it true.
 
 ## Open
 
-- 2026-12-09 David's session: `assets/p.html` is a TEMPORARY probe page on live (David's go-ahead, 1:35 PM ET). It
-  records whether mail link checkers move the mouse, tap or press keys (beacons show up in the Supabase API log as
-  /rest/v1/rpc/zprobe_...; nothing is stored). No page links to it. Remove it today after the measurement.
 - 2026-12-08 David's session: live since 20:46 UTC and on `main`: migrations `mail_pacing` and `mail_pacing_rate`,
   `resend-webhook` v4 (tries once more after one to four seconds when the database is busy), the page keeping its
   last counts. No bulk email has been started; David: send nothing before the launch. The launch email is started
