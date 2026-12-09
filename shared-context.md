@@ -800,3 +800,6 @@ that makes it true.
   Then (David): the line under the Letter tab title is now his text: "Our Futures First is a growing network of university
   students nationwide united by concern about the pace of AI development. Our first initiative is an open letter asking
   the U.S. government to lead a global agreement preventing AI from automating its own development."
+  Then (David, 12-09): the staggered entrance is gone (it read as a template/AI pattern). Now one move: the page is there
+  at once, the letter's words fade in, then the gold bar draws down the left of the box while the box fills in and the
+  quotation marks fade in (`body.lintro`, done by about 2s). The big sign button has no shadow, on hover either.
