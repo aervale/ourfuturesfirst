@@ -971,10 +971,11 @@ dialog.signdlg,dialog#sigThanks,dialog#story,dialog#poster,dialog#qrDlg{border:1
 dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialog#poster::backdrop,dialog#qrDlg::backdrop{background:rgba(250,250,247,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media (max-width:560px){dialog.signdlg:not(.mini){border:0}}
 #btnQr{padding:3px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;cursor:pointer;line-height:0;transition:border-color .2s}#btnQr:hover{border-color:var(--star)}#btnQr canvas{display:block;width:40px;height:40px}
-/* the Instagram buttons take their colours from Instagram's own light mode (April, 2026-12-09): white, a fine grey edge,
-   near-black words, the glyph in Instagram pink */
-#btnInsta3.btn,.btn.igbtn{background:#FFFFFF;color:#262626;border:1px solid #DBDBDB}#btnInsta3 .ic,.igbtn .ic{color:#E1306C}
-#btnInsta3:hover,.igbtn:hover{filter:none;background:#FAFAFA;border-color:#C7C7C7}
+/* the "help organize" row without its gold bar and shading (April, 2026-12-09) */
+.helphere #spread{border-left:0;background:none;border-radius:0}.helphere #spread .opt{padding-left:0}
+/* the Instagram buttons match the quiet buttons beside them; only the glyph carries Instagram's colour */
+#btnInsta3.btn,.btn.igbtn{background:var(--inset);color:var(--ink);border:1px solid var(--line2);font-weight:500}#btnInsta3 .ic,.igbtn .ic{color:#D62976}
+#btnInsta3:hover,.igbtn:hover{filter:none;background:var(--hover);border-color:var(--line2)}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
@@ -2015,10 +2016,10 @@ function leadFull(){if(S.spread.lead||!S.mine||ROOM.dom!==S.mine.dom)return "";r
 function renderLead(){
   paintShow();
   var on=!!S.spread.lead,why=leadFull(),full=!!why,note=$("leadFull"),b=spreadBtns.lead;
-  if(b){b.disabled=full;b.classList.toggle("full",full);}
-  if(note){note.hidden=!full;if(full){clear(note);
-    note.appendChild(document.createTextNode("We aren't taking on campus organizers at "+(S.mine.name||"your university")+" at the moment. If you'd still like to help there, write to "));
-    var a=mk("a",null,"contact@ourfuturesfirst.org");a.href="mailto:contact@ourfuturesfirst.org?subject="+encodeURIComponent("Helping at "+(S.mine.name||"my university"));note.appendChild(a);note.appendChild(document.createTextNode("."));}}
+  /* a university switched off for new organizers (April, 2026-12-09): the option is simply not offered; the page never
+     says we aren't taking organizers */
+  if(b){b.disabled=full;b.hidden=full;}
+  if(note)note.hidden=true;
   $("leadPop").classList.toggle("open",on);$("afterHelp").classList.toggle("leading",on);
 }
 function go(i){

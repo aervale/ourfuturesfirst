@@ -810,11 +810,14 @@ that makes it true.
   (`assets/favicon-star.svg`), and set into a gold rule under the title (`.sigtitle::after`). The letter is centred in a fine
   double gold frame with the star in its top line; no left bar, shading or quotation marks. The signed name is in Source
   Serif in ink over a plain gold rule (no handwriting font, glow or pen). Sharing sections sit under one gold rule each,
-  no boxes. Every popup is a rectangle with one gold line, light shadow, frosted cream backdrop. Instagram buttons are
-  white with a grey edge and a pink glyph (Instagram's light mode).
+  no boxes. Every popup is a rectangle with one gold line, light shadow, frosted cream backdrop. Instagram buttons look like the
+  quiet grey buttons beside them, with only the glyph in Instagram pink.
 - Poll (April, 2026-12-09): after launch the sign window shows no question card at all (`body.launched #pollCard`), the two
   written questions included. Signed-in people answer or change poll answers on Results by tapping an answer under a
   chart (`answerHere`, saved with the existing `update_interest`; no schema change). `askable(k)` is the old role rule;
   `asked(k)` is false for poll questions once launched.
 - QR (April, 2026-12-09): beside Copy in "Share your link" is a small picture of the person's QR code; tapping it opens it
   large with Save image. The link carries `s=q`; admin Sources has no label for `q` yet.
+- Organizers (April, 2026-12-09): the "I'd like to help organize this at my university" row has no gold bar or shading.
+  When an admin has closed a university to new organizers the option is hidden; the page never says "We aren't taking
+  on campus organizers" (`renderLead`).
