@@ -1111,6 +1111,9 @@ body.launched .helphere .campus{margin-bottom:6px}body.launched .helphere #sprea
 body.launched .helphere .campus{display:none}
 body.launched .sigshare .lab{font-family:var(--head);font-weight:var(--hw,400);font-size:1.6rem;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink)}
 body.launched #sigSign.sigdone{margin-bottom:-6px}
+/* David, 2026-12-09: "Share to three friends!" moved from above the sharing sections to under "2. Share your link" */
+body.launched .sigdone .sigshare{display:none}
+.b3f{display:none}body.launched .helphere #bandLink .b3f{display:block;margin:0 0 14px;text-align:center;font-family:var(--head);font-weight:var(--hw,400);font-size:1.2rem;line-height:1.3;color:var(--ink)}
 body.launched .helphere #bandDsc #spread{margin:0 0 -10px}body.launched .helphere #bandDsc #dscAfter{margin-top:0} /* checkbox sits close above the Discord line */
 /* April, 2026-12-09: the organizer tick box keeps its gold outline wherever the row sits (it lost it once the row moved out of .helphere) */
 #spread>.opt .key{border:1.5px solid var(--star);background:none;border-radius:5px}#spread>.opt[aria-pressed="true"] .key{background:var(--accent);border-color:var(--accent)}
@@ -1751,6 +1754,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
           </section>
           <section class="band" id="bandLink">
             <div class="blab"><span class="bnum" aria-hidden="true">2.</span><div><h3 class="btitle">Share your link</h3><p class="bdesc">Everyone who signs from it counts toward your reach.</p></div></div>
+            <p class="b3f">Share to three friends!</p>
           <div class="mylink">
             <div class="linkpart">
               <p class="lab">Your personal link</p>

@@ -44,6 +44,8 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-09 5:05pm ET David: Share to three friends! moved under 2. Share your link (old heading above the boxes
+  hidden after launch).
 - 2026-12-09 4:20pm ET David: the admin page has an "All time / Before launch / After launch" switch under the tabs
   (`F.period`, kept in localStorage `off_period`). Before launch is the page as it stood at the release: sign-ups, the
   chart, universities, visits, sources, the Sankey and sharing up to then. After launch counts SIGNATURES by when each
