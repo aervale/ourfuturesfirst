@@ -1018,3 +1018,5 @@ that makes it true.
   to them a second time.
 - 2026-12-09 April: all text in the "Join the community" box (tick-box label, thank-you, Discord sentence, member
   counts) has one size, line height and colour (rule on `#bandDsc …` just before `#qrDlg`).
+- 2026-12-09 April: "The letter" story's first slide says "Join students at universities nationwide and sign our open
+  letter on safer AI." in place of the 700+/100+ sentence (`L_FACT`, `?v=18`).
