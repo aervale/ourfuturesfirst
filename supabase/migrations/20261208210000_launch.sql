@@ -176,14 +176,14 @@ declare
   sign text := p_site || '/?sign=' || p_key;
   n_stu integer; n_uni integer;
   td text := 'font-size:17px;line-height:27px;color:#33333A;';
-  p1 text := 'You’re receiving this email because you expressed interest in signing an open letter for the US government to slow the development of AI. Now is the time to sign and ask the U.S. government to put our futures first.';
+  p1 text := 'Thanks for your interest in our open letter calling on the US government to slow AI development! It’s ready to be signed below:';
   p3 text;
   l1 text := 'As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.';
   l2 text := 'We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.';
   foot text := 'You got this email because you previously signed up at ourfuturesfirst.org.';
 begin
   select count(*), count(distinct o.uni) into n_stu, n_uni from signups o where o.verified_at is not null and not is_test_dom(o.dom);
-  p3 := 'Lastly, thank you! Over ' || to_char(greatest(n_stu / 50 * 50, 50), 'FM999,999') || ' students from ' || n_uni ||
+  p3 := 'Again, thank you! Over ' || to_char(greatest(n_stu / 50 * 50, 50), 'FM999,999') || ' students from ' || n_uni ||
         ' universities (including you!) have expressed interest, and helped shape the final letter. We truly believe students can play a meaningful role in shaping a safer future.';
   return jsonb_build_object(
     'to', mail_to(s.email::text),

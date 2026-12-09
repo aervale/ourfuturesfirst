@@ -672,6 +672,8 @@ that makes it true.
   wording went to April from live as one-off sends (no function or row added on live).
   Later the same night: opening reworded ("…interest in signing an open letter… Now is the time to sign and ask the
   U.S. government to put our futures first."), and the button is square and slightly larger.
+  Then: opening is "Thanks for your interest in our open letter calling on the US government to slow AI development!
+  It’s ready to be signed below:" and the last paragraph starts "Again, thank you!".
   Pitfall found: never add a column to `signups` (sweep_unconfirmed copies whole rows; every new sign-up then fails).
   Rehearsal: `tools/launch.html` with `supabase/launch-dev.sql` (local only; emails are kept in `dev_launch_mail`, not
   sent). Open: mail scanners that open links would sign for people; comments have no admin hide; Discord milestones and
