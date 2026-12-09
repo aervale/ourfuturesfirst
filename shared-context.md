@@ -837,4 +837,6 @@ that makes it true.
   Discord" button between Instagram and the poster (`.thonly`), and has no "Copy link" at the bottom.
 - Removed from the page (April, 2026-12-09): the public comment box under the signature (`#sigComment`) and "Email your
   friends" in the "Share your link" card (`#sharePop`). Both are still in the page, hidden with CSS; existing comments
-  still show on the list. "Share to three friends" beside the signature is now the only email-invite box.
+  still show on the list. Then "Share to three friends" beside the signature became the personal link with Copy, Share and Instagram too (`#sigLink`, `#sigCopy`, `#sigMore`), so the page now has NO visible email-invite box; `send_invites` is unused from the page, the boxes are only hidden.
+- QR (April, 2026-12-09): the QR picture beside Copy is hidden for now (`#btnQr{display:none}`); the code and window are
+  still in the page.
