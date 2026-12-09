@@ -17,7 +17,7 @@
       PRATA = '"Prata", Georgia, serif', CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", LIGHT = "#F2ECDF",
       LABEL = "#D3993C", LABEL_LIGHT = "#A8731C";
   window.STORY_LABEL = { dark: LABEL, light: LABEL_LIGHT };
-  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in the future. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the letter and add your name!";
   window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
   var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 
@@ -33,7 +33,7 @@
     { id: "map-blue", name: "Map, blue", file: "story-map-blue.jpg", slides: 2, alt: "Students everywhere are adding their voice. A star for every university that has signed." }
   ];
 
-  var L_ALT = "An open letter from students. 700+ students at 100+ U.S. universities signed up early and helped shape this letter.";
+  var L_ALT = "Sign our student open letter. Unconstrained powerful AI casts a shadow on our future by threatening catastrophe and human disempowerment.";
   /* file: the picture a tile shows before its story is drawn. wash: how the ground is made (see letterGround). */
   var LETTER_SET = [
     { id: "letter-paper", name: "Paper" },
@@ -327,7 +327,8 @@
   var L_INK = "#17171A", L_RED = "#4A72C8", L_GOLD = "#C68A26", L_PAPER = "#F6F2E8", LX0 = 80, LX1 = 1000,
       L_P1 = "As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.",
       L_P2 = "We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.",
-      L_FACT = "{700+} students at {100+} U.S. universities signed up early and helped shape this letter.",
+      L_FACT = "Unconstrained powerful AI | casts a shadow on our | future by threatening | {catastrophe} and human | {disempowerment.}",
+      L_D1 = "We demand the U.S. government lead a global agreement preventing AI from automating its own development.", L_D2 = "We will not gamble our lives on an unsafe technological race. We must put our futures first.", L_BLUE = "#4A72C8",
       L_STAR = "M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z", GROUNDS = {};
   window.STORY_LETTER = [L_P1, L_P2];
   /* April, 2026-12-09: slide 1's map shows the early sign-ups its sentence is about (every university with a verified
@@ -365,21 +366,25 @@
       h = P.reduce(function (a, L) { return a + L.length * s * lh; }, 0) + (P.length - 1) * gap * s;
       if (h <= maxH || s <= small) break; s -= 2; }
     return { s: s, paras: P, h: h }; }
-  function letterLabel(c, t, y, star) {
+  function letterLabel(c, t, y, star, col) {
     if (star) { c.save(); c.translate(W / 2, y + 42); c.scale(1.4, 1.4); c.fillStyle = L_GOLD; c.fill(new Path2D(L_STAR)); c.restore(); y += 110; }
-    c.fillStyle = L_RED; c.font = "800 38px " + SANS; sp(c, 5); c.textAlign = "center"; c.fillText(t, W / 2 + 2.5, y + 39); sp(c, 0); c.textAlign = "left"; return y + 52; }
+    c.fillStyle = col || L_RED; c.font = "800 38px " + SANS; sp(c, 5); c.textAlign = "center"; c.fillText(t, W / 2 + 2.5, y + 39); sp(c, 0); c.textAlign = "left"; return y + 52; }
   /* "Tap to read and sign" and a down arrow, centred; under it the slide stays empty for the link sticker */
-  function tapLine(c, col) { var t = "Tap to read and sign", y = 1540; c.font = "700 80px " + HEAD; c.fillStyle = col;
+  function tapLine(c, col) { var t = "Tap to read and sign", y = 1470; c.font = "700 80px " + HEAD; c.fillStyle = col;
     var tw = c.measureText(t).width, x = (W - (tw + 24 + 44)) / 2; c.fillText(t, x, y);
     var ax = x + tw + 24 + 22, ay = y - 50; c.strokeStyle = col; c.lineWidth = 6.5; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath();
     c.moveTo(ax, ay); c.lineTo(ax, ay + 50); c.moveTo(ax - 17, ay + 33); c.lineTo(ax, ay + 52); c.lineTo(ax + 17, ay + 33); c.stroke(); }
   /* the sentence with its two figures in red: "{...}" marks a figure */
-  function factLines(c, s, w) { var words = [], L = [], line = [], lw = 0, norm = "500 " + s + "px " + HEAD, red = "700 " + Math.round(s * 1.06) + "px " + HEAD;
+  function factLines(c, s, w) { var words = [], L = [], line = [], lw = 0, norm = "500 " + s + "px " + HEAD, red = "700 " + s + "px " + HEAD;
     L_FACT.split(" ").forEach(function (x) { var r = /^\{.*\}$/.test(x), t = r ? x.slice(1, -1) : x; c.font = r ? red : norm; words.push({ t: t, r: r, w: c.measureText(t).width }); });
     c.font = norm; var gap = c.measureText(" ").width;
-    words.forEach(function (o) { var add = (line.length ? gap : 0) + o.w; if (lw + add > w && line.length) { L.push({ words: line, w: lw }); line = [o]; lw = o.w; } else { line.push(o); lw += add; } });
+    words.forEach(function (o) { if (o.t === "|") { if (line.length) L.push({ words: line, w: lw }); line = []; lw = 0; return; } /* "|" is a line break the wording asks for */
+      var add = (line.length ? gap : 0) + o.w; if (lw + add > w && line.length) { L.push({ words: line, w: lw }); line = [o]; lw = o.w; } else { line.push(o); lw += add; } });
     if (line.length) L.push({ words: line, w: lw });
     return { lines: L, gap: gap, norm: norm, red: red }; }
+  /* every slide's foot: the site's address in the middle and which slide this is ("2/3") at the right */
+  function letterFoot(c, i, n, col) { c.fillStyle = col; c.font = "800 32px " + SANS; sp(c, 4.5); c.textAlign = "left"; c.fillText("OURFUTURESFIRST.ORG", LX0, 1858);
+    c.textAlign = "right"; c.fillText(i + "/" + n, LX1, 1858); sp(c, 0); c.textAlign = "left"; }
   function letterStory(bk, quote, base, board, n) {
     return letterGround(bk, base).then(function (ground) {
       var tap = bk.wash ? L_INK : L_RED, out = [], A, c, y, f, lh;
@@ -387,28 +392,44 @@
       function block(c, f, y0, y1) { var lh = f.s * 1.16, y = y0 + (y1 - y0 - f.h) / 2 + f.s * .82; c.fillStyle = L_INK; c.font = "400 " + f.s + "px " + HEAD;
         f.paras.forEach(function (L) { y = centre(c, L, y, lh) + f.s * .55; }); }
       /* slide 1: star, label, map, the sentence; the map and sentence share the room left so they sit in the middle */
-      A = page(); c = A[1]; var topEnd = letterLabel(c, "AN OPEN LETTER FROM STUDENTS", 185, true), sc = 980 / 945, mh = 604 * sc, S = 96, fl = factLines(c, S, LX1 - LX0), fh = fl.lines.length * S * 1.08,
-          room = (1735 - topEnd - mh - 70 - fh) / 2, mt = topEnd + room;
+      A = page(); c = A[1]; var topEnd = letterLabel(c, "SIGN OUR STUDENT OPEN LETTER", 185, true), sc = 980 / 945, mh = 604 * sc, S = 80, fl = factLines(c, S, LX1 - LX0), fh = fl.lines.length * S * 1.26,
+          QM = 110, room = (1735 - topEnd - mh - 90 - fh) / 2, mt = topEnd + room;
       if (board && board.land) { c.save(); c.setTransform(sc, 0, 0, sc, (W - 945 * sc) / 2 - 16 * sc, mt - 8 * sc); c.lineJoin = "round"; c.lineWidth = 1;
         var land = new Path2D(board.land); c.fillStyle = "rgba(23,23,26,.04)"; c.fill(land); c.strokeStyle = "rgba(23,23,26,.22)"; c.stroke(land);
         if (board.edge) { c.strokeStyle = "rgba(23,23,26,.11)"; c.stroke(new Path2D(board.edge)); }
         var unis = L_EARLY.map(function (u) { return { x: u[0], y: u[1], n: u[2] }; }).sort(function (a, b) { return b.n - a.n; }), most = unis.length ? unis[0].n : 1, star = new Path2D(L_STAR);
         c.fillStyle = L_GOLD; unis.forEach(function (u) { var k = 1.5 * (5 + 17 * Math.sqrt(u.n / most)) / 30; c.save(); c.translate(u.x, u.y); c.scale(k, k); c.fill(star); c.restore(); });
         c.restore(); }
-      y = mt + mh + 70 + S * .8;
-      fl.lines.forEach(function (ln) { var x = (W - ln.w) / 2; ln.words.forEach(function (o) { c.font = o.r ? fl.red : fl.norm; c.fillStyle = o.r ? L_RED : L_INK; c.fillText(o.t, x, y); x += o.w + fl.gap; }); y += S * 1.08; });
-      out.push(A[0]);
+      y = mt + mh + 90 + S * .8;
+      /* gold quote marks at the sides: one hanging before the first line, one after the last */
+      (function () { var a = fl.lines[0], z = fl.lines[fl.lines.length - 1]; c.fillStyle = "#D9A13C"; c.font = "700 " + QM + "px " + HEAD;
+        c.textAlign = "right"; c.fillText("\u201C", (W - a.w) / 2 - 34, y + QM * .4);
+        c.textAlign = "left"; c.fillText("\u201D", (W + z.w) / 2 + 34, y + (fl.lines.length - 1) * S * 1.26 + QM * .4); })();
+      fl.lines.forEach(function (ln) { var x = (W - ln.w) / 2; ln.words.forEach(function (o) { c.font = o.r ? fl.red : fl.norm; c.fillStyle = L_INK; c.fillText(o.t, x, y); x += o.w + fl.gap; }); y += S * 1.26; });
+      letterFoot(c, 1, n, L_RED); out.push(A[0]);
       /* slide 2: the first paragraph and the link line (two slides), or the whole letter (three) */
-      A = page(); c = A[1]; topEnd = letterLabel(c, "AN OPEN LETTER FROM STUDENTS", 185, false);
-      if (n === 3) { f = fitParas(c, ["“" + L_P1, L_P2 + "”"], "400 #px " + HEAD, LX1 - LX0, 1735 - topEnd - 30, 1.16, 96, 40, .55, true); block(c, f, topEnd + 30, 1735); }
-      else { f = fitParas(c, ["“" + L_P1 + "”"], "400 #px " + HEAD, LX1 - LX0, 1441 - topEnd - 30, 1.16, 104, 40, .55, true); block(c, f, topEnd + 30, 1441); tapLine(c, tap); }
-      out.push(A[0]);
-      /* slide 3: their reason, left aligned beside a red bar, and the link line */
+      /* April, 2026-12-09: slide 2 is the demand on the site's blue: white label, a gold quote mark above and below,
+         the first sentence large and the rest smaller. With two slides it also carries the link line, so it is set smaller. */
+      A = canvas(L_BLUE); c = A[1]; topEnd = letterLabel(c, "SIGN OUR STUDENT OPEN LETTER", 185, false, "#FFFFFF");
+      (function () { var bottom = n === 3 ? 1735 : 1335, big = n === 3 ? 104 : 92, small = n === 3 ? 66 : 58, q = 190, w = 900, gap = 54, L1, L2, h, yy;
+        for (;;) { c.font = "600 " + big + "px " + HEAD; L1 = even(c, L_D1, w); c.font = "500 " + small + "px " + HEAD; L2 = even(c, L_D2, w);
+          h = q * .55 + L1.length * big * 1.1 + gap + L2.length * small * 1.2 + q * .55 + 40; if (h <= bottom - topEnd - 60 || big <= 60) break; big -= 2; small -= 1; }
+        yy = topEnd + (bottom - topEnd - h) / 2 + q * .72; c.textAlign = "center"; c.fillStyle = "#F1C766"; c.font = "700 " + q + "px " + HEAD; c.fillText("\u201C", W / 2, yy);
+        yy += big * .95; c.fillStyle = "#FFFFFF"; c.font = "600 " + big + "px " + HEAD; L1.forEach(function (l) { c.fillText(l, W / 2, yy); yy += big * 1.1; });
+        yy += gap - big * .1 + small * .2; c.fillStyle = "rgba(255,255,255,.94)"; c.font = "500 " + small + "px " + HEAD; L2.forEach(function (l) { c.fillText(l, W / 2, yy); yy += small * 1.2; });
+        c.fillStyle = "#F1C766"; c.font = "700 " + q + "px " + HEAD; c.fillText("\u201D", W / 2, yy + q * .62); c.textAlign = "left"; })();
+      if (n !== 3) tapLine(c, "#FFFFFF");
+      letterFoot(c, 2, n, "#FFFFFF"); out.push(A[0]);
+      /* slide 3: their reason, left aligned beside a red bar, centred as a block, and the link line */
       if (n === 3) { A = page(); c = A[1]; topEnd = letterLabel(c, "WHY I SIGNED", 185, false);
-        f = fit(c, quote, "500 #px " + HEAD, LX1 - LX0 - 50, 1441 - topEnd - 110, 1.2, 76, 40); lh = Math.round(f.s * 1.2); y = topEnd + 100 + f.s;
-        c.fillStyle = L_INK; lines(c, f.lines, LX0 + 50, y, lh);
-        c.fillStyle = L_RED; c.fillRect(LX0, y - f.s * .86, 10, (f.lines.length - 1) * lh + f.s * 1.14);
-        tapLine(c, tap); out.push(A[0]); }
+        /* the reason and its bar as one block in the middle of the room between the label and the link line, and in the
+           middle of the slide's width when the lines are short (David, 2026-12-09: "center the blockquote more") */
+        f = fit(c, quote, "500 #px " + HEAD, LX1 - LX0 - 50, 1335 - topEnd - 120, 1.2, 76, 40); lh = Math.round(f.s * 1.2);
+        c.font = "500 " + f.s + "px " + HEAD; var bw = 50 + Math.max.apply(null, f.lines.map(function (l) { return c.measureText(l).width; })), bh = (f.lines.length - 1) * lh + f.s * 1.14,
+            bx = Math.round((W - bw) / 2), by = topEnd + 60 + Math.max(0, (1180 - topEnd - 60 - bh) / 2);
+        y = by + f.s * .86; c.fillStyle = L_INK; lines(c, f.lines, bx + 50, y, lh);
+        c.fillStyle = L_RED; c.fillRect(bx, by, 10, bh);
+        tapLine(c, tap); letterFoot(c, 3, n, L_RED); out.push(A[0]); }
       return out;
     });
   }
@@ -434,7 +455,7 @@
     return (FONT_CSS = new Promise(function (ok) { var l = document.createElement("link"); l.rel = "stylesheet";
       l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&family=Prata&display=swap";
       l.onload = ok; l.onerror = ok; setTimeout(ok, 4000); document.head.appendChild(l); })); }
-  function fonts() { return fontSheet().then(function () { return document.fonts ? Promise.all(['700 120px "EB Garamond"', '500 80px "EB Garamond"', '400 80px "EB Garamond"', '500 44px "Nunito Sans"', '600 44px "Nunito Sans"', '700 26px "Nunito Sans"', '800 38px "Nunito Sans"', '400 100px Prata']
+  function fonts() { return fontSheet().then(function () { return document.fonts ? Promise.all(['700 120px "EB Garamond"', '600 100px "EB Garamond"', '500 80px "EB Garamond"', '400 80px "EB Garamond"', '500 44px "Nunito Sans"', '600 44px "Nunito Sans"', '700 26px "Nunito Sans"', '800 38px "Nunito Sans"', '400 100px Prata']
     .map(function (f) { return document.fonts.load(f); })).catch(function () {}) : null; }); }
 
   window.storyImageOld = window.storyImage; window.storySlidesOld = window.storySlides;

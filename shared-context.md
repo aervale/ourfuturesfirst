@@ -1009,3 +1009,9 @@ that makes it true.
   counts) has one size, line height and colour (rule on `#bandDsc …` just before `#qrDlg`).
 - 2026-12-09 April: "The letter" story's first slide says "Join students at universities nationwide and sign our open
   letter on safer AI." in place of the 700+/100+ sentence (`L_FACT`, `?v=18`).
+- 2026-12-09 April: "The letter" story redrawn (`assets/story-set.js`, `?v=21`). Slide 1: "SIGN OUR STUDENT OPEN LETTER",
+  the early sign-up map, and "Unconstrained powerful AI casts a shadow on our future by threatening catastrophe and
+  human disempowerment." with gold quote marks at its sides (`L_FACT`; `|` forces a line break, `{…}` is bold).
+  Slide 2: the demand on the site's blue, first sentence large (`L_D1`, `L_D2`); it carries the tap line when there
+  are two slides. Every slide has OURFUTURESFIRST.ORG and its count (1/3, 2/2 …) at the foot (`letterFoot`). The tap
+  line sits 70px higher and the reason on slide 3 sits higher.
