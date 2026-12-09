@@ -1,4 +1,4 @@
--- Launch day: signing the released letter (April, 2026-12-08). DRAFT: tried on the local database only, not applied to live.
+-- Launch day: signing the released letter (April, 2026-12-08). Applied to live 2026-12-09 at the 3 PM ET release.
 --
 -- Until the page switch "launch" is on, nothing here changes what anyone sees. Once it is on:
 --   * the public counts (board, recent_signups, signer_number) are signatures, not sign-ups;
@@ -165,7 +165,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- The launch email for one person (April's wording, 2026-12-08, reworded that evening: why they got it, the letter,
--- the button, then the thank-you with the counts; revised again 2026-12-09, subject "[LETTER RELEASE]"; 12-09 afternoon: shorter opening, letter in plain margins, no Instagram line, About link, ruled-off poll results). p_site is where the links lead (the live site unless
+-- the button, then the thank-you with the counts; 12-09 3 PM David: no poll results, the letter set like the site's (big gold quote marks); revised again 2026-12-09, subject "[LETTER RELEASE]"; 12-09 afternoon: shorter opening, letter in plain margins, no Instagram line, About link, ruled-off poll results). p_site is where the links lead (the live site unless
 -- a test says otherwise). The counts are everyone confirmed who is not a test row: students rounded down to the
 -- nearest 50 ("Over 650 students"), universities exact.
 create or replace function public.launch_email(s signups, p_key uuid, p_site text default 'https://ourfuturesfirst.org') returns jsonb
@@ -179,16 +179,6 @@ declare
   p1 text := 'Thanks for your interest in our open letter! It’s ready to be signed below:';
   p3 text;
   p4 text := 'We believe that by uniting our voices, we can play a meaningful role in shaping a safer future. For more information, see our';
-  -- the poll questions, worded and ordered as on the page (index.html, var Q)
-  qs jsonb := '[
-    {"id":"feel","q":"When you think about where AI is headed, how do you feel?","o":["Mostly excited","A mix of both","Mostly worried","Haven''t thought about it"]},
-    {"id":"plans","q":"Has AI changed what you plan to study or do after you graduate?","o":["Yes, I changed my plans","I am reconsidering","No","Not sure yet"]},
-    {"id":"job","q":"When do you think AI will be able to do most of an entry-level job in your field?","o":["It already can","Before I graduate","Within ten years","Later, or never"]},
-    {"id":"control","q":"How likely is it that humans lose meaningful control of advanced AI in your lifetime?","o":["Very likely","Somewhat likely","Not very likely","Not at all likely"]},
-    {"id":"risk","q":"Which worries you more about AI?","o":["Misuse of AI","Loss of control over AI","Both equally","Neither"]},
-    {"id":"say","q":"How much say do people your age have in how AI is developed?","o":["A lot","Some","Very little","None"]}]';
-  cnt jsonb; qq jsonb; opt text; ci integer; tot integer; pct integer; bar text;
-  cols text[] := array['#A22C29', '#C9A227', '#17171A', '#BDBAAE'];
   ph text := ''; pt text := '';
   l1 text := 'As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.';
   l2 text := 'We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.';
@@ -197,39 +187,6 @@ begin
   select count(*), count(distinct o.uni) into n_stu, n_uni from signups o where o.verified_at is not null and not is_test_dom(o.dom);
   p3 := 'Again, thank you! Over ' || to_char(greatest(n_stu / 50 * 50, 50), 'FM999,999') || ' students from ' || n_uni ||
         ' universities have expressed interest and helped shape the final letter.';
-  -- the poll results: every confirmed answer, as a share of those who answered that question
-  select coalesce(jsonb_object_agg(k, n), '{}'::jsonb) into cnt
-  from (select e.key || '|' || e.value k, count(*) n from signups x, jsonb_each_text(x.answers) e
-        where x.verified_at is not null and not is_test_dom(x.dom) group by 1) t;
-  for qq in select * from jsonb_array_elements(qs) loop
-    select coalesce(sum((cnt ->> ((qq ->> 'id') || '|' || v))::integer), 0) into tot from jsonb_array_elements_text(qq -> 'o') v;
-    continue when tot = 0;
-    bar := '';
-    pt := pt || E'\n\n' || (qq ->> 'q');
-    -- two columns that stack on a narrow screen (inline blocks). Each question gets a 100% stacked bar made of table
-    -- cells (no pictures: many mail apps block remote images), then the legend with percentages, all counted now
-    ph := ph || '<div style="display:inline-block;width:100%;max-width:282px;vertical-align:top;text-align:left;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' ||
-      '<tr><td height="44" valign="top" style="padding:22px 8px 0 8px;' || f || 'font-size:15px;line-height:22px;font-weight:600;color:#17171A;">' || html_escape(qq ->> 'q') || '</td></tr>' ||
-      '<tr><td style="padding:12px 8px 10px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:3px;overflow:hidden;"><tr>%%BAR%%</tr></table></td></tr>' ||
-      '<tr><td style="padding:0 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
-    for opt, ci in select v, ord from jsonb_array_elements_text(qq -> 'o') with ordinality t(v, ord) loop
-      pct := round(100.0 * coalesce((cnt ->> ((qq ->> 'id') || '|' || opt))::integer, 0) / tot);
-      pt := pt || E'\n  ' || opt || ': ' || pct || '%';
-      if pct > 0 then
-        bar := bar || '<td width="' || pct || '%" height="14" bgcolor="' || cols[ci] || '" style="height:14px;line-height:14px;font-size:1px;">&nbsp;</td>';
-      end if;
-      ph := ph || '<tr><td width="20" valign="middle" style="padding:3px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="12" height="12" bgcolor="' || cols[ci] || '" style="width:12px;height:12px;line-height:12px;font-size:1px;border-radius:2px;">&nbsp;</td></tr></table></td>' ||
-        '<td style="padding:3px 8px 3px 0;' || f || 'font-size:14px;line-height:20px;color:#33333A;">' || html_escape(opt) || '</td>' ||
-        '<td width="46" align="right" style="padding:3px 0;' || f || 'font-size:14px;line-height:20px;font-weight:600;color:#17171A;">' || pct || '%</td></tr>';
-    end loop;
-    ph := replace(ph || '</table></td></tr></table></div>', '%%BAR%%', bar);
-  end loop;
-  if ph <> '' then
-    pt := E'\n\n' || 'POLL RESULTS' || pt;
-    ph := '<tr><td style="padding:40px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #D9D6CA;padding-top:32px;' || f ||
-      'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;">Poll results</td></tr></table></td></tr>' ||
-      '<tr><td align="center" style="padding:0 28px;font-size:0;line-height:0;text-align:center;">' || ph || '</td></tr>';
-  end if;
   return jsonb_build_object(
     'to', mail_to(s.email::text),
     'subject', '[LETTER RELEASE] Confirm your signature!',
@@ -242,8 +199,10 @@ begin
       '<tr><td style="padding:28px 36px 0 36px;' || f || 'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#A22C29;"><p style="' || pr || '">Our Futures First</p></td></tr>' ||
       '<tr><td style="padding:16px 36px 0 36px;' || f || td || '"><p style="' || pr || '">' || html_escape(p1) || '</p></td></tr>' ||
       '<tr><td style="padding:20px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
-      '<td align="left" style="padding:4px 28px;text-align:left;' || f || 'font-size:17px;line-height:27px;color:#17171A;">' ||
-      '<p style="' || pr || '">“' || html_escape(l1) || '</p><p style="margin:14px 0 0 0;">' || html_escape(l2) || '”</p></td></tr></table></td></tr>' ||
+      '<td align="left" style="padding:0 28px;text-align:justify;' || f || 'font-size:17px;line-height:28px;color:#17171A;">' ||
+      '<p style="margin:0;height:34px;font-family:Georgia,serif;font-size:72px;line-height:72px;color:#C68A26;text-align:left;">“</p>' ||
+      '<p style="' || pr || '">' || html_escape(l1) || '</p><p style="margin:14px 0 0 0;">' || html_escape(l2) || '</p>' ||
+      '<p style="margin:10px 0 0 0;height:34px;font-family:Georgia,serif;font-size:72px;line-height:72px;color:#C68A26;text-align:right;">”</p></td></tr></table></td></tr>' ||
       '<tr><td align="center" style="padding:28px 36px 0 36px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
       '<td bgcolor="#A22C29" align="center" style="border-radius:4px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;min-width:240px;padding:20px 52px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:4px;text-align:center;">Click here to sign</a></td>' ||
       '</tr></table></td></tr>' ||
