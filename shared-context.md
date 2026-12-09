@@ -987,3 +987,6 @@ that makes it true.
 - 2026-12-09 April: the scrolling list of universities (`#ticker`) is hidden in the page's CSS on `main` and
   `release-day`, whatever the admin page's `ticker` switch says. Remove the `#ticker{display:none!important}` rule to
   bring it back.
+- 2026-12-09 April: "The letter" Instagram story's accents (label, figures, "Tap to read and sign", the bar) are the
+  site's blue `#4A72C8`, not red (`L_RED` in `assets/story-set.js`, `?v=16`). The organizer tick box (`#spread .key`)
+  has its gold outline again: it was invisible after the row moved out of `.helphere`.

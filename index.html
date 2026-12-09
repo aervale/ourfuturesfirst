@@ -1102,6 +1102,8 @@ body.launched .helphere .campus{display:none}
 body.launched .sigshare .lab{font-family:var(--head);font-weight:var(--hw,400);font-size:1.6rem;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink)}
 body.launched #sigSign.sigdone{margin-bottom:-6px}
 body.launched .helphere #bandDsc #spread{margin:0 0 -10px}body.launched .helphere #bandDsc #dscAfter{margin-top:0} /* checkbox sits close above the Discord line */
+/* April, 2026-12-09: the organizer tick box keeps its gold outline wherever the row sits (it lost it once the row moved out of .helphere) */
+#spread>.opt .key{border:1.5px solid var(--star);background:none;border-radius:5px}#spread>.opt[aria-pressed="true"] .key{background:var(--accent);border-color:var(--accent)}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
@@ -2027,7 +2029,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="assets/story.js?v=25"></script>
-<script src="assets/story-set.js?v=15"></script>
+<script src="assets/story-set.js?v=16"></script>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/poster.js?v=8"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
