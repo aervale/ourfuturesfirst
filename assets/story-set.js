@@ -26,7 +26,11 @@
     { id: "map-dark", name: "Map, dark", color: "#0D0E12", slides: 2, alt: "Students everywhere are adding their voice. One letter for a safe pace for AI." },
     { id: "dawn-dust", name: "Dawn dust", file: "story-bg-dawn-1.jpg", slides: 2, alt: "We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives." },
     { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
-    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." }
+    { id: "misty-quad", name: "Misty quad", file: "story-night-9.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
+    /* April, 2026-12-09: three more on painted backgrounds */
+    { id: "teal-dust", name: "Teal dust", file: "story-bg-teal.jpg", slides: 2, alt: "We deserve a say in our futures. AI companies are racing to build superintelligence and gambling with our lives." },
+    { id: "campus-star", name: "Campus star", file: "story-campus-star.jpg", slides: 2, alt: "Our Futures First. We call for our government to put our futures first." },
+    { id: "map-blue", name: "Map, blue", file: "story-map-blue.jpg", slides: 2, alt: "Students everywhere are adding their voice. A star for every university that has signed." }
   ];
 
   /* slide 1's title and subtitle (David, 2026-12-06: people can rewrite both; these are what the boxes start with).
@@ -38,6 +42,9 @@
     "dawn-dust-dark": { title: "We deserve\na say in\nour future.", sub: "AI companies are racing to build superintelligence and gambling with our lives." },
     "night-quad": { title: "Our Futures\nFirst", sub: "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     "misty-quad": { title: "Our Futures\nFirst", sub: "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
+    "teal-dust": { title: "We deserve a say\nin our futures.", sub: "AI companies are racing to build superintelligence and gambling with our lives. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
+    "campus-star": { title: "Our Futures\nFirst", sub: "We call for our government to\u00a0put\u00a0our\u00a0futures\u00a0first." },
+    "map-blue": { title: "Students everywhere\nare adding their voice.", sub: "One letter for a safe pace for AI." },
     "campuses": { title: "Students across\nthe country\nwant a say.", sub: "One open letter for a safe pace on AI." }
   };
   /* 200, not 140 (April, 2026-12-07): the quads' own sentence is 172 characters and was being cut mid-word at 140 */
@@ -232,7 +239,67 @@
     return Promise.resolve([A[0], B[0]]);
   }
 
+  /* ---- April, 2026-12-09: three stories on painted backgrounds ---- */
+  function glowText(c, on) { c.shadowColor = on ? "rgba(0,0,0,.4)" : "transparent"; c.shadowBlur = on ? 24 : 0; }
+  /* Teal dust: a quiet two-line title in the dark sky, the long sentence under it, NEXT in ink on the pale glow */
+  function teal(quote, base, T) {
+    return picture(base + "story-bg-teal.jpg").then(function (img) {
+      var A = canvas("#06161B", img), c = A[1];
+      caps(c, "OUR FUTURES FIRST", X0, 300, LABEL); caps(c, "01 / 02", X1 + 5, 300, "rgba(244,238,223,.6)", 26, "right"); c.fillStyle = "rgba(244,238,223,.2)"; c.fillRect(X0, 327, X1 - X0, 2);
+      glowText(c, 1); c.fillStyle = "#F4EEDF"; var hd = head(c, T.title, "500 #px " + HEAD, X1 - X0 + 12, 3 * 108, 1, 108, 64), hl = hd.s;
+      var last = lines(c, hd.lines, X0 - 6, 520, hl) - hl; glowText(c, 0);
+      c.fillStyle = LABEL; c.fillRect(X0, last + 60, 110, 10);
+      glowText(c, 1); c.fillStyle = "#F4EEDF"; var sb = fit(c, T.sub, "500 #px " + SANS, X1 - X0, 1400 - (last + 180), 1.44, 46, 34); lines(c, sb.lines, X0, last + 180, Math.round(sb.s * 1.44)); glowText(c, 0);
+      c.save(); c.shadowColor = "rgba(255,244,214,.55)"; c.shadowBlur = 14; nextTag(c, "#14120F"); c.restore(); nextTag(c, "#14120F");
+      var B = canvas("#06161B", img), e = B[1]; e.fillStyle = "rgba(3,16,20,.42)"; e.fillRect(0, 0, W, H);
+      why(e, quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
+      return [A[0], B[0]];
+    });
+  }
+  /* Campus star: the words centred above the star, night falling over the foot of the picture so the cream footer reads */
+  function campusStar(quote, base, T) {
+    return picture(base + "story-campus-star.jpg").then(function (img) {
+      var A = canvas("#06141A", img), c = A[1], g = c.createLinearGradient(0, 0, 0, 1000);
+      g.addColorStop(0, "rgba(2,10,16,.72)"); g.addColorStop(1, "rgba(2,10,16,0)"); c.fillStyle = g; c.fillRect(0, 0, W, 1000);
+      g = c.createLinearGradient(0, 1370, 0, H); g.addColorStop(0, "rgba(5,10,18,0)"); g.addColorStop(.45, "rgba(5,10,18,.62)"); g.addColorStop(1, "rgba(5,10,18,.74)"); c.fillStyle = g; c.fillRect(0, 1370, W, H - 1370);
+      c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 12; caps(c, "A STUDENT OPEN LETTER", W / 2, 250, "#FFFFFF", 26, "center"); c.restore();
+      glowText(c, 1); c.fillStyle = "#E2B45C"; var hd = head(c, T.title, "400 #px " + PRATA, 900, 2 * 124 * 1.16, 1.16, 124, 60), hl = Math.round(hd.s * 1.16);
+      var y = centre(c, hd.lines, 400, hl);
+      c.fillStyle = "#F4EEDF"; var sb = fit(c, T.sub, "600 #px " + SANS, 820, 760 - (y - hl + 92) + 44, 1.41, 44, 30); centre(c, sb.lines, y - hl + 92, Math.round(sb.s * 1.41)); glowText(c, 0);
+      c.save(); c.shadowColor = "rgba(0,0,0,.9)"; c.shadowBlur = 14;
+      for (var i = 0; i < 2; i++) { caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1700, "#FFF8E6", 34, "center"); }
+      c.restore(); c.save(); c.shadowColor = "rgba(0,0,0,.9)"; c.shadowBlur = 14; nextTag(c, "#FFF8E6", 1784); c.restore(); nextTag(c, "#FFF8E6", 1784);
+      var B = blurred(A[0], false); why(B[1], quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
+      return [A[0], B[0]];
+    });
+  }
+  /* Map, blue: the painted map with a gold star for every university on the live board, sized by its sign-ups.
+     The site's map coordinates (d3.geoAlbersUsa, scale 1300) land on the painting at canvas = site * (.945, .925) + (83, 706):
+     checked by laying MAP_LAND over the picture. */
+  function mapBlue(quote, base, board, T) {
+    return picture(base + "story-map-blue.jpg").then(function (img) {
+      var A = canvas("#0A1A3C", img), c = A[1], unis = ((board && board.unis) || []).filter(function (u) { return u.x != null; }).sort(function (a, b) { return a.n - b.n; }),
+          most = unis.length ? unis[unis.length - 1].n : 1, total = 0,
+          STAR = new Path2D("M0 -30L3.81 -7.82L11.5 -11.5L7.82 -3.81L30 0L7.82 3.81L11.5 11.5L3.81 7.82L0 30L-3.81 7.82L-11.5 11.5L-7.82 3.81L-30 0L-7.82 -3.81L-11.5 -11.5L-3.81 -7.82Z");
+      unis.forEach(function (u) { total += u.n; var k = (7 + 20 * Math.sqrt(u.n / most)) / 30;
+        c.save(); c.translate(83 + u.x * .945, 706 + u.y * .925); c.scale(k, k); c.shadowColor = "rgba(255,214,130,.85)"; c.shadowBlur = 18;
+        var gr = c.createLinearGradient(-30, -30, 30, 30); gr.addColorStop(0, "#FFF8E1"); gr.addColorStop(.3, "#F6D27A"); gr.addColorStop(.6, "#E2AA48"); gr.addColorStop(1, "#A8681E"); c.fillStyle = gr; c.fill(STAR);
+        c.shadowColor = "transparent"; c.strokeStyle = "rgba(42,23,3,.5)"; c.lineWidth = .8 / k; c.stroke(STAR); c.restore(); });
+      caps(c, "OUR FUTURES FIRST", W / 2, 300, LABEL, 26, "center");
+      glowText(c, 1); c.fillStyle = "#F4EEDF"; var hd = head(c, T.title, "500 #px " + HEAD, 940, 2 * 112, 1, 112, 60); centre(c, hd.lines, 450, hd.s);
+      if (unis.length) { c.font = "600 46px " + SANS; centre(c, [total.toLocaleString("en-US") + (total === 1 ? " student at " : " students at ") + unis.length + (unis.length === 1 ? " university" : " universities")], 1420, 60); }
+      c.globalAlpha = .88; var sb = fit(c, T.sub, "500 #px " + SANS, 880, 2 * 58, 1.4, 40, 30); centre(c, sb.lines, 1500, Math.round(sb.s * 1.4)); c.globalAlpha = 1; glowText(c, 0);
+      caps(c, "ADD YOUR NAME · OURFUTURESFIRST.ORG", W / 2, 1640, "rgba(244,238,223,.92)", 28, "center"); nextTag(c, "#F4EEDF", 1724);
+      var B = canvas("#0A1A3C", null), e = B[1]; if (img) { e.filter = "blur(46px)"; e.drawImage(img, -120, -120, W + 240, H + 240); e.filter = "none"; } e.fillStyle = "rgba(4,10,28,.5)"; e.fillRect(0, 0, W, H);
+      why(e, quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
+      return [A[0], B[0]];
+    });
+  }
+
   var DRAW = {
+    "teal-dust": function (q, base, board, T) { return teal(q, base, T); },
+    "campus-star": function (q, base, board, T) { return campusStar(q, base, T); },
+    "map-blue": mapBlue,
     "dawn-dust": function (q, base, board, T) { return dawnDust(q, base, false, T); },
     "dawn-dust-dark": function (q, base, board, T) { return dawnDust(q, base, true, T); },
     "misty-quad": function (q, base, board, T) { return photo(MISTY, q, base, T); },

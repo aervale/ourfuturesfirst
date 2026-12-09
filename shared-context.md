@@ -854,3 +854,11 @@ that makes it true.
   signed name is one solid 1px gold line (it used to fade out to the right). Stars before the section numerals were tried and removed.
 - Then (April, 2026-12-09): the organizer checkbox in "Join the community" sits close above the Discord line (the 28px
   top margin on `#dscAfter` is dropped there).
+- Stories (April, 2026-12-09): three more in `assets/story-set.js` on painted backgrounds, so eight are offered:
+  `teal-dust` (story-bg-teal.jpg), `campus-star` (story-campus-star.jpg), `map-blue` (story-map-blue.jpg). `map-blue`
+  puts a gold star on the painted map for every university on the live board and prints "N students at M universities";
+  the site's map coordinates land on the painting at canvas = site * (.945, .925) + (83, 706). The fan beside
+  "Post a story" is held closer together when there are more than five.
+- Posters (April, 2026-12-09): the yellow Canva poster is no longer offered. The poster window shows three designs:
+  `megaphone`, `earth` (both 1530 x 1980, new pictures) and `stars`. `bold` stays in `assets/poster.js` only for
+  tools/poster-story.html and tools/poster-post.html.
