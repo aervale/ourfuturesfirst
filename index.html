@@ -522,8 +522,8 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 .helphere .rise{opacity:1;transform:none;filter:none}
 .helphere .helpmine{margin-top:22px}
 .bigvoice{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:var(--r);
-  padding:26px 72px;cursor:pointer;transition:transform .25s var(--ease),background .2s} /* no shadow (David, 2026-12-09) */
-.bigvoice:hover{transform:translateY(-2px)}
+  padding:26px 72px;cursor:pointer;transition:background .2s,border-color .2s} /* no shadow (David, 2026-12-09) */
+.bigvoice:hover{background:color-mix(in srgb,var(--accent) 84%,#000);border-color:color-mix(in srgb,var(--accent) 84%,#000)} /* a darker red on hover, no lift (David, 2026-12-09) */
 .bigvoice:active{transform:none}
 @media (max-width:560px){.bigvoice{width:100%;padding:22px 20px;font-size:14px}}
 /* phones: a little less space above the big button */

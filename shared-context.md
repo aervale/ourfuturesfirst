@@ -803,3 +803,4 @@ that makes it true.
   Then (David, 12-09): the staggered entrance is gone (it read as a template/AI pattern). Now one move: the page is there
   at once, the letter's words fade in, then the gold bar draws down the left of the box while the box fills in and the
   quotation marks fade in (`body.lintro`, done by about 2s). The big sign button has no shadow, on hover either.
+  Then (David, 12-09): the sign button no longer lifts on hover; it turns a darker red instead.
