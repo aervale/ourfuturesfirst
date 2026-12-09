@@ -3316,8 +3316,11 @@ function paintPick(){var box=$("storyPick");box.hidden=(window.STORY_BACKGROUNDS
   Array.prototype.forEach.call(box.childNodes,function(t,i){t.setAttribute("aria-pressed",String(i===STORY.k));
     var b=firstSlide(STORY.blobs[i]);if(b&&t._b!==b){t._b=b;t.style.backgroundImage="url("+URL.createObjectURL(b)+")";}});}
 $("story").addEventListener("click",function(ev){if(ev.target===this)this.close();});
-/* Instagram posts shared slides last file first, so slide 2 came out before slide 1 (April, 2026-12-06): hand them over in reverse */
-$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:f.slice().reverse()}).catch(function(){});});
+/* Instagram does not post shared slides in the order given. Seen on a phone: [1,2] posted as 2,1 (April, 2026-12-06) and
+   [3,2,1] posted as 2,3,1 (April, 2026-12-09). Both fit "the first two files swap places, the rest keep their order",
+   so the slides are handed over as 2,1,3. Inferred from those two cases only: check on a phone after changing it. */
+function storyOrder(f){var a=f.slice();if(a.length>1){var t=a[0];a[0]=a[1];a[1]=t;}return a;}
+$("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:storyOrder(f)}).catch(function(){});});
 /* Save images for a story of several slides: the link saves slide 1 itself, then the others follow one at a time */
 $("storySave").addEventListener("click",function(){if(!Array.isArray(STORY.blob)||STORY_URLS.length<2)return;
   var urls=STORY_URLS.slice(1),blobs=STORY.blob.slice(1);
