@@ -1033,7 +1033,7 @@ body.launched .helphere .campus{margin-bottom:6px}body.launched .helphere #sprea
 body.launched .helphere .campus{display:none}
 body.launched .sigshare .lab{font-family:var(--head);font-weight:var(--hw,400);font-size:1.6rem;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink)}
 body.launched #sigSign.sigdone{margin-bottom:-6px}
-body.launched .helphere #bandDsc #spread{margin:14px 0 0}
+body.launched .helphere #bandDsc #spread{margin:0 0 14px}
 #qrDlg{position:fixed;color:var(--ink);padding:26px 26px 22px;width:min(360px,calc(100vw - 32px));text-align:center}
 #qrDlg .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:6px}
 #qrDlg .lab{color:var(--star);margin-bottom:14px}#qrDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--line2)}
@@ -3179,7 +3179,7 @@ $("thCopy").addEventListener("click",function(){var b=this;track("copy",S.ref);t
    sit inside "Join the community", under the Discord line; before launch they stay where they were */
 (function(){var sp=$("spread"),lp=$("leadPop"),band=$("bandDsc");if(!sp||!lp||!band)return;var par=sp.parentNode,nxt=lp.nextSibling;
   function place(){var on=document.body.classList.contains("launched");
-    if(on&&sp.parentNode!==band){band.appendChild(sp);band.appendChild(lp);}
+    if(on&&sp.parentNode!==band){var d=$("dscAfter");band.insertBefore(sp,d);band.insertBefore(lp,d);} /* first thing in the section, above the Discord line */
     else if(!on&&sp.parentNode===band){par.insertBefore(sp,nxt);par.insertBefore(lp,nxt);}}
   place();if(window.MutationObserver)new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:["class"]});})();
 /* beside the signature (April, 2026-12-09): the personal link with Copy and Share, in place of the email box */

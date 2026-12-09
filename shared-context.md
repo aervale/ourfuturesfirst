@@ -848,5 +848,5 @@ that makes it true.
   link" are three numbers in a row with small capitals (`.reach .r3`, built in `paintReach`), like the thank-you window.
 - After launch (April, 2026-12-09): "Help us spread the word" is hidden; "Share to three friends!" (the label beside the
   signature) is the heading of the sharing sections, in the heading serif. The organizer checkbox (`#spread`) and its
-  thank-you note (`#leadPop`) are moved by script into "Join the community" (`#bandDsc`) while `body.launched` is set,
+  thank-you note (`#leadPop`) are moved by script to the top of "Join the community" (`#bandDsc`, above the Discord line) while `body.launched` is set,
   and moved back when it is not.
