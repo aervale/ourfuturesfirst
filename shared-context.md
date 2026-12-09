@@ -1025,3 +1025,4 @@ that makes it true.
   native checkbox in a bordered grey box and looked out of place. Pitfall: the site's global `.opt` rule gives anything
   with class `opt` a filled box, so the first version picked that up by accident. On slide 3 the reason and its accent-colour bar
   are centred as a block between "WHY I SIGNED" and the link line.
+- Story default reason (David, 2026-12-09): "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the letter and add your name!" (STORY_QUOTE in assets/story.js and its fallback in assets/story-set.js).
