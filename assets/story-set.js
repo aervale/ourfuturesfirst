@@ -17,7 +17,7 @@
       PRATA = '"Prata", Georgia, serif', CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", LIGHT = "#F2ECDF",
       LABEL = "#D3993C", LABEL_LIGHT = "#A8731C";
   window.STORY_LABEL = { dark: LABEL, light: LABEL_LIGHT };
-  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in the future. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the letter and add your name!";
   window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
   var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 
@@ -33,7 +33,7 @@
     { id: "map-blue", name: "Map, blue", file: "story-map-blue.jpg", slides: 2, alt: "Students everywhere are adding their voice. A star for every university that has signed." }
   ];
 
-  var L_ALT = "An open letter from students. Join students at universities nationwide and sign our open letter on safer AI.";
+  var L_ALT = "An open letter from students. 700+ students at 100+ U.S. universities signed up early and helped shape this letter.";
   /* file: the picture a tile shows before its story is drawn. wash: how the ground is made (see letterGround). */
   var LETTER_SET = [
     { id: "letter-paper", name: "Paper" },
@@ -327,7 +327,7 @@
   var L_INK = "#17171A", L_RED = "#4A72C8", L_GOLD = "#C68A26", L_PAPER = "#F6F2E8", LX0 = 80, LX1 = 1000,
       L_P1 = "As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.",
       L_P2 = "We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.",
-      L_FACT = "Join students at universities nationwide and sign our open letter on safer AI.",
+      L_FACT = "{700+} students at {100+} U.S. universities signed up early and helped shape this letter.",
       L_STAR = "M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z", GROUNDS = {};
   window.STORY_LETTER = [L_P1, L_P2];
   /* April, 2026-12-09: slide 1's map shows the early sign-ups its sentence is about (every university with a verified
@@ -403,11 +403,15 @@
       if (n === 3) { f = fitParas(c, ["“" + L_P1, L_P2 + "”"], "400 #px " + HEAD, LX1 - LX0, 1735 - topEnd - 30, 1.16, 96, 40, .55, true); block(c, f, topEnd + 30, 1735); }
       else { f = fitParas(c, ["“" + L_P1 + "”"], "400 #px " + HEAD, LX1 - LX0, 1441 - topEnd - 30, 1.16, 104, 40, .55, true); block(c, f, topEnd + 30, 1441); tapLine(c, tap); }
       out.push(A[0]);
-      /* slide 3: their reason, left aligned beside a red bar, and the link line */
+      /* slide 3: their reason, left aligned beside a red bar, centred as a block, and the link line */
       if (n === 3) { A = page(); c = A[1]; topEnd = letterLabel(c, "WHY I SIGNED", 185, false);
-        f = fit(c, quote, "500 #px " + HEAD, LX1 - LX0 - 50, 1441 - topEnd - 110, 1.2, 76, 40); lh = Math.round(f.s * 1.2); y = topEnd + 100 + f.s;
-        c.fillStyle = L_INK; lines(c, f.lines, LX0 + 50, y, lh);
-        c.fillStyle = L_RED; c.fillRect(LX0, y - f.s * .86, 10, (f.lines.length - 1) * lh + f.s * 1.14);
+        /* the reason and its bar as one block in the middle of the room between the label and the link line, and in the
+           middle of the slide's width when the lines are short (David, 2026-12-09: "center the blockquote more") */
+        f = fit(c, quote, "500 #px " + HEAD, LX1 - LX0 - 50, 1400 - topEnd - 120, 1.2, 76, 40); lh = Math.round(f.s * 1.2);
+        c.font = "500 " + f.s + "px " + HEAD; var bw = 50 + Math.max.apply(null, f.lines.map(function (l) { return c.measureText(l).width; })), bh = (f.lines.length - 1) * lh + f.s * 1.14,
+            bx = Math.round((W - bw) / 2), by = topEnd + 60 + Math.max(0, (1400 - topEnd - 60 - bh) / 2);
+        y = by + f.s * .86; c.fillStyle = L_INK; lines(c, f.lines, bx + 50, y, lh);
+        c.fillStyle = L_RED; c.fillRect(bx, by, 10, bh);
         tapLine(c, tap); out.push(A[0]); }
       return out;
     });

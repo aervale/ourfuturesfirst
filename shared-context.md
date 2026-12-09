@@ -1020,3 +1020,13 @@ that makes it true.
   counts) has one size, line height and colour (rule on `#bandDsc …` just before `#qrDlg`).
 - 2026-12-09 April: "The letter" story's first slide says "Join students at universities nationwide and sign our open
   letter on safer AI." in place of the 700+/100+ sentence (`L_FACT`, `?v=18`).
+- Story window tidy (David, 2026-12-09, after launch): the two-or-three-slides choice is the site's own tick row
+  (`button.opt.pick#storyThree` with `aria-pressed`, like "Mention my name in the email") without the filled box; it was a
+  native checkbox in a bordered grey box and looked out of place. Pitfall: the site's global `.opt` rule gives anything
+  with class `opt` a filled box, so the first version picked that up by accident. On slide 3 the reason and its accent-colour bar
+  are centred as a block between "WHY I SIGNED" and the link line.
+- Story default reason (David, 2026-12-09): "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the letter and add your name!" (STORY_QUOTE in assets/story.js and its fallback in assets/story-set.js).
+- 2026-12-09 April: the "Join students at universities nationwide…" sentence above was taken back out the same hour
+  at April's word; slide 1 says the 700+/100+ sentence again (`?v=20`). Pitfall hit while doing it: a push built from
+  stale scratch files (commit f955149) briefly undid 8baca46 and 6aaa924 on `main` for `index.html`,
+  `assets/story-set.js` and this file; the next commit restored them exactly.
