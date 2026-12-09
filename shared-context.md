@@ -1026,3 +1026,5 @@ that makes it true.
 - 2026-12-09 April: the three-slide story posted to Instagram as 2/3, 3/3, 1/3. The Share button had been handing the
   files over reversed; it now hands them over as 2,1,3 (`storyOrder` in `index.html`), which fits both orders seen on a
   phone ([1,2] posted as 2,1; [3,2,1] posted as 2,3,1). Not yet confirmed on a phone with three slides.
+- 2026-12-09 April: in the story window the slides are fanned like a hand of cards (slide 1 in front at the left), not
+  side by side; the one under the pointer comes forward (CSS on `#story .frame.two/.three`, just before `#qrDlg`).
