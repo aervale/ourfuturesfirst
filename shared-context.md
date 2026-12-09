@@ -56,7 +56,8 @@ that makes it true.
   `launch` is on. The launch email has NOT been sent by this step (`select public.mail_drip_start('launch')` is still
   to run). To close signing again: `update page_switches set shown = false where name = 'launch'`.
 - 2026-12-09 David: the timeline graphic on About (`#tline`) is removed; the "Timeline" heading and its text stay.
-  The first Timeline paragraph gives the sign-up numbers as "714 students from 103 universities".
+  The first Timeline paragraph gives the sign-up numbers as "717 students from 105 universities": confirmed, non-test
+  sign-ups when the launch switch went on (about 3:11 PM ET), the same pair as the bot's farewell post in #interest (was 714 / 103, the 3:00 PM count).
 - 2026-12-09 David: the launch email link no longer signs on page load. The page shows a fixed "Sign the letter"
   button (`sigPerson`, `#sigTap`) and only a real click signs, because Microsoft's mail scanner opens links in a real
   browser and moves the mouse but never clicks.
