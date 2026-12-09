@@ -423,6 +423,9 @@ that makes it true.
   `apply_migration` prompt timed out. Last post in #interest: "717 students from 105 universities signed up early"
   (confirmed, non-test sign-ups at the moment the launch switch went on); About must say the same pair.
   David: the bot does not post a release announcement in campus channels (he announces it himself).
+  Pitfall found the same day: several first signatures claimed in one go all showed the same "reached N universities"
+  (six posts said 6; edited by hand to 1-6 in channel order). Migration `sig_first_order` numbers each by its own
+  place and returns rows oldest first. Live 2026-12-09 3:23 PM ET (David OK).
 - 2026-12-06 David: bot milestone DMs are sent without link previews (`flags: 4`, SUPPRESS_EMBEDS).
 - 2026-12-06 Pitfall: `discord_members.signup_id` is only set when someone verifies in Discord, so anyone who joined
   the server before their site sign-up was confirmed has none (6 people on 12-06, April included). Match a sign-up
