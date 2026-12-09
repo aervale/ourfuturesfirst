@@ -17,12 +17,14 @@
       PRATA = '"Prata", Georgia, serif', CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", LIGHT = "#F2ECDF",
       LABEL = "#D3993C", LABEL_LIGHT = "#A8731C";
   window.STORY_LABEL = { dark: LABEL, light: LABEL_LIGHT };
-  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I joined because I believe students deserve a say in the future. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in the future. If you’re concerned too, read the letter and add your name!";
   window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
   var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
 
+  /* David, 2026-12-09 (letter release): the window offers one story, "The letter" (SET).
+     The five stories offered before (PRE_SET) are still drawn by id and can be offered again by adding them to SET. */
   /* April, 2026-12-09: "map-light", "map-dark" and "misty-quad" are no longer offered; they are still drawn by id. */
-  var SET = [
+  var PRE_SET = [
     { id: "dawn-dust", name: "Dawn dust", file: "story-bg-dawn-1.jpg", slides: 2, alt: "We deserve a say in our future. AI companies are racing to build superintelligence and gambling with our lives." },
     { id: "night-quad", name: "Night quad", file: "story-night-7.jpg", slides: 2, alt: "Our Futures First. AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     /* April, 2026-12-09: three more on painted backgrounds */
@@ -30,6 +32,25 @@
     { id: "campus-star", name: "Campus star", file: "story-campus-star.jpg", slides: 2, alt: "Our Futures First. We call for our government to put our futures first." },
     { id: "map-blue", name: "Map, blue", file: "story-map-blue.jpg", slides: 2, alt: "Students everywhere are adding their voice. A star for every university that has signed." }
   ];
+
+  var L_ALT = "An open letter from students. 700+ students at 100+ U.S. universities signed up early and helped shape this letter.";
+  /* file: the picture a tile shows before its story is drawn. wash: how the ground is made (see letterGround). */
+  var LETTER_SET = [
+    { id: "letter-paper", name: "Paper" },
+    { id: "letter-dawn", name: "Dawn", file: "story-bg-dawn-1.jpg", wash: { file: "story-bg-dawn-1.jpg", down: 200 } },
+    { id: "letter-low-dawn", name: "Low dawn", file: "story-bg-dawn-2.jpg", wash: { file: "story-bg-dawn-2.jpg", down: 120 } },
+    { id: "letter-dawn-sky", name: "Dawn sky", file: "story-bg-dawn-top.jpg", wash: { file: "story-bg-dawn-top.jpg", a: .5 } },
+    { id: "letter-soft-wash", name: "Soft wash", file: "story-bg-wash.jpg", wash: { file: "story-bg-wash.jpg", a: .45 } },
+    { id: "letter-blue-dusk", name: "Blue dusk", wash: { file: "story-bg-dawn-1.jpg", down: 200, warm: [120, 150, 210], cool: [58, 76, 120] } },
+    { id: "letter-rose", name: "Rose", wash: { file: "story-bg-dawn-1.jpg", down: 200, warm: [226, 132, 136], cool: [140, 104, 146] } },
+    { id: "letter-sage", name: "Sage", wash: { file: "story-bg-dawn-1.jpg", down: 200, warm: [150, 180, 140], cool: [78, 112, 108] } },
+    { id: "letter-gold", name: "Gold", wash: { file: "story-bg-dawn-1.jpg", down: 200, warm: [214, 158, 52], cool: [150, 120, 84] } },
+    { id: "letter-ink", name: "Ink", wash: { file: "story-bg-dawn-2.jpg", down: 120, warm: [110, 114, 130], cool: [56, 60, 80] } }
+  ];
+  LETTER_SET.forEach(function (x) { x.slides = 2; x.letter = true; x.map = true; x.color = "#F6F2E8"; x.alt = L_ALT; });
+  /* David, 2026-12-09: "it should just be this one, either 2 or 3 pages": only the plain paper story is offered. The
+     other grounds in LETTER_SET are still drawn by id (tools/story.html?id=letter-dawn) and can be offered by adding them here. */
+  var SET = [LETTER_SET[0]];
 
   /* slide 1's title and subtitle (David, 2026-12-06: people can rewrite both; these are what the boxes start with).
      A line break in a title is where the design breaks it; the signer's own text wraps and shrinks to fit. */
@@ -294,6 +315,101 @@
     });
   }
 
+  /* ---- The letter (David, 2026-12-09, after the release): two or three slides on a light ground.
+     Slide 1: a gold star, "AN OPEN LETTER FROM STUDENTS", the site's map in light mode with a plain four-point star
+       for every university, and the sentence about the early sign-ups. No link line.
+     Two slides: slide 2 is the letter's first paragraph and "Tap to read and sign".
+     Three slides: slide 2 is the whole letter, slide 3 is "WHY I SIGNED" with the person's own reason beside a red bar,
+       and "Tap to read and sign".
+     The slide with the link line keeps its foot clear for Instagram's link sticker; no button is drawn.
+     The letter's wording and the two figures are written here: change them when the letter or the wording changes.
+     "700+" and "100+" are the early sign-ups before the release, so they are fixed and do not follow the live board. ---- */
+  var L_INK = "#17171A", L_RED = "#A22C29", L_GOLD = "#C68A26", L_PAPER = "#F6F2E8", LX0 = 80, LX1 = 1000,
+      L_P1 = "As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.",
+      L_P2 = "We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.",
+      L_FACT = "{700+} students at {100+} U.S. universities signed up early and helped shape this letter.",
+      L_STAR = "M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z", GROUNDS = {};
+  window.STORY_LETTER = [L_P1, L_P2];
+  /* the ground for one background, made once: paper, a picture as it is (wash.plain), a watercolour laid lower or
+     fainter, or the watercolour repainted in two colours (warm where the picture is orange, cool where it is blue-grey) */
+  function letterGround(bk, base) {
+    if (GROUNDS[bk.id]) return GROUNDS[bk.id];
+    var w = bk.wash;
+    return (GROUNDS[bk.id] = (w ? picture(base + w.file) : Promise.resolve(null)).then(function (img) {
+      var A = canvas(L_PAPER), c = A[1]; if (!img) return A[0];
+      if (w.plain) { c.drawImage(img, 0, 0, W, H); if (w.veil) { c.fillStyle = "rgba(246,242,232," + w.veil + ")"; c.fillRect(0, 0, W, H); } return A[0]; }
+      var T = canvas(null, img), t = T[1], px, top = [246, 242, 232], i, n = 0, sum = [0, 0, 0];
+      try { px = t.getImageData(0, 0, W, H); } catch (e) { px = null; }
+      if (px) { for (i = 0; i < W * 30 * 4; i += 4 * 37) { sum[0] += px.data[i]; sum[1] += px.data[i + 1]; sum[2] += px.data[i + 2]; n++; } top = [sum[0] / n, sum[1] / n, sum[2] / n]; }
+      c.fillStyle = "rgb(" + Math.round(top[0]) + "," + Math.round(top[1]) + "," + Math.round(top[2]) + ")"; c.fillRect(0, 0, W, H);
+      if (px && w.warm) { var d = px.data, wm = w.warm, cl = w.cool;
+        for (i = 0; i < d.length; i += 4) { var r = d[i], g = d[i + 1], b = d[i + 2], dev = Math.max(Math.abs(r - top[0]), Math.abs(g - top[1]), Math.abs(b - top[2])),
+            k = Math.pow(Math.min(1, dev / 185), 1.15), m = Math.max(0, Math.min(1, ((r - b) - (top[0] - top[2])) / 110 + .45));
+          d[i] = top[0] * (1 - k) + (cl[0] * (1 - m) + wm[0] * m) * k; d[i + 1] = top[1] * (1 - k) + (cl[1] * (1 - m) + wm[1] * m) * k; d[i + 2] = top[2] * (1 - k) + (cl[2] * (1 - m) + wm[2] * m) * k; }
+        t.putImageData(px, 0, 0); }
+      c.globalAlpha = w.a || 1; c.drawImage(T[0], 0, w.down || 0); c.globalAlpha = 1;
+      return A[0];
+    }));
+  }
+  /* a paragraph wrapped to w, then narrowed as far as it goes without adding a line, so centred lines come out even */
+  function even(c, t, w) { var L = wrap(c, t, w), n = L.length, lo = w * .84, hi = w, i, m, M;
+    if (n < 2) return L;
+    for (i = 0; i < 9; i++) { m = (lo + hi) / 2; M = wrap(c, t, m); if (M.length <= n && M.every(function (l) { return c.measureText(l).width <= w; })) { hi = m; L = M; } else lo = m; }
+    return L; }
+  /* paragraphs set as large as fits maxH: returns the size and each paragraph's lines */
+  function fitParas(c, paras, font, w, maxH, lh, big, small, gap, bal) { var s = big, P, h;
+    for (;;) { c.font = font.replace("#", s); P = paras.map(function (t) { return bal ? even(c, t, w) : wrap(c, t, w); });
+      h = P.reduce(function (a, L) { return a + L.length * s * lh; }, 0) + (P.length - 1) * gap * s;
+      if (h <= maxH || s <= small) break; s -= 2; }
+    return { s: s, paras: P, h: h }; }
+  function letterLabel(c, t, y, star) {
+    if (star) { c.save(); c.translate(W / 2, y + 42); c.scale(1.4, 1.4); c.fillStyle = L_GOLD; c.fill(new Path2D(L_STAR)); c.restore(); y += 110; }
+    c.fillStyle = L_RED; c.font = "800 38px " + SANS; sp(c, 5); c.textAlign = "center"; c.fillText(t, W / 2 + 2.5, y + 39); sp(c, 0); c.textAlign = "left"; return y + 52; }
+  /* "Tap to read and sign" and a down arrow, centred; under it the slide stays empty for the link sticker */
+  function tapLine(c, col) { var t = "Tap to read and sign", y = 1540; c.font = "700 80px " + HEAD; c.fillStyle = col;
+    var tw = c.measureText(t).width, x = (W - (tw + 24 + 44)) / 2; c.fillText(t, x, y);
+    var ax = x + tw + 24 + 22, ay = y - 50; c.strokeStyle = col; c.lineWidth = 6.5; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath();
+    c.moveTo(ax, ay); c.lineTo(ax, ay + 50); c.moveTo(ax - 17, ay + 33); c.lineTo(ax, ay + 52); c.lineTo(ax + 17, ay + 33); c.stroke(); }
+  /* the sentence with its two figures in red: "{...}" marks a figure */
+  function factLines(c, s, w) { var words = [], L = [], line = [], lw = 0, norm = "500 " + s + "px " + HEAD, red = "700 " + Math.round(s * 1.06) + "px " + HEAD;
+    L_FACT.split(" ").forEach(function (x) { var r = /^\{.*\}$/.test(x), t = r ? x.slice(1, -1) : x; c.font = r ? red : norm; words.push({ t: t, r: r, w: c.measureText(t).width }); });
+    c.font = norm; var gap = c.measureText(" ").width;
+    words.forEach(function (o) { var add = (line.length ? gap : 0) + o.w; if (lw + add > w && line.length) { L.push({ words: line, w: lw }); line = [o]; lw = o.w; } else { line.push(o); lw += add; } });
+    if (line.length) L.push({ words: line, w: lw });
+    return { lines: L, gap: gap, norm: norm, red: red }; }
+  function letterStory(bk, quote, base, board, n) {
+    return letterGround(bk, base).then(function (ground) {
+      var tap = bk.wash ? L_INK : L_RED, out = [], A, c, y, f, lh;
+      function page() { var P = canvas(L_PAPER); P[1].drawImage(ground, 0, 0); return P; }
+      function block(c, f, y0, y1) { var lh = f.s * 1.16, y = y0 + (y1 - y0 - f.h) / 2 + f.s * .82; c.fillStyle = L_INK; c.font = "400 " + f.s + "px " + HEAD;
+        f.paras.forEach(function (L) { y = centre(c, L, y, lh) + f.s * .55; }); }
+      /* slide 1: star, label, map, the sentence; the map and sentence share the room left so they sit in the middle */
+      A = page(); c = A[1]; var topEnd = letterLabel(c, "AN OPEN LETTER FROM STUDENTS", 185, true), sc = 980 / 945, mh = 604 * sc, S = 96, fl = factLines(c, S, LX1 - LX0), fh = fl.lines.length * S * 1.08,
+          room = (1735 - topEnd - mh - 70 - fh) / 2, mt = topEnd + room;
+      if (board && board.land) { c.save(); c.setTransform(sc, 0, 0, sc, (W - 945 * sc) / 2 - 16 * sc, mt - 8 * sc); c.lineJoin = "round"; c.lineWidth = 1;
+        var land = new Path2D(board.land); c.fillStyle = "rgba(23,23,26,.04)"; c.fill(land); c.strokeStyle = "rgba(23,23,26,.22)"; c.stroke(land);
+        if (board.edge) { c.strokeStyle = "rgba(23,23,26,.11)"; c.stroke(new Path2D(board.edge)); }
+        var unis = (board.unis || []).filter(function (u) { return u.x != null; }).sort(function (a, b) { return b.n - a.n; }), most = unis.length ? unis[0].n : 1, star = new Path2D(L_STAR);
+        c.fillStyle = L_GOLD; unis.forEach(function (u) { var k = 1.5 * (5 + 17 * Math.sqrt(u.n / most)) / 30; c.save(); c.translate(u.x, u.y); c.scale(k, k); c.fill(star); c.restore(); });
+        c.restore(); }
+      y = mt + mh + 70 + S * .8;
+      fl.lines.forEach(function (ln) { var x = (W - ln.w) / 2; ln.words.forEach(function (o) { c.font = o.r ? fl.red : fl.norm; c.fillStyle = o.r ? L_RED : L_INK; c.fillText(o.t, x, y); x += o.w + fl.gap; }); y += S * 1.08; });
+      out.push(A[0]);
+      /* slide 2: the first paragraph and the link line (two slides), or the whole letter (three) */
+      A = page(); c = A[1]; topEnd = letterLabel(c, "AN OPEN LETTER FROM STUDENTS", 185, false);
+      if (n === 3) { f = fitParas(c, ["“" + L_P1, L_P2 + "”"], "400 #px " + HEAD, LX1 - LX0, 1735 - topEnd - 30, 1.16, 96, 40, .55, true); block(c, f, topEnd + 30, 1735); }
+      else { f = fitParas(c, ["“" + L_P1 + "”"], "400 #px " + HEAD, LX1 - LX0, 1441 - topEnd - 30, 1.16, 104, 40, .55, true); block(c, f, topEnd + 30, 1441); tapLine(c, tap); }
+      out.push(A[0]);
+      /* slide 3: their reason, left aligned beside a red bar, and the link line */
+      if (n === 3) { A = page(); c = A[1]; topEnd = letterLabel(c, "WHY I SIGNED", 185, false);
+        f = fit(c, quote, "500 #px " + HEAD, LX1 - LX0 - 50, 1441 - topEnd - 110, 1.2, 76, 40); lh = Math.round(f.s * 1.2); y = topEnd + 100 + f.s;
+        c.fillStyle = L_INK; lines(c, f.lines, LX0 + 50, y, lh);
+        c.fillStyle = L_RED; c.fillRect(LX0, y - f.s * .86, 10, (f.lines.length - 1) * lh + f.s * 1.14);
+        tapLine(c, tap); out.push(A[0]); }
+      return out;
+    });
+  }
+
   var DRAW = {
     "teal-dust": function (q, base, board, T) { return teal(q, base, T); },
     "campus-star": function (q, base, board, T) { return campusStar(q, base, T); },
@@ -307,16 +423,25 @@
     "eclipse": eclipse,
     "campuses": function (q, base, board, T) { return photo(CAMPUSES, q, base, T); }
   };
-  function fonts() { return document.fonts ? Promise.all(['700 120px "EB Garamond"', '500 80px "EB Garamond"', '500 44px "Nunito Sans"', '600 44px "Nunito Sans"', '700 26px "Nunito Sans"', '400 100px Prata']
-    .map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve(); }
+  LETTER_SET.forEach(function (bk) { if (bk.letter) DRAW[bk.id] = function (q, base, board, T, n) { return letterStory(bk, q, base, board, n === 3 ? 3 : 2); }; });
+  /* the story fonts: the site itself no longer loads EB Garamond and Nunito Sans, so they are fetched here the first
+     time a story is drawn (David, 2026-12-09); without them the stories fell back to Georgia and the system font */
+  var FONT_CSS = null;
+  function fontSheet() { if (FONT_CSS) return FONT_CSS;
+    return (FONT_CSS = new Promise(function (ok) { var l = document.createElement("link"); l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&family=Prata&display=swap";
+      l.onload = ok; l.onerror = ok; setTimeout(ok, 4000); document.head.appendChild(l); })); }
+  function fonts() { return fontSheet().then(function () { return document.fonts ? Promise.all(['700 120px "EB Garamond"', '500 80px "EB Garamond"', '400 80px "EB Garamond"', '500 44px "Nunito Sans"', '600 44px "Nunito Sans"', '700 26px "Nunito Sans"', '800 38px "Nunito Sans"', '400 100px Prata']
+    .map(function (f) { return document.fonts.load(f); })).catch(function () {}) : null; }); }
 
   window.storyImageOld = window.storyImage; window.storySlidesOld = window.storySlides;
   window.STORY_BACKGROUNDS = SET;
-  /* text: { title, sub } for slide 1, from the boxes in the story window; empty or unchanged means the design's own */
-  window.storySlides = function (quote, base, k, board, text) {
+  /* text: { title, sub } for slide 1 of the older stories; empty or unchanged means the design's own.
+     n: 3 asks "The letter" for its third slide (the person's reason); anything else gives two */
+  window.storySlides = function (quote, base, k, board, text, n) {
     quote = String(quote == null ? "" : quote).replace(/\s+/g, " ").trim().slice(0, window.STORY_QUOTE_MAX) || QUOTE;
     var id = idOf(k), T = textFor(id, text);
-    return fonts().then(function () { return (DRAW[id] || DRAW["map-light"])(quote, base || "assets/", board, T); }).then(function (two) {
+    return fonts().then(function () { return (DRAW[id] || DRAW["map-light"])(quote, base || "assets/", board, T, n); }).then(function (two) {
       /* JPEG, not PNG: a photograph takes seconds to pack as PNG (and comes out at 4 MB), which made the slides lag behind the typing */
       return Promise.all(two.map(function (cv) { return new Promise(function (done) { cv.toBlob(done, "image/jpeg", .93); }); })); });
   };

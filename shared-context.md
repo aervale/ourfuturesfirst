@@ -964,3 +964,19 @@ that makes it true.
 - 2026-12-09 David: the About page no longer says "You can optionally attach a public comment to your signature."
   (`index.html` on `main`; the comment box is gone from the page). Pitfall: `release-day` still has this sentence in
   its About text, so drop it there too or it comes back at the launch merge.
+- Story "The letter" (David, 2026-12-09): the story window offers one story, on plain paper, and no background
+  picker (David: "it should just be this one, either 2 or 3 pages"). `SET` in `assets/story-set.js` has that one entry;
+  nine watercolour grounds (`LETTER_SET`) and the five stories offered before (`PRE_SET`) are still drawn by id but not
+  offered. Slide 1 is a gold star, "AN OPEN LETTER FROM STUDENTS", the site's map in light mode with plain four-point
+  stars, and "700+ students at 100+ U.S. universities signed up early and helped shape this letter." Three slides by
+  default (the checkbox `#storyThree`; unticking is kept as `off_story_three` = "0"): slide 2 is the whole letter,
+  slide 3 is "WHY I SIGNED" with the person's reason beside a red bar and "Tap to read and sign". Two slides when
+  unticked: slide 2 is the letter's first paragraph and the link line. No button is drawn: the foot of the link slide
+  is left clear for Instagram's link sticker. The Title and Subtitle boxes are gone from the window. `storySlides`
+  takes a sixth argument (3 for three slides).
+  - "700+" and "100+" are fixed text (the early sign-ups), not the live board. The letter's wording is also written
+    in `story-set.js` (`L_P1`, `L_P2`): change it there when the letter changes.
+  - Pitfall: `release-day` no longer loads EB Garamond or Nunito Sans, so every story was falling back to Georgia and
+    the system font. `story-set.js` now fetches the story fonts itself the first time a story is drawn.
+  - On your own machine, `http://localhost:PORT/?story` opens the story window without signing.
+  - Default reason is now "I signed because …" (`STORY_QUOTE` in `assets/story.js`).
