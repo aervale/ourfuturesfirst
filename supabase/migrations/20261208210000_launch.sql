@@ -188,7 +188,8 @@ declare
     {"id":"control","q":"How likely is it that humans lose meaningful control of advanced AI in your lifetime?","o":["Very likely","Somewhat likely","Not very likely","Not at all likely"]},
     {"id":"risk","q":"Which worries you more about AI?","o":["Misuse of AI","Loss of control over AI","Both equally","Neither"]},
     {"id":"say","q":"How much say do people your age have in how AI is developed?","o":["A lot","Some","Very little","None"]}]';
-  cnt jsonb; qq jsonb; opt text; tot integer; pct integer;
+  cnt jsonb; qq jsonb; opt text; ci integer; tot integer; pct integer;
+  cols text[] := array['#A22C29', '#C9A227', '#17171A', '#BDBAAE'];
   ph text := ''; pt text := '';
   l1 text := 'As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.';
   l2 text := 'We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.';
@@ -205,17 +206,20 @@ begin
     select coalesce(sum((cnt ->> ((qq ->> 'id') || '|' || v))::integer), 0) into tot from jsonb_array_elements_text(qq -> 'o') v;
     continue when tot = 0;
     pt := pt || E'\n\n' || (qq ->> 'q');
-    ph := ph || '<tr><td style="padding:18px 36px 0 36px;' || f || 'font-size:15px;line-height:22px;font-weight:600;color:#17171A;"><p style="' || pr || '">' || html_escape(qq ->> 'q') || '</p></td></tr>' ||
-      '<tr><td style="padding:6px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
-    for opt in select * from jsonb_array_elements_text(qq -> 'o') loop
+    -- the pie is a picture drawn from the counts on 2026-12-09 (assets/email/poll-<id>.png, same colours in the same order);
+    -- the percentages beside it are counted now
+    ph := ph || '<tr><td style="padding:20px 36px 0 36px;' || f || 'font-size:15px;line-height:22px;font-weight:600;color:#17171A;"><p style="' || pr || '">' || html_escape(qq ->> 'q') || '</p></td></tr>' ||
+      '<tr><td style="padding:8px 36px 0 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
+      '<td width="112" valign="middle" style="padding:0 18px 0 0;"><img src="' || p_site || '/assets/email/poll-' || (qq ->> 'id') || '.png" width="112" height="112" alt="" style="display:block;border:0;width:112px;height:112px;"></td>' ||
+      '<td valign="middle"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
+    for opt, ci in select v, ord from jsonb_array_elements_text(qq -> 'o') with ordinality t(v, ord) loop
       pct := round(100.0 * coalesce((cnt ->> ((qq ->> 'id') || '|' || opt))::integer, 0) / tot);
       pt := pt || E'\n  ' || opt || ': ' || pct || '%';
-      ph := ph || '<tr><td width="42%" style="padding:3px 10px 3px 0;' || f || 'font-size:14px;line-height:20px;color:#33333A;">' || html_escape(opt) || '</td>' ||
-        '<td style="padding:3px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' ||
-        '<td width="' || greatest(pct, 1) || '%" bgcolor="#A22C29" style="height:10px;line-height:10px;font-size:1px;">&nbsp;</td><td style="height:10px;line-height:10px;font-size:1px;">&nbsp;</td></tr></table></td>' ||
-        '<td width="46" align="right" style="padding:3px 0 3px 8px;' || f || 'font-size:14px;line-height:20px;color:#17171A;">' || pct || '%</td></tr>';
+      ph := ph || '<tr><td width="20" valign="middle" style="padding:3px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="12" height="12" bgcolor="' || cols[ci] || '" style="width:12px;height:12px;line-height:12px;font-size:1px;border-radius:2px;">&nbsp;</td></tr></table></td>' ||
+        '<td style="padding:3px 8px 3px 0;' || f || 'font-size:14px;line-height:20px;color:#33333A;">' || html_escape(opt) || '</td>' ||
+        '<td width="46" align="right" style="padding:3px 0;' || f || 'font-size:14px;line-height:20px;font-weight:600;color:#17171A;">' || pct || '%</td></tr>';
     end loop;
-    ph := ph || '</table></td></tr>';
+    ph := ph || '</table></td></tr></table></td></tr>';
   end loop;
   if ph <> '' then
     pt := E'\n\n' || 'POLL RESULTS' || pt;
