@@ -1111,3 +1111,9 @@ that makes it true.
 - 2026-12-10 April: the slide fan in "Spread the word" is spread wider (up to 124px between slides, 6 degree
   tilt; still held closer on a narrow phone) so all three slides show, and the front slide is forced to the same
   170px width as the other two (it was coming out 154px).
+- 2026-12-10 David: the slide fan in "Spread the word" (`#storyFan`) is clicked through like a carousel: a click on a
+  slide behind brings it to the front, a click on the front one brings the next (`STORY.fanAt`; the slides keep their
+  places, the front one is lifted a little). The fan always shows the three-slide story, also when the third slide
+  is unticked in the story window: the three are then drawn only for the fan (`STORY.fan3`); the tick still decides
+  what is shared. Also fixed: `paintFan` stopped with an error on its second run (its first loop ran over the extra
+  `img.fx` slides too), so the fan never repainted. Checked headless at 1280 and 390 wide, not on a phone.

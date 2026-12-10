@@ -889,6 +889,7 @@ textarea{display:block;min-height:150px;resize:none}
 .fan button{position:absolute;left:50%;top:10px;width:150px;aspect-ratio:9/16;margin-left:-75px;padding:0;border:1px solid var(--line2);border-radius:9px;
   background:#0C0C0E center/cover no-repeat;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .3s,border-color .3s}
 .fan.fan.solo{min-height:366px!important}.fan.solo .n2{display:none!important}.fan.fan.solo button,.fan.fan.solo button[aria-pressed="true"],.fan.solo img.fx{border:1px solid rgba(20,20,22,.14)!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.16)!important}.fan.solo button img{border-radius:9px}.fan.fan.solo button,.fan img.fx{width:170px!important;margin-left:-85px!important}
+.fan.solo img.fx{pointer-events:auto;cursor:pointer} /* the slides are clicked through (David, 2026-12-10) */
 .fan img.fx{position:absolute;left:50%;top:10px;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line2);border-radius:9px;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 .fan button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
 .fan button:not([aria-pressed="true"]) .n2{display:none}
@@ -3253,8 +3254,10 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
     if(bk.slides){var n2=mk("span");n2.className="n2";n2.textContent="2 slides";t.appendChild(n2);}
     t.addEventListener("click",function(){STORY.k=i;STORY.blob=STORY.blobs[i]||null;paintFan();if(STORY.token)drawStory(i).then(function(b){if(STORY.k===i)STORY.blob=b;},function(){});});
     box.appendChild(t);});
-  Array.prototype.forEach.call(box.childNodes,function(t,i){
-    var b=firstSlide(STORY.blobs[i]),im=t.firstChild;
+  /* only the story buttons: the fan also holds the extra slides (img.fx) of a single story, and this loop used to stop
+     with an error on them, so the fan was never painted a second time (fixed 2026-12-10) */
+  Array.prototype.forEach.call(box.querySelectorAll("button"),function(t,i){
+    var b=(n===1&&box._s0)||firstSlide(STORY.blobs[i]),im=t.firstChild;
     if(b&&FAN_URL[i]!==b){FAN_URL[i]=b;im.src=URL.createObjectURL(b);}im.hidden=!b;
     /* the chosen one in the middle, the others either side, tilted out like a hand of cards */
     /* April, 2026-12-06: five stories now, so two sit each side of the chosen one, the outer pair further back */
@@ -3263,14 +3266,27 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
     t.style.transform="translateX("+pos*(n>5?40:n>3?62:100)+"px) rotate("+pos*(n>5?4.5:n>3?7:9)+"deg) translateY("+far*(n>5?9:14)+"px) scale("+(1-far*(n>5?.05:.06))+")";t.style.zIndex=String(5-far);
     t.setAttribute("aria-pressed",String(i===STORY.k));});
   /* April, 2026-12-09: with one story left, its slides are what is fanned out (slide 1 in front at the left), a little larger */
-  var solo=n===1,sl=solo&&Array.isArray(STORY.blobs[0])?STORY.blobs[0]:[],m=sl.length;box.classList.toggle("solo",solo&&m>1);
+  var solo=n===1,sl=solo&&Array.isArray(STORY.blobs[0])?STORY.blobs[0]:[];
+  /* David, 2026-12-10: the fan always shows the three-slide story, also when the third slide is unticked in the story
+     window (the tick still decides what is shared); the three are then drawn here just for the fan (STORY.fan3) */
+  if(solo&&sl.length===2&&bks[0].letter&&window.storySlides){var fk=STORY.quote+"|"+mapSig(),f3=STORY.fan3;
+    if(f3&&f3.key===fk&&f3.b)sl=f3.b;
+    else if(!f3||f3.key!==fk){STORY.fan3={key:fk};storySlides(STORY.quote,null,0,storyBoard(),textOf(0),3).then(function(b){if(STORY.fan3&&STORY.fan3.key===fk){STORY.fan3.b=b;paintFan();}},function(){});}}
+  var m=sl.length;box.classList.toggle("solo",solo&&m>1);box._s0=solo&&m>1?sl[0]:null;
   Array.prototype.slice.call(box.querySelectorAll("img.fx")).forEach(function(x,j){if(!solo||j+1>=m)x.remove();});
   if(!solo||m<2){if(solo)box.firstChild.style.transform="";return;}
+  /* David, 2026-12-10: the fan is clicked through like a carousel: a click on a slide behind brings it to the front,
+     a click on the front one brings the next (STORY.fanAt is the slide in front). The slides keep their places. */
+  if(!box._car){box._car=true;box.addEventListener("click",function(e){if(!box.classList.contains("solo"))return;
+    var els=[box.firstChild].concat(Array.prototype.slice.call(box.querySelectorAll("img.fx"))),t=e.target.closest?e.target.closest("button,img.fx"):null,j=els.indexOf(t);
+    if(j<0)return;STORY.fanAt=j===(STORY.fanAt||0)?(j+1)%els.length:j;paintFan();});}
+  var at=STORY.fanAt=Math.min(STORY.fanAt||0,m-1);box.firstChild.setAttribute("aria-label","Story preview: slide "+(at+1)+" of "+m+" in front. Show another slide");
+  var im0=box.firstChild.firstChild;if(FAN_URL[0]!==sl[0]){FAN_URL[0]=sl[0];im0.src=URL.createObjectURL(sl[0]);im0.hidden=false;}
   var room=(box.clientWidth||400)-178,gap=Math.max(40,Math.min(m>2?124:96,room/(m-1))),tilt=m>2?6:5; /* held closer together on a narrow phone */
   sl.forEach(function(b,j){var el=j?box.querySelectorAll("img.fx")[j-1]:box.firstChild;
     if(!el){el=mk("img","fx");el.alt="";box.appendChild(el);}
     if(j&&el._b!==b){el._b=b;el.src=URL.createObjectURL(b);}
-    var p=j-(m-1)/2;el.style.transform="translateX("+p*gap+"px) rotate("+p*tilt+"deg) translateY("+Math.abs(p)*6+"px)";el.style.zIndex=String(5-j);});}
+    var p=j-(m-1)/2;el.style.transform="translateX("+p*gap+"px) rotate("+p*tilt+"deg) translateY("+(Math.abs(p)*6-(j===at?8:0))+"px)"+(j===at?" scale(1.04)":"");el.style.zIndex=String(j===at?9:5-Math.abs(j-at));});}
 function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};STORY.sigs={};
   var n=S.live?sb.rpc("signer_number",{p_token:S.token}).then(function(r){return r.error?null:r.data;},function(){return null;}):Promise.resolve(null);
   STORY.wait=n.then(function(k){STORY.num=k;return drawStory();}).then(function(b){STORY.blob=b;
