@@ -32,7 +32,7 @@ const MESSAGES = {
 	sharer: '{rank}. {name}: **{same}** at {uni}, **{other}** at other universities',
 	recap: '**{n}** new {people} in the last 24 hours!',
 	recapUnis: '**{n}** new {people} and **{unis}** new {universities} in the last 24 hours!',
-	link: 'Hey{name}, **{n}** people have now signed up through your link, counting everyone who joined from the people you brought in too! Thanks for spreading the word, and keep sending it to your friends and communities: {url}. Thank you again for your time and energy!',
+	link: 'Hey{name}, **{n}** people have now signed up through your link, counting everyone who joined from the people you brought in too! Thanks for spreading the word, and keep sending it to your friends and communities. To see your exact reach, see here: {url}. Thank you again for your time and energy!',
 	dmOff: 'Turn off these messages',
 	sigMilestone: '{uni} just hit **{n}** signatures!',
 	sigNewUni: 'First signature from {uni}! We\'ve now reached **{unis}** universities.',

@@ -1057,6 +1057,13 @@ that makes it true.
   `uni_top_sharers` count only sign-ups confirmed at or after it (`20261209233000_reach_from_launch.sql`). Nothing was
   erased: `signups.ref_by` is untouched. Link milestones someone already reached before the release will not be sent
   to them a second time.
+- 2026-12-10 David: link milestone DMs fire again for reach counted since the release, even for someone who crossed
+  the same threshold in the interest phase (that note just above is superseded). `link_milestones` rows carry
+  `since_release` and the key is (signup_id, n, since_release), so earlier rows no longer block
+  (`20261210191500_link_milestones_since_release.sql`). Only future milestones: thresholds already passed since the
+  release that were held back are recorded as skipped, never sent. The DM now reads "... keep sending it to your
+  friends and communities. To see your exact reach, see here: <link with s=d>. Thank you again for your time and
+  energy!" (`MESSAGES.link` in `discord-milestones`). Live 2026-12-10 2:13 PM ET (migration applied, `discord-milestones` v5).
 - 2026-12-09 April: all text in the "Join the community" box (tick-box label, thank-you, Discord sentence, member
   counts) has one size, line height and colour (rule on `#bandDsc …` just before `#qrDlg`).
 - 2026-12-09 April: "The letter" story's first slide says "Join students at universities nationwide and sign our open
