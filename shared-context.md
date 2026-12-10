@@ -1032,3 +1032,6 @@ that makes it true.
   opens the share sheet with every slide (which has Save Images), or, where the browser cannot share pictures (the
   browsers inside Instagram, LinkedIn, Slack), a window with the slides large to press and hold (`storySaveSheet`).
   Computers still download the files. Not yet tried on a phone.
+- 2026-12-09 April: the admin page now matches the main site: always the light theme (`data-theme="light"` on
+  `<html>`), cream background, blue accent, Source Serif 4 and Public Sans, the site's chart colours. The dark
+  values are still in `:root` but nothing switches to them.
