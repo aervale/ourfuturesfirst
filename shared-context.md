@@ -1103,3 +1103,5 @@ that makes it true.
 - 2026-12-10 April: the Earthrise poster is no longer offered in the "Campus poster" window: it is taken out of
   `POSTER_DESIGNS` in `assets/poster.js` (now Megaphone, Stars, The letter; `?v=9`). Its picture and its entry in
   `DESIGNS` are still there, so `tools/poster.html?design=earth` still draws it and it can be put back in one line.
+- 2026-12-10 April: the poster window lays its designs out in three columns (`#poster .pair`), one per design,
+  now that there are three. If a design is added or removed, change the column count to match.
