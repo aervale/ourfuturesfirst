@@ -1040,3 +1040,6 @@ that makes it true.
   `DESIGNS` are still there, so `tools/poster.html?design=earth` still draws it and it can be put back in one line.
 - 2026-12-10 April: the poster window lays its designs out in three columns (`#poster .pair`), one per design,
   now that there are three. If a design is added or removed, change the column count to match.
+- 2026-12-10 April: on the page, the "Spread the word" box (`#storyFan`) now fans out the slides of the one
+  story (slide 1 in front at the left), a little larger (170px wide), with a thin even border and a soft shadow
+  (`.fan.solo`, `img.fx`, end of `paintFan`). With more than one story it falls back to the old fan of stories.
