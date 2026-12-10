@@ -1117,3 +1117,9 @@ that makes it true.
   is unticked in the story window: the three are then drawn only for the fan (`STORY.fan3`); the tick still decides
   what is shared. Also fixed: `paintFan` stopped with an error on its second run (its first loop ran over the extra
   `img.fx` slides too), so the fan never repainted. Checked headless at 1280 and 390 wide, not on a phone.
+- Poll heading count (David, 2026-12-10): after launch the number beside the "Poll" heading on About is the fixed count
+  of people who signed up before the release (`EARLY` = 717 in index.html, the same figure as the Timeline text), not
+  `board().total`, which counts signatures once launched (it read 981). Before launch it is still the live total. The
+  charts themselves still come from `board().answers` (all confirmed sign-ups; on 2026-12-10 only 2 of 692 people with
+  answers signed up after the release). Live then had 716 confirmed pre-release sign-ups (one removed since).
+- Organizer checkbox (David, 2026-12-10): reads "I'd like to help organize at my university" (no "this").

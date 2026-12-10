@@ -2098,7 +2098,7 @@ var Q=[
 ];
 /* stu: asked of undergraduates and graduate students only. Postdocs, faculty and staff skip these. */
 var SPREAD=[
- {id:"lead",t:"I'd like to help organize this at my university",pop:"leadPop"}
+ {id:"lead",t:"I'd like to help organize at my university",pop:"leadPop"}
 ];
 /* written answers, saved as signups.concern and signups.letter (never shown publicly) */
 var TEXTQ=[{id:"inConcern",q:"What concerns you most about AI?",f:"concern"},{id:"inLetter",q:"What should the open letter call for?",f:"letter"}];
@@ -2126,6 +2126,7 @@ var PV="";try{PV=localStorage.getItem("off_preview")||"";if(/[?&]token_hash=/.te
 var PREVIEW=PV==="1"||PV==="sample",PLIVE=PV==="live";
 var sb=!PREVIEW&&CFG.url&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
 var EMPTY={total:0,named:0,unis:[],people:[],answers:{}};
+var EARLY=717; /* confirmed sign-ups before the release (2026-12-09 20:11 UTC), as in the About text */
 /* show3: the parts an admin switches on or off. Without a backend everything shows; in the admin preview the page follows the
    switches as they stand on the admin page in this browser, including changes that have not been saved yet. */
 function draftSwitches(){var d=null;try{if(PREVIEW||PLIVE)d=JSON.parse(localStorage.getItem("off_draft"));}catch(x){}return d||{ticker:true,results:true,who:true,sharing:true,letter:true,about:true,list:true,discord:true,countdown:true,faculty:true};}
@@ -2559,7 +2560,9 @@ function paintPoll(){Q.forEach(function(q,k){var x=R[q.id];if(!x||!x.note)return
   q.o.forEach(function(o){var li=x.rows[o].li;if(can){li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",String(a===o));}else{li.removeAttribute("tabindex");li.removeAttribute("role");li.removeAttribute("aria-pressed");}});});}
 function updateResults(){
   var B=board();renderDemo(B);paintPoll();
-  $("resCount").textContent=B.total?num(B.total)+(B.total===1?" person":" people"):"";
+  /* after launch the total counts signatures, but the poll was answered by the people who signed up before the
+     release: the heading gives that number, the same 717 as the About text (David, 2026-12-10) */
+  var pn=launched()?EARLY:B.total;$("resCount").textContent=pn?num(pn)+(pn===1?" person":" people"):"";
   Q.forEach(function(q){
     var c=B.answers[q.id]||{},tot=0,x=R[q.id],g=x.bar,desc=[];
     q.o.forEach(function(o){tot+=c[o]||0;});g.classList.toggle("none",!tot);
@@ -3401,7 +3404,7 @@ $("thX").addEventListener("click",function(){$("sigThanks").close();});
 $("sigThanks").addEventListener("click",function(e){if(e.target===this)this.close();});
 $("sigThanks").addEventListener("close",function(){var row=$("shareRow");if(shareHome&&row){shareHome.p.insertBefore(row,shareHome.next);paintFan();}});
 $("thCopy").addEventListener("click",function(){var b=this;track("copy",S.ref);try{navigator.clipboard.writeText(shareUrl("c")).then(function(){b.textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";},2200);},function(){});}catch(x){}});
-/* once the letter is out (April, 2026-12-09) "I'd like to help organize this at my university" and its thank-you note
+/* once the letter is out (April, 2026-12-09) "I'd like to help organize at my university" and its thank-you note
    sit inside "Join the community", under the Discord line; before launch they stay where they were */
 (function(){var sp=$("spread"),lp=$("leadPop"),band=$("bandDsc");if(!sp||!lp||!band)return;var par=sp.parentNode,nxt=lp.nextSibling;
   function place(){var on=document.body.classList.contains("launched");
