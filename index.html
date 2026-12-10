@@ -888,7 +888,7 @@ textarea{display:block;min-height:150px;resize:none}
 .fan{position:relative;flex:1;min-height:310px} /* bigger now the link preview is gone (April, 2026-12-01) */
 .fan button{position:absolute;left:50%;top:10px;width:150px;aspect-ratio:9/16;margin-left:-75px;padding:0;border:1px solid var(--line2);border-radius:9px;
   background:#0C0C0E center/cover no-repeat;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .3s,border-color .3s}
-.fan.fan.solo{min-height:366px!important}.fan.solo .n2{display:none!important}.fan.fan.solo button,.fan.fan.solo button[aria-pressed="true"],.fan.solo img.fx{border:1px solid rgba(20,20,22,.14)!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.16)!important}.fan.solo button img{border-radius:9px}.fan.solo button,.fan img.fx{width:170px;margin-left:-85px}
+.fan.fan.solo{min-height:366px!important}.fan.solo .n2{display:none!important}.fan.fan.solo button,.fan.fan.solo button[aria-pressed="true"],.fan.solo img.fx{border:1px solid rgba(20,20,22,.14)!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.16)!important}.fan.solo button img{border-radius:9px}.fan.fan.solo button,.fan img.fx{width:170px!important;margin-left:-85px!important}
 .fan img.fx{position:absolute;left:50%;top:10px;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line2);border-radius:9px;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 .fan button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
 .fan button:not([aria-pressed="true"]) .n2{display:none}
@@ -3248,7 +3248,7 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
   var solo=n===1,sl=solo&&Array.isArray(STORY.blobs[0])?STORY.blobs[0]:[],m=sl.length;box.classList.toggle("solo",solo&&m>1);
   Array.prototype.slice.call(box.querySelectorAll("img.fx")).forEach(function(x,j){if(!solo||j+1>=m)x.remove();});
   if(!solo||m<2){if(solo)box.firstChild.style.transform="";return;}
-  var room=(box.clientWidth||400)-196,gap=Math.max(40,Math.min(m>2?92:56,room/(m-1))),tilt=m>2?5:4; /* held closer together on a narrow phone */
+  var room=(box.clientWidth||400)-178,gap=Math.max(40,Math.min(m>2?124:96,room/(m-1))),tilt=m>2?6:5; /* held closer together on a narrow phone */
   sl.forEach(function(b,j){var el=j?box.querySelectorAll("img.fx")[j-1]:box.firstChild;
     if(!el){el=mk("img","fx");el.alt="";box.appendChild(el);}
     if(j&&el._b!==b){el._b=b;el.src=URL.createObjectURL(b);}
