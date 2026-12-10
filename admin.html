@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +11,7 @@
 <title>Admin, Our Futures First</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Nunito+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=gold">
 <style>
 :root{
@@ -20,18 +20,18 @@
   --pop:#1B1B20; --field:color-mix(in srgb,var(--ink) 6%,var(--bg)); --field-on:color-mix(in srgb,var(--ink) 10%,var(--bg)); --accent:#A22C29; --on-accent:#ECEAE0; --tint:rgba(162,44,41,.24); --star:#D3993C;
   --c1:#F2F1E8; --c2:#C2332F; --c3:#7F806B; --c4:#6E1E1A; --c5:#B9BAA3; --c6:#E07A5F; --c7:#55564A; --c8:#D9B8AC; --c9:#33332F; --c-other:#2C2C2F;
   --con1:#0B0B0C; --con2:#F2F1E8; --con3:#0B0B0C; --con4:#F2F1E8;
-  --head:"EB Garamond",Garamond,Georgia,"Times New Roman",serif; --hw:500; --hx:400; --hs:100%; --hc:none; --sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:"Source Serif 4",Georgia,serif; --hw:500; --hx:400; --hs:100%; --hc:none; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:6px; --rc:10px; --ease:cubic-bezier(.2,.7,.2,1);
   --accent-ink:#D9544D; --good:#7BD88F;
   --k1:#338ced; --k2:#e76624; --k3:#00a888; --k4:#d28e05; --k5:#e24d8b; --k6:#0aac23; --k7:#9887ef; --k8:#eb6263;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#FFFFFF; --card:#F4F4F2; --pop:#FFFFFF; --inset:rgba(20,20,22,.05); --ink:#141416; --mute:rgba(20,20,22,.62); --faint:rgba(20,20,22,.36);
-  --line:rgba(20,20,22,.08); --line2:rgba(20,20,22,.16); --hover:rgba(20,20,22,.06); --accent:#A22C29; --on-accent:#FFFFFF; --tint:rgba(162,44,41,.14); --icon-filter:none; --star:#C68A26;
-  --c1:#1D1D1F; --c2:#A22C29; --c3:#858586; --c4:#CC8B89; --c5:#4C4C4E; --c6:#772523; --c7:#A6A6A6; --c8:#4A1D1D; --c9:#D0D0D0; --c-other:#DEDEDE;
-  --con1:#FFFFFF; --con2:#FFFFFF; --con3:#141416; --con4:#141416;
-  --accent-ink:#A22C29; --good:#1F7A3A;
+  --bg:#F6F1E7; --card:#ECE4D4; --pop:#FBF8F1; --inset:rgba(20,20,22,.05); --ink:#141416; --mute:rgba(20,20,22,.62); --faint:rgba(20,20,22,.36);
+  --line:rgba(20,20,22,.08); --line2:rgba(20,20,22,.16); --hover:rgba(20,20,22,.06); --accent:#4A72C8; --on-accent:#FFFFFF; --tint:rgba(74,114,200,.14); --icon-filter:none; --star:#C68A26;
+  --c1:#4A72C8; --c2:#C68A26; --c3:#3A2E28; --c4:#7C97CF; --c5:#162C63; --c6:#E8C48A; --c7:#8A8478; --c8:#4E6FB8; --c9:#BDB6AA; --c-other:#DEDEDE;
+  --con1:#FFFFFF; --con2:#141416; --con3:#FFFFFF; --con4:#141416;
+  --accent-ink:#4A72C8; --good:#1F7A3A;
   --k1:#257de0; --k2:#f47230; --k3:#00b894; --k4:#f2a600; --k5:#ee7fac; --k6:#008a17; --k7:#6a4ce2; --k8:#ec4647;
   color-scheme:light;
 }
@@ -803,7 +803,7 @@ function plot(){
   pts+="L"+x1.toFixed(1)+","+Y(CUR(SER.now)).toFixed(1);
   sv("path",{"class":"ar",d:pts+"L"+x1.toFixed(1)+","+Y(BOT)+"L"+x0+","+Y(BOT)+"Z"});sv("path",{"class":"ln",d:pts,pathLength:1});
   sv("line",{id:"cross",y1:T,y2:H-B,stroke:"currentColor","stroke-opacity":.4,visibility:"hidden"});
-  sv("circle",{id:"dot",r:5,fill:"#D9544D",stroke:"#111113","stroke-width":2.5,visibility:"hidden"});
+  sv("circle",{id:"dot",r:5,fill:"#4A72C8",stroke:"#F6F1E7","stroke-width":2.5,visibility:"hidden"});
 }
 function hover(e){
   if(!SER||!CUR)return;var pt=e.touches?e.touches[0]:e,p=$("plot"),b=p.getBoundingClientRect(),tip=$("tip"),
@@ -1533,7 +1533,7 @@ $("btnIn").addEventListener("click",function(){var e=$("inEmail").value.trim();i
   /* the same spam check as the sign-up form */
   var key=(window.OFF_CONFIG||{}).turnstile;
   (key&&window.turnstile?new Promise(function(res){var box=document.body.appendChild(document.createElement("div"));
-    turnstile.render(box,{sitekey:key,theme:"dark",appearance:"interaction-only",callback:res,"error-callback":function(){res();}});}):Promise.resolve())
+    turnstile.render(box,{sitekey:key,theme:"light",appearance:"interaction-only",callback:res,"error-callback":function(){res();}});}):Promise.resolve())
   .then(function(t){try{localStorage.setItem("off_admin","1");}catch(x){}return sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});}).then(function(o){
     $("msg").textContent=o.error?"Could not send. Wait a minute and try again.":"Check your email for the link. Open it in this browser, press Confirm, and you'll be brought back here.";});});
 /* local test mode (config.js: dev) opens the dashboard without signing in; it only works against the local database */
