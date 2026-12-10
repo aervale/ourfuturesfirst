@@ -1100,3 +1100,6 @@ that makes it true.
 - 2026-12-09 April: the admin page now matches the main site: always the light theme (`data-theme="light"` on
   `<html>`), cream background, blue accent, Source Serif 4 and Public Sans, the site's chart colours. The dark
   values are still in `:root` but nothing switches to them.
+- 2026-12-10 April: the Earthrise poster is no longer offered in the "Campus poster" window: it is taken out of
+  `POSTER_DESIGNS` in `assets/poster.js` (now Megaphone, Stars, The letter; `?v=9`). Its picture and its entry in
+  `DESIGNS` are still there, so `tools/poster.html?design=earth` still draws it and it can be put back in one line.

@@ -28,7 +28,7 @@
     letter: { file: "poster-letter.webp", w: 1530, h: 1980, cover: [132, 1314, 410, 410], fill: "#ECEAE0", qr: [162, 1344, 350], ink: "#0C0C0E" },
     stars: { file: "poster-stars.webp", w: 1545, h: 2000, cover: [389, 561, 767, 767], fill: "#FFFFFF", qr: [458, 630, 629] }
   };
-  window.POSTER_DESIGNS = [{ id: "megaphone", name: "Megaphone" }, { id: "earth", name: "Earthrise" }, { id: "stars", name: "Stars" }, { id: "letter", name: "The letter" }];
+  window.POSTER_DESIGNS = [{ id: "megaphone", name: "Megaphone" }, { id: "stars", name: "Stars" }, { id: "letter", name: "The letter" }];
 
   var pictures = {};
   function picture(src) {
