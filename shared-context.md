@@ -44,6 +44,10 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-10 David: the Slide's drift (the page carrying itself on after you stop part-way, `drift()` at the foot of
+  index.html) now picks up speed over its first 0.6 s, and the letter always follows the scroll with the same weight,
+  drift or not. Before, the drift started at full speed 350 ms after any pause and the letter stopped dead when a new
+  scroll cut it off; both read as a jerk near the top of the page. Where it drifts to and when is unchanged.
 - 2026-12-09 5:05pm ET David: Share to three friends! moved under 2. Share your link (old heading above the boxes
   hidden after launch).
 - 2026-12-09 4:20pm ET David: the admin page has an "All time / Before launch / After launch" switch under the tabs

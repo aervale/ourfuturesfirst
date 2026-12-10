@@ -3956,7 +3956,7 @@ document.body.appendChild(p);})();</script>
   function target(){return cl((scrollY-Math.max(0,B.getBoundingClientRect().top+scrollY-hh))/(run()*.85));}
   function tick(now){
     raf=0;if(!on)return;var dt=last?Math.min(64,now-last):16;last=now;pt=target();
-    if(pc<0||tw)pc=pt;else pc+=(pt-pc)*(1-Math.exp(-dt/180));
+    if(pc<0)pc=pt;else pc+=(pt-pc)*(1-Math.exp(-dt/180));
     if(Math.abs(pt-pc)<.0005)pc=pt;
     paint(pc);if(pc!==pt)raf=requestAnimationFrame(tick);else last=0;
   }
@@ -3980,8 +3980,9 @@ document.body.appendChild(p);})();</script>
   function endY(){return Math.round(Math.max(0,B.getBoundingClientRect().top+scrollY-hh)+run()*.85);}
   var cur=0,tgt=0,tl=0;
   function halt(){if(tw){cancelAnimationFrame(tw.id);tw=null;}}
-  function drift(to){halt();tgt=to;tw={id:0};cur=scrollY;tl=performance.now();
-    (function step(now){var dt=Math.min(64,Math.max(0,now-tl));tl=now;cur+=(tgt-cur)*(1-Math.exp(-dt/220));
+  function drift(to){halt();tgt=to;tw={id:0};cur=scrollY;tl=performance.now();var t0=tl;
+    /* the drift picks up speed over its first 0.6 s (David, 2026-12-10): starting at full speed from a standstill read as a jerk */
+    (function step(now){var dt=Math.min(64,Math.max(0,now-tl)),a=Math.min(1,(now-t0)/600);a=a*a*(3-2*a);tl=now;cur+=(tgt-cur)*(1-Math.exp(-dt/220))*a;
       if(Math.abs(tgt-cur)<.5){window.scrollTo({top:tgt,behavior:"instant"});req();tw=null;return;}
       window.scrollTo({top:cur,behavior:"instant"});req();tw.id=requestAnimationFrame(step);})(tl);}
   ["wheel","touchstart","keydown","mousedown"].forEach(function(n){addEventListener(n,halt,{passive:true});});
