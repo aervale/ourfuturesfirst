@@ -1108,3 +1108,6 @@ that makes it true.
 - 2026-12-10 April: on the page, the "Spread the word" box (`#storyFan`) now fans out the slides of the one
   story (slide 1 in front at the left), a little larger (170px wide), with a thin even border and a soft shadow
   (`.fan.solo`, `img.fx`, end of `paintFan`). With more than one story it falls back to the old fan of stories.
+- 2026-12-10 April: the slide fan in "Spread the word" is spread wider (up to 124px between slides, 6 degree
+  tilt; still held closer on a narrow phone) so all three slides show, and the front slide is forced to the same
+  170px width as the other two (it was coming out 154px).
