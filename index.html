@@ -3318,7 +3318,23 @@ $("story").addEventListener("click",function(ev){if(ev.target===this)this.close(
 function storyOrder(f){var a=f.slice();if(a.length>1){var t=a[0];a[0]=a[1];a[1]=t;}return a;}
 $("storyShare").addEventListener("click",function(){var f=storyFile(STORY.blob);if(canShareFile(f))navigator.share({files:storyOrder(f)}).catch(function(){});});
 /* Save images for a story of several slides: the link saves slide 1 itself, then the others follow one at a time */
-$("storySave").addEventListener("click",function(){if(!Array.isArray(STORY.blob)||STORY_URLS.length<2)return;
+/* April, 2026-12-09: on phones "Save images" did nothing useful: a download link puts a picture in Files, not Photos,
+   only the first of several downloads is allowed, and the browsers inside Instagram, LinkedIn or Slack refuse them
+   all. On a touch screen the button now opens the phone's share sheet with every slide ("Save Images" is in it);
+   where the browser cannot share pictures, it shows the slides large, one under another, to press and hold. */
+function storySaveSheet(){var d=$("saveSheet");if(!d){d=mk("dialog");d.id="saveSheet";d.setAttribute("aria-label","Save the slides");
+    d.style.cssText="width:100%;max-width:440px;max-height:100%;margin:auto;padding:18px 18px 26px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto;box-sizing:border-box";
+    document.body.appendChild(d);d.addEventListener("click",function(ev){if(ev.target===d)d.close();});}
+  clear(d);var x=mk("button","btn ghost","Done");x.type="button";x.style.cssText="display:block;margin:0 0 14px auto";x.addEventListener("click",function(){d.close();});d.appendChild(x);
+  var p=mk("p",null);p.style.cssText="margin:0 0 6px;font-size:1rem;line-height:1.5";p.appendChild(mk("b",null,"Press and hold"));
+  p.appendChild(document.createTextNode(STORY_URLS.length>1?" each slide and choose Save to Photos (or Save Image). Then add them to your Instagram story in order.":" the picture and choose Save to Photos (or Save Image). Then add it to your Instagram story."));d.appendChild(p);
+  var q=mk("p",null,"If nothing happens, this app's browser may not allow saving: open the page in Safari or Chrome from its menu and try again.");q.style.cssText="margin:0 0 16px;font-size:.875rem;line-height:1.5;color:var(--mute)";d.appendChild(q);
+  STORY_URLS.forEach(function(u,i){var im=mk("img");im.src=u;im.alt="Slide "+(i+1);im.style.cssText="display:block;box-sizing:border-box;width:100%;height:auto;margin:0 0 16px;border:1px solid var(--line2);border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto";d.appendChild(im);});
+  if(!d.open)d.showModal();d.scrollTop=0;}
+$("storySave").addEventListener("click",function(ev){
+  if(matchMedia("(pointer:coarse)").matches&&STORY_URLS.length){ev.preventDefault();var sf=storyFile(STORY.blob);
+    if(canShareFile(sf))navigator.share({files:sf}).catch(function(e){if(!e||e.name!=="AbortError")storySaveSheet();});else storySaveSheet();return;}
+  if(!Array.isArray(STORY.blob)||STORY_URLS.length<2)return;
   var urls=STORY_URLS.slice(1),blobs=STORY.blob.slice(1);
   urls.forEach(function(u,i){setTimeout(function(){var a=mk("a");a.href=u;a.download="our-futures-first-story-"+(i+2)+storyExt(blobs[i]);document.body.appendChild(a);a.click();a.remove();},400*(i+1));});});
 /* their own reason (the third slide of "The letter"): redrawn a moment after they stop typing */

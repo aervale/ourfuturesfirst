@@ -1028,3 +1028,7 @@ that makes it true.
   phone ([1,2] posted as 2,1; [3,2,1] posted as 2,3,1). Not yet confirmed on a phone with three slides.
 - 2026-12-09 April: in the story window the slides are fanned like a hand of cards (slide 1 in front at the left), not
   side by side; the one under the pointer comes forward (CSS on `#story .frame.two/.three`, just before `#qrDlg`).
+- 2026-12-09 April: "Save images" in the story window was reported not to work on a phone. On touch screens it now
+  opens the share sheet with every slide (which has Save Images), or, where the browser cannot share pictures (the
+  browsers inside Instagram, LinkedIn, Slack), a window with the slides large to press and hold (`storySaveSheet`).
+  Computers still download the files. Not yet tried on a phone.
