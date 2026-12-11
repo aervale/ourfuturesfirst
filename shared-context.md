@@ -1147,3 +1147,4 @@ that makes it true.
   ticked organizer box is "Thank you. Please join our Discord so we can communicate with you." (no link to the organizer
   list any more); the Discord sentence starts "Join our Discord to talk with others from your university, ..."; the count
   line reads "N people from X are already in, and N in total." The About page's Discord card keeps its own sentence.
+  Also 12-11 David: the small line under the heading ("Meet the students behind the letter.") is removed.
