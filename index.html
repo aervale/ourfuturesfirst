@@ -419,9 +419,9 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 @container (max-width:590px){.helphere .band .scard{grid-template-columns:minmax(0,1fr);gap:14px}}
 /* card three: what the Discord is for, who is there, then the button */
 .helphere #dscAfter{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;text-align:left;gap:12px;margin:0;font-size:1rem;line-height:1.55}
-.helphere #dscAfter .dbtn{order:3;margin-top:6px;padding-top:15px;padding-bottom:15px}
+.helphere #dscAfter .dbtn{order:2;margin-top:6px;padding-top:15px;padding-bottom:15px}
 .helphere #dscAfter .dgen{order:1;max-height:none;flex-basis:auto}
-.helphere #dscAfter .dproof{order:2;flex-basis:auto;color:var(--ink);font-size:1rem}
+.helphere #dscAfter .dproof{order:3;flex-basis:auto;color:var(--ink);font-size:1rem;text-align:center} /* the count sits centred under the button (David, 2026-12-11) */
 .helphere #dscAfter .dproof[hidden]{display:none}
 .nosharing #bandLink,.nosharing #bandStory,.nosharing #statSide{display:none}
 /* the sidebar: your own numbers, one to a row */
@@ -479,12 +479,12 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
   .helphere .band .scard{gap:10px}
   .helphere .share .stiles .btn{flex-direction:row;gap:8px;padding:11px 6px}
   .helphere .share .stiles .igbtn,.helphere .share .stiles .psbtn{padding:12px 15px}
-  /* the Discord card is kept short, less padding; its text, then the button centred under it (David, 2026-12-11; the button was on the right) */
+  /* the Discord card is kept short, less padding; its text, then the button centred under it, then the count line (David, 2026-12-11; the button was on the right) */
   .helphere #bandDsc{padding:18px 22px 20px;gap:10px}
   .helphere #dscAfter{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;row-gap:4px;align-items:center;font-size:.9375rem;line-height:1.5}
   .helphere #dscAfter .dgen{grid-column:1;grid-row:1}
-  .helphere #dscAfter .dproof{grid-column:1;grid-row:2;font-size:.9375rem}
-  .helphere #dscAfter .dbtn{grid-column:1;grid-row:3;justify-self:center;margin-top:10px;padding:13px 20px}
+  .helphere #dscAfter .dproof{grid-column:1;grid-row:3;margin-top:6px;font-size:.9375rem}
+  .helphere #dscAfter .dbtn{grid-column:1;grid-row:2;justify-self:center;margin-top:10px;padding:13px 20px}
 }
 /* the link card is a container, so its rows can sit side by side whenever the card itself is wide enough */
 .helphere #bandLink{container-type:inline-size}

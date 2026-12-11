@@ -1168,4 +1168,5 @@ that makes it true.
 - 2026-12-11 David: the signing window says "For students at U.S. universities." under its heading ("Sign the
   statement"), in the same grey line the faculty window has (`.signtop .muted`), above "Already signed? Sign in".
 - 2026-12-11 David (LOCAL PREVIEW, not pushed until he says): on computers the "Join our Discord" button in "Join the
-  community" sits centred under the text (it was to the right of it). Phones and tablets are unchanged (full-width button).
+  community" sits centred under the text (it was to the right of it). On every screen the count line ("N people from X
+  are already in, and N in total.") now comes after the button and is centred; phones and tablets keep the full-width button.
