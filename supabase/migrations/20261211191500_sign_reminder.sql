@@ -20,11 +20,12 @@ declare
   f text := 'font-family:''Source Serif 4'',Georgia,''Times New Roman'',serif;';
   pr text := 'margin:0;';
   td text := 'font-size:17px;line-height:27px;color:#33333A;';
-  sign text := p_site || '/?sign=' || p_key;
+  sign text := p_site || '/?sign=' || p_key || '&s=m';   -- s=m: this email, in visits.src (admin: "Reminder email")
+  home text := p_site || '/?s=m';
   first text := split_part(btrim(coalesce(s.name, '')), ' ', 1);
   hi text;
   pre text := 'Sign with one click.';
-  p1 text := 'Thank you for expressing interest in our letter early and helping shape it. We’ve since decided to publish a short statement instead of an open letter, and it’s now open to signatures:';
+  p1 text := 'Thank you for expressing interest in our letter early and helping shape it. We’ve since decided to publish a short statement instead of an open letter, and it’s now open for signatures:';
   btn text := 'Sign the statement';
   p3 text := 'Over 1000 students from 120 universities signed in the first 24 hours after release. We want your voice too! You can read the statement in full at';
   p4 text := 'Thank you for being part of this from the start!';
@@ -36,7 +37,7 @@ begin
   return jsonb_build_object(
     'to', mail_to(s.email::text),
     'subject', '[Action Needed] Sign Now',
-    'text', hi || E'\n\n' || p1 || E'\n\n' || btn || ': ' || sign || E'\n\n' || p3 || ' ' || p_site || E'\n\n' || p4 || E'\n\n' || p5 || E'\n\n' || foot,
+    'text', hi || E'\n\n' || p1 || E'\n\n' || btn || ': ' || sign || E'\n\n' || p3 || ' ' || home || E'\n\n' || p4 || E'\n\n' || p5 || E'\n\n' || foot,
     'html',
       '<!doctype html><html><head><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet"></head><body style="margin:0;padding:0;background:#F4F3EE;">' ||
       '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">' || html_escape(pre) || '</div>' ||
@@ -48,7 +49,7 @@ begin
       '<tr><td align="center" style="padding:28px 0 0 0;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>' ||
       '<td bgcolor="#4A72C8" align="center" style="border-radius:4px;"><a href="' || replace(sign, '&', '&amp;') || '" style="display:inline-block;padding:20px 28px;' || f || 'font-size:17px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;border-radius:4px;text-align:center;">' || html_escape(btn) || '</a></td>' ||
       '</tr></table></td></tr>' ||
-      '<tr><td style="padding:28px 0 0 0;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || ' <a href="' || p_site || '" style="color:#4A72C8;">ourfuturesfirst.org</a>.</p></td></tr>' ||
+      '<tr><td style="padding:28px 0 0 0;' || f || td || '"><p style="' || pr || '">' || html_escape(p3) || ' <a href="' || home || '" style="color:#4A72C8;">ourfuturesfirst.org</a>.</p></td></tr>' ||
       '<tr><td style="padding:14px 0 0 0;' || f || td || '"><p style="' || pr || '">' || html_escape(p4) || '</p></td></tr>' ||
       '<tr><td style="padding:14px 0 0 0;' || f || td || '"><p style="' || pr || '">' || html_escape(p5) || '</p></td></tr>' ||
       '<tr><td align="center" style="padding:24px 0 32px 0;text-align:center;' || f || 'font-size:14px;line-height:22px;color:#55555C;"><p style="' || pr || '">' || html_escape(foot) || '</p></td></tr>' ||

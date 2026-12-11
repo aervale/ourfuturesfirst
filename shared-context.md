@@ -635,7 +635,8 @@ that makes it true.
 - **Reminder to interested non-signers: written, NOT live, NOT sent** (2026-12-11, David's session). Migration
   file `20261211191500_sign_reminder.sql` (branch `claude/project-thread-vhf8wc`, not on `main`, not applied):
   `sign_reminder_mail`, `sign_reminder_email()`, `send_sign_reminder_emails()`, drip kind `sign_reminder` (100 a
-  minute). It reuses each person's `launch_mail.sign_key` and skips anyone signed or in `email_optout` at send
+  minute). Its links carry `s=m` (admin label "Reminder email"; scanners inflate visits, so judge it by signatures
+  from `sign_reminder_mail` people after `sent_at`). It reuses each person's `launch_mail.sign_key` and skips anyone signed or in `email_optout` at send
   time. Wording is David's "Signup Reminder" in his Postlaunch doc and he is still editing it: re-read the doc and
   update the file before applying. **David: nothing goes to the list without his explicit sign-off** ("don't send
   to everyone", 12-11). Previews go to his test inbox only.
