@@ -46,7 +46,7 @@
      then the signer's own reason, beside a rust bar. No link on the picture: the space under the reason is left for
      Instagram's own link sticker. storySlides(quote, base) resolves to [slide 1, slide 2] as PNG Blobs; an empty quote
      uses STORY_QUOTE. Preview: tools/story.html?k=2 (and &slide=2, &quote=...). */
-  var QUOTE = window.STORY_QUOTE = "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the statement and add your name!";
   var PAPER_INK = "#171512", PAPER_MUTE = "#5F5A51", RUST = "#C2552F", X0 = 108, X1 = 972;
   window.STORY_QUOTE_MAX = 240;
   window.storySlides = function (quote, base) {
@@ -85,7 +85,7 @@
       var two = slide(got[2], 2, function (c) {
         /* "Our Futures First" in semibold, the rest regular, wrapped as one paragraph */
         var size = 46, lh = 68, y = 482, x = X0, line = [];
-        var words = [["Our", 1], ["Futures", 1], ["First", 1]].concat("is a student-led open letter calling for a safe pace for AI development.".split(" ").map(function (w) { return [w, 0]; }));
+        var words = [["Our", 1], ["Futures", 1], ["First", 1]].concat("is a student-led statement calling for a safe pace for AI development.".split(" ").map(function (w) { return [w, 0]; }));
         function font(b) { c.font = (b ? "600 " : "400 ") + size + "px " + SANS; }
         c.fillStyle = PAPER_INK;
         words.forEach(function (w, i) {

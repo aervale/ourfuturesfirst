@@ -17,9 +17,9 @@
       PRATA = '"Prata", Georgia, serif', CREAM = "#F5F0E4", INK = "#171512", MUTE = "#5F5A51", RUST = "#C2552F", LIGHT = "#F2ECDF",
       LABEL = "#D3993C", LABEL_LIGHT = "#A8731C";
   window.STORY_LABEL = { dark: LABEL, light: LABEL_LIGHT };
-  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the letter and add your name!";
+  var QUOTE = window.STORY_QUOTE = window.STORY_QUOTE || "I signed because I believe students deserve a say in how AI is developed. If you’re concerned too, read the statement and add your name!";
   window.STORY_QUOTE_MAX = window.STORY_QUOTE_MAX || 240;
-  var WHAT = "Our Futures First is a student-led open letter calling for a safe pace for AI development.";
+  var WHAT = "Our Futures First is a student-led statement calling for a safe pace for AI development.";
 
   /* David, 2026-12-09 (letter release): the window offers one story, "The letter" (SET).
      The five stories offered before (PRE_SET) are still drawn by id and can be offered again by adding them to SET. */
@@ -33,7 +33,7 @@
     { id: "map-blue", name: "Map, blue", file: "story-map-blue.jpg", slides: 2, alt: "Students everywhere are adding their voice. A star for every university that has signed." }
   ];
 
-  var L_ALT = "Sign our student open letter. Students from 100+ universities helped to shape this letter: Unconstrained powerful AI casts a shadow on our future by threatening catastrophe and human disempowerment.";
+  var L_ALT = "Sign our student statement. Students from 100+ universities helped to shape this statement: Unconstrained powerful AI casts a shadow on our future by threatening catastrophe and human disempowerment.";
   /* file: the picture a tile shows before its story is drawn. wash: how the ground is made (see letterGround). */
   var LETTER_SET = [
     { id: "letter-paper", name: "Paper" },
@@ -142,7 +142,7 @@
       nextTag(c, dark ? LIGHT : "#3E3A33");
       var B = ground(b[1], 54, dark ? 5000 : 3500, dark ? 620 : 520), d = B[1]; header(d, 2);
       d.fillStyle = ink; d.font = "700 56px " + SANS; d.fillText("Our Futures First", X0, 480); var w0 = d.measureText("Our Futures First ").width; d.font = "500 56px " + SANS;
-      var L = wrap(d, "is a student-led open letter calling for a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
+      var L = wrap(d, "is a student-led statement calling for a safe pace for AI development.", X1 - X0 - w0); d.fillText(L[0], X0 + w0, 480);
       var y = lines(d, wrap(d, L.slice(1).join(" "), X1 - X0), X0, 562, 82);
       var f = fit(d, quote, "500 #px " + SANS, X1 - X0 - 40, 1360 - y - 80, 1.45, 60, 34); d.fillStyle = soft; var top = y + 80 + f.s, lh = Math.round(f.s * 1.45);
       lines(d, f.lines, X0 + 40, top, lh); d.fillStyle = bar; d.fillRect(X0, top - f.s * .9, 8, (f.lines.length - 1) * lh + f.s * 1.2);
@@ -392,8 +392,8 @@
       function block(c, f, y0, y1) { var lh = f.s * 1.16, y = y0 + (y1 - y0 - f.h) / 2 + f.s * .82; c.fillStyle = L_INK; c.font = "400 " + f.s + "px " + HEAD;
         f.paras.forEach(function (L) { y = centre(c, L, y, lh) + f.s * .55; }); }
       /* slide 1: star, label, map, the sentence; the map and sentence share the room left so they sit in the middle */
-      A = page(); c = A[1]; var topEnd = letterLabel(c, "SIGN OUR STUDENT OPEN LETTER", 185, false), sc = .9 * 980 / 945, mh = 604 * sc, S = 72, fl = factLines(c, S, LX1 - LX0), fh = fl.lines.length * S * 1.26,
-          QM = 100, LD = 54, LDT = ["Students from {100+} universities", "helped to shape this letter:"], LDH = LDT.length * LD * 1.34, room = (1735 - topEnd - mh - 70 - LDH - 64 - fh) / 2, mt = topEnd + room;
+      A = page(); c = A[1]; var topEnd = letterLabel(c, "SIGN OUR STUDENT STATEMENT", 185, false), sc = .9 * 980 / 945, mh = 604 * sc, S = 72, fl = factLines(c, S, LX1 - LX0), fh = fl.lines.length * S * 1.26,
+          QM = 100, LD = 54, LDT = ["Students from {100+} universities", "helped to shape this statement:"], LDH = LDT.length * LD * 1.34, room = (1735 - topEnd - mh - 70 - LDH - 64 - fh) / 2, mt = topEnd + room;
       if (board && board.land) { c.save(); c.setTransform(sc, 0, 0, sc, (W - 945 * sc) / 2 - 16 * sc, mt - 8 * sc); c.lineJoin = "round"; c.lineWidth = 1;
         var land = new Path2D(board.land); c.fillStyle = "rgba(23,23,26,.04)"; c.fill(land); c.strokeStyle = "rgba(23,23,26,.22)"; c.stroke(land);
         if (board.edge) { c.strokeStyle = "rgba(23,23,26,.11)"; c.stroke(new Path2D(board.edge)); }
@@ -414,7 +414,7 @@
       /* slide 2: the first paragraph and the link line (two slides), or the whole letter (three) */
       /* April, 2026-12-09: slide 2 is the demand on the site's blue: white label, a gold quote mark above and below,
          the first sentence large and the rest smaller. With two slides it also carries the link line, so it is set smaller. */
-      A = canvas(L_BLUE); c = A[1]; topEnd = letterLabel(c, "SIGN OUR STUDENT OPEN LETTER", 185, false, "#FFFFFF");
+      A = canvas(L_BLUE); c = A[1]; topEnd = letterLabel(c, "SIGN OUR STUDENT STATEMENT", 185, false, "#FFFFFF");
       (function () { var bottom = n === 3 ? 1735 : 1335, big = n === 3 ? 104 : 92, small = n === 3 ? 66 : 58, q = 190, w = 900, gap = 54, L1, L2, h, yy;
         for (;;) { c.font = "600 " + big + "px " + HEAD; L1 = even(c, L_D1, w); c.font = "500 " + small + "px " + HEAD; L2 = even(c, L_D2, w);
           h = q * .55 + L1.length * big * 1.1 + gap + L2.length * small * 1.2 + q * .55 + 40; if (h <= bottom - topEnd - 60 || big <= 60) break; big -= 2; small -= 1; }

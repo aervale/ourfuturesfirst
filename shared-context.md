@@ -1154,3 +1154,11 @@ that makes it true.
   list any more); the Discord sentence starts "Join our Discord to talk with others from your university, ..."; the count
   line reads "N people from X are already in, and N in total." The About page's Discord card keeps its own sentence.
   Also 12-11 David: the small line under the heading ("Meet the students behind the letter.") is removed.
+- 2026-12-11 David ("statement" instead of "letter", pushed on his word): the page's wording says "statement" wherever it
+  said "letter" or "open letter": title and description tags, the "Statement" tab, the headline ("signing a statement
+  for safer AI"), "Sign the statement" on every button and prompt, About, Privacy, the faculty text, the share messages,
+  and the story slides drawn in `assets/story-set.js` / `story.js` ("SIGN OUR STUDENT STATEMENT"). Names in the code and
+  the links are unchanged (`#letter`, `#draft`, `sign_letter`, `signups.letter`, the `letter` switch), so old links work.
+  NOT changed yet, still "letter": `og.png` and the preview text in `functions/_middleware.js`, `poster-letter.webp`
+  (the words are in the picture), the older story designs that are not offered, the emails sent from the database
+  and the pasted Supabase templates, the Discord bot and server text, admin.html and tools/.
