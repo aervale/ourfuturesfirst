@@ -28,9 +28,9 @@ declare
   -- counts opened copies without saying whose (mail_opens); left out when no code is given
   px text := case when p_open is null then '' else '<img src="https://pexnchjiphwyftvhykih.supabase.co/functions/v1/mail-open?t=' || p_open || '" width="1" height="1" alt="" style="display:block;border:0;width:1px;height:1px;">' end;
   pre text := 'Sign with one click.';
-  p1 text := 'Thank you for expressing interest in our letter early and helping shape it. We’ve since decided to publish a short statement instead of an open letter, and we haven’t recorded your signature yet:';
+  p1 text := 'Thank you for expressing interest in our letter early and helping shape it. We’ve since decided to publish a short statement in place of an open letter, and we don’t have your signature yet:';
   btn text := 'Sign the statement';
-  p3 text := 'Over 1000 students from 120 universities signed in the first 24 hours after release. We want your voice too! You can read the statement in full at';
+  p3 text := 'Over 1000 students from 120 universities signed in the first 24 hours after release. We want YOUR voice too! You can read the statement in full at';
   p4 text := 'Thank you for being part of this from the start!';
   p5 text := 'The Our Futures First team';
   foot text := 'You got this email because you previously signed up at ourfuturesfirst.org.';
