@@ -1147,7 +1147,7 @@ that makes it true.
   12-11). Fix prepared: migration `20261211050000_all_names.sql` (read-only `all_names()`, every public name, same shape
   as board()'s `people`; APPLIED TO LIVE 2026-12-11 04:51 UTC by name `all_names`, on David's go-ahead) and the page asks for it once when someone
   searches or clicks a university (kept 5 minutes; falls back to the newest 500 if the call fails, so the page is safe to
-  ship before the migration). The count line says "Newest shown; search to find anyone." Pitfall: do not lift the 500
+  ship before the migration). The count line said "Newest shown; search to find anyone." until David had it removed (2026-12-11); it is just "N public names" again. Pitfall: do not lift the 500
   cap inside `board()` itself, every visitor reloads it every 30 seconds.
 - 2026-12-11 David ("Join the community" box, wording from the Front Page tab of his Postlaunch doc): the thank-you under the
   ticked organizer box is "Thank you. Please join our Discord for communications." (no link to the organizer

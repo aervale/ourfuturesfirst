@@ -2439,7 +2439,7 @@ function renderWidget(){
   /* private names can't be searched by name, but they still count toward a university you search for */
   var anon=0;B.unis.forEach(function(x){if(!q||x.name.toLowerCase().indexOf(q)>-1)anon+=x.n-(x.named||0);});
   var shown=q?rows.length:Math.max(B.named||0,rows.length);
-  $("pubNote").textContent=num(shown)+(shown===1?" public name":" public names")+(q&&rows.length>200?", first 200 shown":!q&&shown>Math.min(rows.length,200)?". Newest shown; search to find anyone.":"");
+  $("pubNote").textContent=num(shown)+(shown===1?" public name":" public names")+(q&&rows.length>200?", first 200 shown":"");
   $("anonNote").textContent=anon>0?"Plus "+num(anon)+(anon===1?" person who":" people who")+" kept their name private.":"";
 
   /* rebuild the ranking only when it changes, so the bars don't replay on every keystroke */
