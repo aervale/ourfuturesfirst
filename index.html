@@ -150,6 +150,7 @@ body:not(.launched) .postlaunch,body.launched .prelaunch{display:none!important}
 @media (max-width:560px){.sigdesc{font-size:.9375rem}}
 /* until the database has answered, nothing invites this person to sign up */
 body.sigwait #btnVoice,body.sigwait .signcue,body.sigwait .signrow{visibility:hidden}
+#cap:not(:empty){margin-top:12px} /* the bot check, when it has something to show (it moves into whichever window is open) */
 /* before the release nobody sees the letter's wording: its section is hidden until the "launch" switch turns on */
 body:not(.launched) #letter{display:none}
 body:not(.launched) .sigview,body.inttab .sigview,body.launched:not(.inttab) .bhead>h1:not(.sigtitle),body.launched #letter{display:none}
@@ -2126,7 +2127,17 @@ var CFG=window.OFF_CONFIG||{};
    A sign-in link from an email still works as normal. */
 var PV="";try{PV=localStorage.getItem("off_preview")||"";if(/[?&]token_hash=/.test(location.search))PV="";}catch(x){}
 var PREVIEW=PV==="1"||PV==="sample",PLIVE=PV==="live";
-var sb=!PREVIEW&&CFG.url&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
+/* No request to the backend may wait for ever (2026-12-11): when the database is busy (the minutes after a bulk email,
+   when mail scanners open hundreds of pages at once) an answer took 15 to 29 seconds, and with no limit a button that
+   was waiting for one stayed grey for good. After 30 seconds the request is dropped and counts as a failed one, so
+   the message beside the button shows and the button works again. */
+var TMO=30000;
+function tfetch(url,o){if(!window.AbortController)return fetch(url,o);o=o||{};var c=new AbortController(),t=setTimeout(function(){c.abort();},TMO);
+  if(o.signal){if(o.signal.aborted)c.abort();else o.signal.addEventListener("abort",function(){c.abort();});}
+  var q=Object.assign({},o);q.signal=c.signal;
+  return fetch(url,q).then(function(r){clearTimeout(t);return r;},function(e){clearTimeout(t);throw e;});}
+function later(ms){return new Promise(function(res){setTimeout(res,ms);});}
+var sb=!PREVIEW&&CFG.url&&window.supabase?window.supabase.createClient(CFG.url,CFG.key,{global:{fetch:tfetch}}):null;
 var EMPTY={total:0,named:0,unis:[],people:[],answers:{}};
 var EARLY=717; /* confirmed sign-ups before the release (2026-12-09 20:11 UTC), as in the About text */
 /* show3: the parts an admin switches on or off. Without a backend everything shows; in the admin preview the page follows the
@@ -2748,24 +2759,44 @@ function signed(){return !!S.token;}
 function launched(){return !!S.show3.launch;}
 function needSign(){return launched()&&signed()&&!!S.verified&&!S.signedLetter&&S.live;}
 function countedLine(){var at=S.mine?" for "+S.mine.name:"";return launched()?"Your signature is counted"+at+".":"You're counted"+at+".";}
-function signNow(){var b=$("btnVoice");if(S.signing)return;S.signing=true;b.disabled=true;
-  sb.rpc("sign_letter",{p_token:S.token}).then(function(r){S.signing=false;b.disabled=false;var d=r.data||{};
-    if(r.error||!d.entry){var n=$("signinNote");n.textContent="That didn't go through. Check your connection and press the button again.";n.hidden=false;return;}
-    $("signinNote").hidden=true;if(!letterTab())location.hash="#statement"; /* signed from the Interest tab: the signature is written on the Letter tab */applyEntry(d.entry);loadBoard();setTimeout(signMoment,200);},function(){S.signing=false;b.disabled=false;});}
+/* a signature that got no answer (connection dropped, database busy) is sent once more after a moment: signing twice
+   is harmless, the second one changes nothing */
+function twice(ask){return ask().then(function(r){return r.error?later(1500).then(ask):r;},function(){return later(1500).then(ask);});}
+function signNow(){var b=$("btnVoice"),t=$("voiceText"),n=$("signinNote");if(S.signing)return;S.signing=true;b.disabled=true;t.textContent="Signing\u2026";n.hidden=true;
+  function end(){S.signing=false;b.disabled=false;paintVoice();}
+  function no(){end();n.textContent="That didn't go through. Check your connection and press the button again.";n.hidden=false;}
+  twice(function(){return sb.rpc("sign_letter",{p_token:S.token});}).then(function(r){var d=r.data||{};
+    if(r.error||!d.entry){no();return;}
+    end();n.hidden=true;if(!letterTab())location.hash="#statement"; /* signed from the Interest tab: the signature is written on the Letter tab */applyEntry(d.entry);loadBoard();setTimeout(signMoment,200);},no);}
 /* the moment of signing, for someone arriving from the launch email: the letter fades in under "Put our futures first.", their
    name is written in gold with a point of light for the pen, a line is drawn under it, and the ink lifts off as gold dust
    that flies to their university's star; the star lights and the signature count ticks up as it lands. */
 /* shown at once when the page opens from the email link, before the database has answered */
 function sigPrep(){S.show3.launch=true;document.body.classList.add("launched","fromemail","sigwait");fillLetter();}
-function sigUndo(){document.body.classList.remove("fromemail","sigwait");$("sigSign").hidden=true;var b=$("sigTap");if(b)b.remove();}
+function sigUndo(){document.body.classList.remove("fromemail","sigwait");$("sigSign").hidden=true;sigTapOff();}
+function sigTapOff(){["sigTap","sigTapNote"].forEach(function(id){var e=$(id);if(e)e.remove();});}
 /* University mail scanners open every link in a real browser and run the page, so opening the link alone must not sign.
    Measured 2026-12-09 with a probe page: Microsoft's scanner fired a trusted mousemove and pointermove within half a
    second on 3 of 3 emails (and ran timers early), but never a click, tap or key. David's choice: the page opens with
    the person's details in place and a "Sign the statement" button; only pressing that button sends the signature. */
 function sigPerson(){return new Promise(function(done){var b=document.createElement("button");b.type="button";b.id="sigTap";b.className="bigvoice";b.textContent="Sign the statement";
     b.style.cssText="position:fixed;left:50%;bottom:28px;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:max-content;max-width:88vw;min-height:56px;box-shadow:0 8px 28px rgba(0,0,0,.35)";
-    b.addEventListener("click",function(e){if(e.isTrusted===false)return;b.remove();done();});
+    /* pressed: the button stays where it is and says so (it used to vanish, leaving nothing to see while the database answered) */
+    b.addEventListener("click",function h(e){if(e.isTrusted===false)return;b.removeEventListener("click",h);b.disabled=true;b.textContent="Signing\u2026";done();});
     if(document.body)document.body.appendChild(b);else document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(b);});});}
+/* The signature from the email link. No answer (connection, busy database): it is tried once more, and if that fails
+   too the button comes back with a line above it, to press again. Only an answer from the database that the link is
+   no good ends it. (Before 2026-12-11 a dropped connection removed the button and said nothing, and a busy database
+   was reported as "That link didn't work".) */
+function signByKey(key){
+  return twice(function(){return sb.rpc("sign_with_key",{p_key:key});}).then(function(m){if(!m.error)return m;
+    return new Promise(function(res){var b=$("sigTap"),n=$("sigTapNote");if(!b){res(m);return;}
+      if(!n){n=document.createElement("p");n.id="sigTapNote";n.setAttribute("role","alert");
+        n.style.cssText="position:fixed;left:50%;bottom:98px;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:max-content;max-width:88vw;margin:0;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--pop);color:var(--ink);font-size:14px;line-height:1.4;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.25)";
+        document.body.appendChild(n);}
+      n.textContent="That didn't go through. Check your connection and press the button again.";n.hidden=false;b.disabled=false;b.textContent="Sign the statement";
+      b.addEventListener("click",function h(e){if(e.isTrusted===false)return;b.removeEventListener("click",h);n.hidden=true;b.disabled=true;b.textContent="Signing\u2026";res(signByKey(key));});});},
+  function(){return {error:{message:"x"}};});}
 function fillLetter(){if(!$("sigLetter").firstChild)$("sigLetter").innerHTML=document.querySelector("#letter .draft").innerHTML;}
 /* after launch the big button, the "Already signed up?" row and its note sit under the letter at the top; before, where they always were */
 var voiceHome=null;
@@ -2885,7 +2916,7 @@ function reveal(){var d=$("signDlg"),card=$("after").getBoundingClientRect(),sub
   var nm=S.mine&&S.mine.name;if(nm&&DOTS[nm])setTimeout(function(){DOTS[nm](true);setTimeout(function(){DOTS[nm](false);},1800);},900);}
 var helpHome=$("afterHelp").parentNode,helpNext=$("afterHelp").nextSibling;
 function paintVoice(){placeVoice();var on=signed(),sign=needSign(),inline=on&&!!S.verified&&!S.reveal&&!sign;
-  $("voiceText").textContent=sign?"Sign the statement":!on?(launched()?"Sign the statement":"I'm interested"):"Confirm your email";
+  if(!S.signing)$("voiceText").textContent=sign?"Sign the statement":!on?(launched()?"Sign the statement":"I'm interested"):"Confirm your email";
   $("signHead").textContent=launched()?"Sign the statement":"Add your voice";if(!S.thanking){var hh=launched()?"You signed":"You're in";if($("helpHead").textContent!==hh)$("helpHead").textContent=hh;}$("signCueText").textContent=launched()?"Sign the statement":"Express your interest";paintComment();
   document.querySelector(".signtop").hidden=on;
   /* confirmed: the big button gives way to "Help it reach your campus" on the page itself */
@@ -2974,11 +3005,8 @@ $("inDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=
    (signin_with_code). The answer is the same whether or not the address has a sign-up. */
 function sendSignin(email){var m=$("inPinBox").hidden?$("inMsg"):$("inPinMsg");
   IN.busy=true;$("inSend").disabled=true;m.classList.remove("bad");m.textContent="Sending";
-  captcha().then(function(cap){
-    return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({signin:true,email:email,captcha:cap})})
-      .then(function(res){return res.json().catch(function(){return {error:"send"};});});
-  }).then(function(d){IN.busy=false;$("inSend").disabled=false;var err=(d&&d.error)||"";
-      if(err){m.classList.add("bad");m.textContent=err==="slow_down"?"You just asked for a code. Wait a minute and try again.":"That didn't send. Check your connection and try again.";return;}
+  captcha().then(function(cap){return postCode({signin:true,email:email},cap);}).then(function(d){IN.busy=false;$("inSend").disabled=false;var err=(d&&d.error)||"";
+      if(err){m.classList.add("bad");m.textContent=err==="slow_down"?"You just asked for a code. Wait a minute and try again.":err==="captcha"?CAPFAIL:"That didn't send. Check your connection and try again.";return;}
       var again=!$("inPinBox").hidden;IN.email=email;
       $("inHead").textContent="Check your email";
       $("inSub").textContent="If "+email+(launched()?" has signed":" has a sign-up")+", a 6-digit code is on its way from contact@ourfuturesfirst.org. It can take a couple of minutes, and university mail filters sometimes put it in Junk.";
@@ -3052,7 +3080,7 @@ function paintResend(){
 $("btnResend").addEventListener("click",function(){var m=$("resendMsg");if(S.sending)return;
   function done(err){S.sending=false;
     m.classList.toggle("bad",!!err);
-    if(err)m.textContent=/rate|security|too many|429|slow_down/i.test(err)?"Too many emails to this address for now. Try again in a few minutes.":"That didn't send. Check your connection and try again.";
+    if(err)m.textContent=/rate|security|too many|429|slow_down/i.test(err)?"Too many emails to this address for now. Try again in a few minutes.":/captcha/.test(err)?CAPFAIL:"That didn't send. Check your connection and try again.";
     else{S.sentAt=Date.now();$("inCode").value="";m.textContent="A new code went to "+S.email+" at "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+". It can take up to two minutes.";
       var w=$("waitNote").querySelector(".waitbar");w.parentNode.replaceChild(w.cloneNode(),w);}
     paintResend();}
@@ -3120,20 +3148,55 @@ var FIRST=null;try{FIRST=JSON.parse(localStorage.getItem("off_src")||"null");
   setTimeout(send,2500);
   fetch("/geo").then(function(r){return r.ok?r.json():null;}).then(function(g){if(g){args.p_region=g.region||"";args.p_city=g.city||"";if(g.lat!=null&&g.lon!=null){args.p_lat=g.lat;args.p_lon=g.lon;}}send();},send);})();
 /* spam check: a Cloudflare Turnstile token goes with every request for an emailed link */
-var capId=null,capWait=null;
+/* The bot check (Cloudflare Turnstile). It usually answers by itself; now and then it asks the person to tick a box.
+   Fixed 2026-12-11, each of which left "Sending" on screen for good:
+   - the box was only ever drawn inside the signing window, so in the Sign in and Endorse windows nobody could see it.
+     It is now moved into whichever window is open before the check starts, and scrolled into view when it asks;
+   - a check that never answered was waited for without end. It now gives up after 25 seconds (2 minutes once it has
+     asked for a tick), and the caller shows "try again";
+   - a second check started while one was pending left the first waiting for ever. The first is now told it is over;
+   - if Cloudflare's script had not loaded yet (slow network) the code was asked for without an answer and refused.
+     The page now waits up to 8 seconds for the script first.
+   captcha() gives the answer, or nothing when there is none: never ask send-code without one (it refuses). */
+var capId=null,capWait=null,capAsk=null,capHome=null;
+function capPlace(){var c=$("cap");if(!capHome)capHome={p:c.parentNode,next:c.nextSibling};
+  var to=$("inDlg").open?$("inDlg"):$("supDlg").open?$("supDlg"):null;
+  if(to?c.parentNode===to:c.parentNode===capHome.p)return;
+  /* a drawn check does not survive being moved: take it down and draw it again in its new place */
+  if(capId!==null){try{turnstile.remove(capId);}catch(x){}capId=null;}clear(c);
+  if(to)to.appendChild(c);else capHome.p.insertBefore(c,capHome.next);}
+function capReady(){return new Promise(function(res){var t0=Date.now();(function w(){if(window.turnstile)res(true);else if(Date.now()-t0>8000)res(false);else setTimeout(w,200);})();});}
 function captcha(){
-  if(!CFG.turnstile||!window.turnstile)return Promise.resolve();
-  return new Promise(function(res){
-    function done(t){if(capWait){var f=capWait;capWait=null;f(t);}}
-    capWait=res;
-    if(capId===null)capId=turnstile.render("#cap",{sitekey:CFG.turnstile,theme:"dark",appearance:"interaction-only",callback:done,"error-callback":function(){done();}});
-    else turnstile.reset(capId);
+  if(!CFG.turnstile)return Promise.resolve();
+  if(capWait)capWait(); /* an earlier check nobody is waiting on any more */
+  return capReady().then(function(ok){if(!ok)return;
+    if(capWait)capWait();
+    return new Promise(function(res){var over=false,t=0;
+      function done(tok){if(over)return;over=true;clearTimeout(t);if(capWait===done){capWait=null;capAsk=null;}res(typeof tok==="string"&&tok?tok:undefined);}
+      function wait(ms){clearTimeout(t);t=setTimeout(done,ms);}
+      capWait=done;capAsk=function(){wait(120000);try{$("cap").scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});}catch(x){}};
+      wait(25000);
+      try{capPlace();
+        if(capId===null)capId=turnstile.render("#cap",{sitekey:CFG.turnstile,theme:"dark",appearance:"interaction-only",
+          callback:function(tok){if(capWait)capWait(tok);},"error-callback":function(){if(capWait)capWait();return true;},
+          "timeout-callback":function(){if(capWait)capWait();},"unsupported-callback":function(){if(capWait)capWait();},
+          "before-interactive-callback":function(){if(capAsk)capAsk();}});
+        else turnstile.reset(capId);
+      }catch(x){done();}
+    });
   });
 }
+var CAPFAIL="The check that you're not a bot didn't go through. Please try again.";
+/* asks send-code for a code email, with a bot-check answer; without one there is nothing to ask */
+function postCode(body,cap){if(CFG.turnstile&&!cap)return Promise.resolve({error:"captcha"});body.captcha=cap;
+  return tfetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify(body)})
+    .then(function(res){return res.json().catch(function(){return {error:"send"};});});}
 /* the bot check is started early, when someone reaches the last question, so it is usually done by the time they
    press the button; its answer is good for five minutes and can be used once */
 var capEarly=null,capAt=0;
 function warmCaptcha(){if(capEarly||S.submitted||!CFG.turnstile||!window.turnstile)return;capAt=Date.now();capEarly=captcha();}
+/* the early answer if it is fresh and there is one, otherwise a new check */
+function capFresh(){var early=capEarly&&Date.now()-capAt<280000?capEarly:null;capEarly=null;return early?early.then(function(t){return t||captcha();}):captcha();}
 /* test addresses (0@david.test to 999@april.test) have no mail server: their link is made and sent by the test-link
    function to the test inbox instead of by Supabase's own email sign-in */
 var TESTMAIL=/^(0|[1-9][0-9]{0,2})@(david|april)\.test$/i;
@@ -3143,16 +3206,12 @@ function testLink(email,signin){return fetch(CFG.url+"/functions/v1/test-link",{
    before the database makes a six-digit code and sends it straight to Resend (send_confirm_code), like the Discord
    code. A bot-check answer made early (on the form's last question) is used if it is still fresh. */
 function sendCode(token){
-  var early=capEarly&&Date.now()-capAt<280000?capEarly:null;capEarly=null;
-  return (early||captcha()).then(function(cap){
-    return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({token:token,captcha:cap})})
-      .then(function(res){return res.json().catch(function(){return {error:"send"};});});
-  }).then(function(d){
+  return capFresh().then(function(cap){return postCode({token:token},cap);}).then(function(d){
     var err=(d&&d.error)||"";
     if(CFG.dev&&!err)sb.rpc("dev_last_code",{p_token:token}).then(function(d){if(d.data){var m=$("codeMsg");m.classList.remove("bad");m.textContent="Local test mode: your code is "+d.data+".";}});
     return {error:err?{message:err}:null};});}
-function sendLink(email){if(TESTMAIL.test(email))return testLink(email,false);var early=capEarly&&Date.now()-capAt<280000?capEarly:null;capEarly=null;
-  return (early||captcha()).then(function(t){return sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});});}
+function sendLink(email){if(TESTMAIL.test(email))return testLink(email,false);
+  return capFresh().then(function(t){return sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.href.split(/[?#]/)[0],captchaToken:t}});});}
 /* the question appears below the card's last line: bring it into view and onto its button, so it can't be missed */
 function askRemove(text){var r=$("removeRow");r.firstChild.textContent=text;r.hidden=false;
   r.scrollIntoView({block:"center",behavior:CALM?"auto":"smooth"});$("btnRemoveYes").focus({preventScroll:true});}
@@ -3451,8 +3510,8 @@ function save(row){
        the mail server first made "Count me in" sit for several seconds. If sending fails, the card says so and
        "Send it again" is ready at once. */
     S.sending=true;
-    sendCode(r.data.token).then(function(o){return o.error;},function(x){return x||"mail";}).then(function(err){
-      S.sending=false;if(err){S.sentAt=0;$("resendMsg").classList.add("bad");$("resendMsg").textContent="Your answers are saved, but we couldn't send the email. Press Send it again.";}
+    sendCode(r.data.token).then(function(o){return o.error&&(o.error.message||"mail");},function(x){return x||"mail";}).then(function(err){
+      S.sending=false;if(err){S.sentAt=0;$("resendMsg").classList.add("bad");$("resendMsg").textContent=/captcha/.test(err)?"Your answers are saved, but the check that you're not a bot didn't go through, so no email went out. Press Send it again.":"Your answers are saved, but we couldn't send the email. Press Send it again.";}
       paintResend();});
     return r.data;
   });
@@ -3476,8 +3535,8 @@ $("form").addEventListener("submit",function(e){
   if(knowBad.length){fail("This doesn't look like an email address: "+knowBad[0],$("inKnow"));return;}
   /* in the admin preview the address can be changed on an existing sign-up, and is checked the way a new one would be */
   if(PREVIEW&&S.submitted){var pu=uniFromEmail(email);if(!pu){fail(NOTUS,$("inEmail"));return;}S.email=email;S.mine=pu;}
-  S.saving=true;updateBtn();$("err").textContent="";
-  function idle(){S.saving=false;updateBtn();}
+  S.saving=true;updateBtn();$("err").textContent="";b.textContent=S.submitted?"Saving\u2026":launched()?"Signing\u2026":"Sending\u2026";
+  function idle(){S.saving=false;if(/\u2026$/.test(b.textContent))b.textContent=S.submitted?"Save changes":launched()?"Sign the statement":"Count me in";updateBtn();}
   if(S.submitted){
     patch(row).then(function(){b.textContent="Saved";flash(b);renderAll();setTimeout(function(){S.editing=false;idle();renderAfter();toTop();},900);},
       function(){idle();fail(FAIL.save);});
@@ -3662,8 +3721,7 @@ var SUPERR={name:"Please enter your first and last name.",title:"Please enter yo
 function supFail(el,code){el.classList.add("bad");el.textContent=SUPERR[code]||"That didn't go through. Check your connection and try again.";}
 /* the code goes through the same bot check as sign-up codes (send-code, with support: true) */
 function sendSupportCode(){
-  return captcha().then(function(cap){return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({token:SUP.token,captcha:cap,support:true})})
-    .then(function(res){return res.json().catch(function(){return {error:"send"};});});});}
+  return captcha().then(function(cap){return postCode({token:SUP.token,support:true},cap);});}
 $("btnSupport").addEventListener("click",openSupport);
 $("supX").addEventListener("click",closeSupport);
 $("supClose").addEventListener("click",closeSupport);
@@ -3815,10 +3873,22 @@ function boardFailed(){
   if(boardFresh)return; /* real numbers are showing; the 30-second refresh asks again */
   if(!S.remote.total){var old=keptBoard();if(old){S.remote=old;try{renderAll();}catch(x){S.remote=EMPTY;renderAll();}}}
   setTimeout(loadBoard,Math.min(30000,3000*Math.pow(2,boardTries++))*(0.7+Math.random()*0.6));}
-function loadBoard(){return sb.rpc("board").then(function(r){
-  if(r.error||!r.data){boardFailed();return;}
-  boardFresh=true;boardTries=0;S.remote=r.data;renderAll();
-  try{localStorage.setItem(BOARD_KEY,JSON.stringify(r.data));}catch(x){}},boardFailed);}
+/* one request for the counts at a time (2026-12-11): the 30-second refresh used to ask again while the last answer was
+   still on its way, so a slow database got more and more requests from every open page. A call made meanwhile (after
+   signing, say, which needs numbers newer than the request already out) is run once that one is back. */
+var boardBusy=null,boardAgain=false;
+function loadBoard(){if(boardBusy){boardAgain=true;return boardBusy;}
+  function end(){boardBusy=null;if(boardAgain){boardAgain=false;return loadBoard();}}
+  boardBusy=sb.rpc("board").then(function(r){
+    if(r.error||!r.data){boardFailed();return;}
+    boardFresh=true;boardTries=0;S.remote=r.data;renderAll();
+    try{localStorage.setItem(BOARD_KEY,JSON.stringify(r.data));}catch(x){}},boardFailed).then(end,end);
+  return boardBusy;}
+/* the refresh every 30 seconds. A tab in the background does not ask (it catches up the moment it is looked at again):
+   on 2026-12-11 about 60 open pages, most of them forgotten tabs, made 118,000 board requests in a day. */
+var tickAt=Date.now();
+function tick(){if(document.hidden)return;tickAt=Date.now();if(!boardBusy)loadBoard();refreshReach();loadSwitches();loadRoom();loadRecent();}
+document.addEventListener("visibilitychange",function(){if(S.live&&!PREVIEW&&!document.hidden&&Date.now()-tickAt>30000)tick();});
 buildForm();buildResults();showUni(null,false);route();paintShow();loadMap();
 if(PREVIEW||PLIVE){
   var pn=$("previewNote"),off=mk("button","link","Turn off preview");off.type="button";clear(pn);pn.appendChild(mk("b",null,PLIVE?"Preview with live data.":"Preview with sample data."));
@@ -3840,7 +3910,7 @@ if(PREVIEW){
 }
 else if(!S.live){S.rows=sample();renderAll();}
 else{
-  renderAll();loadBoard();loadSwitches();loadRecent();setInterval(function(){loadBoard();refreshReach();loadSwitches();loadRoom();loadRecent();},30000);
+  renderAll();loadBoard();loadSwitches();loadRecent();setInterval(tick,30000);
   sb.rpc("majors_for",{p_dom:""}).then(function(r){if(!r.error&&r.data&&r.data.length)MAJ.all=r.data;});
   /* arriving from the emailed link signs the visitor in and confirms them; otherwise a saved edit token brings their entry back */
   /* the emailed link points at this site (?token_hash=...&type=email) rather than at Supabase, so mail filters see one domain;
@@ -3874,8 +3944,8 @@ else{
   if(signKey){qs.delete("sign");try{history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);}catch(x){}}
   verified.then(function(){return sb.auth.getSession();}).then(function(r){
     /* from the launch email: the signature is counted now, and the entry that comes back signs this browser in */
-    if(signKey&&!th)return sigP.then(function(){return sb.rpc("sign_with_key",{p_key:signKey});}).then(function(m){var d=m.data||{};
-      if(d.entry){signedNow=true;S.show3.launch=true;return d.entry;}
+    if(signKey&&!th)return sigP.then(function(){return signByKey(signKey);}).then(function(m){var d=m.data||{};
+      if(d.entry){sigTapOff();signedNow=true;S.show3.launch=true;return d.entry;}
       sigUndo();var n=$("signinNote");n.textContent=d.error==="not_yet"?"The statement isn't open for signatures yet. Come back at 3 PM ET on December 9.":"That link didn't work. Press Sign in below and we'll email you a code.";n.hidden=false;
       var t0=null;try{t0=localStorage.getItem("off_token");}catch(x){}return t0?sb.rpc("get_interest",{p_token:t0}).then(function(g){return g.data;}):null;},function(){sigUndo();return null;});
     if(r.data&&r.data.session)return sb.rpc("confirm_signup").then(function(m){return m.data;});

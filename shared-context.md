@@ -641,6 +641,25 @@ that makes it true.
   reached, a returning visitor sees those, not 0, and the page keeps asking (3 s, 6 s, 12 s... up to 30 s). A
   first-time visitor still sees 0 until it answers. **If `board()`'s shape changes, change `BOARD_KEY`'s number in
   `index.html`** so an old copy is never drawn by new code.
+- **Nothing on the page may wait for the backend without a limit** (2026-12-11, David saw the page get stuck).
+  Every request goes through `tfetch` (30 seconds, then it counts as failed; the Supabase client uses it too), so a
+  waiting button always comes back with its message. Keep new `fetch` calls on `tfetch`. A button that is waiting
+  says so ("Signing…", "Saving…"). `sign_letter` and `sign_with_key` are sent once more by themselves after a failed
+  try (`twice`; signing twice changes nothing); other writes are not repeated. The email link's "Sign the statement"
+  button stays on screen while it waits and comes back with a line above it if both tries fail; only an answer from
+  the database (`bad_key`, `not_yet`) is reported as "That link didn't work".
+- **The bot check (`captcha()`) can ask for a tick, and can fail to answer** (2026-12-11). Its box `#cap` lives in the
+  signing window and is moved into the Sign in or Endorse window when one of those is open (`capPlace`); it used to
+  be invisible there, so "Sending" never ended. It gives up after 25 seconds (2 minutes once it has asked for a
+  tick), waits up to 8 seconds for Cloudflare's script, and a new check ends an older pending one. `captcha()` then
+  gives nothing: `postCode` does not call `send-code` without an answer and the message is `CAPFAIL`. All three
+  code emails (sign-up, sign-in, endorse) go through `postCode`.
+- **The 30-second refresh** (`tick`, 2026-12-11) does not run in a background tab (it catches up when the tab is
+  looked at) and never has two `board()` requests out at once (`loadBoard` runs a second call after the first is
+  back). Why: on 2026-12-11 3:15 to 3:19 PM ET, after a reminder email, mail scanners at Microsoft addresses opened
+  the site about 200 times and each open page kept polling; `board()` was called about 800 times a minute, the
+  database ran out of processor time, and every request (signing included) took 15 to 29 seconds. No errors, only
+  waiting. The same pattern as 2026-12-08.
 
 ## Open
 
