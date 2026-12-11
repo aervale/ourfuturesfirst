@@ -1189,3 +1189,7 @@ that makes it true.
   Still "letter": the Dec 8 `reminder_email` (about the release, already sent, left as history), the Discord bot
   (`supabase/functions/discord/messages.json`, `#letter-suggestions`), the Confirm signup template in the Supabase
   dashboard if it is ever used again (sign-ups get a code email now), `tools/`, and names in the code and database.
+- 2026-12-11 David: link card is `og.png?v=10`: the headline breaks as "Sign the student / statement on AI." and the
+  strip ends "and 120+ more universities" (133 on the site that day). Its title (og + twitter, in `index.html` and
+  `functions/_middleware.js`) is "Students at 130+ universities are calling for AI that puts our futures first. Add
+  your name."
