@@ -222,6 +222,15 @@ const tickets = await channel(N.tickets, 0, {
 	permission_overwrites: [deny(guildId, P.SEND | P.PUBLIC_THREADS | P.PRIVATE_THREADS), { ...botHere, allow: String(BigInt(BOT_HERE) | P.PRIVATE_THREADS | P.THREAD_SEND) }]
 });
 
+// Discussion (2026-12-11): topic channels on parts of AI safety, right under Community. Core team only for now, while
+// the channels are being chosen; open it to members by dropping the @everyone rule (members see channels by default).
+const discussion = await channel('Discussion', 4, { permission_overwrites: [deny(guildId, P.VIEW), allow(team.id, P.VIEW), botHere] });
+if (discussion.position !== community.position + 1) {
+	const order = (await discord('GET', `/guilds/${guildId}/channels`)).filter(c => c.type === 4 && c.id !== discussion.id).sort((a, b) => a.position - b.position);
+	order.splice(order.findIndex(c => c.id === community.id) + 1, 0, discussion);
+	await discord('PATCH', `/guilds/${guildId}/channels`, order.map((c, i) => ({ id: c.id, position: i })));
+}
+
 // Campuses: one private channel per university, made by the bot as people arrive.
 // The bot is let in by name: hiding a channel from @everyone hides it from the bot too, and it could then never add to it.
 await channel(N.campuses, 4, { permission_overwrites: [deny(guildId, P.VIEW), botHere] });

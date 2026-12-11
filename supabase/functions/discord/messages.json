@@ -74,7 +74,7 @@
   "teamPin": "**Core team cheat sheet**\n\n- **Admin page:** {site}/admin (sign in with the emailed link).\n- **Join requests** show up in {log} with Approve and Decline. Only approve when you're sure the email is theirs.\n- **AutoMod** blocks links to other Discord servers, mass mentions, spam, slurs and sexual content, and reports each block in {log}. The core team is exempt.\n- **Tickets** open as private threads in {tickets} that only the sender and the core team can see. You'll get pinged when one opens, so answer in the thread.\n- **Slowmode:** {general} 5 seconds, {introductions} 60. Only change it by hand briefly, since the setup script puts it back.\n- **Decisions and why we made them:** shared-context.md in the repo.",
   "inviteBlocked": "Links to other Discord servers aren't allowed here.",
   "tickets": {
-    "intro": "**Have questions or comments?** Press **Open a ticket** and you'll be put in a private thread with the core team.",
+    "intro": "**Have questions, comments, or suggestions?** Press **Open a ticket** and you'll be put in a private thread with the core team.",
     "button": "Open a ticket",
     "title": "Open a ticket",
     "label": "What do you need?",

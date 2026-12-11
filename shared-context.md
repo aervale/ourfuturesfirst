@@ -1197,3 +1197,12 @@ that makes it true.
   the thin border stays. The click-through of 2026-12-10 is taken out: the three slides are fixed (slide 1 in
   front at the left), all the same size, nothing is selected or clickable. The fan still always shows three
   slides (`STORY.fan3`). Preview on localhost first; not pushed until he says.
+- 2026-12-11 David: the Discord has a "Discussion" category (id 1581091854382792895), right under Community, LIVE and
+  empty. Only the core team sees it for now (@everyone denied View, Core team allowed, bot let in), like the Core
+  Team category. Its channels will be parts of AI safety (ai-news, alignment, policy, security, ...); David is
+  picking the names, none are made yet. `discord/setup.mjs` makes the category. Made with a one-off function
+  `discord-discussion-category` (now a 410, safe to delete). Live category names differ from `messages.json`: the
+  team category is "Core Team" and there is a "Voice Channels" category, so a full setup run would make a second
+  "Team" category. Check before running it.
+- 2026-12-11 David: the #tickets message opens "**Have questions, comments, or suggestions?**" (was "questions or
+  comments"). LIVE (the bot's post was edited in place) and in `messages.json` (`tickets.intro`).
