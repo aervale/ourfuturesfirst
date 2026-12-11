@@ -27,9 +27,9 @@ declare
   hi text;
   -- counts opened copies without saying whose (mail_opens); left out when no code is given
   px text := case when p_open is null then '' else '<img src="https://pexnchjiphwyftvhykih.supabase.co/functions/v1/mail-open?t=' || p_open || '" width="1" height="1" alt="" style="display:block;border:0;width:1px;height:1px;">' end;
-  p1 text := 'Thank you for expressing interest in Our Futures First early. We’ve published a statement and we don’t have your signature yet. We want to hear your voice!';
+  p1 text := 'Thank you for expressing interest in Our Futures First early. We published our statement on Wednesday and we don’t have your signature yet. We want to hear your voice!';
   btn text := 'Sign the statement';
-  p3 text := 'Over 1000 students from 120 universities signed in the first 24 hours after release. You can see the full list of names and schools at';
+  p3 text := 'Over 1000 students from 120 universities signed in the first 24 hours after release. You can see the full list of names and universities at';
   p4 text := 'Thank you for being part of this from the start!';
   p5 text := 'The Our Futures First team';
   foot text := 'You got this email because you previously signed up at ourfuturesfirst.org.';
