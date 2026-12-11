@@ -1167,3 +1167,10 @@ that makes it true.
   (`letterTab()`), so links already sent out keep working. The section's id in the page is still `letter`.
 - 2026-12-11 David: the signing window says "For students at U.S. universities." under its heading ("Sign the
   statement"), in the same grey line the faculty window has (`.signtop .muted`), above "Already signed? Sign in".
+- 2026-12-11 David: endorsements are for faculty only, not staff. The line reads "Faculty? Endorse us", the window says
+  "For faculty at U.S. universities. Add your name to the public list of faculty who endorse the students' statement.",
+  the public card's heading is "Faculty", About says "faculty endorsements", and the admin switch and section are
+  "Faculty: endorse the letter" / "Faculty". The code email says "list you with the faculty who endorse the letter"
+  (migration `faculty_only_email`). Nothing in the form stops staff from applying: admins just don't approve them
+  (the admin note says so). Staff who applied before this stay in `supporters`, unapproved; no rows were deleted.
+  The old sign-up role `staff` in `signups` and its labels are untouched.

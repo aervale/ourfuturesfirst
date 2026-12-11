@@ -131,7 +131,7 @@ input:focus{outline:0;background:var(--field-on)}
 .caprow .toggle{padding:2px 0}
 .caphead{color:var(--mute)}
 @media (max-width:620px){.caprow{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px}.caphead{display:none}}
-/* faculty and staff who endorse the letter: one row each, with an Approve button */
+/* faculty who endorse the letter: one row each, with an Approve button */
 .suprow{padding:10px 0;border-top:1px solid var(--line)}
 .suprow:first-child{border-top:0}
 .suprow .small{font-size:.8125rem;margin-top:2px}
@@ -591,7 +591,7 @@ td{overflow-wrap:break-word}
       <button class="toggle" id="swAbout" aria-pressed="false" disabled><i></i>About page</button>
       <button class="toggle" id="swDiscord" aria-pressed="false" disabled><i></i>Discord link</button>
       <button class="toggle" id="swCountdown" aria-pressed="false" disabled><i></i>Countdown to the letter release</button>
-      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty and staff: endorse the letter</button>
+      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty: endorse the letter</button>
       <button class="toggle" id="swFeedback" aria-pressed="false" disabled><i></i>Feedback stage (sharing paused)</button>
       <button class="toggle" id="swLaunch" aria-pressed="false" disabled><i></i>Launch: the letter is released and open for signatures</button>
     </div>
@@ -600,7 +600,7 @@ td{overflow-wrap:break-word}
     <p class="mute pvnote">Both show the switches as they stand above, saved or not. Live data is the real sign-ups, and anything you submit there is real. Sample data is about 1,300 made-up people, and nothing is saved.</p>
   </div>
 
-  <h2>Faculty and staff</h2>
+  <h2>Faculty</h2>
   <div class="card sups">
     <p class="mute" id="supNote" style="margin:0 0 10px;font-size:.875rem"></p>
     <div id="supAdmin"></div>
@@ -1160,16 +1160,16 @@ function setAccepting(dom,on,btn){var m=$("capMsg2");btn.disabled=true;m.textCon
   sb.rpc(C.dev?"dev_admin_set_accepting":"admin_set_accepting",{p_dom:dom,p_accepting:on}).then(function(o){
     if(o.error||!o.data){btn.disabled=false;m.textContent=/not_admin/.test((o.error||{}).message||"")?"Your sign-in has expired. Reload and ask for a new link.":"That didn't save. Try again.";return;}
     CLOSED=o.data;m.textContent="Saved.";render();});}
-/* faculty and staff who endorse the letter: everyone, with their email. An entry is on the public list only
+/* faculty who endorse the letter: everyone, with their email. Faculty only: staff are not approved (David, 2026-12-11). An entry is on the public list only
    after its email is confirmed AND an admin has looked the person up and pressed Approve. */
 var SUPS=null;
 function loadSups(){sb.rpc(C.dev?"dev_admin_supporters":"admin_supporters").then(function(o){SUPS=o.error?null:o.data||[];renderSups();},function(){SUPS=null;renderSups();});}
 function setSupApproved(p,on,btn){btn.disabled=true;sb.rpc(C.dev?"dev_admin_set_supporter_approved":"admin_set_supporter_approved",{p_id:p.id,p_approved:on}).then(function(o){
   if(o.error||!o.data){btn.disabled=false;btn.textContent="Didn't save. Try again";return;}loadSups();},function(){btn.disabled=false;});}
 function renderSups(){var box=$("supAdmin"),note=$("supNote");clear(box);
-  if(!SUPS){note.textContent="Not available yet: the database change for faculty and staff has not been applied.";return;}
+  if(!SUPS){note.textContent="Not available yet: the database change for faculty endorsements has not been applied.";return;}
   var todo=SUPS.filter(function(p){return p.verified_at&&!p.approved_at;}),ok=SUPS.filter(function(p){return p.verified_at&&p.approved_at;}),wait=SUPS.filter(function(p){return !p.verified_at;});
-  note.textContent=num(ok.length)+" on the public list, "+num(todo.length)+" to check"+(wait.length?", "+num(wait.length)+" waiting to enter their code":"")+". Look each person up on their university\u2019s website, make sure the name, title and department match, then approve. The line under the big button and the public list show while \u201CFaculty and staff: endorse the letter\u201D is on.";
+  note.textContent=num(ok.length)+" on the public list, "+num(todo.length)+" to check"+(wait.length?", "+num(wait.length)+" waiting to enter their code":"")+". Look each person up on their university\u2019s website, make sure the name, title and department match, then approve. Faculty only: leave staff unapproved. The line under the big button and the public list show while \u201CFaculty: endorse the letter\u201D is on.";
   function group(label,list,act){if(!list.length)return;box.appendChild(mk("p","lab suph",label));
     list.forEach(function(p){var row=mk("div","suprow"),who=mk("div");
       who.appendChild(mk("b",null,p.name));who.appendChild(mk("span","mute"," "+[p.title,p.department,p.uni].filter(Boolean).join(", ")));

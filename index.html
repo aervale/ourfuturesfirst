@@ -959,7 +959,7 @@ textarea{display:block;min-height:150px;resize:none}
 .list .lead:hover::after,.list .lead:focus::after{opacity:1}
 .list li:nth-last-child(-n+2) .lead::after{top:auto;bottom:calc(100% + 8px)}
 .list .empty,.bars .empty{color:var(--mute)}
-/* faculty and staff who endorse the letter: a card like People and Universities, above them (shown only when there is at least one); the same rows, in two columns on computers */
+/* faculty who endorse the letter: a card like People and Universities, above them (shown only when there is at least one); the same rows, in two columns on computers */
 .supporters.card{border-left:0;padding-left:0;margin-bottom:24px}
 .supporters .lab{margin:14px 0 2px}
 .suplist{max-height:none;overflow:visible;columns:2;column-gap:56px}
@@ -1097,7 +1097,7 @@ dialog.signdlg::backdrop,dialog#sigThanks::backdrop,dialog#story::backdrop,dialo
 .sigshare .linkrow{display:none!important}.sigdone .sigshare{margin-top:80px}
 /* Share beside Copy: the arrow and the word sit apart, on one line */
 #shMore.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#shMore .ic{width:14px;height:14px;flex:none}
-/* "Edit or remove your sign-up" sits closer to the sharing sections and further from Faculty and staff */
+/* "Edit or remove your sign-up" sits closer to the sharing sections and further from Faculty */
 body.launched .helphere .helpmine{margin-top:22px;margin-bottom:48px} /* April, 2026-12-09: a bit further below Share your link (was -4px) */
 .reach{position:relative;width:100%;max-width:none;justify-self:stretch;box-sizing:border-box}.reach .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .reach .r3 b{display:block;font-family:var(--head);font-weight:400;font-size:2.75rem;line-height:1;letter-spacing:-.02em;color:var(--ink)}.reach .r3 b.gold{color:var(--star)}
@@ -1665,10 +1665,10 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
   </section>
   <div class="wrap voice voice2">
     <button type="button" class="bigvoice" id="btnVoice"><span id="voiceText">I'm interested</span></button>
-    <!-- "Already signed up? Sign in" and "Faculty or staff? Endorse us" side by side; they wrap onto two lines on a narrow phone -->
+    <!-- "Already signed up? Sign in" and "Faculty? Endorse us" side by side; they wrap onto two lines on a narrow phone -->
     <div class="signrow">
       <p class="signinline" id="signinLine">Already <span class="prelaunch">signed up</span><span class="postlaunch">signed</span>? <button type="button" class="link" id="btnSignin">Sign in</button></p>
-      <p class="signinline" id="supportLine" hidden>Faculty or staff? <button type="button" class="link" id="btnSupport">Endorse us</button></p>
+      <p class="signinline" id="supportLine" hidden>Faculty? <button type="button" class="link" id="btnSupport">Endorse us</button></p>
     </div>
     <p class="signinnote" id="signinNote" role="status" hidden></p>
     <!-- once the email is confirmed the button gives way to this: "Help it reach your campus" is moved here from the popup -->
@@ -1823,13 +1823,13 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
     </dialog>
 
     <!-- signing in from another browser: we email a link that brings the sign-up back here -->
-    <!-- faculty and staff: endorse the letter (switch "faculty"). Name, title, department and university email
+    <!-- faculty (not staff: David, 2026-12-11): endorse the letter (switch "faculty"). Name, title, department and university email
          (no link asked). The email is confirmed with a six-digit code, then an admin looks them up by hand and approves;
          only then are they on the public list (#supporters). -->
     <dialog class="signdlg mini" id="supDlg" aria-labelledby="supHead">
       <button type="button" class="dx" id="supX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="supHead">Endorse us</h2>
-        <p class="muted" id="supSub">For faculty and staff at U.S. universities. Add your name to the public list of faculty and staff who endorse the students' statement.</p></header>
+        <p class="muted" id="supSub">For faculty at U.S. universities. Add your name to the public list of faculty who endorse the students' statement.</p></header>
       <form id="supForm" class="stack" novalidate>
         <div class="field"><label class="lab" for="supName">Name <span class="req">*</span></label><input type="text" id="supName" autocomplete="name" maxlength="120" required></div>
         <div class="field"><label class="lab" for="supEmail">University email <span class="req">*</span></label><input type="email" id="supEmail" autocomplete="email" maxlength="160" placeholder="you@university.edu" required></div>
@@ -1866,10 +1866,10 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
       </div>
     </dialog>
 
-    <!-- faculty and staff who endorse the letter (switch "faculty"): the same rows as People, two columns on computers. Above People; hidden while nobody is approved.
+    <!-- faculty who endorse the letter (switch "faculty"): the same rows as People, two columns on computers. Above People; hidden while nobody is approved.
          Only entries an admin has checked and approved are here. -->
     <section class="card who supporters" id="supporters" hidden>
-      <h3 class="colh">Faculty and staff</h3>
+      <h3 class="colh">Faculty</h3>
       <p class="lab" id="supCount"></p>
       <ul class="list suplist" id="supList"></ul>
     </section>
@@ -1902,7 +1902,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
     <h2 id="plan">Timeline</h2>
     <p>From Dec 3 until the statement's release, we started building our community <span class="dpv" id="dpv"><a class="dterm" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener" aria-describedby="dpvCard">on Discord</a><span class="qtip dcard" id="dpvCard" role="tooltip" hidden><span class="dchead"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dicoPath"/></svg><b>Our Futures First</b></span><span class="dcnum" id="dpvNum" hidden></span><span class="dctext">Talk to others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><a class="dcjoin" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">Join the server &rarr;</a></span></span> and collected interest and feedback to help shape the statement. During this time, 717 students from 105 universities signed up. You can see their polling responses <a href="#poll">here</a>.</p>
     <p>We officially launched our statement on Dec 9 at 3pm ET, and are actively collecting signatures.</p>
-    <p>In the coming days, we&rsquo;ll work with our community on staff/faculty endorsements, social media engagement, and attracting media coverage from mainstream sources and independent creators. We hope these efforts will further amplify our message and add to public discourse, ultimately contributing to pressure on the U.S. government to take action.</p>
+    <p>In the coming days, we&rsquo;ll work with our community on faculty endorsements, social media engagement, and attracting media coverage from mainstream sources and independent creators. We hope these efforts will further amplify our message and add to public discourse, ultimately contributing to pressure on the U.S. government to take action.</p>
     <p>Later, we hope to continue expanding our network through further coordinated initiatives. The best way to stay up to date and help us coordinate is to join <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">our Discord</a>.</p>
     <h2 id="who">Who are we?</h2>
     <p>Our Futures First was started by a group of students at MIT. Like many of you, we&rsquo;ve watched AI reshape our futures at an extraordinary pace, and we&rsquo;re concerned that the next few years of AI development could prove incredibly dangerous if not handled carefully. We&rsquo;re building a network of students who care about this issue on our <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">Discord server</a>, where we plan to coordinate future events.</p>
@@ -3629,15 +3629,15 @@ function paintCountdown(){var left=RELEASE-Date.now(),on=!!S.show3.countdown&&le
   $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=two(Math.floor(t/3600)%24);$("cdM").textContent=two(Math.floor(t/60)%60);$("cdS").textContent=two(t%60);
   $("cdTopT").textContent=Math.floor(t/86400)+"d "+two(Math.floor(t/3600)%24)+":"+two(Math.floor(t/60)%60)+":"+two(t%60);
   if(!cdTimer)cdTimer=setInterval(paintCountdown,1000);}
-/* ---------- faculty and staff: endorse the letter instead of signing (switch "faculty") ---------- */
+/* ---------- faculty (faculty only, not staff: David, 2026-12-11): endorse the letter instead of signing (switch "faculty") ---------- */
 var SUP={list:null,token:null,busy:false,email:"",done:false};
-function supOn(){return !!S.show3.faculty||launched();} /* after launch faculty and staff can always endorse (David, 2026-12-08) */
+function supOn(){return !!S.show3.faculty||launched();} /* after launch faculty can always endorse (David, 2026-12-08) */
 /* the public list: only people an admin has approved. Preview mode shows made-up ones. */
 function loadSupporters(){if(!supOn()){SUP.list=null;return;}
   if(!S.live){SUP.list={total:3,unis:3,people:[
     {name:"Ruth Okafor",title:"Professor of Computer Science",department:"",uni:"Stanford"},
     {name:"Daniel Weiss",title:"Associate Professor of Philosophy",department:"Department of Philosophy",uni:"MIT"},
-    {name:"Maria Alvarez",title:"Lab Manager",department:"Department of Chemistry",uni:"UC Berkeley"}]};drawSupporters();return;}
+    {name:"Maria Alvarez",title:"Assistant Professor of Chemistry",department:"Department of Chemistry",uni:"UC Berkeley"}]};drawSupporters();return;}
   sb.rpc("supporters_list").then(function(r){if(!r.error){SUP.list=r.data;drawSupporters();}},function(){});}
 function drawSupporters(){var on=supOn(),L=SUP.list,box=$("supporters"),ul=$("supList");
   box.hidden=!(on&&L&&L.total>0);if(box.hidden)return;
@@ -3651,8 +3651,8 @@ function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token; /* not f
 function supStep(step){if(step==="done")SUP.done=true;$("supForm").hidden=step!=="form";$("supCode").hidden=step!=="code";$("supDone").hidden=step!=="done";
   $("supHead").textContent=step==="code"?"Check your email":step==="done"?"Thank you!":"Endorse us";
   $("supSub").textContent=step==="code"?"We sent a 6-digit code to "+SUP.email+" from contact@ourfuturesfirst.org. It can take a minute or two, and university mail filters sometimes put it in Junk."
-    :step==="done"?(SUP.approved?"You're on the list of faculty and staff who endorse the statement.":"Your email is confirmed. We check each endorsement before listing it, usually within a day or two.")
-    :"For faculty and staff at U.S. universities. Add your name to the public list of faculty and staff who endorse the students\' statement.";
+    :step==="done"?(SUP.approved?"You're on the list of faculty who endorse the statement.":"Your email is confirmed. We check each endorsement before listing it, usually within a day or two.")
+    :"For faculty at U.S. universities. Add your name to the public list of faculty who endorse the students\' statement.";
   if(step==="code")setTimeout(function(){$("supCodeIn").focus();},80);}
 function openSupport(){var d=$("supDlg");closeVoice();$("supMsg").textContent="";supStep(SUP.done?"done":SUP.token&&SUP.email?"code":"form");
   if(d.showModal)d.showModal();else d.setAttribute("open","");if(!SUP.token&&!SUP.done)setTimeout(function(){$("supName").focus();},80);}
