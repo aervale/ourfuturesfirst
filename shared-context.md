@@ -640,6 +640,12 @@ that makes it true.
   time. Wording is David's "Signup Reminder" in his Postlaunch doc and he is still editing it: re-read the doc and
   update the file before applying. **David: nothing goes to the list without his explicit sign-off** ("don't send
   to everyone", 12-11). Previews go to his test inbox only.
+- **Open counting for one bulk email, anonymous** (2026-12-11, David chose it over the email service's own
+  tracking, which is per domain and would mark code emails too). LIVE: migration `mail_opens` (table `mail_opens`,
+  `mail_open()`), Edge Function `mail-open` v1 (answers a 1x1 image, no login). A copy's image address ends in a
+  random code stored only in `mail_opens`, never beside the person. Only the not-yet-sent `sign_reminder` email
+  carries it. Rough number: Outlook hides images, scanners load them. Files are on branch
+  `claude/project-thread-vhf8wc`, NOT on `main` yet (also a Privacy page sentence about it, waiting for David).
 - **Mail scanners move the mouse** (measured 2026-12-09 with a temporary probe page, since removed): Microsoft's
   link scanner opened 3 of 3 test emails within 35 seconds in a real 1920x1080 Chrome, fired trusted
   mousemove/pointermove within half a second and ran 40-second timers after 2 seconds, but fired no click,
