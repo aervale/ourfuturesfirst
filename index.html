@@ -888,7 +888,8 @@ textarea{display:block;min-height:150px;resize:none}
 .fan{position:relative;flex:1;min-height:310px} /* bigger now the link preview is gone (April, 2026-12-01) */
 .fan button{position:absolute;left:50%;top:10px;width:150px;aspect-ratio:9/16;margin-left:-75px;padding:0;border:1px solid var(--line2);border-radius:9px;
   background:#0C0C0E center/cover no-repeat;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .3s,border-color .3s}
-.fan.fan.solo{min-height:366px!important}.fan.solo .n2{display:none!important}.fan.fan.solo button,.fan.fan.solo button[aria-pressed="true"],.fan.solo img.fx{border:1px solid rgba(20,20,22,.14)!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.16)!important}.fan.solo button img{border-radius:9px}.fan.fan.solo button,.fan img.fx{width:170px!important;margin-left:-85px!important}
+.fan.fan.solo{min-height:366px!important}.fan.solo .n2{display:none!important}.fan.fan.solo button,.fan.fan.solo button[aria-pressed="true"],.fan.solo img.fx{border:1px solid rgba(20,20,22,.14)!important;border-radius:10px;box-shadow:none!important} /* no shadow behind the slides (David, 2026-12-11); the thin border keeps them apart */
+.fan.solo button img{border-radius:9px}.fan.fan.solo button,.fan img.fx{width:170px!important;margin-left:-85px!important}
 .fan.solo img.fx{pointer-events:auto;cursor:pointer} /* the slides are clicked through (David, 2026-12-10) */
 .fan img.fx{position:absolute;left:50%;top:10px;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line2);border-radius:9px;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 .fan button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}

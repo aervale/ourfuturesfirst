@@ -1193,3 +1193,5 @@ that makes it true.
   strip ends "and 120+ more universities" (133 on the site that day). Its title (og + twitter, in `index.html` and
   `functions/_middleware.js`) is "Students at 130+ universities are calling for AI that puts our futures first. Add
   your name."
+- 2026-12-11 David: no shadow behind the three story slides in "Spread the word" (`.fan.solo`): `box-shadow:none`,
+  the thin border stays. Preview on localhost first; not pushed until he says.
