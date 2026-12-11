@@ -230,6 +230,17 @@ if (discussion.position !== community.position + 1) {
 	order.splice(order.findIndex(c => c.id === community.id) + 1, 0, discussion);
 	await discord('PATCH', `/guilds/${guildId}/channels`, order.map((c, i) => ({ id: c.id, position: i })));
 }
+// Its channels (David's pick, 2026-12-11): plain text channels that take the category's rules, slowmode like #general.
+// Forum channels need a Community server, which this one is not.
+const discussionRules = [deny(guildId, P.VIEW), allow(team.id, P.VIEW), botHere];
+for (const [name, topic] of [
+	['ai-news', 'AI news and things worth reading. Share a link and say why it matters.'],
+	['alignment', 'Technical safety: getting AI systems to do what we actually want.'],
+	['security', 'Cyber, misuse and other ways AI can be turned to harm, and how to defend against them.'],
+	['evals', 'Testing what AI models can do and how they behave.'],
+	['policy', 'Laws, regulation and governance: what governments, companies and universities should do.'],
+	['jobs-and-economy', 'What AI means for work, careers and the economy we\'re graduating into.']
+]) await channel(name, 0, { parent_id: discussion.id, topic, rate_limit_per_user: 5, default_auto_archive_duration: WEEK, permission_overwrites: discussionRules });
 
 // Campuses: one private channel per university, made by the bot as people arrive.
 // The bot is let in by name: hiding a channel from @everyone hides it from the bot too, and it could then never add to it.

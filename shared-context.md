@@ -1206,3 +1206,9 @@ that makes it true.
   "Team" category. Check before running it.
 - 2026-12-11 David: the #tickets message opens "**Have questions, comments, or suggestions?**" (was "questions or
   comments"). LIVE (the bot's post was edited in place) and in `messages.json` (`tickets.intro`).
+- 2026-12-11 David: Discussion has six channels, LIVE, empty, core team only (same rules as the category), in this
+  order: #ai-news, #alignment, #security, #evals, #policy, #jobs-and-economy. Plain text channels, 5 s slowmode,
+  threads stay a week; topics are in `discord/setup.mjs`. Forum channels are not possible: the server is not a
+  Community server (its only feature is AUTO_MODERATION). Open question for David: leave as open chat, make the
+  topic channels thread-only (deny Send, allow threads, like #polls), or turn on Community and remake them as Forums.
+  To open the category to members later, remove the @everyone View deny on the category and on each channel.
