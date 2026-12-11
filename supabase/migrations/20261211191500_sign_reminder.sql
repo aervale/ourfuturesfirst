@@ -27,10 +27,9 @@ declare
   hi text;
   -- counts opened copies without saying whose (mail_opens); left out when no code is given
   px text := case when p_open is null then '' else '<img src="https://pexnchjiphwyftvhykih.supabase.co/functions/v1/mail-open?t=' || p_open || '" width="1" height="1" alt="" style="display:block;border:0;width:1px;height:1px;">' end;
-  pre text := 'Sign with one click.';
-  p1 text := 'Thank you for expressing interest in our letter early and helping shape it. We’ve since decided to publish a short statement in place of an open letter, and we don’t have your signature yet. We want to hear your voice!';
+  p1 text := 'Thank you for expressing interest in Our Futures First early. We’ve published a statement and we don’t have your signature yet. We want to hear your voice!';
   btn text := 'Sign the statement';
-  p3 text := 'Over 1000 students from 120 universities signed in the first 24 hours after release. You can read the statement in full at';
+  p3 text := 'Over 1000 students from 120 universities signed in the first 24 hours after release. You can see the full list of names and schools at';
   p4 text := 'Thank you for being part of this from the start!';
   p5 text := 'The Our Futures First team';
   foot text := 'You got this email because you previously signed up at ourfuturesfirst.org.';
@@ -43,7 +42,6 @@ begin
     'text', hi || E'\n\n' || p1 || E'\n\n' || btn || ': ' || sign || E'\n\n' || p3 || ' ' || home || E'\n\n' || p4 || E'\n\n' || p5 || E'\n\n' || foot,
     'html',
       '<!doctype html><html><head><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet"></head><body style="margin:0;padding:0;background:#F4F3EE;">' ||
-      '<div style="display:none;max-height:0;overflow:hidden;color:#F4F3EE;">' || html_escape(pre) || '</div>' ||
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F3EE;"><tr><td align="center" style="padding:32px 16px;">' ||
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background:#FFFFFF;border-radius:10px;"><tr><td align="center" style="padding:0 24px;"><table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:460px;margin:0 auto;">' ||
       '<tr><td style="padding:28px 0 0 0;' || f || 'font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#C68A26;"><p style="' || pr || '">Our Futures First</p></td></tr>' ||
