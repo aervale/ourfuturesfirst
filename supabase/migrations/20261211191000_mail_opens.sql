@@ -25,5 +25,5 @@ grant execute on function public.mail_open(uuid) to service_role;
 
 -- Read it back:
 --   select kind, count(*) copies, count(first_at) opened,
---          count(*) filter (where first_at > made_at + interval '2 minutes') opened_after_2_min
+--          count(*) filter (where last_at > made_at + interval '2 minutes') opened_after_2_min  -- scanners load it within seconds
 --   from public.mail_opens group by kind;
