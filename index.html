@@ -890,7 +890,7 @@ textarea{display:block;min-height:150px;resize:none}
   background:#0C0C0E center/cover no-repeat;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5);transition:transform .45s var(--ease),box-shadow .3s,border-color .3s}
 .fan.fan.solo{min-height:366px!important}.fan.solo .n2{display:none!important}.fan.fan.solo button,.fan.fan.solo button[aria-pressed="true"],.fan.solo img.fx{border:1px solid rgba(20,20,22,.14)!important;border-radius:10px;box-shadow:none!important} /* no shadow behind the slides (David, 2026-12-11); the thin border keeps them apart */
 .fan.solo button img{border-radius:9px}.fan.fan.solo button,.fan img.fx{width:170px!important;margin-left:-85px!important}
-.fan.solo img.fx{pointer-events:auto;cursor:pointer} /* the slides are clicked through (David, 2026-12-10) */
+.fan.solo button{pointer-events:none;cursor:default} /* the slides are fixed: nothing to click or select (David, 2026-12-11) */
 .fan img.fx{position:absolute;left:50%;top:10px;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line2);border-radius:9px;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 .fan button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
 .fan button:not([aria-pressed="true"]) .n2{display:none}
@@ -3286,19 +3286,15 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
   var m=sl.length;box.classList.toggle("solo",solo&&m>1);box._s0=solo&&m>1?sl[0]:null;
   Array.prototype.slice.call(box.querySelectorAll("img.fx")).forEach(function(x,j){if(!solo||j+1>=m)x.remove();});
   if(!solo||m<2){if(solo)box.firstChild.style.transform="";return;}
-  /* David, 2026-12-10: the fan is clicked through like a carousel: a click on a slide behind brings it to the front,
-     a click on the front one brings the next (STORY.fanAt is the slide in front). The slides keep their places.
-     David, 2026-12-11: the one in front is the same size as the others (it was 4% larger); it is only raised a little. */
-  if(!box._car){box._car=true;box.addEventListener("click",function(e){if(!box.classList.contains("solo"))return;
-    var els=[box.firstChild].concat(Array.prototype.slice.call(box.querySelectorAll("img.fx"))),t=e.target.closest?e.target.closest("button,img.fx"):null,j=els.indexOf(t);
-    if(j<0)return;STORY.fanAt=j===(STORY.fanAt||0)?(j+1)%els.length:j;paintFan();});}
-  var at=STORY.fanAt=Math.min(STORY.fanAt||0,m-1);box.firstChild.setAttribute("aria-label","Story preview: slide "+(at+1)+" of "+m+" in front. Show another slide");
+  /* David, 2026-12-11: the slides are fixed, slide 1 in front at the left; nothing is selected or clicked (the
+     click-through of 2026-12-10 is taken out again) */
+  box.firstChild.setAttribute("aria-label","Story preview: "+m+" slides");box.firstChild.tabIndex=-1;
   var im0=box.firstChild.firstChild;if(FAN_URL[0]!==sl[0]){FAN_URL[0]=sl[0];im0.src=URL.createObjectURL(sl[0]);im0.hidden=false;}
   var room=(box.clientWidth||400)-178,gap=Math.max(40,Math.min(m>2?124:96,room/(m-1))),tilt=m>2?6:5; /* held closer together on a narrow phone */
   sl.forEach(function(b,j){var el=j?box.querySelectorAll("img.fx")[j-1]:box.firstChild;
     if(!el){el=mk("img","fx");el.alt="";box.appendChild(el);}
     if(j&&el._b!==b){el._b=b;el.src=URL.createObjectURL(b);}
-    var p=j-(m-1)/2;el.style.transform="translateX("+p*gap+"px) rotate("+p*tilt+"deg) translateY("+(Math.abs(p)*6-(j===at?8:0))+"px)";el.style.zIndex=String(j===at?9:5-Math.abs(j-at));});}
+    var p=j-(m-1)/2;el.style.transform="translateX("+p*gap+"px) rotate("+p*tilt+"deg) translateY("+Math.abs(p)*6+"px)";el.style.zIndex=String(5-j);});}
 function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};STORY.sigs={};
   var n=S.live?sb.rpc("signer_number",{p_token:S.token}).then(function(r){return r.error?null:r.data;},function(){return null;}):Promise.resolve(null);
   STORY.wait=n.then(function(k){STORY.num=k;return drawStory();}).then(function(b){STORY.blob=b;
