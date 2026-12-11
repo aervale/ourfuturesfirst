@@ -1162,3 +1162,6 @@ that makes it true.
   NOT changed yet, still "letter": `og.png` and the preview text in `functions/_middleware.js`, `poster-letter.webp`
   (the words are in the picture), the older story designs that are not offered, the emails sent from the database
   and the pasted Supabase templates, the Discord bot and server text, admin.html and tools/.
+- 2026-12-11 David: the Statement tab's address is `#statement` (the tab, the logo link, and where the page goes after
+  signing from another tab). `#letter`, `#draft`, `#interest` and the bare address still open the same tab
+  (`letterTab()`), so links already sent out keep working. The section's id in the page is still `letter`.

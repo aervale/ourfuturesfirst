@@ -1588,7 +1588,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
   <!-- a small countdown in the top bar on every page, shown while the countdown switch is on (the "cdhead" class on <body>; the countdown tuner can turn it off to compare) -->
   <a class="cdtop" id="cdTop" href="#interest" hidden><span>Statement release</span><b id="cdTopT">0d 00:00:00</b></a>
   <nav class="tabs" aria-label="Sections">
-    <a href="#letter" id="tabLetter" class="postlaunch">Statement</a>
+    <a href="#statement" id="tabLetter" class="postlaunch">Statement</a>
     <a href="#interest" id="tabInterest" class="prelaunch">Interest</a>
     <a href="#poll" id="tabResults">Poll</a>
     <a href="#about" id="tabAbout">About</a>
@@ -2749,7 +2749,7 @@ function countedLine(){var at=S.mine?" for "+S.mine.name:"";return launched()?"Y
 function signNow(){var b=$("btnVoice");if(S.signing)return;S.signing=true;b.disabled=true;
   sb.rpc("sign_letter",{p_token:S.token}).then(function(r){S.signing=false;b.disabled=false;var d=r.data||{};
     if(r.error||!d.entry){var n=$("signinNote");n.textContent="That didn't go through. Check your connection and press the button again.";n.hidden=false;return;}
-    $("signinNote").hidden=true;if(!letterTab())location.hash="#letter"; /* signed from the Interest tab: the signature is written on the Letter tab */applyEntry(d.entry);loadBoard();setTimeout(signMoment,200);},function(){S.signing=false;b.disabled=false;});}
+    $("signinNote").hidden=true;if(!letterTab())location.hash="#statement"; /* signed from the Interest tab: the signature is written on the Letter tab */applyEntry(d.entry);loadBoard();setTimeout(signMoment,200);},function(){S.signing=false;b.disabled=false;});}
 /* the moment of signing, for someone arriving from the launch email: the letter fades in under "Put our futures first.", their
    name is written in gold with a point of light for the pen, a line is drawn under it, and the ink lifts off as gold dust
    that flies to their university's star; the star lights and the signature count ticks up as it lands. */
@@ -2768,11 +2768,11 @@ function fillLetter(){if(!$("sigLetter").firstChild)$("sigLetter").innerHTML=doc
 /* after launch the big button, the "Already signed up?" row and its note sit under the letter at the top; before, where they always were */
 var voiceHome=null;
 /* the Letter tab: #letter, or the bare address once the letter is out (the launch email lands there) */
-function letterTab(){var h=location.hash;return launched()&&(h===""||h==="#"||h==="#letter"||h==="#draft"||h==="#interest");} /* after launch the Interest page is gone: #interest opens the Letter tab (David, 2026-12-09) */
+function letterTab(){var h=location.hash;return launched()&&(h===""||h==="#"||h==="#statement"||h==="#letter"||h==="#draft"||h==="#interest");} /* #statement is the address now (David, 2026-12-11); #letter and #draft still open it */ /* after launch the Interest page is gone: #interest opens the Letter tab (David, 2026-12-09) */
 function markTabs(){var v=route.at==="viewInterest"&&letterTab()?"viewLetter":route.at,bc=document.body.classList;
   if(!markTabs.intro&&v==="viewLetter"){markTabs.intro=1; /* only for a page that opens on the Letter tab, not the release moment or the email link */
     if(!CALM&&!RELPLAY&&!RELSIM&&performance.now()<6000&&!bc.contains("fromemail")&&!bc.contains("relin")&&!bc.contains("relhold")){/* entrance off (April, 2026-12-09) */}}document.body.classList.toggle("inttab",launched()&&!letterTab());
-  document.querySelector(".top .brand").setAttribute("href",launched()?"#letter":"#interest"); /* after launch the Letter tab is the home page */
+  document.querySelector(".top .brand").setAttribute("href",launched()?"#statement":"#interest"); /* after launch the Letter tab is the home page */
   [["tabInterest","viewInterest"],["tabLetter","viewLetter"],["tabResults","viewResults"],["tabAbout","viewAbout"]].forEach(function(t){
     if(t[1]===v)$(t[0]).setAttribute("aria-current","page");else $(t[0]).removeAttribute("aria-current");});}
 function placeVoice(){var slot=$("voiceSlot"),b=$("btnVoice"),row=document.querySelector(".signrow"),note=$("signinNote");
@@ -3026,7 +3026,7 @@ $("btnComment").addEventListener("click",function(){var b=$("btnComment"),m=$("c
     S.commentDirty=false;S.comment=d.entry.comment||"";paintComment();m.textContent=S.comment?"Saved. It shows beside your name on the public list"+(S.show?".":" once your name is shown."):"Comment removed.";loadBoard();},
   function(){b.disabled=false;m.classList.add("bad");m.textContent="That didn't save. Try again.";});});
 /* the logo goes home; already home, it goes back to the top */
-document.querySelector(".top .brand").addEventListener("click",function(e){if(!location.hash||location.hash===(launched()?"#letter":"#interest")){e.preventDefault();window.scrollTo({top:0,behavior:CALM?"auto":"smooth"});}});
+document.querySelector(".top .brand").addEventListener("click",function(e){if(!location.hash||location.hash===(launched()?"#statement":"#interest")||(launched()&&location.hash==="#letter")){e.preventDefault();window.scrollTo({top:0,behavior:CALM?"auto":"smooth"});}});
 $("signX").addEventListener("click",closeVoice);
 /* the bottom fade shows only while there's more to scroll to */
 function dlgEnd(){var d=$("signDlg");d.classList.toggle("atend",d.scrollTop+d.clientHeight>=d.scrollHeight-6);}
@@ -3603,7 +3603,7 @@ function route(){
   if(typeof placeVoice==="function")placeVoice();
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#poll"]');if(a&&launched()&&location.hash==="#poll"&&!$("viewResults").hidden){e.preventDefault();$("pollHead").scrollIntoView({behavior:"instant"});}});
-window.addEventListener("hashchange",function(){route();var t=(launched()&&(location.hash==="#results"||location.hash==="#poll"))?$("pollHead"):(!launched()&&(location.hash==="#draft"||location.hash==="#letter"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
+window.addEventListener("hashchange",function(){route();var t=(launched()&&(location.hash==="#results"||location.hash==="#poll"))?$("pollHead"):(!launched()&&(location.hash==="#draft"||location.hash==="#letter"||location.hash==="#statement"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
 /* an old link to the Letter page (#draft) opens the main page at the letter */
 if(location.hash==="#draft")window.addEventListener("load",function(){$("letter").scrollIntoView();});
 /* ---------- boot ---------- */
