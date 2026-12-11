@@ -632,15 +632,14 @@ that makes it true.
   for 2026-12-09; the fastest there is, about three minutes for 600 people), anything else at 100;
   `mail_drip_start('launch', 100)` to give another. `mail_drip_status()`, `mail_drip_stop('launch')`.
   A new kind of bulk email needs a line in `mail_drip_sender()` (and in `mail_drip_rate()` for its own speed).
-- **Reminder to interested non-signers: LIVE, 50 of 397 sent, then stopped by David** (2026-12-11, David's session).
-  Migration `20261211191500_sign_reminder.sql` applied to live 20:14 UTC (`sign_reminder_mail`,
-  `sign_reminder_email()`, `send_sign_reminder_emails()`, drip kind `sign_reminder`, 100 a minute). David signed off,
-  `mail_drip_start('sign_reminder')` sent the first batch of 50 at 20:14:35 UTC, and he said stop 2 seconds later
-  (`mail_drip_stop`). 347 people have not had it. **Do not restart it without David's explicit word.** A restart
-  sends only to people not in `sign_reminder_mail`, still unsigned and not opted out. Links carry `s=m` (admin label
-  "Reminder email"; scanners inflate visits, so judge it by signatures from `sign_reminder_mail` people after
-  `sent_at`). Wording is David's "Signup Reminder" in his Postlaunch doc; re-read it before any restart. Files are on
-  branch `claude/project-thread-vhf8wc` (PR 1), not on `main` yet.
+- **Reminder to interested non-signers: SENT to 397 on 2026-12-11** (David's session, his sign-off). Migration
+  `20261211191500_sign_reminder.sql` live (`sign_reminder_mail`, `sign_reminder_email()`,
+  `send_sign_reminder_emails()`, drip kind `sign_reminder`, 100 a minute). First 50 at 20:14:35 UTC, David paused it,
+  then "continue sending": the other 347 went 20:15:10 to 20:18:28 UTC. Once per person ever, so running
+  `mail_drip_start('sign_reminder')` again reaches nobody unless new unsigned pre-launch people appear; do not run it
+  without David. Links carry `s=m` (admin label "Reminder email"; scanners inflate visits and image opens, so judge
+  it by signatures from `sign_reminder_mail` people after `sent_at`). Wording: David's "Signup Reminder" in his
+  Postlaunch doc. Files are on branch `claude/project-thread-vhf8wc` (PR 1), not on `main` yet.
 - **Open counting for one bulk email, anonymous** (2026-12-11, David chose it over the email service's own
   tracking, which is per domain and would mark code emails too). LIVE: migration `mail_opens` (table `mail_opens`,
   `mail_open()`), Edge Function `mail-open` v1 (answers a 1x1 image, no login). A copy's image address ends in a
