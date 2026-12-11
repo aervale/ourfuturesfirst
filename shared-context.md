@@ -1174,3 +1174,18 @@ that makes it true.
   (migration `faculty_only_email`). Nothing in the form stops staff from applying: admins just don't approve them
   (the admin note says so). Staff who applied before this stay in `supporters`, unapproved; no rows were deleted.
   The old sign-up role `staff` in `signups` and its labels are untouched.
+- 2026-12-11 David ("say statement everywhere on the site and emails"): the rest of the wording is "statement" too.
+  Site: the link card picture `og.png?v=9` now reads "Sign the student statement on AI." (same map and university
+  strip as v=8; made from `scratch/og-card/card.html`, which is not in the repo) and its tags in `index.html` and
+  `functions/_middleware.js`; the campus poster `assets/poster-letter.webp` (from `tools/poster-letter.html`: "A
+  statement from students", "Sign the statement"; file name kept); the older story designs in `story-set.js` /
+  `story.js`; the admin page's headings and switch names; `supabase/templates/confirm.html`.
+  Emails: APPLIED TO LIVE `statement_wording_emails` (recorded as 20261211200646; repo file
+  `20261211201000_statement_wording_emails.sql`): faculty code email ("faculty who endorse the statement"), launch
+  email (subject "[STATEMENT RELEASE] Confirm your signature!", "interest in our statement", "the final statement"),
+  and the test link subject. Pitfall: that migration rewrites the three functions in place from their live definition
+  (`pg_get_functiondef` + `replace`), so the full text of `deliver_support_code`, `launch_email` and `send_test_link`
+  in older migration files still says "letter". Copy from live, not from those files, when changing them next.
+  Still "letter": the Dec 8 `reminder_email` (about the release, already sent, left as history), the Discord bot
+  (`supabase/functions/discord/messages.json`, `#letter-suggestions`), the Confirm signup template in the Supabase
+  dashboard if it is ever used again (sign-ups get a code email now), `tools/`, and names in the code and database.

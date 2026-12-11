@@ -165,7 +165,7 @@
            First" large and centred in cream in the upper part, and the message in small type under it. */
         c.fillStyle = INK; c.font = "500 30px " + SANS; var EX = 56, EY = 130;
         function caps(text, x, yy, right) { c.textAlign = right ? "right" : "left"; try { c.letterSpacing = "2px"; } catch (e) {} c.fillText(text.toUpperCase(), x, yy); }
-        c.fillStyle = GOLD; caps("Our Futures First", EX, EY); c.fillStyle = INK; caps("Student open letter", W - EX, EY, true);
+        c.fillStyle = GOLD; caps("Our Futures First", EX, EY); c.fillStyle = INK; caps("Student statement", W - EX, EY, true);
         caps("Add your voice", EX, H - EY + 22); caps("ourfuturesfirst.org", W - EX, H - EY + 22, true);
         try { c.letterSpacing = "0px"; } catch (e) {}
         /* April, 2026-12-06: the title and the message are left-aligned (they were centred) */

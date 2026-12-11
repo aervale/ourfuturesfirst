@@ -431,8 +431,8 @@ td{overflow-wrap:break-word}
   <div class="grid three" id="poll"></div>
   </div>
 
-  <h2>Letter suggestions <small id="sugNote"></small></h2>
-  <p class="mute">Left on the Letter page. Anonymous ones carry no name; the rest were sent by confirmed sign-ups who chose to add theirs. Never shown publicly.</p>
+  <h2>Statement suggestions <small id="sugNote"></small></h2>
+  <p class="mute">Left on the Statement page. Anonymous ones carry no name; the rest were sent by confirmed sign-ups who chose to add theirs. Never shown publicly.</p>
   <div class="tools" style="margin-bottom:10px"><button class="toggle" id="chSugOpen" aria-pressed="true"><i></i>Hide the ones marked done</button></div>
   <div class="scroll"><table id="tSug"></table></div>
 
@@ -570,8 +570,8 @@ td{overflow-wrap:break-word}
   <h2>Written answers</h2>
   <div class="scroll"><table id="tConcern"></table></div>
 
-  <h2>What the letter should call for <small id="letterNote"></small></h2>
-  <p class="mute">Everything people typed in the &ldquo;What should the open letter call for?&rdquo; box after the poll, newest first. Follows the university and role filters at the top.</p>
+  <h2>What the statement should call for <small id="letterNote"></small></h2>
+  <p class="mute">Everything people typed in the &ldquo;What should the statement call for?&rdquo; box after the poll, newest first. Follows the university and role filters at the top.</p>
   <div class="scroll"><table id="tLetterAns"></table></div>
   </section>
 
@@ -587,13 +587,13 @@ td{overflow-wrap:break-word}
       <button class="toggle" id="swWho" aria-pressed="false" disabled><i></i>Who has signed up</button>
       <button class="toggle" id="swSharing" aria-pressed="false" disabled><i></i>Sharing: personal link, share buttons, reach</button>
       <button class="toggle" id="swList" aria-pressed="false" disabled><i></i>Names and universities list</button>
-      <button class="toggle" id="swLetter" aria-pressed="false" disabled><i></i>Letter page</button>
+      <button class="toggle" id="swLetter" aria-pressed="false" disabled><i></i>Statement page</button>
       <button class="toggle" id="swAbout" aria-pressed="false" disabled><i></i>About page</button>
       <button class="toggle" id="swDiscord" aria-pressed="false" disabled><i></i>Discord link</button>
-      <button class="toggle" id="swCountdown" aria-pressed="false" disabled><i></i>Countdown to the letter release</button>
-      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty: endorse the letter</button>
+      <button class="toggle" id="swCountdown" aria-pressed="false" disabled><i></i>Countdown to the statement release</button>
+      <button class="toggle" id="swFaculty" aria-pressed="false" disabled><i></i>Faculty: endorse the statement</button>
       <button class="toggle" id="swFeedback" aria-pressed="false" disabled><i></i>Feedback stage (sharing paused)</button>
-      <button class="toggle" id="swLaunch" aria-pressed="false" disabled><i></i>Launch: the letter is released and open for signatures</button>
+      <button class="toggle" id="swLaunch" aria-pressed="false" disabled><i></i>Launch: the statement is released and open for signatures</button>
     </div>
     <p class="swsave"><button class="btn main" id="btnSwSave" disabled>Save</button><button class="btn" id="btnSwUndo" hidden>Discard changes</button><span class="mute" id="swMsg" role="status"></span></p>
     <p class="pvrow"><span class="lab">Preview in this browser</span><a class="lab" id="lnkPreviewLive" href="./" target="_blank" rel="noopener">With live data</a><a class="lab" id="lnkPreview" href="./" target="_blank" rel="noopener">With sample data</a></p>
@@ -1169,7 +1169,7 @@ function setSupApproved(p,on,btn){btn.disabled=true;sb.rpc(C.dev?"dev_admin_set_
 function renderSups(){var box=$("supAdmin"),note=$("supNote");clear(box);
   if(!SUPS){note.textContent="Not available yet: the database change for faculty endorsements has not been applied.";return;}
   var todo=SUPS.filter(function(p){return p.verified_at&&!p.approved_at;}),ok=SUPS.filter(function(p){return p.verified_at&&p.approved_at;}),wait=SUPS.filter(function(p){return !p.verified_at;});
-  note.textContent=num(ok.length)+" on the public list, "+num(todo.length)+" to check"+(wait.length?", "+num(wait.length)+" waiting to enter their code":"")+". Look each person up on their university\u2019s website, make sure the name, title and department match, then approve. Faculty only: leave staff unapproved. The line under the big button and the public list show while \u201CFaculty: endorse the letter\u201D is on.";
+  note.textContent=num(ok.length)+" on the public list, "+num(todo.length)+" to check"+(wait.length?", "+num(wait.length)+" waiting to enter their code":"")+". Look each person up on their university\u2019s website, make sure the name, title and department match, then approve. Faculty only: leave staff unapproved. The line under the big button and the public list show while \u201CFaculty: endorse the statement\u201D is on.";
   function group(label,list,act){if(!list.length)return;box.appendChild(mk("p","lab suph",label));
     list.forEach(function(p){var row=mk("div","suprow"),who=mk("div");
       who.appendChild(mk("b",null,p.name));who.appendChild(mk("span","mute"," "+[p.title,p.department,p.uni].filter(Boolean).join(", ")));

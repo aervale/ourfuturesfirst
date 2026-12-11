@@ -55,16 +55,16 @@
   /* slide 1's title and subtitle (David, 2026-12-06: people can rewrite both; these are what the boxes start with).
      A line break in a title is where the design breaks it; the signer's own text wraps and shrinks to fit. */
   var TEXT = {
-    "map-light": { title: "Students everywhere\nare adding\ntheir voice.", sub: "One letter for a safe pace for AI." },
-    "map-dark": { title: "Students everywhere\nare adding\ntheir voice.", sub: "One letter for a safe pace for AI." },
+    "map-light": { title: "Students everywhere\nare adding\ntheir voice.", sub: "One statement for a safe pace for AI." },
+    "map-dark": { title: "Students everywhere\nare adding\ntheir voice.", sub: "One statement for a safe pace for AI." },
     "dawn-dust": { title: "We deserve\na say in\nour future.", sub: "AI companies are racing to build superintelligence and gambling with our lives." },
     "dawn-dust-dark": { title: "We deserve\na say in\nour future.", sub: "AI companies are racing to build superintelligence and gambling with our lives." },
     "night-quad": { title: "Our Futures\nFirst", sub: "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     "misty-quad": { title: "Our Futures\nFirst", sub: "AI companies are racing to build superintelligence. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     "teal-dust": { title: "We deserve a say\nin our futures.", sub: "AI companies are racing to build superintelligence and gambling with our lives. As the generation that will live with the consequences the longest, we call for our government to put our futures first." },
     "campus-star": { title: "Our Futures\nFirst", sub: "We call for our government to\u00a0put\u00a0our\u00a0futures\u00a0first." },
-    "map-blue": { title: "Students everywhere\nare adding their voice.", sub: "One letter for a safe pace for AI." },
-    "campuses": { title: "Students across\nthe country\nwant a say.", sub: "One open letter for a safe pace on AI." }
+    "map-blue": { title: "Students everywhere\nare adding their voice.", sub: "One statement for a safe pace for AI." },
+    "campuses": { title: "Students across\nthe country\nwant a say.", sub: "One statement for a safe pace on AI." }
   };
   /* 200, not 140 (April, 2026-12-07): the quads' own sentence is 172 characters and was being cut mid-word at 140 */
   window.STORY_TITLE_MAX = 80; window.STORY_SUB_MAX = 200;
@@ -168,8 +168,8 @@
   }
   var GOLD_TITLE = "#D3993C"; /* the gold of the old Hourglass and Ribbons title (David, 2026-12-06) */
   var NIGHT = { f: 7, prata: 1, gold: 1, subH: 6 * 64, subSize: 46, veil: "rgba(8,12,30,A)", head: ["We\u2019ve spent", "years planning", "our futures."], size: 108, top: 540, sub: "Students are asking for a safe pace on\u00a0AI." },
-      MISTY = { f: 9, gold: 1, subH: 6 * 64, subSize: 46, veil: "rgba(30,40,70,A)", head: ["There’s still", "time to set", "a safe pace."], size: 140, top: 540, sub: "A student-led open letter on AI." },
-      CAMPUSES = { f: 10, veil: "rgba(8,12,30,A)", head: ["Students across", "the country", "want a say."], size: 130, top: 540, sub: "One open letter for a safe pace on AI." };
+      MISTY = { f: 9, gold: 1, subH: 6 * 64, subSize: 46, veil: "rgba(30,40,70,A)", head: ["There’s still", "time to set", "a safe pace."], size: 140, top: 540, sub: "A student-led statement on AI." },
+      CAMPUSES = { f: 10, veil: "rgba(8,12,30,A)", head: ["Students across", "the country", "want a say."], size: 130, top: 540, sub: "One statement for a safe pace on AI." };
 
   /* ---- the site's own map on paper, a star per university sized by sign-ups ---- */
   function usMap(c, top, board, light) {
@@ -244,7 +244,7 @@
     c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 30; c.fillStyle = "#FFFFFF"; var s = 240;
     do { s -= 2; c.font = "700 " + s + "px " + HEAD; } while (c.measureText("Our Futures").width > 900);
     centre(c, ["Our Futures", "First"], 1110, Math.round(s * .92)); c.shadowBlur = 0; c.shadowColor = "transparent";
-    var COLS = [[216, "9 DECEMBER", "2026", "cal"], [540, "LETTER OUT", "3 PM ET", "clock"], [864, "CAMPUSES", "NATIONWIDE", "pin"]], y = 1368;
+    var COLS = [[216, "9 DECEMBER", "2026", "cal"], [540, "STATEMENT OUT", "3 PM ET", "clock"], [864, "CAMPUSES", "NATIONWIDE", "pin"]], y = 1368;
     c.fillStyle = "rgba(211,153,60,.8)"; c.fillRect(377, y - 8, 2, 176); c.fillRect(701, y - 8, 2, 176);
     COLS.forEach(function (o) { var x = o[0]; c.strokeStyle = "#FFFFFF"; c.fillStyle = "#FFFFFF"; c.lineWidth = 4.5; c.lineJoin = "round"; c.lineCap = "round"; c.beginPath();
       if (o[3] === "cal") { c.roundRect(x - 26, y + 6, 52, 46, 7); c.moveTo(x - 26, y + 21); c.lineTo(x + 26, y + 21); c.moveTo(x - 13, y - 2); c.lineTo(x - 13, y + 10); c.moveTo(x + 13, y - 2); c.lineTo(x + 13, y + 10); c.stroke();
@@ -252,7 +252,7 @@
       else if (o[3] === "clock") { c.arc(x, y + 27, 27, 0, 6.283); c.moveTo(x, y + 11); c.lineTo(x, y + 28); c.lineTo(x + 12, y + 28); c.stroke(); }
       else { c.moveTo(x, y + 58); c.bezierCurveTo(x - 30, y + 28, x - 22, y - 2, x, y - 2); c.bezierCurveTo(x + 22, y - 2, x + 30, y + 28, x, y + 58); c.stroke(); c.beginPath(); c.arc(x, y + 20, 8, 0, 6.283); c.stroke(); }
       c.textAlign = "center"; c.font = "700 31px " + SANS; sp(c, 1); c.fillText(o[1], x, y + 112); c.font = "500 31px " + SANS; c.fillText(o[2], x, y + 154); sp(c, 0); c.textAlign = "left"; });
-    c.fillStyle = "#FFFFFF"; c.font = "500 46px " + SANS; sp(c, 1); lines(c, ["A STUDENT OPEN LETTER FOR A SAFE", "PACE ON AI"], X0, 1626, 62); sp(c, 0);
+    c.fillStyle = "#FFFFFF"; c.font = "500 46px " + SANS; sp(c, 1); lines(c, ["A STUDENT STATEMENT FOR A SAFE", "PACE ON AI"], X0, 1626, 62); sp(c, 0);
     nextTag(c, "#FFFFFF", 1690);
     var B = blurred(A[0], false); why(B[1], quote, { label: LABEL, bar: LABEL, ink: "#F4EEDF" });
     return Promise.resolve([A[0], B[0]]);
@@ -281,7 +281,7 @@
       var A = canvas("#06141A", img), c = A[1], g = c.createLinearGradient(0, 0, 0, 1000);
       g.addColorStop(0, "rgba(2,10,16,.72)"); g.addColorStop(1, "rgba(2,10,16,0)"); c.fillStyle = g; c.fillRect(0, 0, W, 1000);
       g = c.createLinearGradient(0, 1370, 0, H); g.addColorStop(0, "rgba(5,10,18,0)"); g.addColorStop(.45, "rgba(5,10,18,.62)"); g.addColorStop(1, "rgba(5,10,18,.74)"); c.fillStyle = g; c.fillRect(0, 1370, W, H - 1370);
-      c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 12; caps(c, "A STUDENT OPEN LETTER", W / 2, 250, "#FFFFFF", 26, "center"); c.restore();
+      c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 12; caps(c, "A STUDENT STATEMENT", W / 2, 250, "#FFFFFF", 26, "center"); c.restore();
       glowText(c, 1); c.fillStyle = "#E2B45C"; var hd = head(c, T.title, "400 #px " + PRATA, 900, 2 * 124 * 1.16, 1.16, 124, 60), hl = Math.round(hd.s * 1.16);
       var y = centre(c, hd.lines, 400, hl);
       c.fillStyle = "#F4EEDF"; var sb = fit(c, T.sub, "600 #px " + SANS, 820, 760 - (y - hl + 92) + 44, 1.41, 44, 30); centre(c, sb.lines, y - hl + 92, Math.round(sb.s * 1.41)); glowText(c, 0);

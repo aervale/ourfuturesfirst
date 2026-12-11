@@ -40,7 +40,7 @@ svg.arc{position:absolute;left:0;top:0;width:1080px;height:1350px}
 </div>
 <script src="../assets/qrcode.js"></script><script>
 var V={};
-V.d={tag:"An open letter from students",letter:1,btn:"Sign the letter",note:"It takes about a minute. You need a university email.",foot:"Written and run by students.",star:[850,720],simple:1};
+V.d={tag:"A statement from students",letter:1,btn:"Sign the statement",note:"It takes about a minute. You need a university email.",foot:"Written and run by students.",star:[850,720],simple:1};
 var Q=new URLSearchParams(location.search);if(Q.get('print')){document.getElementById('p').style.height='1398px';document.querySelector('svg.arc').style.top='20px'}
 var v=V[new URLSearchParams(location.search).get("v")||"d"];
 tag.textContent=v.tag;if(v.letter){h.outerHTML='<div class="letter"><p>As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.</p><p>We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.</p></div>';sub.style.display="none";document.querySelector(".stats").classList.add("sm");document.querySelector(".stats span").textContent="signups";}else{h.innerHTML=v.h;h.style.fontSize=v.hs+"px";sub.textContent=v.sub;}
