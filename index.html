@@ -3287,7 +3287,8 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
   Array.prototype.slice.call(box.querySelectorAll("img.fx")).forEach(function(x,j){if(!solo||j+1>=m)x.remove();});
   if(!solo||m<2){if(solo)box.firstChild.style.transform="";return;}
   /* David, 2026-12-10: the fan is clicked through like a carousel: a click on a slide behind brings it to the front,
-     a click on the front one brings the next (STORY.fanAt is the slide in front). The slides keep their places. */
+     a click on the front one brings the next (STORY.fanAt is the slide in front). The slides keep their places.
+     David, 2026-12-11: the one in front is the same size as the others (it was 4% larger); it is only raised a little. */
   if(!box._car){box._car=true;box.addEventListener("click",function(e){if(!box.classList.contains("solo"))return;
     var els=[box.firstChild].concat(Array.prototype.slice.call(box.querySelectorAll("img.fx"))),t=e.target.closest?e.target.closest("button,img.fx"):null,j=els.indexOf(t);
     if(j<0)return;STORY.fanAt=j===(STORY.fanAt||0)?(j+1)%els.length:j;paintFan();});}
@@ -3297,7 +3298,7 @@ function paintFan(){var box=$("storyFan"),bks=window.STORY_BACKGROUNDS||[],n=bks
   sl.forEach(function(b,j){var el=j?box.querySelectorAll("img.fx")[j-1]:box.firstChild;
     if(!el){el=mk("img","fx");el.alt="";box.appendChild(el);}
     if(j&&el._b!==b){el._b=b;el.src=URL.createObjectURL(b);}
-    var p=j-(m-1)/2;el.style.transform="translateX("+p*gap+"px) rotate("+p*tilt+"deg) translateY("+(Math.abs(p)*6-(j===at?8:0))+"px)"+(j===at?" scale(1.04)":"");el.style.zIndex=String(j===at?9:5-Math.abs(j-at));});}
+    var p=j-(m-1)/2;el.style.transform="translateX("+p*gap+"px) rotate("+p*tilt+"deg) translateY("+(Math.abs(p)*6-(j===at?8:0))+"px)";el.style.zIndex=String(j===at?9:5-Math.abs(j-at));});}
 function prepStory(){if(!window.storyImage||STORY.token===S.token)return STORY.wait;STORY.token=S.token;STORY.blob=null;STORY.blobs={};STORY.sigs={};
   var n=S.live?sb.rpc("signer_number",{p_token:S.token}).then(function(r){return r.error?null:r.data;},function(){return null;}):Promise.resolve(null);
   STORY.wait=n.then(function(k){STORY.num=k;return drawStory();}).then(function(b){STORY.blob=b;

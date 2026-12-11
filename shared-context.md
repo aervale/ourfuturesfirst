@@ -1194,4 +1194,5 @@ that makes it true.
   `functions/_middleware.js`) is "Students at 130+ universities are calling for AI that puts our futures first. Add
   your name."
 - 2026-12-11 David: no shadow behind the three story slides in "Spread the word" (`.fan.solo`): `box-shadow:none`,
-  the thin border stays. Preview on localhost first; not pushed until he says.
+  the thin border stays. The slide in front is no longer larger than the others (it was scaled 4%); it is only
+  raised 8px. Preview on localhost first; not pushed until he says.
