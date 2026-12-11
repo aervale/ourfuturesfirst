@@ -482,6 +482,12 @@ that makes it true.
 - 2026-12-06 April: UNLV students sign up with `@unlv.nevada.edu`; that domain now points at `unlv.edu` (named
   "UNLV"), and the two sign-ups that sat under "Nevada System of Higher Education" (`nevada.edu`) were moved
   (`20261206030000_unlv.sql`, live). Plain `nevada.edu` still resolves to the system name.
+- 2026-12-11 April: only schools on the U.S. list (`uni_domains`, aliases and subdomains included) can sign up,
+  endorse or pass the Discord check. `lookup_uni` no longer accepts an unlisted `.edu` domain under its bare name
+  (`20261211170000_listed_unis_only.sql`, live); that fallback had let in a university in Thailand and a high
+  school. Those two sign-ups were left in place. To let a missing U.S. college in, add its domain to
+  `uni_domains`. `uniFromEmail` in `index.html` (preview mode, or when the lookup call errors) still has the old
+  fallback; the server decides.
 - 2026-12-06 April: the results' field counts fold two pairs through `major_group()`: "Artificial Intelligence and
   Decision Making" into "Artificial Intelligence", "Computer Science and Engineering" into "Computer Science"
   (`20261206031000_major_groups.sql`, live; board() otherwise unchanged). People's own entries keep their major.
