@@ -2385,6 +2385,9 @@ function tween(el,to){
 }
 function grow(f,w){if(CALM){f.style.width=w;return;}setTimeout(function(){f.style.width=w;},30);}
 /* clicking a university opens the people list filtered to it */
+var ALLN={rows:null,at:0,busy:false};
+function loadAllNames(){if(!S.live||ALLN.busy||Date.now()-ALLN.at<(ALLN.rows?300000:5000))return;ALLN.busy=true;
+  sb.rpc("all_names").then(function(r){ALLN.busy=false;ALLN.at=Date.now();if(!r.error&&Array.isArray(r.data)){ALLN.rows=r.data;renderWidget();}},function(){ALLN.busy=false;ALLN.at=Date.now();});}
 function showPeopleOf(name){S.panel="people";$("inSearch").value=name;renderWidget();}
 function tipText(name,pct,n){return name+": "+pct+"% ("+num(n)+(n===1?" person)":" people)");}
 function uniRow(g,me,top){
@@ -2422,7 +2425,10 @@ function renderWidget(){
   if(panelShown!==S.panel){var p=$(people?"pPeople":"pUnis");p.classList.remove("fade");void p.offsetWidth;p.classList.add("fade");if(panelShown)uniKey="";panelShown=S.panel;}
 
   var q=$("inSearch").value.trim().toLowerCase();
-  var rows=B.people.filter(function(p){return !q||(p.name+" "+(p.uni||"")+" "+(p.info||"")+" "+(p.comment||"")).toLowerCase().indexOf(q)>-1;});
+  /* board() carries only the newest 500 names, so a search (or a click on a university) asks once for every public
+     name (all_names(), kept 5 minutes) and looks through those; until it answers, the newest 500 are searched */
+  if(q)loadAllNames();
+  var rows=(q&&ALLN.rows?ALLN.rows:B.people).filter(function(p){return !q||(p.name+" "+(p.uni||"")+" "+(p.info||"")+" "+(p.comment||"")).toLowerCase().indexOf(q)>-1;});
   var pl=$("peopleList");clear(pl);
   rows.slice(0,200).forEach(function(p){var li=mk("li"),nm=mk(p.lead?"a":"span",p.lead?"lead":null,p.name);
     if(p.lead){var ab=S.show3.about!==false;if(ab)nm.href="#organizers";nm.setAttribute("data-tip","Campus organizer at "+(p.uni||"their university")+"."+(ab?" Click for information on what that means.":""));}
@@ -2432,7 +2438,7 @@ function renderWidget(){
   /* private names can't be searched by name, but they still count toward a university you search for */
   var anon=0;B.unis.forEach(function(x){if(!q||x.name.toLowerCase().indexOf(q)>-1)anon+=x.n-(x.named||0);});
   var shown=q?rows.length:Math.max(B.named||0,rows.length);
-  $("pubNote").textContent=num(shown)+(shown===1?" public name":" public names");
+  $("pubNote").textContent=num(shown)+(shown===1?" public name":" public names")+(q&&rows.length>200?", first 200 shown":!q&&shown>Math.min(rows.length,200)?". Newest shown; search to find anyone.":"");
   $("anonNote").textContent=anon>0?"Plus "+num(anon)+(anon===1?" person who":" people who")+" kept their name private.":"";
 
   /* rebuild the ranking only when it changes, so the bars don't replay on every keystroke */

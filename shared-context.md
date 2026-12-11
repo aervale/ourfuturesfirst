@@ -1128,3 +1128,11 @@ that makes it true.
   answers signed up after the release). Live then had 716 confirmed pre-release sign-ups (one removed since).
 - Organizer checkbox (David, 2026-12-10): reads "I'd like to help organize at my university" (no "this").
 - 2026-12-11 David: the form field "Someone else who'd sign?" (`#inKnow`, `sendPending`, `send_invites` with `p_src` 'form') is the one invitation path still open after the release (the "Email your friends" boxes were hidden 2026-12-09). It kept sending the PRE-launch email ("… invited you to help write an open letter on AI"); 79 went out between the release and 2026-12-11 04:22 UTC. David chose to keep the field and reword the email: migration `20261211060000_invite_sign_wording.sql` (applied live 2026-12-11 ~05:40 UTC; wording only) makes the subject "… invited you to sign an open letter on AI", the body "have written an open letter … Read the letter and add your name in about a minute.", the button "Read and sign". Pitfall: when a flow's page text is reworded for after the release, check the emails that flow sends from the database too.
+- 2026-12-11 David's thread: a Michigan organizer's name
+  "kept disappearing" from the People list. Cause: `board()` returns only the newest 500 public names and the page draws
+  the newest 200, and the search box and a click on a university only looked through those 500 (811 public names on
+  12-11). Fix prepared: migration `20261211050000_all_names.sql` (read-only `all_names()`, every public name, same shape
+  as board()'s `people`; APPLIED TO LIVE 2026-12-11 04:51 UTC by name `all_names`, on David's go-ahead) and the page asks for it once when someone
+  searches or clicks a university (kept 5 minutes; falls back to the newest 500 if the call fails, so the page is safe to
+  ship before the migration). The count line says "Newest shown; search to find anyone." Pitfall: do not lift the 500
+  cap inside `board()` itself, every visitor reloads it every 30 seconds.
