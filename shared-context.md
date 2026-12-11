@@ -1150,7 +1150,7 @@ that makes it true.
   ship before the migration). The count line says "Newest shown; search to find anyone." Pitfall: do not lift the 500
   cap inside `board()` itself, every visitor reloads it every 30 seconds.
 - 2026-12-11 David ("Join the community" box, wording from the Front Page tab of his Postlaunch doc): the thank-you under the
-  ticked organizer box is "Thank you. Please join our Discord for communications." (no link to the organizer
+  ticked organizer box is "Thank you. Please join our Discord so we can communicate." (David, 12-11 afternoon; before that "…for communications.") (no link to the organizer
   list any more); the Discord sentence starts "Join our Discord to talk with others from your university, ..."; the count
   line reads "N people from X are already in, and N in total." The About page's Discord card keeps its own sentence.
   Also 12-11 David: the small line under the heading ("Meet the students behind the letter.") is removed.
@@ -1167,3 +1167,5 @@ that makes it true.
   (`letterTab()`), so links already sent out keep working. The section's id in the page is still `letter`.
 - 2026-12-11 David: the signing window says "For students at U.S. universities." under its heading ("Sign the
   statement"), in the same grey line the faculty window has (`.signtop .muted`), above "Already signed? Sign in".
+- 2026-12-11 David (LOCAL PREVIEW, not pushed until he says): on computers the "Join our Discord" button in "Join the
+  community" sits centred under the text (it was to the right of it). Phones and tablets are unchanged (full-width button).
