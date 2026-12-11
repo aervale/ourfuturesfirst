@@ -1165,3 +1165,5 @@ that makes it true.
 - 2026-12-11 David: the Statement tab's address is `#statement` (the tab, the logo link, and where the page goes after
   signing from another tab). `#letter`, `#draft`, `#interest` and the bare address still open the same tab
   (`letterTab()`), so links already sent out keep working. The section's id in the page is still `letter`.
+- 2026-12-11 David: the signing window says "For students at U.S. universities." under its heading ("Sign the
+  statement"), in the same grey line the faculty window has (`.signtop .muted`), above "Already signed? Sign in".
