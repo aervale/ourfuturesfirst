@@ -1167,3 +1167,4 @@ that makes it true.
   (`letterTab()`), so links already sent out keep working. The section's id in the page is still `letter`.
 - 2026-12-11 David: the signing window says "For students at U.S. universities." under its heading ("Sign the
   statement"), in the same grey line the faculty window has (`.signtop .muted`), above "Already signed? Sign in".
+- 2026-12-11 David: the friend invitation email says "statement" (subject "… invited you to sign a statement on AI", "have written a statement on slowing the AI race", "Read the statement and add your name in about a minute.") and its last line now ends at "We will not email you again unless you sign yourself." Migration `20261211191500_invite_statement_wording.sql` (applied live 2026-12-11 19:16 UTC; wording only). On the form, the hint under "Someone else who'd sign?" reads "We'll email them. Separate addresses with commas." (his wording).
