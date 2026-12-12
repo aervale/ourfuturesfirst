@@ -2557,7 +2557,8 @@ function renderTicker(B){
    while the site is younger). Sample data: the board's own 24-hour counts. Nothing shows while it is zero. */
 var RECENT=null;
 function loadRecent(){if(!S.live)return;sb.rpc("recent_signups").then(function(r){if(!r.error&&r.data){RECENT=r.data;paintRecent(board());}},function(){});}
-function paintRecent(B){var r=RECENT||{hours:24,people:B.unis.reduce(function(n,u){return n+(u.day||0);},0),unis:B.unis.filter(function(u){return u.day&&u.day>=u.n;}).length};
+function paintRecent(B){/* April, 2026-12-12: the "+N in the last X hours" lines are off */["rPeople","rUnis"].forEach(function(id){var e=$(id);if(e)e.hidden=true;});return;
+  var r=RECENT||{hours:24,people:B.unis.reduce(function(n,u){return n+(u.day||0);},0),unis:B.unis.filter(function(u){return u.day&&u.day>=u.n;}).length};
   if(!S.live&&!r.people)r={hours:24,people:38,unis:2}; /* the sample data has none: show made-up ones so the line can be seen */
   [["rPeople",r.people],["rUnis",r.unis]].forEach(function(x){var el=$(x[0]),n=+x[1]||0;el.hidden=!(n>0&&r.hours);if(el.hidden)return;
     el.innerHTML="<span><strong>+"+num(n)+"</strong> in the last "+(r.hours===1?"hour":num(r.hours)+" hours")+"</span>";});}
