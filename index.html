@@ -4582,7 +4582,8 @@ html body #sigSign.sigdone .signo small:not(:empty):not(#_a)::before{content:"\0
 #helpHere .orgTick[aria-pressed="true"] .key::after{border-color:#4A72C8!important}
 dialog .penOrg{color:#141416;margin:22px auto 4px}
 /* the two Discord counts stand out: bright and heavier on the blue band, light blue in the popup */
-.penOrg .cnt b{font-weight:700;color:#fff;font-size:1.12em}
+html body .penOrg:not(#_a):not(#_b) .cnt b{font-family:"EB Garamond",Georgia,serif!important;font-weight:600;font-variant-numeric:lining-nums;font-size:1.22em;line-height:1}
+.penOrg .cnt b{color:#fff}
 dialog .penOrg .cnt b{color:#4A72C8}
 /* April, 2026-12-12: the blurb is set in the statement's font; the organizer tick sits on the left (under the signed name in the band, left aligned in the popup) */
 .penOrg .dscBlurb{font-family:var(--head)!important;font-size:1.2rem!important;line-height:1.45!important}
