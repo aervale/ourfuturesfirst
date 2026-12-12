@@ -4603,6 +4603,10 @@ html body #helpHere.s2:not(#_a)>.helpmine{align-self:start!important;margin-top:
 html body #helpHere.s2:not(#_a) .penRow{max-width:none!important;margin-left:0!important;margin-right:0!important}
 html body #helpHere.s2:not(#_a) .penOrg{max-width:none!important}
 }
+/* the organizer tick box keeps its own colour under the pointer (it was picking up the dark-blue hover of the link beside it) */
+html body #helpHere:not(#_a):not(#_b) .helpmine .orgLeft button.orgTick:not(#_c),html body #helpHere:not(#_a):not(#_b) .helpmine .orgLeft button.orgTick:not(#_c):hover,html body #helpHere:not(#_a):not(#_b) .helpmine .orgLeft button.orgTick:not(#_c):hover *{color:#F4EFE6!important;-webkit-text-fill-color:#F4EFE6!important;text-decoration:none!important;background-color:transparent}
+html body #helpHere:not(#_a):not(#_b) .orgTick:not(#_c)[aria-pressed="true"] .key,html body #helpHere:not(#_a):not(#_b) .orgTick:not(#_c)[aria-pressed="true"]:hover .key{background:#F4EFE6!important}
+.orgTick:focus:not(:focus-visible){outline:none}
 </style>
 <script>/* S2: on wide screens the certificate (name, number) sits beside the sharing, inside the same light-blue band */
 (function(){var mq=matchMedia("(min-width:900px)");
@@ -4641,7 +4645,9 @@ setInterval(run,400);})();</script>
 (function(){var real=null;function find(){real=document.querySelector("#spread>.opt");return real;}
 function mk(tick){var d=document.createElement("div");d.className="penOrg";d.innerHTML='<p class="dscBlurb">The best way to continue engaging with our community is to <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">join our Discord</a>!<span class="cnt"></span></p>';if(tick)d.appendChild(mkTick());return d;}
 function mkTick(){var b=document.createElement("button");b.type="button";b.className="orgTick";b.setAttribute("aria-pressed","false");b.innerHTML='<span class="key" aria-hidden="true"></span><span>I\'d like to help organize at my university</span>';
-  b.addEventListener("click",function(){if(find())real.click();});return b;}
+  b.addEventListener("click",function(){if(find()){real.click();sync();}});return b;}
+/* the tick shows at once, and follows the original option whenever that changes (a failed save unticks it) */
+var seen=null;function watch(){if(!find()||seen===real||!window.MutationObserver)return;seen=real;new MutationObserver(function(){sync();}).observe(real,{attributes:true,attributeFilter:["aria-pressed","hidden","disabled"]});}
 function nn(x){return x.toLocaleString("en-US");}
 function sync(){var c=window.__dsc||{},n=c.n||0,t=c.t||0,s="";
   function hb(x){return "<b>"+nn(x)+"</b>";}
@@ -4660,7 +4666,7 @@ function place(){var ah=document.getElementById("afterHelp"),th=document.getElem
     /* on phones it sits in the top part of the page, which everyone sees: only shown once you have signed */
     var hh=document.getElementById("helpHere"),hide=ph&&(!hh||hh.hidden);if(w.hidden!==hide)w.hidden=hide;}
   if(th&&ts&&!th.querySelector(".penOrg"))th.insertBefore(mk(true),ts);sync();}
-place();setInterval(place,700);})();</script>
+place();watch();setInterval(function(){place();watch();},700);})();</script>
 <script>/* after signing, bring the light-blue sharing band to the middle of the screen */
 (function(){var was=null,t0=Date.now();setInterval(function(){var h=document.getElementById("helpHere");if(!h)return;var on=!h.hidden&&h.offsetParent!==null;
  if(was===false&&on){setTimeout(function(){h.scrollIntoView({block:"center",behavior:"smooth"})},900);}
