@@ -230,22 +230,28 @@ if (discussion.position !== community.position + 1) {
 	order.splice(order.findIndex(c => c.id === community.id) + 1, 0, discussion);
 	await discord('PATCH', `/guilds/${guildId}/channels`, order.map((c, i) => ({ id: c.id, position: i })));
 }
-// Its channels (David's pick, 2026-12-11): #ai-news is a plain text channel; the five topics are Forum channels (type 15),
-// where every post is its own thread and the topic shows as the post guidelines. Forums need a Community server: David
-// turned Community on by hand that day (rules channel #start-here, updates channel #mod-log; the bot cannot, it is not
-// an Administrator). A channel's type cannot be changed, so a text channel of the same name is never turned into a forum here.
+// Its channels (David's pick, 2026-12-11/12): #ai-news is a Forum channel (type 15): every post is its own thread, the
+// topic shows as the post guidelines, each post starts with a 👀 reaction button, and tags are optional. The five topics
+// are plain text channels with #general's slowmode. Forums need a Community server: David turned Community on by hand
+// on 2026-12-12 (rules channel #start-here, updates channel #mod-log; the bot cannot, it is not an Administrator).
+// A channel's type cannot be changed: to switch one, make the new channel and delete the old empty one.
 const discussionRules = [deny(guildId, P.VIEW), allow(team.id, P.VIEW), botHere];
-await channel('ai-news', 0, {
+const hadNews = channels.some(c => c.name === 'ai-news' && c.type === 15);
+const news = await channel('ai-news', 15, {
 	parent_id: discussion.id, topic: 'AI news and things worth reading. Share a link and say why it matters.',
-	rate_limit_per_user: 5, default_auto_archive_duration: WEEK, permission_overwrites: discussionRules
+	default_auto_archive_duration: WEEK, default_thread_rate_limit_per_user: 5, permission_overwrites: discussionRules,
+	default_reaction_emoji: { emoji_id: null, emoji_name: '👀' },
+	available_tags: ['Research', 'Policy', 'Industry', 'Incidents', 'Opinion', 'Jobs', 'Campus'].map(name => ({ name, moderated: false }))
 });
+// Tags and the reaction are set when the forum is made and then left alone, so edits made in Discord stay.
+if (hadNews) note(`#${news.name} forum kept as it is (tags and default reaction are only set when it is made)`);
 for (const [name, topic] of [
 	['alignment', 'Technical safety: getting AI systems to do what we actually want.'],
 	['security', 'Cyber, misuse and other ways AI can be turned to harm, and how to defend against them.'],
 	['evals', 'Testing what AI models can do and how they behave.'],
 	['policy', 'Laws, regulation and governance: what governments, companies and universities should do.'],
 	['jobs-and-economy', 'What AI means for work, careers and the economy we\'re graduating into.']
-]) await channel(name, 15, { parent_id: discussion.id, topic, default_auto_archive_duration: WEEK, default_thread_rate_limit_per_user: 5, permission_overwrites: discussionRules });
+]) await channel(name, 0, { parent_id: discussion.id, topic, rate_limit_per_user: 5, default_auto_archive_duration: WEEK, permission_overwrites: discussionRules });
 
 // Campuses: one private channel per university, made by the bot as people arrive.
 // The bot is let in by name: hiding a channel from @everyone hides it from the bot too, and it could then never add to it.

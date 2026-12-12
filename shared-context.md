@@ -1219,3 +1219,8 @@ that makes it true.
   #policy and #jobs-and-economy were remade as Forum channels (type 15; topic = post guidelines, 5 s slowmode in
   posts, a week before posts archive); #ai-news stays a text channel. All still core team only and empty. This
   replaces the open question in the entry above. `discord/setup.mjs` matches.
+- 2026-12-12 (00:08 UTC) David: the formats are swapped, LIVE. #ai-news is the Forum (default reaction 👀; optional
+  tags Research, Policy, Industry, Incidents, Opinion, Jobs, Campus; tags are not required, so sharing a link stays
+  quick). #alignment, #security, #evals, #policy, #jobs-and-economy are plain text channels again (5 s slowmode).
+  Same order, still core team only and empty. `discord/setup.mjs` matches; it sets the forum's tags and reaction
+  only when it makes the forum, so later edits in Discord are kept.
