@@ -1,6 +1,6 @@
 /* How the results are drawn, and the panel for changing it.
    This file now runs for every visitor: it redraws the poll results and the "Who has signed up" charts in the design
-   April chose on 2026-12-05 (DEF below: each question as a ring, three across; the who charts as one stacked bar with
+   April chose (DEF below; since 2026-12-12 each question is one stacked bar, one question a row; the who charts as one stacked bar with
    the number of people). The colours themselves are in index.html (--c1 to --c9).
    With ?restune in the address it also shows a corner panel for trying other looks: which questions show and in what
    order, how many sit in a row, how each is drawn, the colours (site, ramps, popular Coolors palettes, or pasted), and
@@ -9,7 +9,7 @@
 (function(){
 "use strict";
 if(window.__ofpResTune)return;window.__ofpResTune=1;
-var PANEL=/[?&]restune\b/.test(location.search),DEF={style:"donut",cols:3,bar:27,who:{style:"stacked",nums:"count",majors:5}};
+var PANEL=/[?&]restune\b/.test(location.search),DEF={style:"stacked",cols:1,bar:27,who:{style:"stacked",nums:"count",majors:5}};
 var KEY="ofp-restune-v1",grid=document.getElementById("resGrid"),QS=[];if(!grid)return;
 /* the questions are read from the cards the page drew: q1 is the first question on the page, and so on */
 function readQs(){QS=Array.prototype.map.call(grid.children,function(c,i){var t=(c.querySelector("h3")||{}).textContent||"";return {id:"q"+(i+1),s:"Q"+(i+1),q:t};});}

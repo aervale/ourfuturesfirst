@@ -2214,7 +2214,7 @@ try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-d
 /* countdown tuner: only with ?cdtune in the address */
 /* how the results are drawn (rings for the poll, stacked bars for who has signed up): assets/design/results-tuner.js,
    for everyone. With ?restune in the address it also shows its design panel, which needs the Coolors list first. */
-(function(){var list=["assets/design/results-tuner.js?v=6"];if(/[?&]restune\b/.test(location.search))list.unshift("assets/design/coolors.js?v=2");
+(function(){var list=["assets/design/results-tuner.js?v=8"];if(/[?&]restune\b/.test(location.search))list.unshift("assets/design/coolors.js?v=2");
   list.forEach(function(src){var rt=document.createElement("script");rt.src=src;rt.async=false;document.body.appendChild(rt);});})();
 if(/[?&]cdtune\b/.test(location.search)){var ct=document.createElement("script");ct.src="assets/design/countdown-tuner.js?v=5";document.body.appendChild(ct);}
 if(/[?&]design\b/.test(location.search)){["assets/design/coolors.js?v=2","assets/design/panel.js?v=4"].forEach(function(src){var s=document.createElement("script");s.src=src;s.async=false;document.body.appendChild(s);});}
@@ -4607,6 +4607,22 @@ html body #helpHere.s2:not(#_a) .penOrg{max-width:none!important}
 html body #helpHere:not(#_a):not(#_b) .helpmine .orgLeft button.orgTick:not(#_c),html body #helpHere:not(#_a):not(#_b) .helpmine .orgLeft button.orgTick:not(#_c):hover,html body #helpHere:not(#_a):not(#_b) .helpmine .orgLeft button.orgTick:not(#_c):hover *{color:#F4EFE6!important;-webkit-text-fill-color:#F4EFE6!important;text-decoration:none!important;background-color:transparent}
 html body #helpHere:not(#_a):not(#_b) .orgTick:not(#_c)[aria-pressed="true"] .key,html body #helpHere:not(#_a):not(#_b) .orgTick:not(#_c)[aria-pressed="true"]:hover .key{background:#F4EFE6!important}
 .orgTick:focus:not(:focus-visible){outline:none}
+/* April, 2026-12-12: two places are allowed to ease instead of snapping (everything else still does not move):
+   the sharing symbols fade to their hover colour, and the sign-up form folds away as "Check your email" opens */
+html body .penRow:not(#_a):not(#_b) button,html body .penRow:not(#_a):not(#_b) a,html body .penRow:not(#_a):not(#_b) button *,html body .penRow:not(#_a):not(#_b) a *{transition-property:color,background-color,opacity,-webkit-text-fill-color!important;transition-duration:.22s!important;transition-timing-function:ease!important}
+html body #formPop:not(#_a):not(#_b),html body #pop:not(#_a):not(#_b){transition-property:grid-template-rows,margin-top!important;transition-duration:.42s!important;transition-timing-function:cubic-bezier(.3,.7,.2,1)!important}
+html body #formPop:not(#_a):not(#_b)>div,html body #pop:not(#_a):not(#_b)>div{transition-property:opacity!important;transition-duration:.3s!important;transition-timing-function:ease!important;opacity:0}
+html body #formPop.open:not(#_a):not(#_b)>div,html body #pop.open:not(#_a):not(#_b)>div{opacity:1}
+@media (prefers-reduced-motion:reduce){html body .penRow:not(#_a):not(#_b) *,html body #formPop:not(#_a):not(#_b),html body #pop:not(#_a):not(#_b),html body #formPop:not(#_a):not(#_b)>div,html body #pop:not(#_a):not(#_b)>div{transition-duration:.001s!important}}
+
+/* survey results as stacked bars (April, 2026-12-12): one question a row at every width, so the whole key fits on a line under its bar. The key had been
+   picking up the About text's size (19.5px) since the survey moved into About; it gets its own size back here. */
+html body #resGrid:not(#_a) .rcard>.legend{display:flex;flex-wrap:wrap;gap:6px 30px;margin:12px 0 0}
+html body #resGrid:not(#_a) .rcard>.legend li{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:15px!important;line-height:1.3!important;white-space:nowrap;margin:0}
+html body #resGrid:not(#_a) .rcard>.legend li i{width:9px;height:9px;align-self:center}
+html body #resGrid:not(#_a) .rcard>.legend li b{font-size:15px!important}
+html body #resGrid:not(#_a) .rcard{margin-bottom:38px}
+@media (max-width:520px){html body #resGrid:not(#_a) .rcard>.legend{display:grid;grid-template-columns:minmax(0,1fr)}html body #resGrid:not(#_a) .rcard>.legend li{white-space:normal}}
 </style>
 <script>/* S2: on wide screens the certificate (name, number) sits beside the sharing, inside the same light-blue band */
 (function(){var mq=matchMedia("(min-width:900px)");
