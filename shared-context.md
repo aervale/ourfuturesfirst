@@ -1230,3 +1230,7 @@ that makes it true.
 - 2026-12-12 (00:10 UTC) David: none of the six Discussion channels has a description (topics cleared, and #ai-news
   has no post guidelines). His #test-forum in the Core Team category was open to @everyone; it is core team only
   now (not deleted, not in `setup.mjs`). LIVE; `discord/setup.mjs` sets no topics there.
+- 2026-12-12 (00:13 UTC) pitfall: #ai-news was found open to @everyone (View + Send) a few minutes after it was made
+  private; the change came from Discord's own settings screen (Private Channel switched off), not from the bot. It
+  is core team only again and nothing was posted meanwhile. Channels are being edited by hand in Discord at the
+  same time, so read the live permission rules before saying a channel is private; do not rely on what a script set.
