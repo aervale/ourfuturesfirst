@@ -1234,3 +1234,6 @@ that makes it true.
   private; the change came from Discord's own settings screen (Private Channel switched off), not from the bot. It
   is core team only again and nothing was posted meanwhile. Channels are being edited by hand in Discord at the
   same time, so read the live permission rules before saying a channel is private; do not rely on what a script set.
+- 2026-12-12 (02:10 UTC) April: branch `april/pen-design` holds the hand-drawn ("pen") try-out of the statement page:
+  `index.html` plus drawings in `_mock/pen/`. It is a design try-out, NOT for merging as it is: it still has the
+  font and star pickers and the local test buttons, and it has not been checked at phone widths. Nothing is live.

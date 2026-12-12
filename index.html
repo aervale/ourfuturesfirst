@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-<head>
+<head><!-- PEN TRY-OUT copied from _pen_all.html on 2026-12-11. The index.html that was here is saved as _index_before_pen.html. Do not commit this file. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -26,10 +26,10 @@
 <meta name="twitter:title" content="Students at 130+ universities are calling for AI that puts our futures first. Add your name.">
 <meta name="twitter:description" content="Students nationwide are signing a statement for safer AI.">
 <meta name="twitter:image" content="https://ourfuturesfirst.org/og.png?v=10">
-<link rel="icon" type="image/svg+xml" href="assets/favicon-star.svg?v=1">
+<link rel="icon" type="image/png" href="_mock/pen/star_a_gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Public+Sans:wght@400..700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Public+Sans:wght@400..700&family=Mrs+Saint+Delafield&family=EB+Garamond:wght@400..700&family=Libre+Caslon+Text:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400..600&family=Newsreader:opsz,wght@6..72,400..600&family=Lora:wght@400..600&family=Kalam:wght@400;700&family=Caveat:wght@400..700&family=Patrick+Hand&family=Gaegu:wght@400;700&family=Karla:wght@400..700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+French+Canon:ital@0;1&family=Old+Standard+TT:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:wght@400..700&family=Spectral:wght@400;500;600&family=Crimson+Pro:wght@400..700&family=Cardo:wght@400;700&family=Sorts+Mill+Goudy&family=Goudy+Bookletter+1911&family=Instrument+Serif&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0C0C0E; --card:#111113; --inset:rgba(236,234,224,.035); --ink:#ECEAE0; --mute:rgba(236,234,224,.62); --faint:rgba(236,234,224,.36);
@@ -45,7 +45,7 @@
 :root[data-theme="light"]{
   --bg:#F6F1E7; --card:#ECE4D4; --pop:#FBF8F1; --inset:rgba(20,20,22,.05); --ink:#141416; --mute:rgba(20,20,22,.62); --faint:rgba(20,20,22,.36);
   --line:rgba(20,20,22,.08); --line2:rgba(20,20,22,.16); --hover:rgba(20,20,22,.06); --accent:#4A72C8; --on-accent:#FFFFFF; --tint:rgba(74,114,200,.14); --icon-filter:none; --star:#C68A26;
-  --c1:#4A72C8; --c2:#C68A26; --c3:#3A2E28; --c4:#7C97CF; --c5:#162C63; --c6:#E8C48A; --c7:#8A8478; --c8:#4E6FB8; --c9:#BDB6AA; --c-other:#DEDEDE;
+  --c1:#4A72C8; --c2:#C68A26; --c3:#0F1F45; --c4:#7C97CF; --c5:#162C63; --c6:#E8C48A; --c7:#8A8478; --c8:#4E6FB8; --c9:#BDB6AA; --c-other:#DEDEDE;
   --con1:#FFFFFF; --con2:#141416; --con3:#FFFFFF; --con4:#141416;
   color-scheme:light;
 }
@@ -124,7 +124,7 @@ body.launched .hero-art{display:none}body.launched .hero-art+.banner{margin-top:
 }
 .banner h1 br.t3{display:none} /* line breaks used only for the three-line headline on tablets (below) */
 /* each page's title (the home headline, About, Privacy, the Letter page, Results) and every other heading are in Source Serif 4, body text in Public Sans (David, 2026-12-09) */
-.banner h1,.about h1,#resPart>h2{font-family:"Source Serif 4",Georgia,serif}
+.banner h1,.about h1,#resPart>h2{font-family:var(--head)}
 .banner h1{font-size:clamp(2rem,4vw,3.1rem)} /* Prata runs wider than Garamond: this keeps the headline to three lines */ /* "Join students nationwide" / "shaping an open letter" / "for safer AI." */
 .banner .sub{margin-top:28px;max-width:none;font-size:1rem;color:var(--mute)}
 .banner .sub b{color:var(--ink);font-weight:600}
@@ -183,7 +183,7 @@ body.launched:not(.inttab) .bhead>.sub:not(.sub2){margin-top:36px}
 /* no accent bar and no shading behind the letter (April, 2026-12-09): plain text between its quotation marks */
 .sigletter{max-width:none;padding:14px 0 12px;border:0}
 .voiceslot{align-items:stretch}.voiceslot .bigvoice{width:100%}
-.sigletter::before,.sigletter::after{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:3.2em;line-height:1;height:.42em;color:var(--star);opacity:.9;pointer-events:none} /* curly serif quotation marks (David, 2026-12-08) */
+.sigletter::before,.sigletter::after{display:block;font-family:var(--head);font-size:3.2em;line-height:1;height:.42em;color:var(--star);opacity:.9;pointer-events:none} /* curly serif quotation marks (David, 2026-12-08) */
 .sigletter::before{content:open-quote;margin:0 0 .1em -.04em}
 .sigletter::after{content:close-quote;text-align:right;margin-top:.06em}
 /* try (April, 2026-12-09): a short gold rule with a star under the title, a wider description, and the letter centred
@@ -242,7 +242,7 @@ body.launched:not(.inttab) .banner .wrap{align-items:start}
 .relov canvas{position:absolute;inset:0;width:100%;height:100%}
 .relcd{position:absolute;left:50%;top:50%;display:flex;align-items:baseline;gap:.2em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;letter-spacing:-.02em;will-change:transform}
 .relcd b{font-weight:inherit;min-width:1.2ch;text-align:center}.relcd i{font-style:normal;color:var(--star);opacity:.85}
-.reltitle{position:absolute;left:50%;top:50%;margin:0;white-space:nowrap;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,6.4vw,4.8rem);line-height:1.1;color:var(--ink);opacity:0;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform,opacity}
+.reltitle{position:absolute;left:50%;top:50%;margin:0;white-space:nowrap;font-family:var(--head);font-weight:400;font-size:clamp(1.9rem,6.4vw,4.8rem);line-height:1.1;color:var(--ink);opacity:0;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform,opacity}
 .relsub{position:absolute;left:0;right:0;top:50%;text-align:center;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--star);opacity:0;transition:opacity .6s ease}
 .relsub{transition-duration:1s}.relsub.on{opacity:1}
 @keyframes relup{from{opacity:0;transform:translateY(22px)}}
@@ -394,7 +394,7 @@ html #cdWrap{padding-bottom:0;margin-bottom:40px}
 .helphere .band{display:flex;flex-direction:column;gap:18px;min-width:0;padding:26px 26px 28px;background:var(--card);border:0;border-radius:14px}
 /* the numeral and the title share one baseline, the numeral a little larger than the title beside it */
 .blab{display:flex;align-items:baseline;gap:12px}
-.bnum{font-family:"Source Serif 4",Georgia,serif;font-size:1.75rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums}
+.bnum{font-family:var(--head);font-size:1.75rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums}
 .btitle{margin:0;font-family:var(--head);font-weight:var(--hw);font-size:1.5rem;line-height:1.2;color:var(--ink)}
 .bdesc{display:none}
 .helphere .mylink{margin:0}
@@ -432,9 +432,9 @@ body>#statSide.rise{opacity:1;transform:none;filter:none} /* the sign-up window'
 #statSide .suni{margin:0 0 10px;font-family:var(--head);font-weight:var(--hw);font-size:1.375rem;line-height:1.2;color:var(--ink)}
 .srow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0}
 .srow span{color:var(--mute);font-size:.9375rem;line-height:1.35}
-.srow b{font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:1.625rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums tabular-nums}
+.srow b{font-family:var(--head);font-weight:400;font-size:1.625rem;line-height:1;color:var(--star);font-variant-numeric:lining-nums tabular-nums}
 #statSide .sgap{margin-top:14px}
-#statSide .sname{margin:2px 0 0;font-family:"Source Serif 4",Georgia,serif;font-size:1.5rem;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+#statSide .sname{margin:2px 0 0;font-family:var(--head);font-size:1.5rem;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
 #statSide .sno{margin:6px 0 0;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 #statSide .scopy{width:100%;margin:6px 0 12px;grid-column:1/-1}
 #statSide .suni{font-size:1.125rem}
@@ -1322,7 +1322,7 @@ html #letter .draft::before{margin-left:calc(-1 * var(--gut))}html #letter .draf
 .gfrow .gfyr{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .gfrow .gfyr b{display:block;font-family:var(--head);font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:var(--hw)}
 .gftrack{position:relative;height:34px;border-left:1px solid var(--line2)}
-.gfbar{position:absolute;top:8px;height:18px;min-width:6px;background:linear-gradient(90deg,var(--star),#C42B22);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gfbar{position:absolute;top:8px;height:18px;min-width:6px;background:linear-gradient(90deg,var(--star),#4A72C8);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .gradfig.on .gfbar{transform:scaleX(1)}
 .gfrow.now .gfbar{background:var(--star)}
 .gfval{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;white-space:nowrap;color:var(--ink);padding-left:8px;opacity:0;transition:opacity .4s .9s}
@@ -1332,7 +1332,7 @@ html #letter .draft::before{margin-left:calc(-1 * var(--gut))}html #letter .draf
 .gfaxis span:first-child{left:var(--lab)!important}.gfaxis span:last-child{transform:translateX(-100%)}
 .gflegend{font-size:12.5px!important;color:var(--mute);margin:14px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .gflegend span{display:inline-flex;align-items:center;gap:6px;margin-right:12px}.gflegend i{display:inline-block;flex:none;width:14px;height:8px}
-.gflegend .gfslow{background:var(--star)}.gflegend .gffast{background:#C42B22}.gflegend .gfmidk{width:2px!important;height:12px!important;background:#fff}
+.gflegend .gfslow{background:var(--star)}.gflegend .gffast{background:#4A72C8}.gflegend .gfmidk{width:2px!important;height:12px!important;background:#fff}
 .gfmid{position:absolute;top:5px;height:24px;width:2px;margin-left:-1px;background:#fff;opacity:0;transition:opacity .4s .9s}.gradfig.on .gfmid{opacity:1}
 .gradfig figcaption{font-size:12px;line-height:1.5;color:var(--faint);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .gradfig figcaption a{color:var(--mute)}
@@ -1581,6 +1581,159 @@ html[data-pillshow] .signcue.gone{opacity:1;transform:translate(-50%,0);pointer-
   if(w){document.documentElement.classList.add("swwait");setTimeout(function(){document.documentElement.classList.remove("swwait");},2500);}})();</script>
 <style>html.swwait main,html.swwait .signcue,html.swwait footer{visibility:hidden}
 html.themefade body,html.themefade header,html.themefade .banner,html.themefade footer{transition:background-color 1.1s ease,color 1.1s ease,border-color 1.1s ease}</style>
+<script>/* pen try: the chosen look is fixed in (French Canon headings and title, Source Serif body, EB Garamond numbers, every pen piece on); the settings box is gone */
+try{if(!localStorage.penSig2){localStorage.penSig2=1;localStorage.penSig1=1;var pp={};try{pp=JSON.parse(localStorage.penParts||"{}")}catch(e){}delete pp.signature;localStorage.penParts=JSON.stringify(pp);}}catch(e){}
+try{if(!localStorage.penFontOpen){localStorage.penFontOpen=1;localStorage.penFont=30;localStorage.penParts=JSON.stringify({title:"IM Fell French Canon",numbers:"EB Garamond"});localStorage.removeItem("penGroups");localStorage.removeItem("penOn");}}catch(e){}</script>
+<style id="penTry">
+/* throwaway: hand-drawn pieces on the site's own layout and colours */
+/* a little colour: the site's paper and gold stars; buttons and links stay ink */
+:root,:root[data-theme="light"]{--accent:#4A72C8!important;--on-accent:#fff!important}
+/* the title in capitals */
+.sigtitle{text-transform:uppercase!important;letter-spacing:.06em!important}
+/* logo: April's pen star, in the star colour */
+.brand .star2{display:none!important}
+.brand::before{content:"";flex:none;width:30px;height:34px;background:var(--star);-webkit-mask:url(_mock/pen/star_a.png) center/contain no-repeat;mask:url(_mock/pen/star_a.png) center/contain no-repeat}
+/* the rule under the title: straight lines, with the hand-drawn star in the gap */
+.sigtitle::after{height:26px!important;-webkit-mask:linear-gradient(#000,#000) left center/calc(50% - 24px) 1px no-repeat,linear-gradient(#000,#000) right center/calc(50% - 24px) 1px no-repeat,url(_mock/pen/star_a.png) center/contain no-repeat!important;mask:linear-gradient(#000,#000) left center/calc(50% - 24px) 1px no-repeat,linear-gradient(#000,#000) right center/calc(50% - 24px) 1px no-repeat,url(_mock/pen/star_a.png) center/contain no-repeat!important}
+/* the letter keeps the site's own straight box; only its star is hand-drawn */
+.sigletter::after{clip-path:none!important;-webkit-mask:url(_mock/pen/star_a.png) center/contain no-repeat;mask:url(_mock/pen/star_a.png) center/contain no-repeat;width:34px!important;height:36px!important;margin-left:-16.5px!important;top:-19.5px!important;left:50%!important}
+.sigletter::before{width:64px!important;margin-left:-32px!important}
+/* pen lines: the active tab and the text links */
+.tabs a[aria-current="page"]{border-bottom-color:transparent!important}
+.tabs a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--accent);-webkit-mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat;mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat}
+.tabs a{position:relative}
+/* "Confirm your email": a hand-drawn shape, filled in */
+.bigvoice.penfill{border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:url(_mock/pen/btn_soft.png) center/100% 100% no-repeat;mask:url(_mock/pen/btn_soft.png) center/100% 100% no-repeat}
+/* the university bars: pen strokes */
+.bars .track{height:6px!important;border-radius:0!important;-webkit-mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat;mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat}
+.bars .fill{border-radius:0!important}
+/* sharing: no borders around the panel or its sections */
+#after,#after .band,#after .mylink,#after .scard,#after .invbox,#after .campus,#after .bands,#after .wait{border:0!important;box-shadow:none!important;outline:0!important}
+#after::before,#after::after,#after .band::before,#after .band::after{display:none!important}
+/* the small stars elsewhere (list marker, thank-you dust, sparks): the hand-drawn star */
+.dust,.spark,.bars li.me .nm::before{clip-path:none!important;-webkit-mask:url(_mock/pen/star_a.png) center/contain no-repeat;mask:url(_mock/pen/star_a.png) center/contain no-repeat}
+/* hand-drawn symbols from April's sheet */
+#shMore svg.ic{background:currentColor;-webkit-mask:var(--sym) center/contain no-repeat;mask:var(--sym) center/contain no-repeat}
+#shMore svg.ic>*{display:none}#shMore svg.ic{--sym:url(_mock/pen/sym_share2.png)}
+/* sharing as a checklist: tick boxes in place of the step numbers (placeholder boxes until April draws them) */
+#after .bnum{font-size:0!important;flex:none;width:30px;height:30px;align-self:center;background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3C/svg%3E") center/contain no-repeat}
+#after .band.done .bnum{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3Cpath%20d%3D%22M14.500%2024.500c3%202.800%205.500%205.600%207.800%208.800%205-8.800%2010.800-16.500%2018.700-24.800%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3Cpath%20d%3D%22M14.500%2024.500c3%202.800%205.500%205.600%207.800%208.800%205-8.800%2010.800-16.500%2018.700-24.800%22/%3E%3C/svg%3E")}
+#after .blab{align-items:center!important}
+/* hand-drawn line under the signature */
+.sigstroke{height:6px!important;border-radius:0!important;background:var(--star)!important;-webkit-mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat;mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat}
+/* sharing is a checklist: the old sharing blocks are hidden, the rows below drive their buttons */
+
+#penList{margin:22px 0 8px;text-align:left}
+#penList::before,#penList::after{content:"";display:block;height:5px;background:var(--ink);-webkit-mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat;mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat}
+#penList .row{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:17px 0}
+#penList .bx{width:30px;height:30px;background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3C/svg%3E") center/contain no-repeat}
+#penList .row.done .bx{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3Cpath%20d%3D%22M14.500%2024.500c3%202.800%205.500%205.600%207.800%208.800%205-8.800%2010.800-16.500%2018.700-24.800%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209.500c10-.8%2020-.7%2030.300.3.700%209.800.6%2019.500-.2%2029.500-10%20.7-20%20.6-30.200-.3-.7-9.800-.6-19.600.1-29.500z%22/%3E%3Cpath%20d%3D%22M14.500%2024.500c3%202.800%205.500%205.600%207.800%208.800%205-8.800%2010.800-16.500%2018.700-24.800%22/%3E%3C/svg%3E")}
+#penList h3{font-family:var(--head);font-weight:var(--hw,400);font-size:1.35rem;line-height:1.25;margin:0;color:var(--ink)}
+#penList small{display:block;font-size:.9rem;color:var(--mute);overflow-wrap:anywhere}
+#penList .act{display:flex;gap:8px;justify-content:flex-end}
+#penList .act .btn{width:auto!important;min-width:150px;flex-direction:row!important;gap:9px;padding:12px 16px!important;font-size:12px!important;letter-spacing:.14em!important;white-space:nowrap;margin:0!important}#penList .row{grid-template-columns:34px 1fr}#penList .act{grid-column:2;justify-content:flex-start}
+/* no borders around any popup */
+html body dialog:not(#_a):not(#_b):not(#_c),dialog::before,dialog::after,dialog>*,dialog>*::before,dialog>*::after{border:0!important;outline:0!important;box-shadow:none!important}
+#penList .act .btn{border:0!important}
+/* buttons off for now: rows only; clicking a row ticks its box */
+#penList .act{display:none!important}
+#penList .row{grid-template-columns:34px 1fr!important;cursor:pointer}
+/* ===== everything pen-drawn, with colour ===== */
+/* statement frame: the site's own ruled border, not the pen one (April, 2026-12-11) */
+/* the frame is its own layer so it takes the star colour; a notch at the top leaves room for the star */
+
+.sigtitle::after{height:30px!important;-webkit-mask:url(_mock/pen/line_short.png) left center/calc(50% - 24px) 8px no-repeat,url(_mock/pen/line_short_r.png) right center/calc(50% - 24px) 8px no-repeat,url(_mock/pen/star_a.png) center/contain no-repeat!important;mask:url(_mock/pen/line_short.png) left center/calc(50% - 24px) 8px no-repeat,url(_mock/pen/line_short_r.png) right center/calc(50% - 24px) 8px no-repeat,url(_mock/pen/star_a.png) center/contain no-repeat!important}
+.bigvoice,.btn{border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:url(_mock/pen/frame_fill.png) center/100% 100% no-repeat!important;mask:url(_mock/pen/frame_fill.png) center/100% 100% no-repeat!important}
+.btn.ghost{background:var(--star)!important;color:#fff!important}
+html body dialog input:not([type="checkbox"]):not([type="radio"]),html body dialog select,html body dialog textarea,html body dialog [role="combobox"],html body #inSearch{background:transparent!important;border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;outline:0!important;border-image:url(_mock/pen/frame8_soft.png) 80 / 13px / 2px stretch!important;padding-left:18px!important}
+button.link{border:0!important;text-decoration:none!important;position:relative;padding-bottom:6px!important;background:none!important}
+button.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--accent);-webkit-mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat;mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat}
+.dx{border-radius:0!important;background:none!important}
+/* nothing moves unless it has to */
+*:not(#sigView):not(#sigView *),*:not(#sigView):not(#sigView *)::before,*:not(#sigView):not(#sigView *)::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+*:not(#sigView):not(#sigView *){transition-duration:.001s!important;transition-delay:0s!important}
+#penFont input{border:1px solid #999!important;border-image:none!important;vertical-align:-2px}
+#penFont{position:fixed;left:50%;transform:translateX(-50%);top:6px;z-index:60;font:12px system-ui;background:#fff;border:1px solid #999;padding:6px 8px}
+#penFont select{border:1px solid #999!important;border-image:none!important;font:12px system-ui;margin-left:6px}
+/* April's new Discord and share drawings */
+svg.dico{background:currentColor;-webkit-mask:url(_mock/pen/sym_discord4.png) center/contain no-repeat;mask:url(_mock/pen/sym_discord4.png) center/contain no-repeat}
+svg.dico>*{display:none}
+.navd svg.dico{width:26px!important;height:22px!important}
+/* ===== quieter pen: thinner strokes, gentler shapes ===== */
+.bigvoice,.btn{-webkit-mask:url(_mock/pen/btn_soft.png) center/100% 100% no-repeat!important;mask:url(_mock/pen/btn_soft.png) center/100% 100% no-repeat!important}
+.tabs a[aria-current="page"]::after{height:2.5px!important}
+button.link::after{height:2.5px!important;opacity:.8}
+.bars .track{height:3px!important}
+.sigstroke{height:3px!important}
+#penList::before,#penList::after{height:3px!important;opacity:.7}
+#penList .bx{width:22px!important;height:22px!important;opacity:.8}
+.sigletter::after{width:26px!important;height:28px!important;margin-left:-13px!important;top:-15px!important}
+.brand::before{width:24px!important;height:27px!important}
+.bars li.me .nm::before{width:24px!important;height:26px!important;margin:0 9px -5px 0!important}
+/* sharing: a row of symbols */
+.penRow{margin:18px 0 6px;text-align:center}
+.penRow .pl{font-family:var(--head);font-size:1.35rem;margin:0 0 16px;color:var(--ink);overflow-wrap:anywhere}
+.penRow .ln{height:3px;opacity:.7;background:var(--ink);-webkit-mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat;mask:url(_mock/pen/line_level.png) center/100% 100% no-repeat}
+.penRow .ics{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:22px 0 18px}
+.penRow button{background:none!important;border:0!important;-webkit-mask:none!important;mask:none!important;cursor:pointer;color:var(--ink);padding:6px 0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.penRow button:hover,.penRow button:hover span,.penRow button:focus-visible{color:var(--accent)!important}
+.penRow button:hover .s{background:var(--accent)!important}
+.penRow .s{display:block;width:44px;height:40px;margin:0 auto 10px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.penRow .s.link{--m:url(_mock/pen/sym5_link.png?v=2)}.penRow .s.mail{--m:url(_mock/pen/sym5_mail.png?v=2)}.penRow .s.poster{--m:url(_mock/pen/sym5_poster.png?v=2)}
+.penRow .s.ig{--m:url(_mock/pen/sym_insta_sim.svg)}.penRow .s{color:inherit!important} /* the site styles a class called "link" in grey; the symbol must not pick that up */
+.penRow .s.dsc{--m:url(_mock/pen/sym_discord4.png)}@media (max-width:560px){.penRow .ics{grid-template-columns:repeat(3,1fr);row-gap:18px}}
+/* style B everywhere: the site's own sharing blocks are hidden, the symbol row stands in */
+.bands,#afterHelp .campus,#afterHelp #spread,#afterHelp #leadPop,#statSide{display:none!important}
+#sigThanks .thlab,#sigThanks .thlink,#sigThanks .thmail,#thShare .stiles,#thShare .btn{display:none!important}
+/* the symbol row only inside the popups, not above the sharing boxes on the page */
+/* popups: reach numbers above the symbol row; no link line */
+.penRow .pl{display:none!important}
+.penRow .penStats{margin:0 0 20px}
+/* the big title follows the chosen heading font */
+.sigtitle,.sigtitle *{font-family:var(--head)!important}
+/* the map: April's pen drawing of the states in place of the computed outline */
+#usMap #mapLand .land,#usMap #mapLand .edge{display:none!important}
+#usMap #penMap{display:inline!important}
+/* the taller pen rule under the title must not push the title box taller: the page places the statement from it */
+.sigtitle::after{margin-top:0!important;margin-bottom:0!important}
+/* the site's own share buttons: April's drawn symbols (2026-12-11 16-46 scan) */
+#shInsta svg.ic,#btnInsta3 svg.ic{background:currentColor!important;-webkit-mask:url(_mock/pen/sym_insta_sim.svg) center/contain no-repeat!important;mask:url(_mock/pen/sym_insta_sim.svg) center/contain no-repeat!important;width:22px!important;height:22px!important}
+#shInsta svg.ic>*,#btnInsta3 svg.ic>*{display:none!important}
+/* signed section as a certificate (layout B, no frame): everything centred */
+#sigSign.sigdone .sigsign{display:flex!important;flex-direction:column;align-items:center!important;text-align:center}
+#sigSign.sigdone .sigsign .sigby{flex-direction:column;gap:12px;margin:0 0 8px!important}
+#sigSign.sigdone .sigsign .sigby::before{width:24px!important;height:27px!important}
+#sigSign.sigdone .sigsign .sigrow{justify-content:center;text-align:center}
+#sigSign.sigdone .signame{font-size:clamp(2.4rem,4vw,3.2rem)!important;padding:0!important}
+#sigSign.sigdone .signo{order:3;display:block!important;align-self:center;text-align:center!important;padding:4px 0 0!important}
+#sigSign.sigdone .signo b,#sigSign.sigdone .signo small{display:inline!important}
+#sigSign.sigdone .signo b,#sigSign.sigdone .signo small{font-size:1.15rem!important;font-weight:400!important;color:var(--mute)!important;line-height:1.4}
+#sigSign.sigdone .signo small:not(:empty)::before{content:"\00B7\00A0\00A0"}
+#sigSign.sigdone .sigstroke{order:4;width:260px!important;max-width:60%;margin:20px auto 0!important;align-self:center}
+.helphere .penRow{max-width:640px;margin-left:auto!important;margin-right:auto!important;display:flex;flex-direction:column}
+.helphere .penRow .ln{display:none}
+.helphere .penRow .ics{order:2;padding:8px 0 4px}
+.helphere .penRow .penStats{order:1;margin:0 0 14px!important;zoom:.7}
+.helphere .helpmine{text-align:center}
+/* every number in the number font, the reach figures included */
+.reach b,.reach .top b,.threach b,#thReach b,.penStats b,#statSide b,.stat b,#cPeople,#cUnis,#sigNo b,.bnum,.srow b,.bars .n{font-family:"EB Garamond",Georgia,serif!important}
+/* the story slides: laid flat in a row, not fanned like a hand of cards */
+.scard{display:block!important}
+#storyFan{display:flex!important;justify-content:center;align-items:flex-start;gap:10px;min-height:0!important;flex:none!important;padding:14px 0 6px}
+#storyFan>button,#storyFan>img.fx{position:relative!important;left:auto!important;top:auto!important;margin:0!important;transform:none!important;rotate:none!important;translate:none!important;scale:1!important;opacity:1!important;filter:none!important;flex:1 1 0;min-width:0;max-width:132px;width:auto!important;aspect-ratio:9/16;height:auto!important}
+#storyFan.solo>button,#storyFan.solo>img.fx{max-width:150px}
+/* the same in the Instagram window: slides next to each other, upright */
+#story .frame.two,#story .frame.three{display:flex!important;justify-content:center;gap:12px;width:auto!important;max-width:none!important}
+#story .frame.two img,#story .frame.three img{transform:none!important;margin-left:0!important;flex:1 1 0;min-width:0;max-width:170px}
+/* everything black; only the stars are gold (April, 2026-12-11) */
+html:root{--gold:#C68A26;--star:#141416!important;--accent:#141416!important}
+html:root body,html:root dialog{--accent:#141416!important;--star:#141416!important}
+.brand::before,.sigletter::after,.dust,.spark,.bars li.me .nm::before,#mapDots,.sigby::before,.sigby::after,.sigby i,.sigby svg,.signCue .st{--star:var(--gold)!important}
+.sigtitle::after{background:linear-gradient(90deg,#141416 calc(50% - 22px),var(--gold) calc(50% - 22px),var(--gold) calc(50% + 22px),#141416 calc(50% + 22px))!important}
+.penRow button:hover{opacity:.55}
+/* the Sign the statement buttons keep the accent colour */
+html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!important}
+</style>
 </head>
 <body class="cdhead">
 
@@ -1608,7 +1761,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
              has their name written where the button would be (signMoment). -->
         <div class="sigview" id="sigView">
           <h1 class="sigtitle">Our Futures First</h1>
-          <p class="sigdesc"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the pace of AI development.</p>
+          <p class="sigdesc"><b>Our Futures First</b> is a growing network of university students nationwide united by concern about the pace of AI development. See our statement below.</p>
           <blockquote class="sigletter" id="sigLetter"></blockquote>
           <div class="voiceslot" id="voiceSlot"></div>
           <div class="sigdone" id="sigSign" hidden>
@@ -1653,7 +1806,7 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
   </div>
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
-    <blockquote class="draft">As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening catastrophe and the disempowerment of humanity.<span class="lp"></span>We demand the U.S. government lead a global agreement preventing AI from automating its own development. We will not gamble our lives on an unsafe technological race. We must put our futures first.</blockquote>
+    <blockquote class="draft">As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening <b>catastrophe</b> and the <b>disempowerment of humanity</b>.<span class="lp"></span>We demand the U.S. government lead a global agreement <b>preventing AI from automating its own development.</b> We will not gamble our lives on an unsafe technological race. We must put our futures first.</blockquote>
     <p class="lintro postlaunch">This is the final statement, released on December 9, 2026.</p>
     <p class="lintro prelaunch">This is the latest version of the statement. We will continue updating the wording as we receive input from everyone.</p>
     <p class="lupd prelaunch"><span class="lab">Last updated December 8, 2026.</span> <a href="#why-wait">Why can't I sign the statement now?</a> <button type="button" class="link" id="btnSugOpen" aria-expanded="false" aria-controls="suggest">Suggest a change</button></p>
@@ -1763,7 +1916,8 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
                window the bands fall away and the pieces keep their old order -->
           <aside id="statSide" aria-label="Your numbers"></aside>
           <div class="bands">
-          <section class="band" id="bandDsc">
+          <section class="band done" id="bandSigned"><div class="blab"><span class="bnum" aria-hidden="true"></span><div><h3 class="btitle">Sign the statement</h3><p class="bdesc">Done.</p></div></div></section>
+<section class="band" id="bandDsc">
             <div class="blab"><span class="bnum" aria-hidden="true">1.</span><div><h3 class="btitle">Join the community</h3></div></div>
           <p class="dcall dsc after-dsc" id="dscAfter"><a class="btn dbtn" href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener"><svg class="dico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a><span class="dgen">Join our Discord to talk with others from your university, share your thoughts on AI development, and stay updated on future initiatives.</span><span class="dproof" id="dProof" hidden></span></p>
           </section>
@@ -2061,6 +2215,12 @@ html.themefade body,html.themefade header,html.themefade .banner,html.themefade 
   <p class="pmsg" id="posterMsg" role="status"></p>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>/* pen try: read-only live data. Only these public read calls go to the hosted project; sign-ups, codes, emails and every write stay local. */
+(function(){try{if(!window.supabase||!window.supabase.createClient)return;var x=new XMLHttpRequest();x.open("GET","config.js",false);x.send();
+var part=x.responseText.split("}:{")[1]||"",u=/url:"([^"]+)"/.exec(part),k=/key:"([^"]+)"/.exec(part);if(!u||!k)return;
+var READ={board:1,all_names:1,recent_signups:1,supporters_list:1,discord_counts:1},orig=window.supabase.createClient,live=null;
+window.supabase.createClient=function(a,b,c){var cl=orig(a,b,c),r=cl.rpc.bind(cl);
+  cl.rpc=function(n,args,o){if(READ[n]&&localStorage.penLive!=="0"){live=live||orig(u[1],k[1],{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"pen-live-read"}});return live.rpc(n,args,o);}return r(n,args,o);};return cl;};}catch(e){}})();</script>
 <script src="config.js"></script>
 <script src="assets/story.js?v=26"></script>
 <script src="assets/story-set.js?v=23"></script>
@@ -2526,7 +2686,7 @@ function renderDemo(B){
   /* the project's compass star as one flat shape; R is its outer radius */
   function star(u,rad){var R=rad*1.5,at=document.createElementNS(NS,"g"),mk=document.createElementNS(NS,"g");
     at.setAttribute("transform","translate("+u.x+" "+u.y+") scale("+(R/30).toFixed(3)+")");mk.setAttribute("class","mk");
-    var p=document.createElementNS(NS,"path");p.setAttribute("class","area");p.setAttribute("d","M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z"); /* try (April, 2026-12-09): a plain four-point star; was STAR */mk.appendChild(p);
+    var p=document.createElementNS(NS,"path");p.setAttribute("class","area");p.setAttribute("d",(true)?"M-2.31 -30.0C-2.24 -30.04 -2.22 -30.04 -2.14 -29.99C-2.07 -29.94 -1.97 -30.01 -1.86 -29.71C-1.75 -29.4 -1.61 -28.97 -1.48 -28.15C-1.36 -27.33 -1.2 -25.87 -1.12 -24.79C-1.03 -23.72 -0.99 -22.48 -0.97 -21.69C-0.96 -20.9 -1.08 -20.75 -1.04 -20.06C-1.01 -19.36 -0.9 -18.36 -0.77 -17.52C-0.64 -16.68 -0.54 -16.12 -0.28 -15.01C-0.01 -13.91 0.57 -11.95 0.82 -10.89C1.07 -9.84 0.94 -9.47 1.21 -8.68C1.48 -7.89 2.14 -6.72 2.46 -6.15C2.79 -5.58 2.76 -5.6 3.15 -5.27C3.53 -4.94 4.04 -4.57 4.79 -4.17C5.53 -3.76 6.83 -3.18 7.61 -2.85C8.4 -2.52 8.66 -2.4 9.49 -2.21C10.31 -2.02 11.07 -1.86 12.57 -1.71C14.07 -1.56 16.34 -1.35 18.51 -1.32C20.68 -1.29 24.04 -1.45 25.59 -1.52C27.14 -1.58 27.38 -1.68 27.83 -1.69C28.27 -1.7 28.17 -1.64 28.27 -1.58C28.36 -1.52 28.42 -1.41 28.41 -1.33C28.39 -1.24 28.46 -1.21 28.17 -1.07C27.87 -0.94 27.5 -0.71 26.66 -0.53C25.82 -0.35 24.28 -0.25 23.11 0.01C21.95 0.28 20.56 0.83 19.66 1.06C18.76 1.29 18.29 1.22 17.7 1.36C17.12 1.51 17.02 1.74 16.17 1.92C15.32 2.09 13.45 2.32 12.58 2.41C11.72 2.49 11.43 2.32 10.97 2.44C10.51 2.56 10.33 2.91 9.83 3.12C9.32 3.34 8.46 3.52 7.96 3.74C7.46 3.95 7.21 4.25 6.81 4.43C6.42 4.61 5.96 4.6 5.58 4.8C5.19 5.01 4.76 5.41 4.5 5.67C4.25 5.93 4.2 6.03 4.06 6.37C3.92 6.71 3.75 7.13 3.64 7.72C3.53 8.31 3.58 9.05 3.42 9.92C3.25 10.79 2.86 11.71 2.63 12.92C2.39 14.12 2.12 16.15 2.01 17.13C1.89 18.11 1.89 18.24 1.95 18.82C2.01 19.4 2.31 20.04 2.36 20.62C2.41 21.19 2.24 21.35 2.25 22.29C2.25 23.22 2.4 25.35 2.42 26.25C2.43 27.14 2.34 27.05 2.33 27.64C2.32 28.24 2.37 29.41 2.35 29.8C2.33 30.19 2.27 30.03 2.19 30C2.1 29.97 2.26 31.13 1.84 29.6C1.41 28.08 0.37 23.64 -0.36 20.85C-1.08 18.07 -1.98 14.67 -2.51 12.91C-3.05 11.15 -3.1 11.26 -3.59 10.29C-4.08 9.32 -5.06 7.74 -5.46 7.1C-5.85 6.46 -5.72 6.65 -5.96 6.45C-6.2 6.25 -6.53 6.05 -6.91 5.88C-7.29 5.71 -7.14 5.65 -8.26 5.43C-9.37 5.21 -12.35 4.82 -13.58 4.56C-14.82 4.3 -14.96 4.04 -15.68 3.88C-16.41 3.72 -17.09 3.66 -17.94 3.61C-18.79 3.56 -20.04 3.65 -20.77 3.57C-21.5 3.48 -21.65 3.24 -22.33 3.1C-23 2.95 -23.94 2.78 -24.83 2.69C-25.72 2.61 -27.1 2.65 -27.65 2.61C-28.2 2.58 -28.01 2.55 -28.14 2.48C-28.27 2.41 -28.38 2.3 -28.41 2.2C-28.43 2.1 -28.39 1.97 -28.3 1.88C-28.22 1.78 -28.51 1.83 -27.9 1.64C-27.29 1.44 -25.44 0.91 -24.67 0.71C-23.9 0.52 -23.79 0.48 -23.29 0.46C-22.79 0.43 -22.18 0.59 -21.69 0.57C-21.19 0.55 -20.91 0.41 -20.31 0.35C-19.7 0.28 -19.52 0.52 -18.04 0.2C-16.57 -0.12 -13.03 -1.03 -11.47 -1.57C-9.92 -2.1 -9.41 -2.54 -8.7 -2.99C-8 -3.45 -7.55 -3.97 -7.23 -4.31C-6.9 -4.64 -7.09 -4.38 -6.73 -5C-6.38 -5.61 -5.57 -6.86 -5.11 -7.99C-4.64 -9.13 -4.25 -10.51 -3.95 -11.8C-3.65 -13.08 -3.52 -13.89 -3.3 -15.72C-3.08 -17.56 -2.76 -21.06 -2.62 -22.8C-2.48 -24.54 -2.44 -25.1 -2.45 -26.18C-2.47 -27.26 -2.69 -28.68 -2.72 -29.27C-2.74 -29.87 -2.66 -29.63 -2.59 -29.75C-2.53 -29.87 -2.39 -29.96 -2.31 -30Z":"M0 -30L5.5 -5.5L30 0L5.5 5.5L0 30L-5.5 5.5L-30 0L-5.5 -5.5Z"); /* try (April, 2026-12-09): a plain four-point star; was STAR */mk.appendChild(p);
     var fc=document.createElementNS(NS,"path");fc.setAttribute("class","facet");fc.setAttribute("d",FACET);mk.appendChild(fc);
     var fl=document.createElementNS(NS,"path");fl.setAttribute("class","facetlit");fl.setAttribute("d",FACETLIT);mk.appendChild(fl);
     at.appendChild(mk);return at;}
@@ -2885,7 +3045,7 @@ function reveal(){var d=$("signDlg"),card=$("after").getBoundingClientRect(),sub
   var nm=S.mine&&S.mine.name;if(nm&&DOTS[nm])setTimeout(function(){DOTS[nm](true);setTimeout(function(){DOTS[nm](false);},1800);},900);}
 var helpHome=$("afterHelp").parentNode,helpNext=$("afterHelp").nextSibling;
 function paintVoice(){placeVoice();var on=signed(),sign=needSign(),inline=on&&!!S.verified&&!S.reveal&&!sign;
-  $("voiceText").textContent=sign?"Sign the statement":!on?(launched()?"Sign the statement":"I'm interested"):"Confirm your email";
+  $("voiceText").textContent=sign?"Sign the statement":!on?(launched()?"Sign the statement":"I'm interested"):"Confirm your email";$("btnVoice").classList.toggle("penfill",$("voiceText").textContent==="Confirm your email");
   $("signHead").textContent=launched()?"Sign the statement":"Add your voice";if(!S.thanking){var hh=launched()?"You signed":"You're in";if($("helpHead").textContent!==hh)$("helpHead").textContent=hh;}$("signCueText").textContent=launched()?"Sign the statement":"Express your interest";paintComment();
   document.querySelector(".signtop").hidden=on;
   /* confirmed: the big button gives way to "Help it reach your campus" on the page itself */
@@ -3934,7 +4094,7 @@ document.body.appendChild(p);})();</script>
       H=B&&B.querySelector(".hero"),S=document.getElementById("sigSign"),T=document.querySelector(".sigtitle"),D=document.querySelector(".sigview>.sigdesc");
   if(!B||!W||!L||!V||!H||!T)return;
   var bc=document.body.classList,on=false,spacer,cue,hh=46,raf=0,pc=-1,pt=0,last=0,GAP=40,BG=44,n,v,t,s0=1,x0=0,y0=0,tw=null,quiet=false,lastW=0,lastY=0,dir=1,idleT=0;
-  function want(){return mq.matches&&!rm.matches&&bc.contains("launched")&&!bc.contains("inttab")&&!bc.contains("relin")&&!bc.contains("relhold");}
+  function want(){return false&&mq.matches&&!rm.matches&&bc.contains("launched")&&!bc.contains("inttab")&&!bc.contains("relin")&&!bc.contains("relhold");}
   function cl(x){return x<0?0:x>1?1:x;}
   function ease(t){return .3*t+.7*t*t*t*(t*(t*6-15)+10);} /* mostly smootherstep, with a little straight line so it starts moving at once */
   function rel(el){var a=el.getBoundingClientRect(),b=W.getBoundingClientRect();return{l:a.left-b.left,t:a.top-b.top,w:a.width,h:a.height};}
@@ -4009,5 +4169,450 @@ document.body.appendChild(p);})();</script>
     if(++tries<20)setTimeout(fade,100);})();}
 })();
 </script>
+<script>/* pen try: tick a step once its main action is used */
+(function(){function done(id){var b=document.getElementById(id);if(b)b.classList.add("done");}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a,button");if(!t)return;
+  if(t.classList.contains("dbtn"))done("bandDsc");
+  if(t.id==="btnCopy"||t.id==="shMore"||t.id==="btnInvite"||t.id==="btnQr")done("bandLink");
+  if(t.id==="shInsta"||t.closest("#bandStory .stiles"))done("bandStory");},true);})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Annie+Use+Your+Telescope&family=Architects+Daughter&family=Averia+Serif+Libre:wght@400;700&family=Cedarville+Cursive&family=Coming+Soon&family=Cormorant+Infant:wght@400;700&family=Covered+By+Your+Grace&family=Delius&family=Gentium+Book+Plus:wght@400;700&family=Gloria+Hallelujah&family=Handlee&family=Homemade+Apple&family=Indie+Flower&family=La+Belle+Aurore&family=Nanum+Pen+Script&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Schoolbell&family=Shadows+Into+Light&family=Shantell+Sans&family=Vollkorn:wght@400;700&family=Zeyada&display=swap" rel="stylesheet">
+<script>/* pen try: font choices */
+(function(){var P=[["Source Serif + Public Sans (now)",'"Source Serif 4",Georgia,serif','"Public Sans",system-ui,sans-serif'],
+["EB Garamond (all serif)",'"EB Garamond",Georgia,serif','"EB Garamond",Georgia,serif'],
+["Libre Caslon + Public Sans",'"Libre Caslon Text",Georgia,serif','"Public Sans",system-ui,sans-serif'],
+["Cormorant Garamond + EB Garamond",'"Cormorant Garamond",Georgia,serif','"EB Garamond",Georgia,serif'],
+["Fraunces + Karla",'"Fraunces",Georgia,serif','"Karla",system-ui,sans-serif'],
+["Newsreader (all serif)",'"Newsreader",Georgia,serif','"Newsreader",Georgia,serif'],
+["Lora + Karla",'"Lora",Georgia,serif','"Karla",system-ui,sans-serif'],
+["Handwritten headings: Kalam + Source Serif",'"Kalam",cursive','"Source Serif 4",Georgia,serif'],
+["Handwritten headings: Caveat + EB Garamond",'"Caveat",cursive','"EB Garamond",Georgia,serif'],
+["Handwritten headings: Patrick Hand + Karla",'"Patrick Hand",cursive','"Karla",system-ui,sans-serif'],
+["All handwritten: Gaegu",'"Gaegu",cursive','"Gaegu",cursive'],
+["All handwritten: Kalam",'"Kalam",cursive','"Kalam",cursive'],
+["IM Fell English (all)",'"IM Fell English",Georgia,serif','"IM Fell English",Georgia,serif'],
+["IM Fell English headings + Source Serif",'"IM Fell English",Georgia,serif','"Source Serif 4",Georgia,serif'],
+["IM Fell DW Pica (all)",'"IM Fell DW Pica",Georgia,serif','"IM Fell DW Pica",Georgia,serif'],
+["IM Fell Double Pica (all)",'"IM Fell Double Pica",Georgia,serif','"IM Fell Double Pica",Georgia,serif'],
+["IM Fell French Canon + IM Fell English",'"IM Fell French Canon",Georgia,serif','"IM Fell English",Georgia,serif'],
+["IM Fell English + Spectral",'"IM Fell English",Georgia,serif','"Spectral",Georgia,serif'],
+["Old Standard (all)",'"Old Standard TT",Georgia,serif','"Old Standard TT",Georgia,serif'],
+["Sorts Mill Goudy (all)",'"Sorts Mill Goudy",Georgia,serif','"Sorts Mill Goudy",Georgia,serif'],
+["Goudy Bookletter 1911 + Sorts Mill Goudy",'"Goudy Bookletter 1911",Georgia,serif','"Sorts Mill Goudy",Georgia,serif'],
+["Cardo (all)",'"Cardo",Georgia,serif','"Cardo",Georgia,serif'],
+["Libre Baskerville (all)",'"Libre Baskerville",Georgia,serif','"Libre Baskerville",Georgia,serif'],
+["Spectral (all)",'"Spectral",Georgia,serif','"Spectral",Georgia,serif'],
+["Crimson Pro (all)",'"Crimson Pro",Georgia,serif','"Crimson Pro",Georgia,serif'],
+["Playfair Display + Crimson Pro",'"Playfair Display",Georgia,serif','"Crimson Pro",Georgia,serif'],
+["Bodoni Moda + Spectral",'"Bodoni Moda",Georgia,serif','"Spectral",Georgia,serif'],
+["Instrument Serif + Public Sans",'"Instrument Serif",Georgia,serif','"Public Sans",system-ui,sans-serif'],
+["Typewriter: Special Elite + Courier Prime",'"Special Elite",monospace','"Courier Prime",monospace'],
+["Typewriter headings: Special Elite + Spectral",'"Special Elite",monospace','"Spectral",Georgia,serif'],
+["IM Fell French Canon + Source Serif",'"IM Fell French Canon",Georgia,serif','"Source Serif 4",Georgia,serif'],
+["IM Fell French Canon + Public Sans",'"IM Fell French Canon",Georgia,serif','"Public Sans",system-ui,sans-serif'],
+["IM Fell French Canon + Karla",'"IM Fell French Canon",Georgia,serif','"Karla",system-ui,sans-serif'],
+["IM Fell French Canon + EB Garamond",'"IM Fell French Canon",Georgia,serif','"EB Garamond",Georgia,serif'],
+["IM Fell French Canon + Cormorant Garamond",'"IM Fell French Canon",Georgia,serif','"Cormorant Garamond",Georgia,serif'],
+["IM Fell French Canon + Newsreader",'"IM Fell French Canon",Georgia,serif','"Newsreader",Georgia,serif'],
+["IM Fell French Canon + Lora",'"IM Fell French Canon",Georgia,serif','"Lora",Georgia,serif'],
+["IM Fell French Canon + Libre Caslon",'"IM Fell French Canon",Georgia,serif','"Libre Caslon Text",Georgia,serif'],
+["IM Fell French Canon + IM Fell DW Pica",'"IM Fell French Canon",Georgia,serif','"IM Fell DW Pica",Georgia,serif'],
+["IM Fell French Canon + IM Fell Double Pica",'"IM Fell French Canon",Georgia,serif','"IM Fell Double Pica",Georgia,serif'],
+["IM Fell French Canon + Old Standard",'"IM Fell French Canon",Georgia,serif','"Old Standard TT",Georgia,serif'],
+["IM Fell French Canon + Sorts Mill Goudy",'"IM Fell French Canon",Georgia,serif','"Sorts Mill Goudy",Georgia,serif'],
+["IM Fell French Canon + Cardo",'"IM Fell French Canon",Georgia,serif','"Cardo",Georgia,serif'],
+["IM Fell French Canon + Libre Baskerville",'"IM Fell French Canon",Georgia,serif','"Libre Baskerville",Georgia,serif'],
+["IM Fell French Canon + Spectral",'"IM Fell French Canon",Georgia,serif','"Spectral",Georgia,serif'],
+["IM Fell French Canon + Crimson Pro",'"IM Fell French Canon",Georgia,serif','"Crimson Pro",Georgia,serif'],
+["IM Fell French Canon + Courier Prime",'"IM Fell French Canon",Georgia,serif','"Courier Prime",monospace'],
+["IM Fell French Canon (all)",'"IM Fell French Canon",Georgia,serif','"IM Fell French Canon",Georgia,serif']];
+P.push(["Handwritten headings: Shadows Into Light + Source Serif",'"Shadows Into Light",cursive','"Source Serif 4",Georgia,serif'],
+["Handwritten headings: Architects Daughter + Source Serif",'"Architects Daughter",cursive','"Source Serif 4",Georgia,serif'],
+["Handwritten headings: Reenie Beanie + EB Garamond",'"Reenie Beanie",cursive','"EB Garamond",Georgia,serif'],
+["Handwritten headings: Nanum Pen Script + EB Garamond",'"Nanum Pen Script",cursive','"EB Garamond",Georgia,serif'],
+["Handwritten headings: Covered By Your Grace + Source Serif",'"Covered By Your Grace",cursive','"Source Serif 4",Georgia,serif'],
+["Handwritten headings: La Belle Aurore + EB Garamond",'"La Belle Aurore",cursive','"EB Garamond",Georgia,serif'],
+["Handwritten headings: Homemade Apple + Source Serif",'"Homemade Apple",cursive','"Source Serif 4",Georgia,serif'],
+["Handwritten headings: Cedarville Cursive + EB Garamond",'"Cedarville Cursive",cursive','"EB Garamond",Georgia,serif'],
+["Handwritten headings: Nothing You Could Do + Source Serif",'"Nothing You Could Do",cursive','"Source Serif 4",Georgia,serif'],
+["Handwritten headings: Zeyada + EB Garamond",'"Zeyada",cursive','"EB Garamond",Georgia,serif'],
+["Handwritten headings: Gloria Hallelujah + Source Serif",'"Gloria Hallelujah",cursive','"Source Serif 4",Georgia,serif'],
+["Handwritten headings: Annie Use Your Telescope + EB Garamond",'"Annie Use Your Telescope",cursive','"EB Garamond",Georgia,serif'],
+["Handwritten headings: Mrs Saint Delafield + EB Garamond",'"Mrs Saint Delafield",cursive','"EB Garamond",Georgia,serif'],
+["All handwritten: Shadows Into Light",'"Shadows Into Light",cursive','"Shadows Into Light",cursive'],
+["All handwritten: Indie Flower",'"Indie Flower",cursive','"Indie Flower",cursive'],
+["All handwritten: Handlee",'"Handlee",cursive','"Handlee",cursive'],
+["All handwritten: Patrick Hand",'"Patrick Hand",cursive','"Patrick Hand",cursive'],
+["All handwritten: Architects Daughter",'"Architects Daughter",cursive','"Architects Daughter",cursive'],
+["All handwritten: Delius",'"Delius",cursive','"Delius",cursive'],
+["All handwritten: Shantell Sans",'"Shantell Sans",cursive','"Shantell Sans",cursive'],
+["All handwritten: Coming Soon",'"Coming Soon",cursive','"Coming Soon",cursive'],
+["All handwritten: Schoolbell",'"Schoolbell",cursive','"Schoolbell",cursive'],
+["All handwritten: Caveat",'"Caveat",cursive','"Caveat",cursive'],
+["All handwritten: Nanum Pen Script",'"Nanum Pen Script",cursive','"Nanum Pen Script",cursive'],
+["Averia Serif Libre (all)",'"Averia Serif Libre",Georgia,serif','"Averia Serif Libre",Georgia,serif'],
+["Alegreya (all)",'"Alegreya",Georgia,serif','"Alegreya",Georgia,serif'],
+["Gentium Book Plus (all)",'"Gentium Book Plus",Georgia,serif','"Gentium Book Plus",Georgia,serif'],
+["Vollkorn (all)",'"Vollkorn",Georgia,serif','"Vollkorn",Georgia,serif'],
+["Cormorant Infant + EB Garamond",'"Cormorant Infant",Georgia,serif','"EB Garamond",Georgia,serif']);
+var b=document.createElement("div");b.id="penFont";var s=document.createElement("select");
+P.forEach(function(p,i){var o=document.createElement("option");o.value=i;o.textContent=p[0];s.appendChild(o);});b.appendChild(s);document.body.appendChild(b);
+function set(i){var p=P[i]||P[0],r=document.documentElement.style;r.setProperty("--head",p[1]);r.setProperty("--sans",p[2]);r.setProperty("--mono",p[2]);try{localStorage.penFont=i}catch(e){}}
+function kick(){window.dispatchEvent(new Event("resize"));}[300,900,1800,3000,5000].forEach(function(ms){setTimeout(kick,ms)});
+(function(){var at=document.body.classList.contains("attop"),tm=0;new MutationObserver(function(){var a=document.body.classList.contains("attop");if(a!==at){at=a;kick();setTimeout(kick,120);setTimeout(kick,500);}}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+addEventListener("scroll",function(){clearTimeout(tm);tm=setTimeout(function(){if(scrollY<4)kick();},180);},{passive:true});})();
+s.onchange=function(){set(+s.value);setTimeout(kick,300);setTimeout(kick,1200);};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){kick();setTimeout(kick,400);});
+addEventListener("load",function(){kick();setTimeout(kick,800);});try{if(!localStorage.penSaved1){localStorage.penSaved1=1;if(localStorage.penFont==null||localStorage.penFont==="12")localStorage.penFont=30;if(!localStorage.penParts||localStorage.penParts==="{}")localStorage.penParts=JSON.stringify({title:"IM Fell French Canon",numbers:"EB Garamond"});}}catch(e){}
+var k=+((function(){try{return localStorage.penFont}catch(e){}})()||30);
+/* pen on/off */
+b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:6px;z-index:60;font:12px system-ui;background:#fff;border:1px solid #999;padding:6px 8px;white-space:nowrap";
+var pl=document.createElement("label");pl.style.marginLeft="12px";var pc=document.createElement("input");pc.type="checkbox";pl.appendChild(pc);pl.appendChild(document.createTextNode(" All pen"));b.appendChild(pl);
+var off=document.createElement("style");off.textContent=".penRow{display:none!important}";
+function pen(on){document.getElementById("penTry").disabled=!on;if(on){if(off.parentNode)off.remove();}else document.head.appendChild(off);try{localStorage.penOn=on?"1":"0"}catch(e){}setTimeout(kick,200);}
+pc.onchange=function(){pen(pc.checked)};
+/* per-item pen settings: each group of rules in the pen stylesheet can be switched off, which brings back the site's own version */
+var G=[["map","Map",/mapLand|penMap/],["frame","Statement frame",/sigletter/],["stars","Stars",/brand|starclip|dust|spark|\.nm::before|sigletter::after/],["title","Title rule",/sigtitle::after/],["buttons","Buttons",/bigvoice|\.btn|penfill/],["fields","Fields",/input|select|textarea|inSearch/],["lines","Lines and bars",/tabs a|button\.link|\.bars|sigstroke|\.ln\b|penList::/],["icons","Discord / Instagram",/dico|shInsta|btnInsta3|shMore|\.s\./]];
+var sheet=document.getElementById("penTry").sheet,ALL=[].map.call(sheet.cssRules,function(r){var s=r.selectorText||"",g="";
+  if(s&&!/penFont/.test(s)){if(/sigletter::after/.test(s))g="stars";else for(var i=0;i<G.length;i++)if(G[i][2].test(s)){g=G[i][0];break;}}return {t:r.cssText,g:g};});
+var ON={};try{ON=JSON.parse(localStorage.penGroups||"{}")}catch(e){}
+function apply(){while(sheet.cssRules.length)sheet.deleteRule(0);ALL.forEach(function(r){if(!r.g||ON[r.g]!==false){try{sheet.insertRule(r.t,sheet.cssRules.length)}catch(e){}}});try{localStorage.penGroups=JSON.stringify(ON)}catch(e){}setTimeout(kick,200);}
+var row=document.createElement("div");row.style.cssText="margin-top:5px;display:flex;gap:10px;flex-wrap:wrap;max-width:560px";
+G.forEach(function(g){var l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=ON[g[0]]!==false;c.onchange=function(){ON[g[0]]=c.checked;apply();};l.appendChild(c);l.appendChild(document.createTextNode(" "+g[1]));row.appendChild(l);});
+b.appendChild(row);b.style.whiteSpace="normal";
+/* a nicer picker: a small button; the list shows every pairing set in its own faces */
+(function(){b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:60";b.className="pf";
+var ui=document.createElement("style");ui.textContent="#penFont.pf{background:none!important;border:0!important;padding:0!important}.pf{font:13px/1.3 'Public Sans',system-ui,sans-serif;color:#141416}.pf>*:not(.pfbtn):not(.pfpanel){display:none}"
++".pfbtn{display:flex;align-items:center;gap:10px;background:#FBF8F1;border:1px solid rgba(20,20,22,.18);padding:7px 14px;cursor:pointer;color:#141416;font:inherit;margin:0 auto}"
++".pfbtn b{font-weight:400;font-size:17px;line-height:1}.pfbtn small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,20,22,.55)}.pfbtn i{font-style:normal;font-size:10px;color:rgba(20,20,22,.5)}"
++".pfpanel{display:none;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(380px,92vw);background:#FBF8F1;border:1px solid rgba(20,20,22,.18);max-height:min(72vh,640px);overflow:auto}"
++".pf.open .pfpanel{display:block}"
++".pfhead{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,20,22,.55);padding:14px 16px 6px}"
++".pfopt{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(20,20,22,.08);padding:10px 16px 11px;cursor:pointer;color:#141416}"
++".pfopt:hover{background:rgba(20,20,22,.04)}.pfopt.on{background:rgba(198,138,38,.14)}"
++".pfopt b{display:block;font-weight:400;font-size:22px;line-height:1.15}.pfopt span{display:block;font-size:13.5px;color:rgba(20,20,22,.62);margin-top:2px}"
++".pfsw{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;padding:4px 16px 16px}.pfsw label{display:flex;gap:7px;align-items:center;font-size:13px}"
++".pf input[type=checkbox]{border:1px solid #999!important;border-image:none!important;accent-color:#141416;width:14px;height:14px;margin:0}";
+document.head.appendChild(ui);
+var btn=document.createElement("button");btn.type="button";btn.className="pfbtn";btn.innerHTML="<small>Font</small><b></b><i>&#9662;</i>";
+var pan=document.createElement("div");pan.className="pfpanel";
+var cats=[["Now and classic serifs",[0,1,2,3,4,5,6]],["Old print",[12,13,14,15,17,18,19,20,21]],["Bookish",[22,23,24,25,26,27]],["Typewriter",[28,29]],["IM Fell French Canon headings with\u2026",[16,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]],["Handwritten headings",[7,8,9,48,49,50,51,52,53,54,55,56,57,58,59,60]],["All handwritten",[10,11,61,62,63,64,65,66,67,68,69,70,71]],["Soft, pen-like serifs",[72,73,74,75,76]]];
+function name(i){return P[i][0].replace(/ \(now\)| \(all\)/g,"").replace(/^[A-Za-z ]+: /,"")}
+function mark(){var k=+s.value;btn.querySelector("b").textContent=name(k);btn.querySelector("b").style.fontFamily=P[k][1];[].forEach.call(pan.querySelectorAll(".pfopt"),function(o){o.classList.toggle("on",+o.dataset.i===k)});}
+cats.forEach(function(c){var h=document.createElement("div");h.className="pfhead";h.textContent=c[0];pan.appendChild(h);
+  c[1].forEach(function(i){if(!P[i])return;var o=document.createElement("button");o.type="button";o.className="pfopt";o.dataset.i=i;
+    var parts=name(i).split(" + ");o.innerHTML="<b></b><span></span>";o.querySelector("b").textContent=parts[0];o.querySelector("b").style.fontFamily=P[i][1];
+    o.querySelector("span").textContent=parts[1]?("We want a say in the future we\u2019ll live in. \u2014 "+parts[1]):"We want a say in the future we\u2019ll live in.";o.querySelector("span").style.fontFamily=P[i][2];
+    o.onclick=function(){s.value=i;s.onchange();mark();};pan.appendChild(o);});});
+(function(){var PARTS=[["title","Title",".sigtitle,.sigtitle *"],["statement","Statement","#sigLetter,#sigLetter *"],["numbers","Numbers",".stat b,.tally b,#cPeople,#cUnis,.bnum,.srow b,.reach b,.penStats b,.bars .n,.bars .ct,.recent,.counted b,#sigNo,#sigNo *"],["headings","Other headings","h1:not(.sigtitle),h2,h3,.signtop h2"],["body","Body text","body,p,li,input,select,textarea"],["signature","Signed name",".signame,.signame *,#sigName"],["labels","Buttons and labels",".btn,.bigvoice,.bigvoice *,button.link,.lab,.tabs a,.brand,.penRow button"]];
+var fams={};P.forEach(function(p){[p[1],p[2]].forEach(function(f){var n=f.split(",")[0].replace(/"/g,"");fams[n]=f})});
+var st=document.createElement("style");document.head.appendChild(st);var ch={};try{ch=JSON.parse(localStorage.penParts||"{}")}catch(e){}
+function go(){st.textContent=PARTS.map(function(q){return ch[q[0]]&&fams[ch[q[0]]]?q[2]+"{font-family:"+fams[ch[q[0]]]+"!important}":""}).join("\n");try{localStorage.penParts=JSON.stringify(ch)}catch(e){}setTimeout(kick,300);setTimeout(kick,1200);}
+var hh=document.createElement("div");hh.className="pfhead";hh.textContent="Font for one part";pan.appendChild(hh);
+var box=document.createElement("div");box.className="pfparts";
+PARTS.forEach(function(q){var l=document.createElement("label"),sp=document.createElement("span"),se=document.createElement("select");sp.textContent=q[1];
+  var o0=document.createElement("option");o0.value="";o0.textContent="Same as above";se.appendChild(o0);
+  Object.keys(fams).sort().forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n;o.style.fontFamily=fams[n];se.appendChild(o)});
+  se.value=ch[q[0]]||"";se.style.fontFamily=fams[se.value]||"";se.onchange=function(){ch[q[0]]=se.value;se.style.fontFamily=fams[se.value]||"";go();};l.appendChild(sp);l.appendChild(se);box.appendChild(l);});
+pan.appendChild(box);
+var cs=document.createElement("style");cs.textContent=".pfparts{display:grid;gap:8px;padding:4px 16px 12px}.pfparts label{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px;font-size:13px}.pf .pfparts select{font-size:15px;padding:5px 8px!important;background:#fff!important;border:1px solid rgba(20,20,22,.2)!important;border-image:none!important;color:#141416;width:100%}";document.head.appendChild(cs);
+go();})();
+var h2=document.createElement("div");h2.className="pfhead";h2.textContent="Pen-drawn pieces";pan.appendChild(h2);
+var sw=document.createElement("div");sw.className="pfsw";sw.appendChild(pl);[].slice.call(row.children).forEach(function(l){sw.appendChild(l)});pan.appendChild(sw);
+btn.onclick=function(e){e.stopPropagation();b.classList.toggle("open")};pan.onclick=function(e){e.stopPropagation()};
+document.addEventListener("click",function(){b.classList.remove("open")});
+b.addEventListener("click",function(e){if(e.target===b)e.preventDefault()});
+b.appendChild(btn);b.appendChild(pan);setTimeout(mark,0);})();if(Object.keys(ON).some(function(k){return ON[k]===false}))apply();pc.checked=(function(){try{return localStorage.penOn!=="0"}catch(e){return true}})();if(!pc.checked)pen(false);s.value=k;set(k);})();
+</script>
+<script>/* pen try: sharing as a row of symbols (style B), in the sign-up panel and in the thank-you popup */
+(function(){var $=function(i){return document.getElementById(i)};
+var R=[["link","Copy link"],["mail","Email"],["ig","Instagram"],["dsc","Discord"],["poster","Poster"]];
+function make(linkId,copyId){var L=document.createElement("div");L.className="penRow";
+  L.innerHTML='<p class="pl"></p><div class="ln"></div><div class="ics"></div><div class="ln"></div>';
+  R.forEach(function(r){var b=document.createElement("button");b.type="button";b.dataset.k=r[0];b.innerHTML='<i class="s '+r[0]+'"></i><span></span>';b.querySelector("span").textContent=r[1];L.querySelector(".ics").appendChild(b);});
+  L.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k,x,l=($(linkId)||{}).value||"";
+    if(k==="link"&&(x=$(copyId))){x.click();b.querySelector("span").textContent="Copied";setTimeout(function(){b.querySelector("span").textContent="Copy link"},1600);}
+    if(k==="mail")location.href="mailto:?subject="+encodeURIComponent("Our Futures First")+"&body="+encodeURIComponent(l);
+    if(k==="ig"&&(x=$("shInsta")))x.click();
+    if(k==="dsc")window.open("https://discord.gg/NqcenEuMFR","_blank","noopener");
+    if(k==="poster"&&(x=$("shPoster")))x.click();});
+  L.sync=function(){var m=$(linkId),s=L.querySelector(".pl");if(m&&m.value&&s.textContent!==m.value)s.textContent=m.value;};return L;}
+var A=make("myLink","btnCopy"),T=make("thLink","thCopy");
+function place(){var h=$("afterHelp");if(h&&A.parentNode!==h)h.insertBefore(A,h.firstChild);
+  var s=$("thShare");if(s&&T.nextSibling!==s)s.parentNode.insertBefore(T,s);A.sync();T.sync();var r=$("reach"),c=A.querySelector(".reach");if(!c){c=document.createElement("div");c.className="reach penStats";A.insertBefore(c,A.firstChild);}if(r&&c.innerHTML!==r.innerHTML)c.innerHTML=r.innerHTML;}
+place();setInterval(place,800);})();
+</script>
+<style>#penMap{display:none}</style>
+<script>/* pen try: the hand-drawn map, laid over the lower 48 states on the page's 975 by 610 grid */
+(function(){var NS="http://www.w3.org/2000/svg",svg=document.getElementById("usMap"),dots=document.getElementById("mapDots");if(!svg||!dots)return;
+var g=document.createElementNS(NS,"g");g.id="penMap";
+g.innerHTML='<mask id="penMapM" maskUnits="userSpaceOnUse" x="18" y="14" width="939" height="584"><image href="_mock/pen/map_hand.png" x="18" y="14" width="939" height="584" preserveAspectRatio="none"/></mask><rect x="18" y="14" width="939" height="584" mask="url(#penMapM)" style="fill:#BDB9B3"/>';
+svg.insertBefore(g,dots);
+/* Alaska and Hawaii are not in the drawing: trace the site's own outlines with the same pen weight and a slight hand wobble */
+var tries=0;(function ak(){var src=document.querySelector("#mapLand .land");if(!src){if(++tries<60)setTimeout(ak,250);return;}
+try{var subs=src.getAttribute("d").split("M").filter(Boolean).map(function(s){return (s.match(/-?[\d.]+,-?[\d.]+/g)||[]).map(function(p){p=p.split(",");return [+p[0],+p[1]]})});
+var big=subs.reduce(function(a,b){return b.length>a.length?b:a},[]),seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5}
+var d="";subs.forEach(function(pts){if(pts===big||pts.length<4)return;var step=1,q=[];for(var i=0;i<pts.length;i+=step)q.push(pts[i]);
+  var w=q.map(function(p,i){return [p[0]+Math.sin(i*.5)*.25+rnd()*.3,p[1]+Math.cos(i*.4)*.25+rnd()*.3]});
+  d+="M"+w[0][0].toFixed(1)+","+w[0][1].toFixed(1);for(var i=1;i<w.length;i++){var a=w[i],b=w[(i+1)%w.length];d+="Q"+a[0].toFixed(1)+","+a[1].toFixed(1)+" "+((a[0]+b[0])/2).toFixed(1)+","+((a[1]+b[1])/2).toFixed(1);}
+  d+="L"+(w[0][0]+.4).toFixed(1)+","+(w[0][1]-.3).toFixed(1);});
+var pa=document.createElementNS(NS,"path");pa.setAttribute("d",d);pa.setAttribute("style","fill:none;stroke:#BDB9B3;stroke-width:3;stroke-linejoin:round;stroke-linecap:round");g.appendChild(pa);}catch(e){}})();
+})();</script>
+<style id="nobanner">/* the old banner picture is gone for good */
+html body .hero-art{display:none!important}
+html body .hero-art+.banner{margin-top:0!important}
+</style>
+<style id="loadfade">/* smoother loading: the page stays blank until its data has set the layout, then fades in once */
+html:not(.ldone) main{opacity:0!important}
+html.ldone main{opacity:1;transition:opacity .6s ease}
+</style>
+<script>(function(){var d=document.documentElement,done=false;function go(){if(done)return;done=true;setTimeout(function(){d.classList.add("ldone");},180);}
+function chk(){if(document.body&&document.body.classList.contains("launched"))go();}
+var iv=setInterval(function(){chk();if(done)clearInterval(iv);},60);setTimeout(go,3500);})();</script>
+<style id="split6b">
+/* layout 6b: left half accent blue with the title, statement and sign button in cream; right half map, counts (April, 2026-12-11) */
+@media (min-width:900px){
+.banner{height:auto!important;min-height:100vh;background:linear-gradient(90deg,#0F1F45 50%,transparent 50%)!important}
+.banner>div:last-child:not(.wrap):not(.ticker){display:none!important}
+.banner .wrap{position:relative!important;top:auto!important;height:auto!important;min-height:100vh;max-width:none!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto auto auto 1fr!important;column-gap:0!important;padding:0!important;align-content:start}
+.banner .sigtitle,.banner .sigdesc,.banner #sigLetter,.banner #voiceSlot{grid-column:1!important;transform:none!important;translate:none!important;opacity:1!important;margin-left:clamp(36px,6vw,96px)!important;margin-right:clamp(36px,6vw,96px)!important;width:auto!important;max-width:none!important;justify-self:stretch!important}
+.banner .sigtitle{grid-row:1!important;text-align:left!important;color:#F4EFE6!important;margin-top:92px!important;font-size:clamp(2.4rem,4.2vw,3.6rem)!important;line-height:1.08!important}
+.banner .sigtitle::after{background:linear-gradient(90deg,#F4EFE6 calc(50% - 22px),#F4EFE6 calc(50% - 22px),#F4EFE6 calc(50% + 22px),#F4EFE6 calc(50% + 22px))!important;margin-top:14px!important}
+.banner .sigdesc{grid-row:2!important;text-align:left!important;color:rgba(244,239,230,.82)!important;margin-top:8px!important}
+.banner .sigdesc *{color:#F4EFE6!important}
+.banner #sigLetter{grid-row:3!important;border:1px solid rgba(244,239,230,.9)!important;box-shadow:none!important;padding:26px 30px!important;margin-top:26px!important;margin-bottom:0!important;text-align:left!important;color:#F4EFE6!important;text-wrap:pretty;font-size:clamp(1.15rem,1.55vw,1.42rem)!important}
+.banner #sigLetter *{color:#F4EFE6!important;opacity:1!important;animation:none!important;transform:none!important}
+.banner #sigLetter::before,.banner #sigLetter::after{display:none!important}
+.banner #voiceSlot{grid-row:4!important;margin-top:34px!important;margin-bottom:60px!important;color:rgba(244,239,230,.85)!important}
+html:root .banner #btnVoice{--accent:#F4EFE6!important;--on-accent:#141416;color:#141416!important}
+.banner #btnVoice *{color:#141416!important}
+.banner #voiceSlot p,.banner #voiceSlot span,.banner #voiceSlot .hint{color:rgba(244,239,230,.85)!important}
+.banner #voiceSlot button:not(#btnVoice){color:#F4EFE6!important}
+.banner #voiceSlot button:not(#btnVoice)::after{background:#F4EFE6!important}
+.banner .hero{grid-column:2!important;grid-row:1/6!important;align-self:start!important;margin:150px clamp(36px,5vw,80px) 0!important;transform:none!important;opacity:1!important}
+.banner .slcue{display:none!important}
+.banner #sigLetter{background:transparent!important}
+.banner #btnVoice,.banner #btnVoice::before,.banner #btnVoice::after{opacity:1!important;filter:none!important}
+.banner .sigtitle{white-space:normal!important;font-size:clamp(2.2rem,3.6vw,3.2rem)!important}
+.banner .sigtitle::after{opacity:1!important;width:100%!important}
+html:root .banner #btnVoice,html:root .banner #btnVoice span,html:root .banner #btnVoice *{color:#141416!important;-webkit-text-fill-color:#141416!important}
+
+/* the certificate: a full-width band in the same dark blue, under both halves (April, 2026-12-11) */
+.banner #sigSign{grid-column:1/-1!important;grid-row:6!important;transform:none!important;translate:none!important;opacity:1!important;width:auto!important;max-width:none!important;justify-self:stretch!important;margin:0!important;padding:64px clamp(36px,6vw,96px) 26px!important;background:#4A72C8!important;color:#F4EFE6!important;--ink:#F4EFE6;--mute:rgba(244,239,230,.72);--line:rgba(244,239,230,.25);--line2:rgba(244,239,230,.35);--accent:#F4EFE6!important;--star:#F4EFE6!important}
+.banner #sigSign *{color:inherit}
+.banner #sigSign .signame,.banner #sigSign .signame *{color:#F4EFE6!important;-webkit-text-fill-color:#F4EFE6!important}
+.banner #sigSign .lab,.banner #sigSign .signo b,.banner #sigSign .signo small,.banner #sigSign .penStats span,.banner #sigSign .hint{color:rgba(244,239,230,.72)!important}
+.banner #sigSign .sigstroke{background:#C68A26!important}
+.banner #sigSign .penRow button{color:#F4EFE6!important}
+.banner #sigSign input{color:#F4EFE6!important}
+.banner:has(#sigSign:not([hidden])) .wrap{grid-template-rows:auto auto auto auto 1fr auto!important}
+/* all the sharing sits in the same light-blue band, straight under the certificate (April, 2026-12-11) */
+.wrap.voice2:has(#helpHere:not([hidden])){max-width:none!important;width:auto!important;margin:0!important;padding:0 clamp(36px,6vw,96px) 56px!important;background:#4A72C8!important;color:#F4EFE6!important;--ink:#F4EFE6;--mute:rgba(244,239,230,.75);--line:rgba(244,239,230,.25);--line2:rgba(244,239,230,.4);--accent:#F4EFE6!important;--on-accent:#141416;--star:#F4EFE6!important;--inset:rgba(244,239,230,.12);--card:transparent}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere{max-width:1040px;margin:0 auto!important;background:transparent!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere *{color:#F4EFE6!important;border-color:rgba(244,239,230,.35)!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .penStats span,.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .hint,.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .lab{color:rgba(244,239,230,.78)!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .penRow .s,.wrap.voice2:has(#helpHere:not([hidden])) #helpHere button.link::after{background:#F4EFE6!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .btn{background:#F4EFE6!important;color:#141416!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .btn *{color:#141416!important}
+}
+</style>
+<style id="tweaks1211">
+/* April, 2026-12-11: double-line frame with a star for the statement, intro line above the map, bold phrases, tighter signed part on phones */
+#sigLetter b,#letter .draft b{font-weight:700!important}
+@media (min-width:900px){
+.banner #sigLetter{position:relative!important;border:1px solid rgba(244,239,230,.92)!important;outline:1px solid rgba(244,239,230,.92)!important;outline-offset:7px!important;padding:34px 32px 28px!important;margin-top:40px!important;overflow:visible!important}
+.banner #sigLetter::before{display:none!important}
+.banner #sigLetter::after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:-24px!important;right:auto!important;bottom:auto!important;width:112px!important;height:40px!important;margin:0!important;transform:translateX(-50%)!important;opacity:1!important;-webkit-mask:none!important;mask:none!important;clip-path:none!important;border:0!important;background:url(_mock/pen/star_a_gold.png) center/auto 30px no-repeat,#0F1F45!important}
+}
+@media (max-width:899px){
+#sigSign .sigby{display:none!important}
+#sigSign.sigdone{margin-top:14px!important;padding-top:0!important}
+#sigSign.sigdone .sigsign{margin-top:0!important;padding-top:6px!important;gap:2px!important}
+#sigSign.sigdone .sigsign .signo{margin-top:2px!important}
+#sigSign.sigdone .sigsign .sigstroke{margin-top:10px!important}
+}
+@media (max-width:899px){
+.wrap.voice2:has(#helpHere:not([hidden])){max-width:none!important;width:auto!important;margin:0!important;padding:30px 22px 34px!important;background:#4A72C8!important;color:#F4EFE6!important;--ink:#F4EFE6;--mute:rgba(244,239,230,.75);--line:rgba(244,239,230,.25);--line2:rgba(244,239,230,.4);--accent:#F4EFE6!important;--on-accent:#141416;--star:#F4EFE6!important;--inset:rgba(244,239,230,.12);--card:transparent}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere{max-width:1040px;margin:0 auto!important;background:transparent!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere *{color:#F4EFE6!important;border-color:rgba(244,239,230,.35)!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .penStats span,.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .hint,.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .lab{color:rgba(244,239,230,.78)!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .penRow .s,.wrap.voice2:has(#helpHere:not([hidden])) #helpHere button.link::after{background:#F4EFE6!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .btn{background:#F4EFE6!important;color:#141416!important}
+.wrap.voice2:has(#helpHere:not([hidden])) #helpHere .btn *{color:#141416!important}
+.wrap.voice2:has(#helpHere:not([hidden])){margin-top:22px!important}
+}
+@media (min-width:900px){.banner .sigtitle::after{display:none!important}.banner #sigLetter{margin-top:40px!important}html body.launched .banner .sigview>.sigdesc{display:block!important;margin-top:32px!important}}
+@media (min-width:900px){html body.launched .banner .sigview>.sigdesc{max-width:none!important;width:auto!important;max-inline-size:none!important;text-wrap:wrap!important;justify-self:stretch!important}}
+/* reach numbers larger */
+.helphere .penRow .penStats{zoom:1!important;margin:0 0 22px!important}
+.helphere .penRow .penStats b{font-size:3.4rem!important;line-height:1.05!important}
+/* larger reading sizes: About text and the line under each name */
+.wrap.about p,.wrap.about li{font-size:19.5px!important;line-height:1.6!important}.wrap.about h2{font-size:27px!important;line-height:1.2!important}
+#peopleList li .who1>span:first-child{font-size:18px!important}#peopleList li .info{font-size:15.5px!important;line-height:1.4!important}#peopleList li .u{font-size:16px!important}
+/* popups: slightly rounded corners */
+html body dialog:not(#_a):not(#_b){border-radius:10px!important}
+/* popups: a hand-drawn blue line around the edge */
+html body dialog:not(#_a):not(#_b):not(#_c):not(#_d){border:14px solid transparent!important;border-image:url(_mock/pen/frame8_blue.png) 80 / 18px / 0 stretch!important}
+</style>
+<style id="slideIn1211">
+/* April, 2026-12-11: on load the navy side fills the screen with the statement centred; scrolling brings in the paper half with the map */
+@media (min-width:900px){
+html body .banner{background:linear-gradient(90deg,#0F1F45 var(--nw,50%),transparent var(--nw,50%))!important;overflow:clip!important}
+html body .banner>.wrap{position:sticky!important;top:46px!important}
+html body .banner .sigtitle,html body .banner .sigview>.sigdesc{transform:translateX(var(--lx,0px))!important}
+html body .banner #sigLetter{transform:translateX(var(--lx,0px)) scale(var(--ls,1))!important;transform-origin:50% 0!important}
+html body .banner #voiceSlot{transform:translate(var(--lx,0px),var(--vy,0px))!important}
+html body .banner .hero{opacity:var(--ho,1)!important;transform:translateX(var(--hx,0px))!important}
+html body .banner>.slin{display:block!important;height:30vh;pointer-events:none}
+}
+</style>
+<script>/* the scroll-in for the split layout: sets a few numbers from the scroll position, nothing else; the page is never moved */
+(function(){var B=document.querySelector(".banner"),W=B&&B.querySelector(".wrap"),L=document.getElementById("sigLetter");if(!B||!W||!L)return;
+var mq=matchMedia("(min-width:900px)"),rm=matchMedia("(prefers-reduced-motion: reduce)"),sp=document.createElement("div"),raf=0;sp.className="slin";
+function paint(){raf=0;var on=mq.matches&&!rm.matches,s=B.style;
+  if(on&&sp.parentNode!==B)B.insertBefore(sp,W.nextSibling);if(!on&&sp.parentNode)sp.parentNode.removeChild(sp);
+  var p=1;if(on){var run=sp.offsetHeight||1;p=(scrollY-Math.max(0,B.getBoundingClientRect().top+scrollY-46))/(run*.9);p=p<0?0:p>1?1:p;p=p*p*(3-2*p);}
+  var q=1-p,D0=document.querySelector(".sigview>.sigdesc"),bv=document.getElementById("btnVoice"),dh0=on&&D0?D0.offsetHeight+62:0,fit=(innerHeight-46-(L.offsetTop-dh0)-34-(bv?bv.offsetHeight:60)-28)/(L.offsetHeight||1),mx=fit<.8?.8:fit>1.2?1.2:fit,sc=1+(mx-1)*q;var T1=document.querySelector(".sigtitle");if(T1){var rg=document.createRange();rg.selectNodeContents(T1);var tw=rg.getBoundingClientRect().width;s.setProperty("--tx",(on?q*Math.max(0,(L.offsetWidth-tw)/2):0)+"px");}
+  var D=document.querySelector(".sigview>.sigdesc"),dh=on&&D?D.offsetHeight+16:0;s.setProperty("--nw",(50+50*q)+"%");s.setProperty("--uy",(-(dh+(on?30:0))*q)+"px");s.setProperty("--do",p<.5?0:(p-.5)/.5);s.setProperty("--lx",(q*innerWidth*.25)+"px");s.setProperty("--ls",sc);
+  s.setProperty("--vy",(L.offsetHeight*(sc-1))+"px");s.setProperty("--ho",p<.55?0:(p-.55)/.45);s.setProperty("--hx",(q*120)+"px");
+  /* the map and its counts sit level with the middle of the left column: title down to the sign row when it is there, else down to the statement */
+  /* the left column sits in the middle of the screen's height when there is room */
+  var V0=document.getElementById("voiceSlot");if(on&&T1){var v0=V0&&V0.offsetParent!==null&&V0.offsetHeight>0,pad=parseFloat(W.style.paddingTop)||0,a1=T1.getBoundingClientRect().top,a2=(v0?V0:L).getBoundingClientRect().bottom,nat=a1-W.getBoundingClientRect().top-pad,want=Math.max(0,Math.round((innerHeight-46-(a2-a1))/2-nat));if(Math.abs(want-pad)>1)W.style.setProperty("padding-top",want+"px","important");}else if(W.style.paddingTop)W.style.removeProperty("padding-top");
+  var M=document.getElementById("usMap"),Tl=document.getElementById("tally"),V=document.getElementById("voiceSlot");
+  if(on&&M&&T1){var vOn=V&&V.offsetParent!==null&&V.offsetHeight>0,lt=T1.getBoundingClientRect().top,lb=(vOn?V:L).getBoundingClientRect().bottom,mt=M.getBoundingClientRect().top,mb=(Tl&&Tl.offsetHeight?Tl:M).getBoundingClientRect().bottom,Hh=B.querySelector(".hero"),tm=Hh?getComputedStyle(Hh).transform:"",ty=tm&&tm.indexOf("matrix(")===0?parseFloat(tm.slice(7).split(",")[5])||0:0,old=parseFloat(s.getPropertyValue("--hy"))||0,nv=ty+((lt+lb)/2-(mt+mb)/2);if(Math.abs(nv-old)>.5)s.setProperty("--hy",nv.toFixed(1)+"px");}else s.setProperty("--hy","0px");}
+function req(){if(!raf){raf=requestAnimationFrame(paint);setTimeout(function(){if(raf){cancelAnimationFrame(raf);paint();}},150);}}
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);setTimeout(req,600);setTimeout(req,2000);var n=0,iv=setInterval(function(){req();if(++n>30)clearInterval(iv);},400);setInterval(req,1000);try{new MutationObserver(req).observe(document.body,{attributes:true,attributeFilter:["class"]});}catch(e){}paint();})();
+</script>
+<style id="swap1211">
+/* April, 2026-12-11: sides swapped. The statement side is paper, the map side is dark blue. The intro line is absent on load and comes in with the map. */
+@media (min-width:900px){
+html body .banner{background:linear-gradient(90deg,transparent var(--nw,50%),#0F1F45 var(--nw,50%))!important}
+html body .banner .sigtitle{color:#0F1F45!important}
+html body.launched .banner .sigview>.sigdesc{color:rgba(20,20,22,.72)!important;opacity:var(--do,1)!important}
+html body .banner .sigdesc *{color:#141416!important}
+html body .banner #sigLetter{color:#141416!important;border-color:#141416!important;outline-color:#141416!important;transform:translate(var(--lx,0px),var(--uy,0px)) scale(var(--ls,1))!important}
+html body .banner #sigLetter *{color:#141416!important}
+html body .banner #sigLetter::after{background-color:#F6F1E7!important}
+html body .banner #voiceSlot{color:rgba(20,20,22,.8)!important;transform:translate(var(--lx,0px),calc(var(--vy,0px) + var(--uy,0px)))!important}
+html:root body .banner #btnVoice{--accent:#0F1F45!important;--on-accent:#F4EFE6;color:#F4EFE6!important}
+html:root body .banner #btnVoice,html:root body .banner #btnVoice span,html:root body .banner #btnVoice *{color:#F4EFE6!important;-webkit-text-fill-color:#F4EFE6!important}
+html body .banner #voiceSlot p,html body .banner #voiceSlot span,html body .banner #voiceSlot .hint{color:rgba(20,20,22,.75)!important}
+html body .banner #voiceSlot button:not(#btnVoice){color:#141416!important}
+html body .banner #voiceSlot button:not(#btnVoice)::after{background:#141416!important}
+html body .banner .hero,html body .banner .hero .tally *{color:#F4EFE6!important}
+html body .banner .hero .tally .lab,html body .banner .hero .tally .lab *{color:rgba(244,239,230,.7)!important}
+html body .banner .hero #penMap path{stroke:rgba(244,239,230,.26)!important}html body .banner .hero #penMap rect{fill:rgba(244,239,230,.26)!important;stroke:none!important}
+}
+@media (min-width:900px){html body .banner .sigtitle{white-space:nowrap!important;font-size:clamp(1.5rem,2.75vw,2.9rem)!important;margin-top:64px!important}html body .banner #sigLetter{margin-top:36px!important}}
+@media (min-width:900px){html body .banner .sigtitle{transform:translateX(calc(var(--lx,0px) + var(--tx,0px)))!important;margin-top:clamp(28px,7vh,64px)!important}html body .banner #sigLetter{font-size:clamp(.95rem,min(1.55vw,2.45vh),1.42rem)!important;margin-top:clamp(24px,4vh,36px)!important;padding:clamp(20px,3.6vh,34px) 32px clamp(16px,3vh,28px)!important}html body .banner #voiceSlot{margin-top:clamp(20px,3.4vh,34px)!important}}
+/* the light-blue signed band starts below the first screen */
+@media (min-width:900px){html body .banner:has(#sigSign:not([hidden])) .hero{min-height:calc(100vh - 46px - 150px)!important}}
+html body .banner .hero #mapTip{color:#141416!important;background:#F4EFE6!important;border-color:rgba(20,20,22,.25)!important}html body .banner .hero #mapTip *{color:#141416!important}
+/* a hand-drawn line under the title, and a little more room below it */
+@media (min-width:900px){
+html body .banner .sigtitle{width:fit-content!important;justify-self:start!important}
+html body .banner #sigLetter{margin-top:clamp(36px,6vh,56px)!important}
+}
+</style>
+<style id="s2band">
+/* April, 2026-12-11: signed part as two halves (S2): certificate left, reach numbers and share symbols right. Wide screens only. */
+@media (min-width:900px){
+body.s2on .banner #sigSign{display:none!important}
+body.s2on .wrap.voice2:has(#helpHere:not([hidden])){padding-top:60px!important;padding-bottom:60px!important}
+#helpHere.s2{display:grid!important;grid-template-columns:1fr 1.25fr;column-gap:64px;align-items:center;max-width:1040px}
+#helpHere.s2>#helpTop,#helpHere.s2>#sigComment{grid-column:1/-1;grid-row:1}
+#helpHere.s2>.sigsign{grid-column:1;grid-row:2;display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:left;gap:6px;margin:0!important;padding:0!important}
+#helpHere.s2>.sigsign .sigby{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;margin:0 0 6px!important;font-size:13px!important;letter-spacing:.2em!important;text-transform:uppercase}
+#helpHere.s2>.sigsign .sigby::before{content:"";display:block;width:16px!important;height:18px!important;background:#C68A26!important;-webkit-mask:url(_mock/pen/star_a.png) center/contain no-repeat;mask:url(_mock/pen/star_a.png) center/contain no-repeat}
+#helpHere.s2>.sigsign .sigrow{justify-content:flex-start!important;text-align:left!important}
+#helpHere.s2>.sigsign .signame{font-size:clamp(2.6rem,4vw,3.6rem)!important;line-height:1.05!important}
+#helpHere.s2>.sigsign .signo{font-size:1.25rem!important;opacity:.85}
+#helpHere.s2>.sigsign .sigby{opacity:1!important}#helpHere.s2>.sigsign .signame{clip-path:none!important;-webkit-clip-path:none!important;opacity:1!important}#helpHere.s2>.sigsign .signo b,#helpHere.s2>.sigsign .signo small{display:inline!important;font-size:1.25rem!important;font-weight:400!important}#helpHere.s2>.sigsign .signo b::after{content:" \00b7  "}
+#helpHere.s2>.sigsign .sigstroke,#helpHere.s2>.sigsign .sigpen{display:none!important}
+#helpHere.s2>.helpmine{grid-column:1;grid-row:3;text-align:left!important;margin:22px 0 0!important}
+#helpHere.s2>#helpSlot{grid-column:2;grid-row:2/4}
+#helpHere.s2 .penRow .penStats{margin-bottom:18px!important}
+}
+/* hover: things turn light blue on paper and dark blue, dark blue on the light-blue band */
+html:root body .banner #btnVoice:hover{--accent:#4A72C8!important}
+html:root body #btnSubmit:hover,html:root body .btn:hover,html:root body .bigvoice:hover{--accent:#4A72C8!important;background-color:#4A72C8!important;color:#fff!important}
+html body button.link:hover,html body .tabs a:hover,html body header nav a:hover,html body .banner #voiceSlot button.link:hover{color:#4A72C8!important}
+html body button.link:hover::after,html body .banner #voiceSlot button.link:hover::after{background:#4A72C8!important}
+html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere .penRow button:hover,html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere .penRow button:hover *,html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere button.link:hover,html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere a:hover,html body .banner #sigSign .penRow button:hover{color:#0F1F45!important}
+html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere .penRow button:hover .s,html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere button.link:hover::after{background:#0F1F45!important}
+html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere .btn:hover{background:#0F1F45!important;color:#F4EFE6!important}
+html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere button.link:hover *,html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere a:hover *,html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere .helpmine button:hover,html body .wrap.voice2:has(#helpHere:not([hidden])) #helpHere .helpmine button:hover *{color:#0F1F45!important;-webkit-text-fill-color:#0F1F45!important}
+html body button.link:hover *,html body header nav a:hover *{color:inherit!important}
+/* the Signed star: white, larger, close to the word; the star beside your university sits closer to its name */
+@media (min-width:900px){#helpHere.s2>.sigsign .sigby{gap:5px!important}#helpHere.s2>.sigsign .sigby::before{width:24px!important;height:27px!important;background:#F4EFE6!important;margin:0!important}}
+.bars li.me .nm::before{margin:0 3px -5px 0!important}
+/* Sign the statement: light blue, a plain box; a light-blue line under the top part before you sign */
+html:root body .banner #btnVoice:not(#_a){--accent:#4A72C8!important;--on-accent:#fff;color:#fff!important}
+html:root body .banner #btnVoice:not(#_a):hover{--accent:#0F1F45!important}
+html body .banner #voiceSlot{padding-top:18px!important}
+/* the map sits higher on its side */
+@media (min-width:900px){html body .banner .hero:not(#_a){transform:translate(var(--hx,0px),var(--hy,0px))!important}}
+/* the counts sit right under the map */
+@media (min-width:900px){html body .banner #tally:not(#_a){position:static!important;top:auto!important;bottom:auto!important;transform:translateY(-30px)!important}}
+/* Thanks popup and other popups: symbols turn light blue on hover; the pen lines around them are lighter */
+html body dialog .penRow button:hover,html body dialog .penRow button:hover span,html body dialog .penRow button:focus-visible{color:#4A72C8!important;-webkit-text-fill-color:#4A72C8!important;opacity:1!important}
+html body dialog .penRow button:hover .s{background:#4A72C8!important}
+html body dialog .penRow .ln{opacity:.38!important}
+/* header: the marker under the current page is light blue and thicker */
+html body header nav a[aria-current]:not(#_a)::after,html body header nav a:not(#_a):hover::after{background:#4A72C8!important;height:5px!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1.6%201.8C30%200.4%2068%202.4%2098.2%201.1Q99.8%205%2098.6%208.7C70%209.8%2032%207.6%201.9%209Q0.3%205.2%201.6%201.8Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1.6%201.8C30%200.4%2068%202.4%2098.2%201.1Q99.8%205%2098.6%208.7C70%209.8%2032%207.6%201.9%209Q0.3%205.2%201.6%201.8Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;border-radius:0!important}
+/* a very pale blue outline of the map under the real one, so its shape shows on the paper as the map comes in */
+#penMapSk rect{fill:rgba(74,114,200,.2)!important}#penMapSk path{stroke:rgba(74,114,200,.2)!important}
+/* university bars: thicker, drawn as a pen stroke */
+html body .bars .track:not(#_a){height:9px!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0.6%205.4C9%204.2%2017%206.1%2027%205S44%204.1%2055%205.3%2073%205.9%2084%204.8%2095%205.2%2099.4%204.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M2%206.6C20%205.6%2041%206.9%2062%206S88%206.4%2098%205.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%20opacity%3D%22.75%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0.6%205.4C9%204.2%2017%206.1%2027%205S44%204.1%2055%205.3%2073%205.9%2084%204.8%2095%205.2%2099.4%204.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M2%206.6C20%205.6%2041%206.9%2062%206S88%206.4%2098%205.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%20opacity%3D%22.75%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important}
+html body .bars .fill:not(#_a){border-radius:0 5px 5px 0!important}
+</style>
+<script>/* S2: on wide screens the certificate (name, number) sits beside the sharing, inside the same light-blue band */
+(function(){var mq=matchMedia("(min-width:900px)");
+function go(){var S=document.getElementById("sigSign"),H=document.getElementById("helpHere");if(!S||!H)return;
+  var c=document.querySelector("#sigSign>.sigsign, #helpHere>.sigsign");if(!c)return;
+  var on=mq.matches&&!S.hidden&&!H.hidden;
+  if(on&&c.parentNode!==H){H.insertBefore(c,document.getElementById("helpSlot"));}
+  if(!on&&c.parentNode!==S){S.insertBefore(c,S.firstChild);}
+  H.classList.toggle("s2",on);document.body.classList.toggle("s2on",on);}
+go();setInterval(go,700);addEventListener("resize",go);})();
+</script>
+<style id="rough1211">/* sketchy hand-drawn outlines for popups and their fields, drawn at each element's real size */
+html body dialog:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){border:10px solid transparent!important;border-image:none!important;border-radius:0!important;background-color:transparent!important}
+html body dialog input:not([type="checkbox"]):not([type="radio"]):not(#_a):not(#_b),html body dialog textarea:not(#_a):not(#_b),html body #inSearch:not(#_a):not(#_b){border-image:none!important}
+html body dialog .lab .req:not(#_a){color:#4A72C8!important;-webkit-text-fill-color:#4A72C8!important}
+</style>
+<script>(function(){
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pass(w,h,r,R,j,m){var o=function(k){return((R()-.5)*2*j*(k||1)).toFixed(2)*1},x0=m,y0=m,x1=w-m,y1=h-m,f=function(a,b){return(a+o())+" "+(b+o())};
+ return "M"+f(x0+r,y0)+"Q"+((x0+x1)/2+o(8))+" "+(y0+o(1.6))+" "+f(x1-r,y0)+"Q"+f(x1,y0)+" "+f(x1,y0+r)+"Q"+(x1+o(1.6))+" "+((y0+y1)/2+o(8))+" "+f(x1,y1-r)+"Q"+f(x1,y1)+" "+f(x1-r,y1)+"Q"+((x0+x1)/2+o(8))+" "+(y1+o(1.6))+" "+f(x0+r,y1)+"Q"+f(x0,y1)+" "+f(x0,y1-r)+"Q"+(x0+o(1.6))+" "+((y0+y1)/2+o(8))+" "+f(x0,y0+r)+"Q"+f(x0,y0)+" "+(x0+r+4+o())+" "+(y0+o());}
+function draw(el,i,o){var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;var k=w+"x"+h;if(el.__rk===k)return;el.__rk=k;var R=rng(i*977+13);
+ var a=pass(w,h,o.r,R,o.j,o.m),b=pass(w,h,o.r,R,o.j,o.m);
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+(o.fill?'<path d="'+a+'Z" fill="'+o.fill+'"/>':'')+'<path d="'+a+'" fill="none" stroke="'+o.c+'" stroke-width="'+o.sw+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+b+'" fill="none" stroke="'+o.c+'" stroke-width="'+o.sw+'" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg>';
+ var s=el.style;s.setProperty("background-image",'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")',"important");s.setProperty("background-repeat","no-repeat","important");s.setProperty("background-size","100% 100%","important");s.setProperty("background-position","0 0","important");s.setProperty("background-origin","border-box","important");s.setProperty("background-clip","border-box","important");}
+function run(){var bg=(getComputedStyle(document.documentElement).getPropertyValue("--bg")||"").trim()||"#F4EFE6";
+ [].forEach.call(document.querySelectorAll("dialog"),function(d,i){if(d.open)draw(d,i+1,{r:14,j:1.5,m:4,c:"#141416",sw:1.7,fill:bg});});
+ [].forEach.call(document.querySelectorAll("#btnVoice,#btnSubmit"),function(e,i){var w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)return;var k=w+"x"+h;if(e.__mk===k)return;e.__mk=k;var R=rng(i*31+7),p=pass(w,h,9,R,.7,1.5);
+  var u='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><path d="'+p+'Z" fill="#000"/></svg>')+'") center/100% 100% no-repeat';
+  e.style.setProperty("-webkit-mask",u,"important");e.style.setProperty("mask",u,"important");});
+ [].forEach.call(document.querySelectorAll('dialog input:not([type="checkbox"]):not([type="radio"]),dialog textarea,#inSearch'),function(e,i){draw(e,i+50,{r:7,j:.9,m:2.5,c:e.id==="inSearch"?"#C4BFB5":"#E8E4DA",sw:e.id==="inSearch"?1.8:2.2});});}
+setInterval(run,400);})();</script>
+<script>/* the pale map skeleton: a copy of the drawn outline, placed under it */
+(function(){var n=0,iv=setInterval(function(){var g=document.getElementById("penMap");if(++n>40)clearInterval(iv);if(!g||document.getElementById("penMapSk"))return;
+ if(!g.querySelector("path")&&n<12)return;var c=g.cloneNode(true);c.id="penMapSk";var m=c.querySelector("mask");if(m)m.parentNode.removeChild(m);g.parentNode.insertBefore(c,g);clearInterval(iv);},300);})();</script>
+<script>/* after signing, bring the light-blue sharing band to the middle of the screen */
+(function(){var was=null,t0=Date.now();setInterval(function(){var h=document.getElementById("helpHere");if(!h)return;var on=!h.hidden&&h.offsetParent!==null;
+ if(was===false&&on){setTimeout(function(){h.scrollIntoView({block:"center",behavior:"smooth"})},900);}
+ was=on;},500);})();</script>
+<style>#starPick{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:60;font:11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:#6b6862;background:#fbf8f1;padding:5px 9px;border-radius:3px;display:flex;gap:8px;align-items:center}#starPick select{font:13px/1.2 Georgia,serif;text-transform:none;letter-spacing:0;border:0;background:transparent;color:#141416}</style>
+<div id="starPick"><span>Star</span><select id="starSel"><option value="a">Filled, long rays</option><option value="b">Thin cross</option><option value="c">Striped four-point</option><option value="o">Original</option></select></div>
+<script>/* star design picker (try-out): swaps the star drawing everywhere it is used; the choice is remembered on this computer */
+(function(){var sel=document.getElementById("starSel"),cur="a";function file(k,g){return k==="o"?(g?"fstar_gold.png":"fstar.png"):"star_"+k+(g?"_gold":"")+".png";}
+function set(k){if(k===cur)return;var re=new RegExp("("+file(cur,1).replace(".","\\.")+"|"+file(cur,0).replace(".","\\.")+")","g");
+ [].forEach.call(document.querySelectorAll("style"),function(s){var x=s.textContent;if(x.indexOf(file(cur,0))>-1||x.indexOf(file(cur,1))>-1)s.textContent=x.replace(re,function(m){return file(k,m.indexOf("gold")>-1);});});cur=k;}
+var saved="a";try{saved=localStorage.penStar||"a"}catch(e){}if(!/^[abco]$/.test(saved))saved="a";sel.value=saved;set(saved);
+sel.onchange=function(){set(sel.value);try{localStorage.penStar=sel.value}catch(e){}};})();</script>
 </body>
 </html>
