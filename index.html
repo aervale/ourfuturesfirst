@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-<head><!-- PEN TRY-OUT copied from _pen_all.html on 2026-12-11. The index.html that was here is saved as _index_before_pen.html. Do not commit this file. -->
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -2199,7 +2199,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>/* pen try: read-only live data. Only these public read calls go to the hosted project; sign-ups, codes, emails and every write stay local. */
-(function(){try{if(!window.supabase||!window.supabase.createClient)return;var x=new XMLHttpRequest();x.open("GET","config.js",false);x.send();
+(function(){try{if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;if(!window.supabase||!window.supabase.createClient)return;var x=new XMLHttpRequest();x.open("GET","config.js",false);x.send();
 var part=x.responseText.split("}:{")[1]||"",u=/url:"([^"]+)"/.exec(part),k=/key:"([^"]+)"/.exec(part);if(!u||!k)return;
 var READ={board:1,all_names:1,recent_signups:1,supporters_list:1,discord_counts:1},orig=window.supabase.createClient,live=null;
 window.supabase.createClient=function(a,b,c){var cl=orig(a,b,c),r=cl.rpc.bind(cl);
@@ -4344,6 +4344,7 @@ var d="";subs.forEach(function(pts){if(pts===big||pts.length<4)return;var step=1
 var pa=document.createElementNS(NS,"path");pa.setAttribute("d",d);pa.setAttribute("style","fill:none;stroke:#BDB9B3;stroke-width:3;stroke-linejoin:round;stroke-linecap:round");g.appendChild(pa);}catch(e){}})();
 })();</script>
 
+<script>/* the font picker is a local try-out tool: hidden everywhere else */if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))document.documentElement.classList.add("nopick");</script><style>html.nopick #penFont{display:none!important}</style>
 <style id="loadfade">/* smoother loading: the page stays blank until its data has set the layout, then fades in once */
 html:not(.ldone) main{opacity:0!important}
 html.ldone main{opacity:1;transition:opacity .6s ease}
@@ -4454,16 +4455,19 @@ var mq=matchMedia("(min-width:900px)"),rm=matchMedia("(prefers-reduced-motion: r
 function paint(){raf=0;var on=mq.matches&&!rm.matches,s=B.style;
   if(on&&sp.parentNode!==B)B.insertBefore(sp,W.nextSibling);if(!on&&sp.parentNode)sp.parentNode.removeChild(sp);
   var p=1;if(on){var run=sp.offsetHeight||1;p=(scrollY-Math.max(0,B.getBoundingClientRect().top+scrollY-46))/(run*.9);p=p<0?0:p>1?1:p;p=p*p*(3-2*p);}
-  var q=1-p,D0=document.querySelector(".sigview>.sigdesc"),bv=document.getElementById("btnVoice"),dh0=on&&D0?D0.offsetHeight+62:0,fit=(innerHeight-46-(L.offsetTop-dh0)-34-(bv?bv.offsetHeight:60)-28)/(L.offsetHeight||1),mx=fit<.8?.8:fit>1.2?1.2:fit,sc=1+(mx-1)*q;var T1=document.querySelector(".sigtitle");if(T1){var rg=document.createRange();rg.selectNodeContents(T1);var tw=rg.getBoundingClientRect().width;s.setProperty("--tx",(on?q*Math.max(0,(L.offsetWidth-tw)/2):0)+"px");}
-  var D=document.querySelector(".sigview>.sigdesc"),dh=on&&D?D.offsetHeight+16:0;s.setProperty("--nw",(50+50*q)+"%");s.setProperty("--uy",(-(dh+(on?30:0))*q)+"px");s.setProperty("--do",p<.5?0:(p-.5)/.5);s.setProperty("--lx",(q*innerWidth*.25)+"px");s.setProperty("--ls",sc);
-  s.setProperty("--vy",(L.offsetHeight*(sc-1))+"px");s.setProperty("--ho",p<.55?0:(p-.55)/.45);s.setProperty("--hx",(q*120)+"px");
+  /* everything is measured first, from the last frame, and written afterwards, so a frame of scrolling lays the page out once instead of three times */
+  var wr=[],T1=document.querySelector(".sigtitle");
+  var V0=document.getElementById("voiceSlot");if(on&&T1){var v0=V0&&V0.offsetParent!==null&&V0.offsetHeight>0,pad=parseFloat(W.style.paddingTop)||0,a1=T1.getBoundingClientRect().top,a2=(v0?V0:L).getBoundingClientRect().bottom,nat=a1-W.getBoundingClientRect().top-pad,want=Math.max(0,Math.round((innerHeight-46-(a2-a1))/2-nat));if(Math.abs(want-pad)>1)wr.push(function(){W.style.setProperty("padding-top",want+"px","important");});}else if(W.style.paddingTop)wr.push(function(){W.style.removeProperty("padding-top");});
+  var M=document.getElementById("usMap"),Tl=document.getElementById("tally"),V=document.getElementById("voiceSlot");
+  if(on&&M&&T1){var vOn=V&&V.offsetParent!==null&&V.offsetHeight>0,lt=T1.getBoundingClientRect().top,lb=(vOn?V:L).getBoundingClientRect().bottom,mt=M.getBoundingClientRect().top,mb=(Tl&&Tl.offsetHeight?Tl:M).getBoundingClientRect().bottom,Hh=B.querySelector(".hero"),tm=Hh?getComputedStyle(Hh).transform:"",ty=tm&&tm.indexOf("matrix(")===0?parseFloat(tm.slice(7).split(",")[5])||0:0,old=parseFloat(s.getPropertyValue("--hy"))||0,nv=ty+((lt+lb)/2-(mt+mb)/2);if(Math.abs(nv-old)>.5)wr.push(function(){s.setProperty("--hy",nv.toFixed(1)+"px");});}else wr.push(function(){s.setProperty("--hy","0px");});
+  var q=1-p,D0=document.querySelector(".sigview>.sigdesc"),bv=document.getElementById("btnVoice"),dh0=on&&D0?D0.offsetHeight+62:0,fit=(innerHeight-46-(L.offsetTop-dh0)-34-(bv?bv.offsetHeight:60)-28)/(L.offsetHeight||1),mx=fit<.8?.8:fit>1.2?1.2:fit,sc=1+(mx-1)*q;if(T1){var rg=document.createRange();rg.selectNodeContents(T1);var tw=rg.getBoundingClientRect().width;var txv=(on?q*Math.max(0,(L.offsetWidth-tw)/2):0)+"px";wr.push(function(){s.setProperty("--tx",txv);});}
+  var D=document.querySelector(".sigview>.sigdesc"),dh=on&&D?D.offsetHeight+16:0,LhC=L.offsetHeight;s.setProperty("--nw",(50+50*q)+"%");s.setProperty("--uy",(-(dh+(on?30:0))*q)+"px");s.setProperty("--do",p<.5?0:(p-.5)/.5);s.setProperty("--lx",(q*innerWidth*.25)+"px");s.setProperty("--ls",sc);
+  s.setProperty("--vy",(LhC*(sc-1))+"px");s.setProperty("--ho",p<.55?0:(p-.55)/.45);s.setProperty("--hx",(q*120)+"px");
   /* the map and its counts sit level with the middle of the left column: title down to the sign row when it is there, else down to the statement */
   /* the left column sits in the middle of the screen's height when there is room */
-  var V0=document.getElementById("voiceSlot");if(on&&T1){var v0=V0&&V0.offsetParent!==null&&V0.offsetHeight>0,pad=parseFloat(W.style.paddingTop)||0,a1=T1.getBoundingClientRect().top,a2=(v0?V0:L).getBoundingClientRect().bottom,nat=a1-W.getBoundingClientRect().top-pad,want=Math.max(0,Math.round((innerHeight-46-(a2-a1))/2-nat));if(Math.abs(want-pad)>1)W.style.setProperty("padding-top",want+"px","important");}else if(W.style.paddingTop)W.style.removeProperty("padding-top");
-  var M=document.getElementById("usMap"),Tl=document.getElementById("tally"),V=document.getElementById("voiceSlot");
-  if(on&&M&&T1){var vOn=V&&V.offsetParent!==null&&V.offsetHeight>0,lt=T1.getBoundingClientRect().top,lb=(vOn?V:L).getBoundingClientRect().bottom,mt=M.getBoundingClientRect().top,mb=(Tl&&Tl.offsetHeight?Tl:M).getBoundingClientRect().bottom,Hh=B.querySelector(".hero"),tm=Hh?getComputedStyle(Hh).transform:"",ty=tm&&tm.indexOf("matrix(")===0?parseFloat(tm.slice(7).split(",")[5])||0:0,old=parseFloat(s.getPropertyValue("--hy"))||0,nv=ty+((lt+lb)/2-(mt+mb)/2);if(Math.abs(nv-old)>.5)s.setProperty("--hy",nv.toFixed(1)+"px");}else s.setProperty("--hy","0px");}
+  for(var wi=0;wi<wr.length;wi++)wr[wi]();}
 function req(){if(!raf){raf=requestAnimationFrame(paint);setTimeout(function(){if(raf){cancelAnimationFrame(raf);paint();}},150);}}
-addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);
+var st=0;addEventListener("scroll",function(){req();clearTimeout(st);st=setTimeout(function(){req();setTimeout(req,60);},120);},{passive:true});addEventListener("resize",req);addEventListener("load",req);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);setTimeout(req,600);setTimeout(req,2000);var n=0,iv=setInterval(function(){req();if(++n>30)clearInterval(iv);},400);setInterval(req,1000);try{new MutationObserver(req).observe(document.body,{attributes:true,attributeFilter:["class"]});}catch(e){}paint();})();
 </script>
 <style id="swap1211">
@@ -4549,6 +4553,9 @@ html body header nav a[aria-current]:not(#_a)::after,html body header nav a:not(
 /* university bars: thicker, drawn as a pen stroke */
 html body .bars .track:not(#_a){height:9px!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0.6%205.4C9%204.2%2017%206.1%2027%205S44%204.1%2055%205.3%2073%205.9%2084%204.8%2095%205.2%2099.4%204.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M2%206.6C20%205.6%2041%206.9%2062%206S88%206.4%2098%205.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%20opacity%3D%22.75%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0.6%205.4C9%204.2%2017%206.1%2027%205S44%204.1%2055%205.3%2073%205.9%2084%204.8%2095%205.2%2099.4%204.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M2%206.6C20%205.6%2041%206.9%2062%206S88%206.4%2098%205.9%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%20opacity%3D%22.75%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important}
 html body .bars .fill:not(#_a){border-radius:0 5px 5px 0!important}
+/* the dotted line under "total downstream" is white on the blue band (the popup keeps its grey one) */
+html body .reach .dterm:not(#_a){text-decoration-color:#F4EFE6!important}
+html body dialog .reach .dterm:not(#_a){text-decoration-color:var(--faint)!important}
 </style>
 <script>/* S2: on wide screens the certificate (name, number) sits beside the sharing, inside the same light-blue band */
 (function(){var mq=matchMedia("(min-width:900px)");
