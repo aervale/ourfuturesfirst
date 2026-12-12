@@ -1212,3 +1212,10 @@ that makes it true.
   Community server (its only feature is AUTO_MODERATION). Open question for David: leave as open chat, make the
   topic channels thread-only (deny Send, allow threads, like #polls), or turn on Community and remake them as Forums.
   To open the category to members later, remove the @everyone View deny on the category and on each channel.
+- 2026-12-12 (00:05 UTC) David: the server is now a Community server (he turned it on by hand; the bot gets 403, it
+  is not an Administrator). Rules channel #start-here, community updates channel #mod-log, Onboarding off.
+  Verification level, content filter and notifications did not change; @everyone lost Create Expressions and Create
+  Events. Visibility of #start-here, #announcements, #polls unchanged. With that, #alignment, #security, #evals,
+  #policy and #jobs-and-economy were remade as Forum channels (type 15; topic = post guidelines, 5 s slowmode in
+  posts, a week before posts archive); #ai-news stays a text channel. All still core team only and empty. This
+  replaces the open question in the entry above. `discord/setup.mjs` matches.
