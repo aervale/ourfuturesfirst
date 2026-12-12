@@ -1241,8 +1241,8 @@ that makes it true.
   `.hero-art` strip, its style rules, and `assets/banner-{dark,light,sky,stars}.jpg`. This is on that branch only.
 - 2026-12-12 (04:25 UTC) April: the hand-drawn ("pen") design of the statement page is LIVE on main (she said "push to
   main"). `index.html` is main's page with the pen styles layered on top (blocks `penTry`, `split6b`, `tweaks1211`,
-  `slideIn1211`, `swap1211`, `s2band`, `rough1211`); its drawings are in `_mock/pen/` (served because of `.nojekyll`).
+  `slideIn1211`, `swap1211`, `s2band`, `rough1211`); its drawings are in `assets/pen/` (pitfall: the live host does not serve folders whose name starts with `_`, so `_mock/pen/` gave 404s for a few minutes after the first push).
   The old night-sky banner and `assets/banner-*.jpg` are gone. The font picker, the read-only data shim and the test
   pills only run on localhost. Visitors get IM Fell French Canon (titles, statement) with Source Serif 4.
   Checked at 1400 wide and at 375 wide (opening view, lists, sign-up popup); the signed view on a phone was NOT seen.
-  To undo: `git revert` the merge range `7b53893..HEAD` for `index.html`, `_mock/pen/` and the banner images.
+  To undo: `git revert` the merge range `7b53893..HEAD` for `index.html`, `assets/pen/` and the banner images.
