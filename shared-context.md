@@ -1237,3 +1237,5 @@ that makes it true.
 - 2026-12-12 (02:10 UTC) April: branch `april/pen-design` holds the hand-drawn ("pen") try-out of the statement page:
   `index.html` plus drawings in `_mock/pen/`. It is a design try-out, NOT for merging as it is: it still has the
   font and star pickers and the local test buttons, and it has not been checked at phone widths. Nothing is live.
+- 2026-12-12 (02:20 UTC) April: on `april/pen-design` the old night-sky banner is removed completely: the
+  `.hero-art` strip, its style rules, and `assets/banner-{dark,light,sky,stars}.jpg`. This is on that branch only.

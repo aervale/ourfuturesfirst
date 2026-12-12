@@ -93,23 +93,7 @@ body.attop .cdtop{opacity:0;pointer-events:none} /* the main page's first screen
 
 /* banner */
 .banner{position:relative;overflow:hidden}
-/* the night-sky banner across the top of the home page, above the headline and map (it never sits behind them).
-   The light theme has its own version: the same picture as gold ink on paper. It runs edge to edge and fades
-   only along the bottom, where the headline begins. */
-.hero-art{height:clamp(140px,19vw,290px);background:url(assets/banner-dark.jpg) 70% 45%/cover no-repeat; /* on wider screens the full picture; its horizon falls in the fade */
-  -webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 92%);mask-image:linear-gradient(to bottom,#000 48%,transparent 92%)}
-.hero-art+.banner{margin-top:clamp(-150px,-9vw,-60px)} /* the headline rises well into the picture */
-/* the headline and map always sit above the banner; the map's land is solid, so the banner never shows through it */
-.hero-art+.banner .wrap{z-index:1}
-body.launched .hero-art{display:none}body.launched .hero-art+.banner{margin-top:0} /* no star picture once the letter is out (David, 2026-12-08) */
-:root[data-theme="light"] .hero-art{background-image:url(assets/banner-light.jpg)}
-/* phones: a taller strip with the headline sliding well up into it; the picture is cut off on a diagonal, from
-   upper right down to lower left, fading out just before it reaches the words */
-@media (max-width:560px){
-  .hero-art{height:220px;background-image:url(assets/banner-sky.jpg);background-size:auto 170%;background-position:74% 100%; /* phones: the picture cut off above its horizon */
-    -webkit-mask-image:linear-gradient(200deg,#000 36%,transparent 46%);mask-image:linear-gradient(200deg,#000 36%,transparent 46%)}
-  .hero-art+.banner{margin-top:-133px}
-}
+.banner .wrap{z-index:1}
 .banner .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:32px;padding-bottom:28px}
 /* on computers the headline and subtitle sit together in the left column, starting at the top so the headline's
    first line lies over the banner picture; the map and counts fill the right column */
@@ -1752,7 +1736,6 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
 
 <main>
 <div id="viewInterest">
-  <div class="hero-art" aria-hidden="true"></div>
   <section class="banner">
     <div class="wrap">
       <div class="bhead">
@@ -4360,10 +4343,7 @@ var d="";subs.forEach(function(pts){if(pts===big||pts.length<4)return;var step=1
   d+="L"+(w[0][0]+.4).toFixed(1)+","+(w[0][1]-.3).toFixed(1);});
 var pa=document.createElementNS(NS,"path");pa.setAttribute("d",d);pa.setAttribute("style","fill:none;stroke:#BDB9B3;stroke-width:3;stroke-linejoin:round;stroke-linecap:round");g.appendChild(pa);}catch(e){}})();
 })();</script>
-<style id="nobanner">/* the old banner picture is gone for good */
-html body .hero-art{display:none!important}
-html body .hero-art+.banner{margin-top:0!important}
-</style>
+
 <style id="loadfade">/* smoother loading: the page stays blank until its data has set the layout, then fades in once */
 html:not(.ldone) main{opacity:0!important}
 html.ldone main{opacity:1;transition:opacity .6s ease}
