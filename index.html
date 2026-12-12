@@ -4564,6 +4564,10 @@ html body dialog .reach .dterm:not(#_a){text-decoration-color:var(--faint)!impor
 html body .list .lead:not(#_a){color:#4A72C8!important;-webkit-text-fill-color:#4A72C8!important;text-decoration-color:rgba(74,114,200,.55)!important}
 html body .bars li.me:not(#_a) .nm,html body .bars li.me:not(#_a) .n{color:#4A72C8!important;-webkit-text-fill-color:#4A72C8!important}
 html body .bars li.me:not(#_a) .fill{background:#4A72C8!important}
+/* "No. 10 from MIT" (was "No. 10 \00b7 MIT") */
+html body #helpHere.s2>.sigsign .signo b:not(#_a)::after{content:""!important}
+html body #helpHere.s2>.sigsign .signo small:not(:empty):not(#_a)::before{content:"\00A0 from\00A0 "!important}
+html body #sigSign.sigdone .signo small:not(:empty):not(#_a)::before{content:"from\00A0 "!important}
 </style>
 <script>/* S2: on wide screens the certificate (name, number) sits beside the sharing, inside the same light-blue band */
 (function(){var mq=matchMedia("(min-width:900px)");
