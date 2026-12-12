@@ -1224,3 +1224,6 @@ that makes it true.
   quick). #alignment, #security, #evals, #policy, #jobs-and-economy are plain text channels again (5 s slowmode).
   Same order, still core team only and empty. `discord/setup.mjs` matches; it sets the forum's tags and reaction
   only when it makes the forum, so later edits in Discord are kept.
+- 2026-12-12 (00:09 UTC) David: #ai-news has no tags at all (he tried optional, then required lowercase, then "get
+  rid of tags"); 👀 stays its default reaction (the reaction is only set when the forum is made). #jobs-and-economy
+  is renamed #economy, same topic. LIVE; `discord/setup.mjs` matches.
