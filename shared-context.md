@@ -1246,3 +1246,4 @@ that makes it true.
   pills only run on localhost. Visitors get IM Fell French Canon (titles, statement) with Source Serif 4.
   Checked at 1400 wide and at 375 wide (opening view, lists, sign-up popup); the signed view on a phone was NOT seen.
   To undo: `git revert` the merge range `7b53893..HEAD` for `index.html`, `assets/pen/` and the banner images.
+- 2026-12-12 (April): after signing, the blue band and the Thanks popup show a Discord blurb with counts (from `discord_counts`, the same numbers as `#dProof`) and an "I'd like to help organize at my university" tick box. The tick box presses the page's original organizer option (`#spread>.opt`, kept in the page out of sight), so saving is unchanged. Wide screens: tick box above "Edit or remove your signature"; phones: directly under "No. N from University". The Thanks popup no longer shows the Instagram story cards (`#thShare` hidden). Not yet tested with a real signed-in account.

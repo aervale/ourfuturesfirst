@@ -2787,6 +2787,7 @@ function paintDproof(){var u=S.mine,el=$("dProof");if(!el)return;
     fetch("https://discord.com/api/v10/invites/NqcenEuMFR?with_counts=true").then(function(r){return r.json();})
       .then(function(j){DPROOF.server=+j.approximate_member_count||0;paintDproof();},function(){});}
   var all=Math.max(DPROOF.total,DPROOF.server),n=DPROOF.uni>=5?DPROOF.uni:0,t=all>=20?all:0,name=(u&&u.name)||"your university";
+  window.__dsc={n:DPROOF.uni||0,t:all||0};
   el.hidden=!(n||t);if(el.hidden)return;clear(el);
   function b(x){el.appendChild(mk("b",null,x));}function tx(x){el.appendChild(document.createTextNode(x));}
   if(n){b(num(n)+" people from "+name);tx(" are already in"+(t?", and ":"."));}
@@ -4567,7 +4568,41 @@ html body .bars li.me:not(#_a) .fill{background:#4A72C8!important}
 /* "No. 10 from MIT" (was "No. 10 \00b7 MIT") */
 html body #helpHere.s2>.sigsign .signo b:not(#_a)::after{content:""!important}
 html body #helpHere.s2>.sigsign .signo small:not(:empty):not(#_a)::before{content:"\00A0 from\00A0 "!important}
-html body #sigSign.sigdone .signo small:not(:empty):not(#_a)::before{content:"from\00A0 "!important}
+html body #sigSign.sigdone .signo small:not(:empty):not(#_a)::before{content:"\00A0 from\00A0 "!important}
+/* the Discord blurb and the campus organizer tick box, in the signed band and in the Thanks popup (April, 2026-12-12) */
+.penOrg{margin:24px auto 0;max-width:620px;text-align:center}
+.penOrg .dscBlurb{margin:0 0 14px!important;font-size:1rem;line-height:1.5}
+.penOrg .dscBlurb a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.orgTick{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:inherit;font-size:1rem;color:inherit;cursor:pointer;text-align:left}
+.orgTick[hidden]{display:none}
+.orgTick .key{width:18px;height:18px;flex:none;display:grid;place-items:center;border:1.5px solid currentColor!important;border-radius:4px;background:none}
+.orgTick[aria-pressed="true"] .key{background:currentColor}
+.orgTick[aria-pressed="true"] .key::after{content:"";width:9px;height:5px;border-left:2px solid #F4EFE6;border-bottom:2px solid #F4EFE6;transform:rotate(-45deg) translate(1px,-1px)}
+#helpHere .orgTick[aria-pressed="true"] .key::after{border-color:#4A72C8!important}
+dialog .penOrg{color:#141416;margin:22px auto 4px}
+/* the two Discord counts stand out: bright and heavier on the blue band, light blue in the popup */
+.penOrg .cnt b{font-weight:700;color:#fff;font-size:1.12em}
+dialog .penOrg .cnt b{color:#4A72C8}
+/* April, 2026-12-12: the blurb is set in the statement's font; the organizer tick sits on the left (under the signed name in the band, left aligned in the popup) */
+.penOrg .dscBlurb{font-family:var(--head)!important;font-size:1.2rem!important;line-height:1.45!important}
+.penOrg .dscBlurb .cnt b{font-family:inherit}
+.sigsign>.orgLeft{display:block;order:3;align-self:center;margin:10px 0 2px;text-align:center;font-size:1rem;letter-spacing:0;text-transform:none}
+.sigsign>.orgLeft .orgTick{color:inherit}
+.orgLeft[hidden]{display:none!important}
+#helpHere .helpmine .orgLeft{display:block;margin:0 0 16px;color:#F4EFE6;font-family:var(--body,inherit);font-size:1rem;letter-spacing:0;text-transform:none}
+#helpHere .helpmine .orgLeft .orgTick{color:#F4EFE6!important}
+dialog .penOrg{text-align:left}
+dialog .penOrg .dscBlurb{text-align:center}
+/* the Thanks popup no longer shows the Instagram story cards */
+html body #sigThanks #thShare:not(#_a){display:none!important}
+/* April, 2026-12-12: the tick sits close under "No. N from University"; the sharing side is wider */
+@media (min-width:900px){
+html body #helpHere.s2:not(#_a){grid-template-columns:minmax(0,.62fr) minmax(0,1fr)!important;column-gap:56px!important;max-width:1180px!important}
+html body #helpHere.s2:not(#_a)>.sigsign{align-self:end!important}
+html body #helpHere.s2:not(#_a)>.helpmine{align-self:start!important;margin-top:12px!important}
+html body #helpHere.s2:not(#_a) .penRow{max-width:none!important;margin-left:0!important;margin-right:0!important}
+html body #helpHere.s2:not(#_a) .penOrg{max-width:none!important}
+}
 </style>
 <script>/* S2: on wide screens the certificate (name, number) sits beside the sharing, inside the same light-blue band */
 (function(){var mq=matchMedia("(min-width:900px)");
@@ -4602,6 +4637,30 @@ setInterval(run,400);})();</script>
 <script>/* the pale map skeleton: a copy of the drawn outline, placed under it */
 (function(){var n=0,iv=setInterval(function(){var g=document.getElementById("penMap");if(++n>40)clearInterval(iv);if(!g||document.getElementById("penMapSk"))return;
  if(!g.querySelector("path")&&n<12)return;var c=g.cloneNode(true);c.id="penMapSk";var m=c.querySelector("mask");if(m)m.parentNode.removeChild(m);g.parentNode.insertBefore(c,g);clearInterval(iv);},300);})();</script>
+<script>/* the Discord blurb and the campus organizer tick box (April, 2026-12-12). The tick box here presses the page's own organizer option, which stays in the page out of sight, so saving works exactly as before. */
+(function(){var real=null;function find(){real=document.querySelector("#spread>.opt");return real;}
+function mk(tick){var d=document.createElement("div");d.className="penOrg";d.innerHTML='<p class="dscBlurb">The best way to continue engaging with our community is to <a href="https://discord.gg/NqcenEuMFR" target="_blank" rel="noopener">join our Discord</a>!<span class="cnt"></span></p>';if(tick)d.appendChild(mkTick());return d;}
+function mkTick(){var b=document.createElement("button");b.type="button";b.className="orgTick";b.setAttribute("aria-pressed","false");b.innerHTML='<span class="key" aria-hidden="true"></span><span>I\'d like to help organize at my university</span>';
+  b.addEventListener("click",function(){if(find())real.click();});return b;}
+function nn(x){return x.toLocaleString("en-US");}
+function sync(){var c=window.__dsc||{},n=c.n||0,t=c.t||0,s="";
+  function hb(x){return "<b>"+nn(x)+"</b>";}
+  if(n>0)s=" "+hb(n)+(n===1?" person":" people")+" from your university "+(n===1?"is":"are")+" already there"+(t>0?" and "+hb(t)+(t===1?" person is":" people are")+" there in total.":".");
+  else if(t>0)s=" "+hb(t)+(t===1?" person is":" people are")+" already there.";
+  [].forEach.call(document.querySelectorAll(".penOrg .cnt"),function(e){if(e.getAttribute("data-s")!==s){e.setAttribute("data-s",s);e.innerHTML=s;}});
+  if(!find())return;[].forEach.call(document.querySelectorAll(".orgTick"),function(b){var p=real.getAttribute("aria-pressed")||"false";if(b.getAttribute("aria-pressed")!==p)b.setAttribute("aria-pressed",p);b.hidden=real.hidden;b.disabled=real.disabled;});}
+function place(){var ah=document.getElementById("afterHelp"),th=document.getElementById("sigThanks"),ts=document.getElementById("thShare");
+  if(ah&&!ah.querySelector(".penOrg")){var pr=ah.querySelector(".penRow");if(pr)pr.parentNode.insertBefore(mk(false),pr.nextSibling);}
+  /* wide screens: above "Edit or remove your signature"; phones: directly under "No. N from University" */
+  var hm=document.querySelector("#helpHere .helpmine"),sn=document.getElementById("sigNo"),ss=sn&&sn.parentNode,w=document.querySelector(".orgLeft");
+  if(hm&&ss){if(!w){w=document.createElement("span");w.className="orgLeft";w.appendChild(mkTick());}
+    var ph=window.matchMedia("(max-width:899px)").matches,no=sn;
+    if(ph){if(w.parentNode!==ss||w.previousElementSibling!==no)ss.insertBefore(w,no?no.nextSibling:null);}
+    else if(w.parentNode!==hm)hm.insertBefore(w,hm.firstChild);
+    /* on phones it sits in the top part of the page, which everyone sees: only shown once you have signed */
+    var hh=document.getElementById("helpHere"),hide=ph&&(!hh||hh.hidden);if(w.hidden!==hide)w.hidden=hide;}
+  if(th&&ts&&!th.querySelector(".penOrg"))th.insertBefore(mk(true),ts);sync();}
+place();setInterval(place,700);})();</script>
 <script>/* after signing, bring the light-blue sharing band to the middle of the screen */
 (function(){var was=null,t0=Date.now();setInterval(function(){var h=document.getElementById("helpHere");if(!h)return;var on=!h.hidden&&h.offsetParent!==null;
  if(was===false&&on){setTimeout(function(){h.scrollIntoView({block:"center",behavior:"smooth"})},900);}
