@@ -4457,12 +4457,14 @@ function paint(){raf=0;var on=mq.matches&&!rm.matches,s=B.style;
   var p=1;if(on){var run=sp.offsetHeight||1;p=(scrollY-Math.max(0,B.getBoundingClientRect().top+scrollY-46))/(run*.9);p=p<0?0:p>1?1:p;p=p*p*(3-2*p);}
   /* everything is measured first, from the last frame, and written afterwards, so a frame of scrolling lays the page out once instead of three times */
   var wr=[],T1=document.querySelector(".sigtitle");
+  /* where the dark side begins, in the map block's own coordinates: the map is cut off there, so it never shows over the paper side */
+  var HhC=B.querySelector(".hero"),hL=on&&HhC?HhC.getBoundingClientRect().left-(parseFloat(s.getPropertyValue("--hx"))||0):0,bL=B.getBoundingClientRect().left,bW=B.offsetWidth;
   var V0=document.getElementById("voiceSlot");if(on&&T1){var v0=V0&&V0.offsetParent!==null&&V0.offsetHeight>0,pad=parseFloat(W.style.paddingTop)||0,a1=T1.getBoundingClientRect().top,a2=(v0?V0:L).getBoundingClientRect().bottom,nat=a1-W.getBoundingClientRect().top-pad,want=Math.max(0,Math.round((innerHeight-46-(a2-a1))/2-nat));if(Math.abs(want-pad)>1)wr.push(function(){W.style.setProperty("padding-top",want+"px","important");});}else if(W.style.paddingTop)wr.push(function(){W.style.removeProperty("padding-top");});
   var M=document.getElementById("usMap"),Tl=document.getElementById("tally"),V=document.getElementById("voiceSlot");
   if(on&&M&&T1){var vOn=V&&V.offsetParent!==null&&V.offsetHeight>0,lt=T1.getBoundingClientRect().top,lb=(vOn?V:L).getBoundingClientRect().bottom,mt=M.getBoundingClientRect().top,mb=(Tl&&Tl.offsetHeight?Tl:M).getBoundingClientRect().bottom,Hh=B.querySelector(".hero"),tm=Hh?getComputedStyle(Hh).transform:"",ty=tm&&tm.indexOf("matrix(")===0?parseFloat(tm.slice(7).split(",")[5])||0:0,old=parseFloat(s.getPropertyValue("--hy"))||0,nv=ty+((lt+lb)/2-(mt+mb)/2);if(Math.abs(nv-old)>.5)wr.push(function(){s.setProperty("--hy",nv.toFixed(1)+"px");});}else wr.push(function(){s.setProperty("--hy","0px");});
   var q=1-p,D0=document.querySelector(".sigview>.sigdesc"),bv=document.getElementById("btnVoice"),dh0=on&&D0?D0.offsetHeight+62:0,fit=(innerHeight-46-(L.offsetTop-dh0)-34-(bv?bv.offsetHeight:60)-28)/(L.offsetHeight||1),mx=fit<.8?.8:fit>1.2?1.2:fit,sc=1+(mx-1)*q;if(T1){var rg=document.createRange();rg.selectNodeContents(T1);var tw=rg.getBoundingClientRect().width;var txv=(on?q*Math.max(0,(L.offsetWidth-tw)/2):0)+"px";wr.push(function(){s.setProperty("--tx",txv);});}
   var D=document.querySelector(".sigview>.sigdesc"),dh=on&&D?D.offsetHeight+16:0,LhC=L.offsetHeight;s.setProperty("--nw",(50+50*q)+"%");s.setProperty("--uy",(-(dh+(on?30:0))*q)+"px");s.setProperty("--do",p<.5?0:(p-.5)/.5);s.setProperty("--lx",(q*innerWidth*.25)+"px");s.setProperty("--ls",sc);
-  s.setProperty("--vy",(LhC*(sc-1))+"px");s.setProperty("--ho",p<.55?0:(p-.55)/.45);s.setProperty("--hx",(q*120)+"px");
+  s.setProperty("--vy",(LhC*(sc-1))+"px");s.setProperty("--ho",p<.55?0:(p-.55)/.45);s.setProperty("--hx",(q*120)+"px");s.setProperty("--hc",(on?(bL+bW*(50+50*q)/100-hL-q*120).toFixed(1):-9999)+"px");
   /* the map and its counts sit level with the middle of the left column: title down to the sign row when it is there, else down to the statement */
   /* the left column sits in the middle of the screen's height when there is room */
   for(var wi=0;wi<wr.length;wi++)wr[wi]();}
@@ -4556,6 +4558,12 @@ html body .bars .fill:not(#_a){border-radius:0 5px 5px 0!important}
 /* the dotted line under "total downstream" is white on the blue band (the popup keeps its grey one) */
 html body .reach .dterm:not(#_a){text-decoration-color:#F4EFE6!important}
 html body dialog .reach .dterm:not(#_a){text-decoration-color:var(--faint)!important}
+/* the map is cut off at the edge of the dark side while it slides in */
+@media (min-width:900px){html body .banner .hero:not(#_a):not(#_b){clip-path:inset(-200vh -200vw -200vh var(--hc,-9999px))!important}}
+/* campus organizers in the list of people, and your own university in the list of universities, are in the light-blue accent */
+html body .list .lead:not(#_a){color:#4A72C8!important;-webkit-text-fill-color:#4A72C8!important;text-decoration-color:rgba(74,114,200,.55)!important}
+html body .bars li.me:not(#_a) .nm,html body .bars li.me:not(#_a) .n{color:#4A72C8!important;-webkit-text-fill-color:#4A72C8!important}
+html body .bars li.me:not(#_a) .fill{background:#4A72C8!important}
 </style>
 <script>/* S2: on wide screens the certificate (name, number) sits beside the sharing, inside the same light-blue band */
 (function(){var mq=matchMedia("(min-width:900px)");
