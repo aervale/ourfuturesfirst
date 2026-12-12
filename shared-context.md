@@ -1227,3 +1227,6 @@ that makes it true.
 - 2026-12-12 (00:09 UTC) David: #ai-news has no tags at all (he tried optional, then required lowercase, then "get
   rid of tags"); 👀 stays its default reaction (the reaction is only set when the forum is made). #jobs-and-economy
   is renamed #economy, same topic. LIVE; `discord/setup.mjs` matches.
+- 2026-12-12 (00:10 UTC) David: none of the six Discussion channels has a description (topics cleared, and #ai-news
+  has no post guidelines). His #test-forum in the Core Team category was open to @everyone; it is core team only
+  now (not deleted, not in `setup.mjs`). LIVE; `discord/setup.mjs` sets no topics there.

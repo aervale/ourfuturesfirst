@@ -230,27 +230,23 @@ if (discussion.position !== community.position + 1) {
 	order.splice(order.findIndex(c => c.id === community.id) + 1, 0, discussion);
 	await discord('PATCH', `/guilds/${guildId}/channels`, order.map((c, i) => ({ id: c.id, position: i })));
 }
-// Its channels (David's pick, 2026-12-11/12): #ai-news is a Forum channel (type 15): every post is its own thread, the
-// topic shows as the post guidelines, each post starts with a 👀 reaction button, and it has no tags (David, 2026-12-12). The five topics
-// are plain text channels with #general's slowmode. Forums need a Community server: David turned Community on by hand
-// on 2026-12-12 (rules channel #start-here, updates channel #mod-log; the bot cannot, it is not an Administrator).
+// Its channels (David's pick, 2026-12-11/12): #ai-news is a Forum channel (type 15): every post is its own thread and
+// starts with a 👀 reaction button; it has no tags. The five topics are plain text channels with #general's slowmode.
+// None of the six has a description (David: "get rid of channel descriptions"), so no topic is set here.
+// Forums need a Community server: David turned Community on by hand on 2026-12-12 (rules channel #start-here, updates
+// channel #mod-log; the bot cannot, it is not an Administrator).
 // A channel's type cannot be changed: to switch one, make the new channel and delete the old empty one.
 const discussionRules = [deny(guildId, P.VIEW), allow(team.id, P.VIEW), botHere];
 await channel('ai-news', 15, {
-	parent_id: discussion.id, topic: 'AI news and things worth reading. Share a link and say why it matters.',
-	default_auto_archive_duration: WEEK, default_thread_rate_limit_per_user: 5, permission_overwrites: discussionRules,
+	parent_id: discussion.id, default_auto_archive_duration: WEEK, default_thread_rate_limit_per_user: 5, permission_overwrites: discussionRules,
 	default_reaction_emoji: { emoji_id: null, emoji_name: '👀' }
 });
 // #economy was #jobs-and-economy for a few minutes; the old name is renamed, never made anew.
 const oldEconomy = channels.find(c => c.type === 0 && c.name === 'jobs-and-economy');
 if (oldEconomy && !channels.some(c => c.type === 0 && c.name === 'economy')) Object.assign(oldEconomy, await discord('PATCH', `/channels/${oldEconomy.id}`, { name: 'economy' }));
-for (const [name, topic] of [
-	['alignment', 'Technical safety: getting AI systems to do what we actually want.'],
-	['security', 'Cyber, misuse and other ways AI can be turned to harm, and how to defend against them.'],
-	['evals', 'Testing what AI models can do and how they behave.'],
-	['policy', 'Laws, regulation and governance: what governments, companies and universities should do.'],
-	['economy', 'What AI means for work, careers and the economy we\'re graduating into.']
-]) await channel(name, 0, { parent_id: discussion.id, topic, rate_limit_per_user: 5, default_auto_archive_duration: WEEK, permission_overwrites: discussionRules });
+for (const name of ['alignment', 'security', 'evals', 'policy', 'economy']) {
+	await channel(name, 0, { parent_id: discussion.id, rate_limit_per_user: 5, default_auto_archive_duration: WEEK, permission_overwrites: discussionRules });
+}
 
 // Campuses: one private channel per university, made by the bot as people arrive.
 // The bot is let in by name: hiding a channel from @everyone hides it from the bot too, and it could then never add to it.
