@@ -356,6 +356,10 @@ verify_jwt = false
 [functions.discord-members-sync]
 verify_jwt = false
 
+# The invisible image that counts opened copies of a bulk email. Mail programs ask for it with no login.
+[functions.mail-open]
+verify_jwt = false
+
 [functions.test-link]
 verify_jwt = false
 

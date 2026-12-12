@@ -632,6 +632,20 @@ that makes it true.
   for 2026-12-09; the fastest there is, about three minutes for 600 people), anything else at 100;
   `mail_drip_start('launch', 100)` to give another. `mail_drip_status()`, `mail_drip_stop('launch')`.
   A new kind of bulk email needs a line in `mail_drip_sender()` (and in `mail_drip_rate()` for its own speed).
+- **Reminder to interested non-signers: SENT to 397 on 2026-12-11** (David's session, his sign-off). Migration
+  `20261211191500_sign_reminder.sql` live (`sign_reminder_mail`, `sign_reminder_email()`,
+  `send_sign_reminder_emails()`, drip kind `sign_reminder`, 100 a minute). First 50 at 20:14:35 UTC, David paused it,
+  then "continue sending": the other 347 went 20:15:10 to 20:18:28 UTC. Once per person ever, so running
+  `mail_drip_start('sign_reminder')` again reaches nobody unless new unsigned pre-launch people appear; do not run it
+  without David. Links carry `s=m` (admin label "Reminder email"; scanners inflate visits and image opens, so judge
+  it by signatures from `sign_reminder_mail` people after `sent_at`). Wording: David's "Signup Reminder" in his
+  Postlaunch doc. Files are on branch `claude/project-thread-vhf8wc` (PR 1), not on `main` yet.
+- **Open counting for one bulk email, anonymous** (2026-12-11, David chose it over the email service's own
+  tracking, which is per domain and would mark code emails too). LIVE: migration `mail_opens` (table `mail_opens`,
+  `mail_open()`), Edge Function `mail-open` v1 (answers a 1x1 image, no login). A copy's image address ends in a
+  random code stored only in `mail_opens`, never beside the person. Only the not-yet-sent `sign_reminder` email
+  carries it. Rough number: Outlook hides images, scanners load them. Files are on branch
+  `claude/project-thread-vhf8wc`, NOT on `main` yet (also a Privacy page sentence about it, waiting for David).
 - **Mail scanners move the mouse** (measured 2026-12-09 with a temporary probe page, since removed): Microsoft's
   link scanner opened 3 of 3 test emails within 35 seconds in a real 1920x1080 Chrome, fired trusted
   mousemove/pointermove within half a second and ran 40-second timers after 2 seconds, but fired no click,
