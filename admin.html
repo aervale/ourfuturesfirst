@@ -1222,7 +1222,11 @@ var SRCH=[[/(^|\.)instagram\.com$/,"instagram","Instagram","Posts, bio links and
   [/(^|\.)(bing|duckduckgo|yahoo|ecosia|search\.brave)\./,"search","Other search engines","Search"],[/(^|\.)facebook\.com$/,"facebook","Facebook",""],[/^(t\.co|x\.com|twitter\.com)$/,"x","X",""],
   [/(^|\.)discord(app)?\.com$/,"discord","Discord (not a bot DM)",""],[/(^|\.)linkedin\.com$|^lnkd\.in$/,"linkedin","LinkedIn",""],[/(^|\.)reddit\.com$/,"reddit","Reddit",""]];
 /* [key, name, kind, note] for one arrival: a named link first, then a share tag, then someone's link, then the site that sent them */
+/* words we put after s= by hand (ourfuturesfirst.org/?s=anno). The site stores them as the link "s-<word>" (qTag in index.html).
+   A word without a name here shows as "?s=word"; add a name when a new tag is handed out */
+var TAGN={anno:"Announcement",mail:"Mailing list",email:"Mailing list",slack:"Slack",discord:"Discord post",insta:"Instagram",ig:"Instagram",x:"X",linkedin:"LinkedIn"};
 function srcOf(s,ref,link,host){s=SRCW[s]||s;
+  if(link&&link.slice(0,2)==="s-"&&!(LINKS&&LINKS.some(function(x){return x.slug===link;}))){var tg=link.slice(2);return ["l:"+link,TAGN[tg]?TAGN[tg]+" (?s="+tg+")":"?s="+tg,"Source tag","ourfuturesfirst.org/?s="+tg];}
   if(link){var l=LINKS&&LINKS.filter(function(x){return x.slug===link;})[0];return ["l:"+link,l?l.label:"?l="+link,"Named link","ourfuturesfirst.org/?l="+link];}
   if(SRCN[s])return ["s:"+s,SRCN[s],"Personal link",""];
   if(ref)return ["s:","Personal link, not tagged","Personal link","Copied by hand from the link box, or shared before the buttons were tagged"];

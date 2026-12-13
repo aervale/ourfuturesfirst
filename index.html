@@ -3248,10 +3248,14 @@ var LINK="";try{var lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(location.search);if(lm){
   LINK=localStorage.getItem("off_link")||"";}catch(x){}
 /* the first way this browser arrived with a source (s= tag, personal link, named link, referring site), sent once with
    the sign-up for the admin page's Sources table (save_source, supabase/migrations/*_signup_sources.sql) */
+/* a word after s= that we wrote by hand (ourfuturesfirst.org/?s=anno) is kept as the named link "s-anno": the database
+   keeps only one letter as a source but any short slug as a link, so this needs no migration. A real ?l= wins. The one-letter
+   tags of the share buttons (s=c, s=i, ...) go on as before. The admin page labels these in srcOf (David, 2026-12-13) */
+function qTag(q){var m=/[?&]s=([a-z][a-z0-9-]{1,30})(?![a-z0-9-])/i.exec(q);return m?"s-"+m[1].toLowerCase():"";}
 var FIRST=null;try{FIRST=JSON.parse(localStorage.getItem("off_src")||"null");
-  if(!(FIRST&&(FIRST.s||FIRST.r||FIRST.l||FIRST.h))){var fq=location.search,fs=/[?&]s=([a-z])\b/.exec(fq),fr=/[?&]r=([a-z0-9]{8})\b/.exec(fq),fl=/[?&]l=([a-z0-9-]{3,40})\b/.exec(fq),
+  if(!(FIRST&&(FIRST.s||FIRST.r||FIRST.l||FIRST.h))){var fq=location.search,fs=/[?&]s=([a-z])\b/.exec(fq),fr=/[?&]r=([a-z0-9]{8})\b/.exec(fq),fl=/[?&]l=([a-z0-9-]{3,40})\b/.exec(fq),ft=qTag(fq),
     fh=((/^https?:\/\/(?:www\.)?([^\/:?#]+)/i.exec(document.referrer||"")||[])[1]||"").toLowerCase();if(fh==="ourfuturesfirst.org")fh="";
-    var fo={s:fs?fs[1]:"",r:fr?fr[1]:"",l:fl?fl[1]:"",h:fh,t:Math.floor(Date.now()/1000)};
+    var fo={s:fs?fs[1]:"",r:fr?fr[1]:"",l:fl?fl[1]:ft,h:fh,t:Math.floor(Date.now()/1000)};
     if(!FIRST||fo.s||fo.r||fo.l||fo.h){FIRST=fo;localStorage.setItem("off_src",JSON.stringify(fo));}}}catch(x){}
 /* one visit, for the admin page's Visits section. Nothing that identifies the visitor is sent: the database reads the
    address from the request and keeps only a salted hash of it (supabase/migrations/*_site_visits.sql) */
@@ -3259,7 +3263,7 @@ var FIRST=null;try{FIRST=JSON.parse(localStorage.getItem("off_src")||"null");
   var q=location.search,rm=/[?&]r=([a-z0-9]{8})\b/.exec(q),sm=/[?&]s=([a-z])\b/.exec(q),lm=/[?&]l=([a-z0-9-]{3,40})\b/.exec(q),tz="",signed=false;
   try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(x){}try{signed=!!localStorage.getItem("off_token");}catch(x){}
   var dev=matchMedia("(pointer:coarse)").matches?(Math.min(screen.width,screen.height)>=600?"tablet":"phone"):"computer";
-  var args={p_tz:tz,p_device:dev,p_referrer:document.referrer||"",p_ref:rm?rm[1]:"",p_link:lm?lm[1]:"",p_src:sm?sm[1]:"",p_signed:signed},sent=false;
+  var args={p_tz:tz,p_device:dev,p_referrer:document.referrer||"",p_ref:rm?rm[1]:"",p_link:lm?lm[1]:qTag(q),p_src:sm?sm[1]:"",p_signed:signed},sent=false;
   function send(){if(sent)return;sent=true;try{sb.rpc("log_visit",args).then(function(){},function(){});}catch(x){}}
   /* roughly where, as Cloudflare places the address (functions/_middleware.js): city, state, a point rounded to ~10 km */
   setTimeout(send,2500);
