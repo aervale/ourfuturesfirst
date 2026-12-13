@@ -497,14 +497,15 @@ that makes it true.
   the next day. Wording that said "Dec 6" for when sign-ups began recording their source now says "late on Dec 5".
   The sign-ups chart still uses the viewer's own time zone, and the visits list is rolling 24-hour windows.
 - 2026-12-12 April (branch `april/faculty-sheets`, NOT on main, NOT deployed): each campus channel gets its own
-  "Professors to contact" Google Sheet, in a folder per university inside the shared Drive folder, with the link
+  faculty outreach Google Sheet, in a folder per university inside the shared Drive folder, with the link
   posted and pinned only in that campus channel. A Google Apps Script (`discord/faculty-sheets.gs`, pasted into
-  script.google.com, not run from the repo) copies a template sheet; the bot calls it from `campus()` when it makes a
+  script.google.com, not run from the repo) copies David's template in the Drive folder's `_Templates` folder
+  ("[Our Futures First] Template Organizing": Faculty Name, Email, Student); the bot calls it from `campus()` when it makes a
   channel (`facultySheet`, skipped unless the secrets `FACULTY_SHEETS_URL` and `FACULTY_SHEETS_KEY` are set) and
   `discord/faculty-sheets.mjs` does the channels that already exist (lists only, unless given `go`). No database
   change: a channel "has its list" when the bot's pinned message there carries a Sheets link. Steps to switch it on
   are in `discord/README.md`, "Professor lists". Checked against a stand-in Discord and stand-in script only; the
-  Apps Script itself has never run. Lists hold names and departments only, no email addresses.
+  Apps Script itself has never run.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;

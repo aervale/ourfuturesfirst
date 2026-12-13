@@ -26,7 +26,7 @@
 // Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
 // new text go to #mod-log.
 //
-// A new campus channel also gets its own "Professors to contact" Google Sheet, pinned there (facultySheet). The
+// A new campus channel also gets its own faculty outreach Google Sheet, pinned there (facultySheet). The
 // sheet is made by a Google Apps Script (discord/faculty-sheets.gs); without its two secrets this step is skipped.
 //
 // Secrets (supabase secrets set): DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN. Optional: FACULTY_SHEETS_URL,
@@ -177,7 +177,7 @@ const background = (work: Promise<unknown>) => {
 };
 
 /**
- * A new campus channel's "Professors to contact" sheet: the Apps Script (discord/faculty-sheets.gs) makes the
+ * A new campus channel's faculty outreach sheet: the Apps Script (discord/faculty-sheets.gs) makes the
  * university's folder and sheet, and the link is posted and pinned in the channel. If that fails the campus
  * channel is unaffected and #mod-log is told.
  */

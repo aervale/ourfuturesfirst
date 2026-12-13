@@ -1,4 +1,4 @@
-// Makes each university's "Professors to contact" sheet. This is a Google Apps Script: it is not run from this
+// Makes each university's organizing sheet (the faculty outreach list). This is a Google Apps Script: it is not run from this
 // repo. Paste it into a project at script.google.com and deploy it as a web app (discord/README.md, "Professor
 // lists"). It runs as whoever deployed it, so the folders and sheets belong to that Google account.
 //
@@ -10,7 +10,9 @@
 // Script properties (Project Settings > Script properties). None of them belong in this repo.
 //   KEY          a long random string; the bot sends the same one (Supabase secret FACULTY_SHEETS_KEY)
 //   FOLDER_ID    the Drive folder that holds one folder per university (the id in its address)
-//   TEMPLATE_ID  the template spreadsheet that each university's sheet is a copy of
+//   TEMPLATE_ID  the template spreadsheet that each university's sheet is a copy of (the one in the Drive
+//                folder's _Templates folder). A copy is named like the template, with the university's name
+//                in place of the word "Template".
 //   SHARE        optional. "edit": anyone with a sheet's link can edit it. "view": anyone with the link can
 //                read it. Left out: a new sheet is open only to the people the main folder is shared with.
 //
@@ -18,8 +20,7 @@
 // only in that campus channel. The master list (refreshMaster) sits in the main folder and is open to whoever
 // that folder is shared with; this script never shares it further.
 
-const MASTER_NAME = 'All campuses: professors contacted';
-const HEAD = ['University', 'Professor', 'Department', 'Contacted by', 'Status', 'Notes', 'Sheet'];
+const MASTER_NAME = 'All campuses: faculty outreach';
 
 function props_() {
   const all = PropertiesService.getScriptProperties().getProperties();
@@ -61,7 +62,9 @@ function campusSheet_(props, uni) {
     const sheets = folder.getFilesByType(MimeType.GOOGLE_SHEETS);
     if (sheets.hasNext()) return { url: sheets.next().getUrl(), folder: folder.getUrl(), made: false };
 
-    const file = DriveApp.getFileById(props.TEMPLATE_ID).makeCopy('Professors to contact: ' + name, folder);
+    const template = DriveApp.getFileById(props.TEMPLATE_ID);
+    const title = /template/i.test(template.getName()) ? template.getName().replace(/template/i, name) : template.getName() + ': ' + name;
+    const file = template.makeCopy(title, folder);
     if (props.SHARE === 'edit') file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.EDIT);
     else if (props.SHARE === 'view') file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
     return { url: file.getUrl(), folder: folder.getUrl(), made: true };
@@ -85,17 +88,22 @@ function check() {
 function refreshMaster() {
   const props = props_();
   const root = DriveApp.getFolderById(props.FOLDER_ID);
+  // The columns are whatever the template's first tab has.
+  const top = SpreadsheetApp.openById(props.TEMPLATE_ID).getSheets()[0];
+  const width = Math.max(1, top.getLastColumn());
+  const head = ['University'].concat(top.getRange(1, 1, 1, width).getValues()[0], ['Sheet']);
   const rows = [];
   const folders = root.getFolders();
   while (folders.hasNext()) {
     const folder = folders.next();
+    if (folder.getName().charAt(0) === '_') continue; // _Templates and the like
     const files = folder.getFilesByType(MimeType.GOOGLE_SHEETS);
     if (!files.hasNext()) continue;
     const file = files.next();
     const sheet = SpreadsheetApp.openById(file.getId()).getSheets()[0];
     const last = sheet.getLastRow();
     if (last < 2) continue;
-    sheet.getRange(2, 1, last - 1, 5).getValues().forEach(function (row) {
+    sheet.getRange(2, 1, last - 1, width).getValues().forEach(function (row) {
       if (row.join('').trim()) rows.push([folder.getName()].concat(row, [file.getUrl()]));
     });
   }
@@ -110,9 +118,9 @@ function refreshMaster() {
   }
   const page = master.getSheets()[0];
   page.clearContents();
-  page.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold');
+  page.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
   page.setFrozenRows(1);
-  if (rows.length) page.getRange(2, 1, rows.length, HEAD.length).setValues(rows);
+  if (rows.length) page.getRange(2, 1, rows.length, head.length).setValues(rows);
 }
 
 /** Run once to refresh the master list every hour. */
