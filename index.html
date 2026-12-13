@@ -2714,7 +2714,7 @@ function updateResults(){
   var B=board();renderDemo(B);paintPoll();
   /* after launch the total counts signatures, but the poll was answered by the people who signed up before the
      release: the heading gives that number, the same 717 as the About text (David, 2026-12-10) */
-  var pn=launched()?EARLY:B.total;$("resCount").textContent=pn?num(pn)+(pn===1?" person":" people"):"";
+  var pn=launched()?EARLY:B.total;$("resCount").textContent=pn?num(pn)+(launched()?(pn===1?" student":" students"):(pn===1?" person":" people")):""; /* after the release: "717 students", as in the About text (David, 2026-12-13) */
   Q.forEach(function(q){
     var c=B.answers[q.id]||{},tot=0,x=R[q.id],g=x.bar,desc=[];
     q.o.forEach(function(o){tot+=c[o]||0;});g.classList.toggle("none",!tot);
@@ -4440,8 +4440,8 @@ html:root .banner #btnVoice,html:root .banner #btnVoice span,html:root .banner #
 /* reach numbers larger */
 .helphere .penRow .penStats{zoom:1!important;margin:0 0 22px!important}
 .helphere .penRow .penStats b{font-size:3.4rem!important;line-height:1.05!important}
-/* larger reading sizes: About text and the line under each name */
-.wrap.about p,.wrap.about li{font-size:19.5px!important;line-height:1.6!important}.wrap.about h2{font-size:27px!important;line-height:1.2!important}
+/* About text the same size as the text on the statement page (David, 2026-12-13; was 19.5px with 27px headings); larger line under each name */
+.wrap.about p,.wrap.about li{font-size:16px!important;line-height:1.6!important}.wrap.about h2{font-size:25.6px!important;line-height:1.2!important}
 #peopleList li .who1>span:first-child{font-size:18px!important}#peopleList li .info{font-size:15.5px!important;line-height:1.4!important}#peopleList li .u{font-size:16px!important}
 /* popups: slightly rounded corners */
 html body dialog:not(#_a):not(#_b){border-radius:10px!important}
