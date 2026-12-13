@@ -104,6 +104,7 @@ function refreshMaster() {
     const last = sheet.getLastRow();
     if (last < 2) continue;
     sheet.getRange(2, 1, last - 1, width).getValues().forEach(function (row) {
+      if (/^\s*example\b/i.test(String(row[0]))) return; // the template's example entry
       if (row.join('').trim()) rows.push([folder.getName()].concat(row, [file.getUrl()]));
     });
   }
