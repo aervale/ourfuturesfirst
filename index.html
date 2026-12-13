@@ -1974,6 +1974,8 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       <form id="supForm" class="stack" novalidate>
         <div class="field"><label class="lab" for="supName">Name <span class="req">*</span></label><input type="text" id="supName" autocomplete="name" maxlength="120" required></div>
         <div class="field"><label class="lab" for="supEmail">University email <span class="req">*</span></label><input type="email" id="supEmail" autocomplete="email" maxlength="160" placeholder="you@university.edu" required></div>
+        <!-- shown only when the address is not at a listed university (support_start answers need_uni): faculty anywhere in the world can endorse (David, 2026-12-13) -->
+        <div class="field" id="supUniField" hidden><label class="lab" for="supUni">University <span class="req">*</span></label><input type="text" id="supUni" autocomplete="organization" maxlength="120" placeholder="University of Toronto"></div>
         <div class="field"><label class="lab" for="supTitle">Title <span class="req">*</span></label><input type="text" id="supTitle" autocomplete="organization-title" maxlength="120" placeholder="Professor of Physics" required></div>
         <div class="field"><label class="lab" for="supDept">Department</label><input type="text" id="supDept" maxlength="120" placeholder="Department of Physics"></div>
         <p class="hint">Your name, title, department and university are shown publicly once we've checked.</p>
@@ -3813,7 +3815,7 @@ function openSupport(){var d=$("supDlg");closeVoice();$("supMsg").textContent=""
   if(d.showModal)d.showModal();else d.setAttribute("open","");if(!SUP.token&&!SUP.done)setTimeout(function(){$("supName").focus();},80);}
 function closeSupport(){var d=$("supDlg");if(d.open){if(d.close)d.close();else d.removeAttribute("open");}}
 var SUPERR={name:"Please enter your first and last name.",title:"Please enter your title.",bad_email:"That doesn't look like an email address.",
-  not_university:"That isn't a U.S. university email. Please use your university address.",not_allowed:"Something you wrote didn't get through our filter. Please check it and try again.",
+  not_university:"Please use your university email address, not a personal one.",need_uni:"We don't have that university on our list yet. Please type its name.",not_allowed:"Something you wrote didn't get through our filter. Please check it and try again.",
   closed:"This isn't open yet.",slow_down:"That's a lot of tries in a short time. Please wait a few minutes and try again.",
   captcha:"The check that you're not a bot didn't go through. Please try again.",mail_off:"We couldn't send the email just now. Please try again in a few minutes."};
 function supFail(el,code){el.classList.add("bad");el.textContent=SUPERR[code]||"That didn't go through. Check your connection and try again.";}
@@ -3829,12 +3831,13 @@ $("supDlg").addEventListener("click",function(e){if(e.target!==this)return;var r
 $("supBack").addEventListener("click",function(){SUP.token=null;SUP.done=false;supStep("form");$("supEmail").focus();});
 $("supForm").addEventListener("submit",function(e){e.preventDefault();var m=$("supMsg");m.classList.remove("bad");if(SUP.busy)return;
   var row={name:$("supName").value.trim(),email:$("supEmail").value.trim().toLowerCase(),title:$("supTitle").value.trim(),department:$("supDept").value.trim()};
+  if(!$("supUniField").hidden)row.university=$("supUni").value.trim();
   if(!/\S+\s+\S+/.test(row.name)){supFail(m,"name");$("supName").focus();return;}
   if(!MAIL.test(row.email)){supFail(m,"bad_email");$("supEmail").focus();return;}
   if(!row.title){supFail(m,"title");$("supTitle").focus();return;}
   if(!S.live){m.textContent="Preview mode: nothing is sent.";return;}
   SUP.busy=true;$("supSend").disabled=true;m.textContent="Sending";
-  function done(code){SUP.busy=false;$("supSend").disabled=false;if(code){supFail(m,code);return;}m.textContent="";SUP.email=row.email;supStep("code");}
+  function done(code){SUP.busy=false;$("supSend").disabled=false;if(code==="need_uni"){$("supUniField").hidden=false;$("supUni").focus();}if(code){supFail(m,code);return;}m.textContent="";SUP.email=row.email;supStep("code");}
   sb.rpc("support_start",{p:row}).then(function(r){var d=r.data||{};if(r.error||d.error){done(r.error?"x":d.error);return;}SUP.token=d.token;
     SUP.approved=!!d.approved;if(d.verified){SUP.email=row.email;m.textContent="";supStep("done");SUP.busy=false;$("supSend").disabled=false;return;}
     /* local test mode: no bot check or email here, so confirm straight away (dev_confirm_support exists only locally) */
