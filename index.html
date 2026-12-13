@@ -3808,7 +3808,7 @@ function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token; /* not f
 function supStep(step){if(step==="done")SUP.done=true;$("supForm").hidden=step!=="form";$("supCode").hidden=step!=="code";$("supDone").hidden=step!=="done";
   $("supHead").textContent=step==="code"?"Check your email":step==="done"?"Thank you!":"Endorse us";
   $("supSub").textContent=step==="code"?"We sent a 6-digit code to "+SUP.email+" from contact@ourfuturesfirst.org. It can take a minute or two, and university mail filters sometimes put it in Junk."
-    :step==="done"?(SUP.approved?"You're on the list of faculty who endorse the statement.":"Your email is confirmed. We check each endorsement before listing it, usually within a day or two.")
+    :step==="done"?(SUP.approved?"You're on the list of faculty who endorse the statement.":"Your email is confirmed. We'll manually verify your details and publish your name shortly.")
     :"Add your name to the public list of faculty who endorse the students\' statement.";
   if(step==="code")setTimeout(function(){$("supCodeIn").focus();},80);}
 function openSupport(){var d=$("supDlg");closeVoice();$("supMsg").textContent="";supStep(SUP.done?"done":SUP.token&&SUP.email?"code":"form");
