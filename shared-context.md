@@ -1203,7 +1203,10 @@ that makes it true.
 - 2026-12-11 David: the signing window says "For students at U.S. universities." under its heading ("Sign the
   statement"), in the same grey line the faculty window has (`.signtop .muted`), above "Already signed? Sign in".
 - 2026-12-11 David: endorsements are for faculty only, not staff. The line reads "Faculty? Endorse us", the window says
-  "For faculty at U.S. universities. Add your name to the public list of faculty who endorse the students' statement.",
+  "Add your name to the public list of faculty who endorse the students' statement." (2026-12-13 David: the opening
+  "For faculty at U.S. universities." was removed, in the page and in `supStep`; he is thinking about opening
+  endorsements to faculty outside the U.S. Copy only: the email check is unchanged and still turns away addresses that
+  are not U.S. university ones, with the `not_university` message),
   the public card's heading is "Faculty", About says "faculty endorsements", and the admin switch and section are
   "Faculty: endorse the letter" / "Faculty". The code email says "list you with the faculty who endorse the letter"
   (migration `faculty_only_email`). Nothing in the form stops staff from applying: admins just don't approve them

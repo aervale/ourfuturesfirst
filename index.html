@@ -1967,7 +1967,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
     <dialog class="signdlg mini" id="supDlg" aria-labelledby="supHead">
       <button type="button" class="dx" id="supX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="supHead">Endorse us</h2>
-        <p class="muted" id="supSub">For faculty at U.S. universities. Add your name to the public list of faculty who endorse the students' statement.</p></header>
+        <p class="muted" id="supSub">Add your name to the public list of faculty who endorse the students' statement.</p></header>
       <form id="supForm" class="stack" novalidate>
         <div class="field"><label class="lab" for="supName">Name <span class="req">*</span></label><input type="text" id="supName" autocomplete="name" maxlength="120" required></div>
         <div class="field"><label class="lab" for="supEmail">University email <span class="req">*</span></label><input type="email" id="supEmail" autocomplete="email" maxlength="160" placeholder="you@university.edu" required></div>
@@ -3804,7 +3804,7 @@ function supStep(step){if(step==="done")SUP.done=true;$("supForm").hidden=step!=
   $("supHead").textContent=step==="code"?"Check your email":step==="done"?"Thank you!":"Endorse us";
   $("supSub").textContent=step==="code"?"We sent a 6-digit code to "+SUP.email+" from contact@ourfuturesfirst.org. It can take a minute or two, and university mail filters sometimes put it in Junk."
     :step==="done"?(SUP.approved?"You're on the list of faculty who endorse the statement.":"Your email is confirmed. We check each endorsement before listing it, usually within a day or two.")
-    :"For faculty at U.S. universities. Add your name to the public list of faculty who endorse the students\' statement.";
+    :"Add your name to the public list of faculty who endorse the students\' statement.";
   if(step==="code")setTimeout(function(){$("supCodeIn").focus();},80);}
 function openSupport(){var d=$("supDlg");closeVoice();$("supMsg").textContent="";supStep(SUP.done?"done":SUP.token&&SUP.email?"code":"form");
   if(d.showModal)d.showModal();else d.setAttribute("open","");if(!SUP.token&&!SUP.done)setTimeout(function(){$("supName").focus();},80);}
