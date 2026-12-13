@@ -44,6 +44,13 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm this is your university
+  address. We'll then verify your details and publish your name alongside the faculty who endorse the statement
+  shortly." and its accent colour (label, code and its box outline) is the site's blue `#4A72C8`, not red.
+  APPLIED TO LIVE 2026-12-13 (`20261213193000_faculty_code_email_blue.sql`, rewrites `deliver_support_code` in
+  place from its live text). The student code, sign-in and other emails are still red. To test the email without
+  the page's bot check: in SQL call `support_start(jsonb)` then `send_support_code(token)` with an address you
+  own, then delete the row from `support_codes` and `supporters`. Measured: 2.7 s to the recipient's mail server.
 - 2026-12-13 April: faculty get a thank-you email at 10am Eastern the day after an admin approves them, once each
   (`20261213090000_faculty_thanks_email.sql`). APPLIED TO LIVE 2026-12-13, with the hourly `faculty-thanks` job
   that does the sending. Un-approving or hiding someone before 10am stops theirs. `support_thanks_due()` only looks;
