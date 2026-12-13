@@ -14,6 +14,10 @@
 //
 // Once someone is in (either way), the bot DMs them their personal link and its reach (welcome).
 //
+// People who joined the server but never got in get one DM 6+ hours later (discord-nudge function) with two buttons:
+// "Verify and introduce myself" (join:member) and "Skip the intro for now" (join:skip). Both work from the DM: the
+// email code is still needed, and a skipper can add an intro later with "Add an intro".
+//
 // The "Turn off these messages" button under the milestone DMs (discord-milestones function) works in DMs too (dm-off).
 //
 // Someone already in who presses a Join button in #start-here again is offered "Switch to organizer" or "Switch to
@@ -90,6 +94,20 @@ async function rpc(name: string, args: Json): Promise<any> {
 	return response.status === 204 ? null : response.json();
 }
 
+/**
+ * The server, for buttons pressed in a DM (the nudge), which carry no server. DISCORD_GUILD_ID if set, otherwise the
+ * one server the bot is in. Remembered for as long as this copy of the function runs.
+ */
+let home: Promise<string> | undefined;
+const homeGuild = (): Promise<string> =>
+	(home ??= (async () => {
+		const set = Deno.env.get('DISCORD_GUILD_ID');
+		if (set) return set;
+		const guilds = await discord('GET', '/users/@me/guilds');
+		if (guilds.length !== 1) throw new Error(`the bot is in ${guilds.length} servers: set DISCORD_GUILD_ID`);
+		return guilds[0].id as string;
+	})().catch(error => ((home = undefined), Promise.reject(error))));
+
 // ---------- Words ----------
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (all, name) => (name in values ? String(values[name]) : all));
 const mention = (channels: Json[], name: string) => {
@@ -122,6 +140,10 @@ const emailModal = (lead: boolean, draft: Json = {}) =>
 	modal('email' + tagOf(lead), lead ? M.start.joinLead : M.start.joinMember,
 		{ custom_id: 'email', label: 'Your university email', placeholder: 'you@university.edu', min_length: 6, max_length: 160, ...(draft.email ? { value: String(draft.email) } : {}) },
 		{ custom_id: 'intro', style: 2, label: M.introLabel, placeholder: lead ? M.introPlaceholderLead : M.introPlaceholder, min_length: lead ? 100 : 20, max_length: 1000, ...(draft.intro ? { value: String(draft.intro) } : {}) });
+/** "Skip the intro for now" (from the nudge DM): the email alone, and they join as a member with no intro. */
+const skipModal = (draft: Json = {}) =>
+	modal('email:skip', M.nudge.skipTitle,
+		{ custom_id: 'email', label: 'Your university email', placeholder: 'you@university.edu', min_length: 6, max_length: 160, ...(draft.email ? { value: String(draft.email) } : {}) });
 const ticketModal = () =>
 	modal('ticket', M.tickets.title, { custom_id: 'text', style: 2, label: M.tickets.label, placeholder: M.tickets.placeholder, min_length: 10, max_length: 1500 });
 /** "Edit my intro", under someone's intro posts. The id names whose intro it is, so nobody else can use it. */
@@ -165,9 +187,9 @@ function later(interaction: Json, work: () => Promise<Json | null>, update = fal
 }
 
 // ---------- Placing someone in their campus ----------
-/** An introduction as a Discord quote block, with mentions and links to everyone defused. */
+/** An introduction as a Discord quote block, with mentions and links to everyone defused. No intro: nothing. */
 const quote = (text: string) =>
-	String(text ?? '').trim().replace(/@(everyone|here)/g, '@\u200b$1').replace(/<@[!&]?\d+>/g, '@someone').split('\n').map(line => `> ${line}`).join('\n').slice(0, 1600);
+	!String(text ?? '').trim() ? '' : String(text ?? '').trim().replace(/@(everyone|here)/g, '@​$1').replace(/<@[!&]?\d+>/g, '@someone').split('\n').map(line => `> ${line}`).join('\n').slice(0, 1600);
 
 const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90) || 'campus';
 
@@ -250,7 +272,7 @@ async function campus(guild: string, bot: string, dom: string, uni: string, role
  * Roles, campus channel and greeting for someone the database has just recorded as a member
  * (discord_finish or discord_decide). Returns the words that tell them what to do next.
  */
-async function settle(guild: string, bot: string, userId: string, result: Json, team = false): Promise<{ ok: boolean; text: string; channel?: string }> {
+async function settle(guild: string, bot: string, userId: string, result: Json, team = false): Promise<{ ok: boolean; text: string; channel?: string; components?: Json[] }> {
 	const [roles, channels] = await Promise.all([discord('GET', `/guilds/${guild}/roles`), discord('GET', `/guilds/${guild}/channels`)]);
 	// Member lets everyone confirmed see the server; Organizer marks campus organizers (they joined as one).
 	const member = roles.find((r: Json) => r.name === NAMES.member);
@@ -302,7 +324,11 @@ async function settle(guild: string, bot: string, userId: string, result: Json, 
 		people: result.count === 1 ? "you're the first one so far" : `there are ${result.count} of you so far`,
 		introductions: mention(channels, NAMES.introductions), announcements: mention(channels, NAMES.announcements)
 	};
-	return { ok: true, text: fill(M.placed, values) + (result.signed ? '' : fill(M.notSigned, values)), channel: spot.channel };
+	// Skipped the intro: the same steps, with "Add an intro" instead of "your intro is up".
+	return {
+		ok: true, text: fill(intro ? M.placed : M.placedNoIntro, values) + (result.signed ? '' : fill(M.notSigned, values)), channel: spot.channel,
+		components: intro ? [] : buttons([`intro:${userId}`, M.introEdit.add, 1])
+	};
 }
 
 // ---------- Welcome DM: your link and its reach ----------
@@ -346,7 +372,7 @@ async function place(interaction: Json): Promise<Json> {
 	}
 	const done = await settle(interaction.guild_id, interaction.application_id, user.id, result, !!result.team);
 	if (done.ok) await welcome(user.id, result.first_name);
-	return { content: done.text, components: [] };
+	return { content: done.text, components: done.components ?? [] };
 }
 
 // ---------- When the code never arrives ----------
@@ -432,10 +458,18 @@ async function editIntro(interaction: Json): Promise<Json> {
 	const channels = await discord('GET', `/guilds/${guild}/channels`);
 	const intro = quote(saved.intro);
 	const hello = channels.find((c: Json) => c.type === 0 && c.name === NAMES.introductions);
+	// No intro before (they skipped it): this is their first, so it's posted in #introductions now.
+	const first = !String(saved.old ?? '').trim();
 	if (hello && saved.intro_msg) {
 		await discord('PATCH', `/channels/${hello.id}/messages/${saved.intro_msg}`, {
 			content: fill(M.introPost, { user: `<@${user.id}>`, uni: saved.uni, intro }).slice(0, 2000), allowed_mentions: { parse: [] }
 		}).catch(error => console.error(error));
+	} else if (hello && first) {
+		const posted = await discord('POST', `/channels/${hello.id}/messages`, {
+			content: fill(M.introPost, { user: `<@${user.id}>`, uni: saved.uni, intro }).slice(0, 2000),
+			allowed_mentions: { parse: [] }, components: editButton(user.id)
+		}).catch(error => (console.error(error), null));
+		if (posted) await rpc('discord_intro_posted', { p_discord_id: user.id, p_intro_msg: posted.id, p_campus_msg: saved.campus_msg ?? '' }).catch(error => console.error(error));
 	}
 	const spot = saved.campus_msg ? await rpc('discord_uni', { p_dom: saved.dom, p_uni: saved.uni }).catch(() => null) : null;
 	if (spot?.channel_id) {
@@ -446,7 +480,8 @@ async function editIntro(interaction: Json): Promise<Json> {
 			const text = String(was.content ?? '');
 			const cut = text.indexOf('\n> ');
 			const head = (cut >= 0 ? text.slice(0, cut) : text).replace(/\n+$/, '').replace(/, so there are \d+ of you now\./, '.'); // older posts had a count
-			await discord('PATCH', path, { content: `${head}\n${intro}`.slice(0, 2000), allowed_mentions: { parse: [] } }).catch(error => console.error(error));
+			// a first intro also gets the "Edit my intro" button, which the bare "just joined" post didn't have
+			await discord('PATCH', path, { content: `${head}\n${intro}`.slice(0, 2000), allowed_mentions: { parse: [] }, ...(first ? { components: editButton(user.id) } : {}) }).catch(error => console.error(error));
 		}
 	}
 	const log = channels.find((c: Json) => c.type === 0 && c.name === NAMES.log);
@@ -455,7 +490,7 @@ async function editIntro(interaction: Json): Promise<Json> {
 			content: fill(M.introEdit.log, { user: `<@${user.id}>`, old: quote(saved.old) || '> (empty)', new: intro }).slice(0, 2000), allowed_mentions: { parse: [] }
 		}).catch(error => console.error(error));
 	}
-	return { content: fill(M.introEdit.saved, { introductions: mention(channels, NAMES.introductions) }), components: [] };
+	return { content: fill(first ? M.introEdit.added : M.introEdit.saved, { introductions: mention(channels, NAMES.introductions) }), components: [] };
 }
 
 // ---------- Switching between Organizer and Member ----------
@@ -558,6 +593,33 @@ async function openTicket(interaction: Json): Promise<Json> {
 	return { content: fill(M.tickets.opened, { thread: `<#${thread.id}>` }), components: [] };
 }
 
+// ---------- Demo of the nudge for the core team (demo:...): the same forms and replies, nothing saved or sent ----------
+const DEMO = '\n\n-# Example only: nothing was saved and no email was sent.';
+async function demo(interaction: Json, id: string): Promise<Response> {
+	const skip = id.endsWith(':skip');
+	const tag = skip ? 'skip' : 'member';
+	const email = { custom_id: 'email', label: 'Your university email', placeholder: 'you@university.edu', min_length: 6, max_length: 160 };
+	if (id === 'demo:member') return modal('demo:email:member', M.start.joinMember, email, { custom_id: 'intro', style: 2, label: M.introLabel, placeholder: M.introPlaceholder, min_length: 20, max_length: 1000 });
+	if (id === 'demo:skip') return modal('demo:email:skip', M.nudge.skipTitle, email);
+	if (id.startsWith('demo:email:')) {
+		const typedEmail = typed(interaction, 'email').trim();
+		const uni = await within(1500, rpc('lookup_uni', { p_email: typedEmail }), null);
+		if (!uni?.name) return reply({ content: problem('not_university') + DEMO, components: buttons([`demo:${tag}`, M.startAgain, 1]) });
+		return reply({ content: fill(M.codeSent, { email: typedEmail, uni: uni.name }) + DEMO + ' Type any 6 digits next.', components: buttons([`demo:code:${tag}`, M.enterCode, 1]) });
+	}
+	if (id.startsWith('demo:code:')) return modal(`demo:verify:${tag}`, 'Enter your code', { custom_id: 'code', label: 'The 6-digit code we emailed you', placeholder: '123456', min_length: 6, max_length: 12 });
+	if (id.startsWith('demo:verify:')) {
+		const values = {
+			name: '', uni: 'your university', campus: '#your-university', site: M.site, people: 'there are 5 of you so far',
+			introductions: `#${NAMES.introductions}`, announcements: `#${NAMES.announcements}`
+		};
+		return reply({ content: fill(skip ? M.placedNoIntro : M.placed, values) + DEMO, components: skip ? buttons(['demo:add', M.introEdit.add, 1]) : [] });
+	}
+	if (id === 'demo:add') return modal('demo:introedit', M.introEdit.title, { custom_id: 'intro', style: 2, label: M.introLabel, placeholder: M.introPlaceholder, min_length: 20, max_length: 1000 });
+	if (id === 'demo:introedit') return reply({ content: fill(M.introEdit.added, { introductions: `#${NAMES.introductions}` }) + DEMO });
+	return reply({ content: problem('other') });
+}
+
 /** A promise's value, or `fallback` if it takes longer than `ms` or fails. */
 const within = <T>(ms: number, promise: Promise<T>, fallback: T): Promise<T> =>
 	Promise.race([promise.catch(() => fallback), new Promise<T>(done => setTimeout(() => done(fallback), ms))]);
@@ -596,7 +658,27 @@ async function answer(request: Request): Promise<Response> {
 		const was = String(interaction.message?.content ?? '');
 		return Response.json({ type: 7, data: { content: `${was}\n\n-# ${M.dmOff}`.slice(0, 2000), components: [], allowed_mentions: { parse: [] } } });
 	}
-	if (!interaction.guild_id || !user?.id) return reply({ content: 'This only works inside the Our Futures First server.' });
+	if (!user?.id) return reply({ content: 'This only works inside the Our Futures First server.' });
+	// The nudge demo: nothing is saved, so it needs no server and touches no one's membership.
+	if (id.startsWith('demo:') && (interaction.type === 3 || interaction.type === 5)) {
+		try {
+			return await demo(interaction, id);
+		} catch (error) {
+			console.error(error);
+			return reply({ content: problem('other') });
+		}
+	}
+	// Pressed in a DM (the nudge's buttons, and every step after them): no server comes with it, so use ours.
+	// Approve and Decline check the core team role, which a DM can't show, so they still only work in the server.
+	if (!interaction.guild_id) {
+		if (/^(approve|decline):/.test(id)) return reply({ content: M.teamOnly });
+		try {
+			interaction.guild_id = await homeGuild();
+		} catch (error) {
+			console.error(error);
+			return reply({ content: problem('other') });
+		}
+	}
 
 	try {
 		if (interaction.type === 3) {
@@ -613,6 +695,12 @@ async function answer(request: Request): Promise<Response> {
 			// "Use a different email" under the switch: the join form, as before.
 			if (id === 'rejoin:lead' || id === 'rejoin:member') return emailModal(id === 'rejoin:lead', await within(1000, rpc('discord_draft', { p_discord_id: user.id }), {}));
 			if (id === 'role:lead' || id === 'role:member') return later(interaction, () => switchRole(interaction, id === 'role:lead'), true);
+			// "Skip the intro for now" (nudge DM): someone who got in since is offered the switch instead, like the Join buttons.
+			if (id === 'join:skip') {
+				const [status, draft] = await within(1000, Promise.all([rpc('discord_status', { p_discord_id: user.id }), rpc('discord_draft', { p_discord_id: user.id })]), [{}, {}]);
+				if (status?.member) return reply(switchMessage(!!status.lead, false));
+				return skipModal(draft);
+			}
 			if (id === 'code') return codeModal();
 			if (id === 'guide') return reply({ content: fill(M.guide, { site: M.site, announcements: `#${NAMES.announcements}` }) });
 			if (id === 'nocode') return reply({ content: M.noCodeHelp, components: buttons(['request', M.askTeam, 1], ['code', M.enterCode]) });
@@ -630,15 +718,16 @@ async function answer(request: Request): Promise<Response> {
 			if (verdict) return later(interaction, () => decide(interaction, verdict[2], verdict[1] === 'approve'), true);
 		}
 		if (interaction.type === 5 && (id === 'email' || id.startsWith('email:'))) {
-			const lead = leadOf(id);
+			const skip = id === 'email:skip';
+			const lead = skip ? false : leadOf(id);
 			// The email form: send the code.
 			// Answered at once ("thinking"), and filled in once the database has recorded the address and queued the email.
 			const email = typed(interaction, 'email').trim();
 			return later(interaction, async () => {
-				const sent = await rpc('discord_start', { p_discord_id: user.id, p_email: email, p_intro: typed(interaction, 'intro'), ...(lead === null ? {} : { p_lead: lead }) });
+				const sent = await rpc('discord_start', { p_discord_id: user.id, p_email: email, p_intro: typed(interaction, 'intro'), ...(lead === null ? {} : { p_lead: lead }), ...(skip ? { p_skip: true } : {}) });
 				// Mail is off: the address is on record all the same, so the organizers can be asked straight away.
 				if (sent.error === 'mail_off') return { content: problem(sent.error), components: buttons(['request', M.askTeam, 1]) };
-				const over = 'join' + tagOf(lead);
+				const over = skip ? 'join:skip' : 'join' + tagOf(lead);
 				if (sent.error) return { content: problem(sent.error), components: buttons([over, M.startAgain, 1]) };
 				return { content: fill(M.codeSent, { email, uni: sent.uni }), components: buttons(['code', M.enterCode, 1], [over, M.otherEmail], ['nocode', M.noCode]) };
 			});

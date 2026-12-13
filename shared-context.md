@@ -516,6 +516,10 @@ that makes it true.
   The Apps Script is deployed (2026-12-13) as a web app that runs as the shared Our Futures First Google account; its
   address and key are the Supabase secrets `FACULTY_SHEETS_URL` and `FACULTY_SHEETS_KEY`. After changing the script, paste
   it in again and use Deploy > Manage deployments > Edit > New version, which keeps the same address.
+- 2026-12-13 pitfall: the live `discord` function (v27) had code that was never on main: the buttons under the nudge DM
+  (`join:skip`, "Add an intro", `homeGuild`). It is merged into this branch from the live source. The `discord-nudge`
+  function itself is still only live, not in this repo. Before deploying any function, `supabase functions download` it
+  and compare with main, or you may undo someone's work.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
