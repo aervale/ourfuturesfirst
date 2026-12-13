@@ -45,8 +45,8 @@ that makes it true.
 ## Decisions
 
 - 2026-12-13 April: faculty get a thank-you email at 10am Eastern the day after an admin approves them, once each
-  (`20261213090000_faculty_thanks_email.sql`). NOT YET ON LIVE: applying it also makes the hourly `faculty-thanks` job,
-  which starts the sending. Un-approving or hiding someone before 10am stops theirs. `support_thanks_due()` only looks;
+  (`20261213090000_faculty_thanks_email.sql`). APPLIED TO LIVE 2026-12-13, with the hourly `faculty-thanks` job
+  that does the sending. Un-approving or hiding someone before 10am stops theirs. `support_thanks_due()` only looks;
   `send_support_thanks()` with no address emails everyone due, so never run it by hand.
 - 2026-12-10 David: the Slide's drift (the page carrying itself on after you stop part-way, `drift()` at the foot of
   index.html) now picks up speed over its first 0.6 s, and the letter always follows the scroll with the same weight,

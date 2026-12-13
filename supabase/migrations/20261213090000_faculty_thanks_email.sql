@@ -1,7 +1,7 @@
 -- The thank-you email to faculty once an admin has approved their endorsement (April, 2026-12-09).
 -- It goes out at 10am Eastern on the day after the approval, once each; support_thanks remembers who got it.
 -- Wording is April's. Someone un-approved or hidden before 10am gets nothing. Nothing here changes supporters.
--- NOT YET ON LIVE: waits for April's go-ahead. Applying it makes the hourly job, which starts the sending.
+-- Applying it makes the hourly job, which starts the sending (on live since 2026-12-13).
 -- Never call send_support_thanks() without an address by hand: that emails everyone due. support_thanks_due() only looks.
 
 create table if not exists public.support_thanks (
