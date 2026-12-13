@@ -1306,11 +1306,14 @@ that makes it true.
   cut out with `pyftsubset`, `size-adjust:97%` to match the cap height). It applies wherever that font is used
   (title, statement). Pitfall: if the statement font changes, delete that rule; the italic U was not touched.
 - 2026-12-13 David: faculty at any university in the world can endorse (endorsements only; student sign-ups and
-  signing still need a listed U.S. address). Migration `20261213201500_faculty_any_university.sql` (NOT applied live
-  yet, page change not on main yet: waiting for David's go). `support_start` takes a listed address as before; for any
+  signing still need a listed U.S. address). Migration `20261213201500_faculty_any_university.sql` (applied live and
+  the page change pushed 2026-12-13, on David's go). `support_start` takes a listed address as before; for any
   other address it wants `university` in the row and answers `need_uni` without it, and the Endorse window then shows a
   "University" field. Personal mail providers (gmail, outlook and so on) and test domains still get `not_university`,
   whose message is now "Please use your university email address, not a personal one." For an unlisted university
   `supporters.dom` is the address's own domain and `uni` is what the person typed, so admins should check the
   university name too before approving. `tools/faculty-demo.py` walks the whole endorse flow against the local
   database (code email kept in a local inbox at /demo/inbox).
+  Same day: the thank-you step after the code reads "Your email is confirmed. We'll manually verify your details and
+  publish your name shortly." and has a line "Follow our progress on X: @ourfuturesfirst" (https://x.com/ourfuturesfirst)
+  above Close.
