@@ -51,8 +51,10 @@
   "facultyAccess": {
     "post": "To add professors to the {uni} sheet, press the button and we'll share the {uni} folder with your university email.",
     "button": "Get edit access",
-    "made": "The faculty sheet for **{uni}** is ready: <{url}>. Anyone with this link can comment. The **Get edit access** button is in {channel}.",
-    "notMade": "The faculty sheet for **{uni}** couldn't be made just now. The **Get edit access** button is in {channel}, and pressing it tries again.",
+    "made": "The faculty sheet for **{uni}** is ready: <{url}>. Anyone with this link can comment. Once you've written in {channel}, press **Post the button** to add **Get edit access** there.",
+    "notMade": "The faculty sheet for **{uni}** couldn't be made just now. You can still post **Get edit access** in {channel}: the first person to press it makes the folder.",
+    "postIt": "Post the button",
+    "posted": "**Posted** by {by}.",
     "ask": "This shares your university's folder with **{email}**, the email you joined with. Google will send you an email about it, and **the others who have access to the folder will be able to see your address**.",
     "yes": "Share it with me",
     "done": "Done! The {uni} folder is shared with **{email}**: {folder}",

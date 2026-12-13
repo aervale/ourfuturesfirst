@@ -1,5 +1,5 @@
-// Posts the "Get edit access" button (messages.json, facultyAccess) in campus channels that already exist. New campus
-// channels get it from the bot. Pressing it shares the university's Drive folder (index.ts, shareFolder). It pings
+// Posts the "Get edit access" button (messages.json, facultyAccess) in campus channels that already exist. For new
+// ones, use "Post the button" in #mod-log. Pressing it shares the university's Drive folder (index.ts, shareFolder). It pings
 // nobody, and a channel that already has the button is left alone, so it is safe to run again.
 //
 //   node --env-file=supabase/functions/.env discord/faculty-sheets.mjs        list what it would do, change nothing

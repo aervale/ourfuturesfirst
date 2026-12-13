@@ -503,8 +503,10 @@ that makes it true.
   It is deployed (2026-12-13) as a web app that runs as the shared Our Futures First Google account; its address and key
   are the Supabase secrets `FACULTY_SHEETS_URL` and `FACULTY_SHEETS_KEY`. The 66 universities that existed then had
   theirs made by hand. Setup and how to change it: `discord/README.md`, "Professor lists".
-- 2026-12-13 April: April writes the messages about professors herself, from her own account. The bot posts only one
-  message with a "Get edit access" button, pinging nobody, and puts a new sheet's link in #mod-log for her. The button
+- 2026-12-13 April: April writes the messages about professors herself, from her own account. The bot makes a
+  new university's folder and sheet by itself and puts the link in #mod-log, but posts nothing about it in the campus
+  channel: her messages go first, then she presses "Post the button" in #mod-log. When a campus has one person, word the
+  messages for one person. The "Get edit access" button
   shares that university's folder with the presser's confirmed email, only after they agree: anyone with access to a
   Drive folder can see who else has it, and the privacy page promised emails stay private (a sentence was added there).
   Never share folders with members' emails without that press. Sheet links are comment-only for anyone who has them

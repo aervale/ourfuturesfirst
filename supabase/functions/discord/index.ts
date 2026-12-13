@@ -30,9 +30,10 @@
 // Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
 // new text go to #mod-log.
 //
-// A new campus channel also gets its own faculty outreach folder and Google Sheet, and one message with a "Get edit
-// access" button that shares the folder (facultySheet, shareFolder). April writes the messages about it herself. The
-// folder is made by a Google Apps Script (discord/faculty-sheets.gs); without its two secrets this step is skipped.
+// A new university also gets its own faculty outreach folder and Google Sheet, and #mod-log gets the sheet's link
+// (facultySheet). Nothing goes in the campus channel by itself: April writes the messages there, then presses "Post the
+// button" in #mod-log (postFolderButton), which posts the "Get edit access" button that shares the folder (shareFolder).
+// The folder is made by a Google Apps Script (discord/faculty-sheets.gs); without its two secrets this step is skipped.
 //
 // Secrets (supabase secrets set): DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN. Optional: FACULTY_SHEETS_URL,
 // FACULTY_SHEETS_KEY.
@@ -209,9 +210,9 @@ async function sheets(ask: Json): Promise<Json> {
 }
 
 /**
- * A new campus channel's faculty outreach: the Apps Script makes the university's folder and sheet, the channel gets
- * the "Get edit access" button, and #mod-log gets the sheet's link for the messages the organizers write themselves.
- * If the sheet can't be made now, the button is posted all the same: pressing it tries again (shareFolder).
+ * A new campus channel's faculty outreach: the Apps Script makes the university's folder and sheet, and #mod-log gets
+ * the sheet's link and "Post the button". The campus channel itself gets nothing until someone presses that.
+ * If the sheet can't be made now, pressing "Get edit access" later tries again (shareFolder).
  */
 async function facultySheet(channel: string, uni: string, log?: string): Promise<void> {
 	if (!SHEETS_URL || !SHEETS_KEY) return;
@@ -220,11 +221,9 @@ async function facultySheet(channel: string, uni: string, log?: string): Promise
 	// Only ever a Google Sheets address: this goes into a channel as a link.
 	const good = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+/.test(url);
 	if (!good) console.error(`faculty sheet for ${uni}: ${String(made?.error ?? 'no link').slice(0, 200)}`);
-	await discord('POST', `/channels/${channel}/messages`, {
-		content: fill(M.facultyAccess.post, { uni }).slice(0, 2000), allowed_mentions: { parse: [] }, components: buttons(['folder', M.facultyAccess.button])
-	}).catch(error => console.error(error));
 	if (log) await discord('POST', `/channels/${log}/messages`, {
-		content: fill(good ? M.facultyAccess.made : M.facultyAccess.notMade, { uni, url, channel: `<#${channel}>` }), allowed_mentions: { parse: [] }
+		content: fill(good ? M.facultyAccess.made : M.facultyAccess.notMade, { uni, url, channel: `<#${channel}>` }), allowed_mentions: { parse: [] },
+		components: buttons([`postfolder:${channel}`, M.facultyAccess.postIt, 1])
 	}).catch(error => console.error(error));
 }
 
@@ -539,6 +538,22 @@ async function folderFor(interaction: Json): Promise<{ email: string; uni: strin
 	return { email: String(member.email), uni: String(member.uni) };
 }
 
+/** "Post the button" in #mod-log: puts "Get edit access" in that campus channel, once. Only for the core team. */
+async function postFolderButton(interaction: Json, channel: string): Promise<Json | null> {
+	const roles = await discord('GET', `/guilds/${interaction.guild_id}/roles`);
+	const team = roles.find((r: Json) => r.name === NAMES.team);
+	const admin = (BigInt(interaction.member?.permissions ?? 0) & 8n) !== 0n;
+	if (!admin && !(team && (interaction.member?.roles ?? []).includes(team.id))) return null;
+	const was = String(interaction.message?.content ?? '');
+	const uni = was.match(/\*\*(.+?)\*\*/)?.[1]; // the message names the university first, in bold
+	if (!uni) throw new Error('no university in the #mod-log message');
+	await discord('POST', `/channels/${channel}/messages`, {
+		content: fill(M.facultyAccess.post, { uni }).slice(0, 2000), allowed_mentions: { parse: [] }, components: buttons(['folder', M.facultyAccess.button])
+	});
+	const by = interaction.member?.user ?? interaction.user;
+	return { content: `${was}\n\n${fill(M.facultyAccess.posted, { by: `<@${by.id}>` })}`.slice(0, 2000), components: [] };
+}
+
 /** First press: say what sharing means. Nothing is shared until they agree. Only they see this. */
 async function askFolder(interaction: Json): Promise<Json> {
 	const found = await folderFor(interaction);
@@ -712,6 +727,8 @@ async function answer(request: Request): Promise<Response> {
 				if (mine[1] !== user.id) return reply({ content: M.introEdit.notYours });
 				return introModal(await within(1000, rpc('discord_intro', { p_discord_id: user.id }), {}));
 			}
+			const post = id.match(/^postfolder:(\d+)$/);
+			if (post) return later(interaction, () => postFolderButton(interaction, post[1]), true);
 			const verdict = id.match(/^(approve|decline):(\d+)$/);
 			if (verdict) return later(interaction, () => decide(interaction, verdict[2], verdict[1] === 'approve'), true);
 		}

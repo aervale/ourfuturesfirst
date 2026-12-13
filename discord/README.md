@@ -87,7 +87,9 @@ Set up on 2026-12-13, like this:
    lists what it would do; `show "Harvey Mudd"` prints the message for one university; `go` posts the button (add a
    name to do only that one). A channel that already has the button is skipped.
 
-A new campus channel gets its folder, its sheet and the button from the bot, and `#mod-log` gets the sheet's link.
+A new university gets its folder and sheet from the bot, and `#mod-log` gets the sheet's link with a **Post the
+button** button. Nothing about it goes in the campus channel until someone on the core team presses that, so the
+organizers' own messages can come first.
 
 **Get edit access** shares the university's whole folder with the email that person confirmed. It tells them first
 that others with access will see their address, and shares only when they agree. It works only in their own campus
