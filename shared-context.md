@@ -739,6 +739,13 @@ that makes it true.
   migration `20261206230000_poster_source.sql` (log_event learns `p`/`poster`, so poster-tagged opens keep their
   channel and opening the poster window counts as a share) is needed only for the Sharing tab. April's `poster_link`
   function and the `Poster: <uni>` link rows stay in the database, unused by the page.
+- 2026-12-13 David: a hand-written word after `s=` is tracked (`ourfuturesfirst.org/?s=anno`). Before this, only one
+  letter was read (`s=c`, `s=i`, ...), so `?s=anno` was dropped and the visit counted as direct. `qTag` in `index.html`
+  keeps the word (2 to 31 characters, letters, digits, hyphens, lowercased) as the named link `s-<word>` in
+  `visits.link` and `signup_sources.link`; no migration, no row in `links`, a real `?l=` wins. `admin.html` `srcOf`
+  shows it in Sources as kind "Source tag" and the Sankey counts it under "Links we hand out". Readable names live in
+  `TAGN` in `admin.html` (anno, mail, slack, discord, ...); a word without a name shows as `?s=word`. Add a name there
+  when a new tag is handed out. Query: `select count(*) from visits where link='s-anno'`.
 - 2026-12-06 David: the letter release moves to Wednesday 2026-12-09, 3 PM ET (20:00 UTC). Changed on the site:
   countdown `RELEASE`, its fallback text, and the About page's "Our plan" paragraph and timeline. This settles the
   Dec 7 vs Dec 9 mismatch with April's posters and stories (they already say Dec 9). Still says Dec 7: older notes
