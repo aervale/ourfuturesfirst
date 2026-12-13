@@ -746,6 +746,9 @@ that makes it true.
   shows it in Sources as kind "Source tag" and the Sankey counts it under "Links we hand out". Readable names live in
   `TAGN` in `admin.html` (anno, mail, slack, discord, ...); a word without a name shows as `?s=word`. Add a name there
   when a new tag is handed out. Query: `select count(*) from visits where link='s-anno'`.
+  Same day: a hand-written `?v=8` (any `?v=` number or short word) is kept the same way as the link `v-8` (`qLink` in
+  `index.html`), shown in admin as "?v=8 link". This was written on 2026-12-09 but never reached main, so nothing
+  with `?v=` or an `s=` word was recorded before 2026-12-13 07:26 UTC.
 - 2026-12-06 David: the letter release moves to Wednesday 2026-12-09, 3 PM ET (20:00 UTC). Changed on the site:
   countdown `RELEASE`, its fallback text, and the About page's "Our plan" paragraph and timeline. This settles the
   Dec 7 vs Dec 9 mismatch with April's posters and stories (they already say Dec 9). Still says Dec 7: older notes

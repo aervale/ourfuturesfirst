@@ -1227,7 +1227,8 @@ var SRCH=[[/(^|\.)instagram\.com$/,"instagram","Instagram","Posts, bio links and
 var TAGN={anno:"Announcement",mail:"Mailing list",email:"Mailing list",slack:"Slack",discord:"Discord post",insta:"Instagram",ig:"Instagram",x:"X",linkedin:"LinkedIn"};
 function srcOf(s,ref,link,host){s=SRCW[s]||s;
   if(link&&link.slice(0,2)==="s-"&&!(LINKS&&LINKS.some(function(x){return x.slug===link;}))){var tg=link.slice(2);return ["l:"+link,TAGN[tg]?TAGN[tg]+" (?s="+tg+")":"?s="+tg,"Source tag","ourfuturesfirst.org/?s="+tg];}
-  if(link){var l=LINKS&&LINKS.filter(function(x){return x.slug===link;})[0];return ["l:"+link,l?l.label:"?l="+link,"Named link","ourfuturesfirst.org/?l="+link];}
+  if(link){var l=LINKS&&LINKS.filter(function(x){return x.slug===link;})[0];var vn=!l&&/^v-([a-z0-9]{1,12})$/.exec(link); /* ?v=8, written by hand: index.html keeps it as the link "v-8" */
+    return ["l:"+link,l?l.label:vn?"?v="+vn[1]+" link":"?l="+link,vn?"Numbered link":"Named link","ourfuturesfirst.org/?"+(vn?"v="+vn[1]:"l="+link)];}
   if(SRCN[s])return ["s:"+s,SRCN[s],"Personal link",""];
   if(ref)return ["s:","Personal link, not tagged","Personal link","Copied by hand from the link box, or shared before the buttons were tagged"];
   if(host){var h=host.replace(/^(l|lm|m|out|web|mobile)\./,""),k=null;SRCH.some(function(x){if(x[0].test(h)||x[0].test(host)){k=x;return true;}});
@@ -1456,7 +1457,7 @@ function renderVisits(){
   var dl=[];for(var k=13;k>=0;k--){var a=now-(k+1)*86400,b=now-k*86400,dv=v.filter(function(e){return e[0]>a&&e[0]<=b;});dl.push([k?fmtDay(b*1000):"Past 24 hours",dv.length,plural(dv.length,"visit","visits")+", "+plural(uniq(dv),"person","people")]);}
   cols($("visDays"),dl,function(t){return plural(t,"visit","visits")+" in 14 days";});
   /* where from: the referring site, else the link they came through, else typed in or a link with no referrer */
-  bars($("visFrom"),count(v,function(e){return e[5]?e[5].replace(/^(l|lm|m)\./,""):e[6]?"Someone's personal link"+(VSRC[e[8]]?" ("+VSRC[e[8]]+")":""):e[7]?"Tracked link ?l="+e[7]:"Typed in, bookmark or app";}),v.length||1,10);
+  bars($("visFrom"),count(v,function(e){return e[5]?e[5].replace(/^(l|lm|m)\./,""):e[6]?"Someone's personal link"+(VSRC[e[8]]?" ("+VSRC[e[8]]+")":""):e[7]?"Tracked link "+(/^v-[a-z0-9]{1,12}$/.test(e[7])?"?v="+e[7].slice(2):/^s-/.test(e[7])?"?s="+e[7].slice(2):"?l="+e[7]):"Typed in, bookmark or app";}),v.length||1,10);
   bars($("visDevice"),count(v,function(e){return e[4]?e[4][0].toUpperCase()+e[4].slice(1):"Not known";}),v.length||1);
   bars($("visTz"),count(v,function(e){return TZN[e[3]]||(e[2]&&e[2]!=="US"?"Outside the U.S. ("+e[2]+")":e[3]||"Not known");}),v.length||1,8);
   people.sort(function(a,b){return b.n-a.n||b.last-a.last;});
