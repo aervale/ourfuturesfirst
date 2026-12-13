@@ -44,6 +44,11 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-13 David: a link with `?faculty` in it (`ourfuturesfirst.org/?faculty`, for the emails students send to
+  professors) scrolls to "Faculty? Endorse us", draws a gold frame around it that swells three times and then
+  stays until it is pressed. It does NOT open the window by itself (his choice). Nothing changes without `?faculty`.
+  The swell is a transition, not an animation, because the "nothing moves unless it has to" rule near the end of the
+  styles cuts every animation short. Page only, no migration.
 - 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm your university address.
   We'll manually verify your details and publish your name shortly. Thank you." and ends "It works for 24 hours. If
   you didn't ask for this code, you can safely ignore this email." (his second wording the same afternoon; live as

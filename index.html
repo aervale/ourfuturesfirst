@@ -629,6 +629,12 @@ body.launched #countedTop{display:none!important} /* April, 2026-12-09: no "Your
 .signrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-top:12px}.signrow .signinline{margin:0}
 .signinline .link,.signinalt .link{margin-left:6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
 .signinline .link:hover,.signinalt .link:hover{text-decoration-color:var(--ink)}
+/* a link with ?faculty in it (the one students email to professors) lands on the button row and draws a soft frame around
+   "Faculty? Endorse us", which swells three times and then stays; the window is NOT opened for them (David, 2026-12-13) */
+.signinline.callout{--co:#C68A26;padding:9px 18px;color:var(--ink);background:color-mix(in srgb,var(--co) 13%,transparent);box-shadow:0 0 0 1.5px var(--co),0 0 0 0 color-mix(in srgb,var(--co) 28%,transparent);transition:box-shadow .55s ease}
+.signinline.callout.beat{box-shadow:0 0 0 1.5px var(--co),0 0 0 12px color-mix(in srgb,var(--co) 28%,transparent)}
+.signrow .signinline.callout{margin:12px 0}
+@media (prefers-reduced-motion:reduce){.signinline.callout{transition:none}}
 .signinnote{margin:14px 0 0;max-width:46ch;color:var(--mute);font-size:.9375rem;text-align:center}
 .signdlg .card{border-left:0;padding-left:0}
 .signdlg .card+.card{border-top:1px solid var(--line);padding-top:26px}
@@ -3804,8 +3810,13 @@ function drawSupporters(){var on=supOn(),L=SUP.list,box=$("supporters"),ul=$("su
     who.appendChild(mk("span","info",[p.title,p.department].filter(Boolean).join(", ")));li.appendChild(who);li.appendChild(mk("span","u",p.uni));
     if(p.uni&&typeof lights==="function")lights(li,p.uni);ul.appendChild(li);});}
 var SUPWAS=null;
+/* ?faculty: bring "Faculty? Endorse us" into view and frame it, once, when the line first shows */
+var FACQ=/[?&]faculty\b/.test(location.search),FACSEEN=false;
+function facultyCallout(){var el=$("supportLine");if(!FACQ||FACSEEN||el.hidden)return;FACSEEN=true;el.classList.add("callout");
+  setTimeout(function(){try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(x){el.scrollIntoView();}
+    [900,2000,3100].forEach(function(t){setTimeout(function(){el.classList.add("beat");},t);setTimeout(function(){el.classList.remove("beat");},t+550);});},700);}
 function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token; /* not for someone already signed up as a student */
-  if(SUPWAS!==supOn()||(supOn()&&!SUP.list)){SUPWAS=supOn();loadSupporters();}drawSupporters();}
+  if(SUPWAS!==supOn()||(supOn()&&!SUP.list)){SUPWAS=supOn();loadSupporters();}drawSupporters();facultyCallout();}
 function supStep(step){if(step==="done")SUP.done=true;$("supForm").hidden=step!=="form";$("supCode").hidden=step!=="code";$("supDone").hidden=step!=="done";
   $("supHead").textContent=step==="code"?"Check your email":step==="done"?"Thank you!":"Endorse us";
   $("supSub").textContent=step==="code"?"We sent a 6-digit code to "+SUP.email+" from contact@ourfuturesfirst.org. It can take a minute or two, and university mail filters sometimes put it in Junk."
@@ -3824,7 +3835,7 @@ function supFail(el,code){el.classList.add("bad");el.textContent=SUPERR[code]||"
 function sendSupportCode(){
   return captcha().then(function(cap){return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({token:SUP.token,captcha:cap,support:true})})
     .then(function(res){return res.json().catch(function(){return {error:"send"};});});});}
-$("btnSupport").addEventListener("click",openSupport);
+$("btnSupport").addEventListener("click",function(){$("supportLine").classList.remove("callout","beat");openSupport();});
 $("supX").addEventListener("click",closeSupport);
 $("supClose").addEventListener("click",closeSupport);
 $("supDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=this.getBoundingClientRect();
