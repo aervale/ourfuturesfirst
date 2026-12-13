@@ -69,22 +69,28 @@ and file in the shared Drive folder, and a link is posted only in that campus ch
 not see another's list. That privacy is only as strong as the link: anyone who is given a link can open it.
 
 The sheets are copies of the template spreadsheet in that Drive folder's `_Templates` folder ("[Our Futures
-First] Template Organizing", tab "Faculty Outreach": Faculty Name, Email, Student). A copy is named with the
+First] Template Organizing", tab "Faculty Outreach": Faculty Name, Email, Student, Status, Date emailed). A copy is named with the
 university's name in place of "Template". Change the template to change every sheet made afterwards.
 
 Not switched on yet. To switch it on:
 
-1. **Apps Script.** At script.google.com make a project, paste in `discord/faculty-sheets.gs`, and under
-   Project Settings > Script properties set `KEY` (a long random string you make up), `FOLDER_ID` (the id in
-   the Drive folder's address), `TEMPLATE_ID` (the id in the template's address) and, so that people without
-   access to the folder can open their sheet, `SHARE` = `edit`. Run `check` once from the editor and approve
-   Google's permission prompt. Then Deploy > New deployment > Web app, execute as **Me**, access **Anyone**,
+1. **Apps Script.** At script.google.com make a project, paste in `discord/faculty-sheets.gs`, and fill
+   in `SETTINGS` in that copy: `FOLDER_ID` (the id in the Drive folder's address), `TEMPLATE_ID` (the id in the
+   template's address) and `SHARE` (`edit`: anyone with a sheet's link can edit it). Run `setup` once from the
+   editor and approve Google's permission prompt; it makes up `KEY`, found afterwards under Project Settings >
+   Script properties. Then Deploy > New deployment > Web app, execute as **Me**, access **Anyone**,
    and copy the web app URL. None of these values go in this repo.
 2. **Secrets.** Add `FACULTY_SHEETS_URL` (the web app URL) and `FACULTY_SHEETS_KEY` (the same `KEY`) to
    `supabase/functions/.env`, then `supabase secrets set` and deploy the function as in First-time setup.
    Without the two secrets the bot skips this step.
 3. **Channels that already exist.** `node --env-file=supabase/functions/.env discord/faculty-sheets.mjs`
-   lists what it would do; add `go` to make the sheets and post and pin the links. Safe to run again.
+   lists what it would do; `show "Harvey Mudd"` prints the messages for one university; `go` posts them (add a
+   name to do only that one). A channel where anyone has already posted a sheet link is skipped. Pinning needs
+   the bot's Pin Messages permission.
+
+**Get edit access**, the button under the link, shares the university's whole folder with the email that person
+confirmed. It tells them first that others with access will see their address, and shares only when they agree.
+It works only in their own campus channel.
 
 If a sheet cannot be made, the campus channel is still created and `#mod-log` is told; run step 3 again.
 `refreshMaster` in the Apps Script gathers every university's rows into one spreadsheet in the main folder

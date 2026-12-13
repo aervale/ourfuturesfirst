@@ -42,6 +42,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const SHEETS_URL = Deno.env.get('FACULTY_SHEETS_URL') ?? '';
 const SHEETS_KEY = Deno.env.get('FACULTY_SHEETS_KEY') ?? '';
+const NO_PREVIEW = 4; // message flag: no link previews
 
 // Names the setup script gives things; the bot finds them by these.
 const NAMES = M.names;
@@ -178,10 +179,10 @@ const background = (work: Promise<unknown>) => {
 
 /**
  * A new campus channel's faculty outreach sheet: the Apps Script (discord/faculty-sheets.gs) makes the
- * university's folder and sheet, and the link is posted and pinned in the channel. If that fails the campus
+ * university's folder and sheet, and the messages that go with it are posted in the channel, the link last and pinned. If that fails the campus
  * channel is unaffected and #mod-log is told.
  */
-async function facultySheet(channel: string, uni: string, log?: string): Promise<void> {
+async function facultySheet(channel: string, role: string, uni: string, log?: string): Promise<void> {
 	if (!SHEETS_URL || !SHEETS_KEY) return;
 	try {
 		const response = await fetch(SHEETS_URL, {
@@ -192,7 +193,14 @@ async function facultySheet(channel: string, uni: string, log?: string): Promise
 		const url = String(made?.url ?? '');
 		// Only ever a Google Sheets address: this goes into a channel as a link.
 		if (!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+/.test(url)) throw new Error(`faculty sheet for ${uni}: ${response.status} ${String(made?.error ?? 'no link').slice(0, 200)}`);
-		const message = await discord('POST', `/channels/${channel}/messages`, { content: fill(M.facultySheet, { uni, url }).slice(0, 2000), allowed_mentions: { parse: [] } });
+		const words = { role: `<@&${role}>`, uni, url, prefilled: Number(made?.names) > 0 ? M.facultyPrefilled : '' };
+		let message: Json = null;
+		for (const [i, text] of M.facultySheet.entries()) {
+			message = await discord('POST', `/channels/${channel}/messages`, {
+				content: fill(text, words).slice(0, 2000), flags: NO_PREVIEW, allowed_mentions: { roles: [role] },
+				...(i === M.facultySheet.length - 1 ? { components: buttons(['folder', M.facultyAccess.button]) } : {})
+			});
+		}
 		await discord('PUT', `/channels/${channel}/pins/${message.id}`).catch(error => console.error(error));
 	} catch (error) {
 		console.error(error);
@@ -234,7 +242,7 @@ async function campus(guild: string, bot: string, dom: string, uni: string, role
 		]
 	});
 	await rpc('discord_uni_save', { p_dom: dom, p_role_id: role.id, p_channel_id: channel.id });
-	background(facultySheet(channel.id, uni, channels.find(c => c.type === 0 && c.name === NAMES.log)?.id));
+	background(facultySheet(channel.id, role.id, uni, channels.find(c => c.type === 0 && c.name === NAMES.log)?.id));
 	return { role: role.id, channel: channel.id };
 }
 
@@ -482,6 +490,46 @@ async function syncRoles(): Promise<Response> {
 	return Response.json({ done });
 }
 
+// ---------- "Get edit access" to the university's folder ----------
+/** The confirmed university and email of whoever pressed, if the button is in their own campus channel. */
+async function folderFor(interaction: Json): Promise<{ email: string; uni: string } | { problem: string }> {
+	const user = interaction.member?.user ?? interaction.user;
+	const response = await fetch(`${SUPABASE_URL}/rest/v1/discord_members?select=email,uni,dom&discord_id=eq.${encodeURIComponent(user.id)}`, {
+		headers: { apikey: SERVICE_KEY, authorization: `Bearer ${SERVICE_KEY}` }
+	});
+	if (!response.ok) throw new Error(`discord_members: ${response.status}`);
+	const member = (await response.json())[0];
+	if (!member) return { problem: fill(M.facultyAccess.notMember, { start: `#${NAMES.start}` }) };
+	// The core team sees every campus channel, but only someone's own university's folder is theirs to open this way.
+	const spot = await rpc('discord_uni', { p_dom: member.dom, p_uni: member.uni });
+	if (!spot?.channel_id || spot.channel_id !== interaction.channel_id) return { problem: fill(M.facultyAccess.elsewhere, { uni: `<#${interaction.channel_id}>` }) };
+	return { email: String(member.email), uni: String(member.uni) };
+}
+
+/** First press: say what sharing means. Nothing is shared until they agree. Only they see this. */
+async function askFolder(interaction: Json): Promise<Json> {
+	const found = await folderFor(interaction);
+	if ('problem' in found) return { content: found.problem, components: [] };
+	return { content: fill(M.facultyAccess.ask, { email: found.email }), components: buttons(['folder:yes', M.facultyAccess.yes, 1]) };
+}
+
+async function shareFolder(interaction: Json): Promise<Json> {
+	const found = await folderFor(interaction);
+	if ('problem' in found) return { content: found.problem, components: [] };
+	const again = { content: M.facultyAccess.failed, components: buttons(['folder:yes', M.facultyAccess.yes, 1]) };
+	if (!SHEETS_URL || !SHEETS_KEY) return again;
+	const answer = await fetch(SHEETS_URL, {
+		method: 'POST', headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ key: SHEETS_KEY, uni: found.uni, email: found.email }), signal: AbortSignal.timeout(40000)
+	}).then(response => response.json()).catch(error => (console.error(error), null));
+	const folder = String(answer?.folder ?? '');
+	if (answer?.shared !== true || !/^https:\/\/drive\.google\.com\//.test(folder)) {
+		console.error(`folder for ${found.uni}: ${String(answer?.error ?? 'no answer').slice(0, 200)}`); // never the address
+		return again;
+	}
+	return { content: fill(M.facultyAccess.done, { uni: found.uni, email: found.email, folder: `<${folder}>` }), components: [] };
+}
+
 // ---------- Tickets ----------
 /**
  * "Open a ticket" in #tickets: a private thread that only the sender and the core team can see. The sender is added by
@@ -570,6 +618,8 @@ async function answer(request: Request): Promise<Response> {
 			if (id === 'nocode') return reply({ content: M.noCodeHelp, components: buttons(['request', M.askTeam, 1], ['code', M.enterCode]) });
 			if (id === 'request') return later(interaction, () => askTeam(interaction));
 			if (id === 'ticket') return ticketModal();
+			if (id === 'folder') return later(interaction, () => askFolder(interaction));
+			if (id === 'folder:yes') return later(interaction, () => shareFolder(interaction), true);
 			// "Edit my intro": only for the person whose intro it is. The form opens with their current intro.
 			const mine = id.match(/^intro:(\d+)$/);
 			if (mine) {
