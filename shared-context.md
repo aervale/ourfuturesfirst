@@ -44,9 +44,11 @@ that makes it true.
 
 ## Decisions
 
-- 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm this is your university
-  address. We'll then verify your details and publish your name alongside the faculty who endorse the statement
-  shortly." and its accent colour (label, code and its box outline) is the site's blue `#4A72C8`, not red.
+- 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm your university address.
+  We'll manually verify your details and publish your name shortly. Thank you." and ends "It works for 24 hours. If
+  you didn't ask for this code, you can safely ignore this email." (his second wording the same afternoon; live as
+  `20261213193500_faculty_code_email_thanks.sql` and `20261213194000_faculty_code_email_last_line.sql`, on top
+  of the first). Its accent colour (label, code and its box outline) is the site's blue `#4A72C8`, not red.
   APPLIED TO LIVE 2026-12-13 (`20261213193000_faculty_code_email_blue.sql`, rewrites `deliver_support_code` in
   place from its live text). The student code, sign-in and other emails are still red. To test the email without
   the page's bot check: in SQL call `support_start(jsonb)` then `send_support_code(token)` with an address you
