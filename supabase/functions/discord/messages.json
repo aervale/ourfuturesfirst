@@ -48,6 +48,7 @@
   "notSigned": "\n\nOne more thing: we couldn't find a confirmed sign-up for this email. Add your voice at {site} so you're counted.",
   "campusFirst": "{user} is the first one here from **{uni}**! Everyone else who joins from {uni} will land in this channel too.",
   "campusJoined": "{user} just joined from **{uni}**.",
+  "facultySheet": "**Professors to contact at {uni}**\nBefore you email a professor about endorsing the statement, check this list and add their name, so nobody gets asked twice. Only people with this link can see it, so please keep it in this channel.\n{url}",
   "campusTopic": "Everyone from {uni}. Only people who've confirmed a {uni} email can see this channel.",
   "errors": {
     "bad_email": "That doesn't look like an email address. Try again with your university email.",

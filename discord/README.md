@@ -16,6 +16,7 @@ they typed. Approving places them without the email check, so approve only peopl
 | Codes, who is where, each university's channel | `supabase/migrations/20261128000000_discord.sql` |
 | Server layout: roles, channels, the start message | `discord/setup.mjs` |
 | Local end-to-end check with a stand-in Discord | `discord/test.mjs` |
+| Each university's "Professors to contact" sheet | `discord/faculty-sheets.gs` (Google Apps Script), `discord/faculty-sheets.mjs` (channels that already exist) |
 
 ## First-time setup
 
@@ -59,6 +60,35 @@ or decline requests. Two ways onto it:
   ```
 
   Approval by hand never gives the Core team role.
+
+## Professor lists
+
+Each campus channel gets a pinned link to its own Google Sheet, "Professors to contact", so people at one
+university can see who has already been asked to endorse and add names. Every university has its own folder
+and file in the shared Drive folder, and a link is posted only in that campus channel, so one university does
+not see another's list. That privacy is only as strong as the link: anyone who is given a link can open it.
+
+The sheets are copies of a template spreadsheet in that Drive folder ("TEMPLATE: Professors to contact":
+Professor, Department, Contacted by, Status, Notes). Change the template to change every sheet made afterwards.
+Names and departments only: no email addresses, and no professor's reply pasted in.
+
+Not switched on yet. To switch it on:
+
+1. **Apps Script.** At script.google.com make a project, paste in `discord/faculty-sheets.gs`, and under
+   Project Settings > Script properties set `KEY` (a long random string you make up), `FOLDER_ID` (the id in
+   the Drive folder's address), `TEMPLATE_ID` (the id in the template's address) and, so that people without
+   access to the folder can open their sheet, `SHARE` = `edit`. Run `check` once from the editor and approve
+   Google's permission prompt. Then Deploy > New deployment > Web app, execute as **Me**, access **Anyone**,
+   and copy the web app URL. None of these values go in this repo.
+2. **Secrets.** Add `FACULTY_SHEETS_URL` (the web app URL) and `FACULTY_SHEETS_KEY` (the same `KEY`) to
+   `supabase/functions/.env`, then `supabase secrets set` and deploy the function as in First-time setup.
+   Without the two secrets the bot skips this step.
+3. **Channels that already exist.** `node --env-file=supabase/functions/.env discord/faculty-sheets.mjs`
+   lists what it would do; add `go` to make the sheets and post and pin the links. Safe to run again.
+
+If a sheet cannot be made, the campus channel is still created and `#mod-log` is told; run step 3 again.
+`refreshMaster` in the Apps Script gathers every university's rows into one spreadsheet in the main folder
+for the organizers (`hourly` keeps it refreshed).
 
 ## Limits
 

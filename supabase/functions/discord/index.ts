@@ -26,7 +26,11 @@
 // Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
 // new text go to #mod-log.
 //
-// Secrets (supabase secrets set): DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN.
+// A new campus channel also gets its own "Professors to contact" Google Sheet, pinned there (facultySheet). The
+// sheet is made by a Google Apps Script (discord/faculty-sheets.gs); without its two secrets this step is skipped.
+//
+// Secrets (supabase secrets set): DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN. Optional: FACULTY_SHEETS_URL,
+// FACULTY_SHEETS_KEY.
 // The words the bot says, and the names of the channels and roles it looks for, are in messages.json.
 // The server's channels and roles, and the message in #start-here, are made by discord/setup.mjs.
 import M from './messages.json' with { type: 'json' };
@@ -36,6 +40,8 @@ const TOKEN = Deno.env.get('DISCORD_BOT_TOKEN') ?? '';
 const PUBLIC_KEY = Deno.env.get('DISCORD_PUBLIC_KEY') ?? '';
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+const SHEETS_URL = Deno.env.get('FACULTY_SHEETS_URL') ?? '';
+const SHEETS_KEY = Deno.env.get('FACULTY_SHEETS_KEY') ?? '';
 
 // Names the setup script gives things; the bot finds them by these.
 const NAMES = M.names;
@@ -164,6 +170,36 @@ const quote = (text: string) =>
 
 const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90) || 'campus';
 
+/** Work that may finish after the answer has gone out. It never fails the thing that started it. */
+const background = (work: Promise<unknown>) => {
+	const quiet = work.catch(error => console.error(error));
+	(globalThis as Json).EdgeRuntime?.waitUntil?.(quiet);
+};
+
+/**
+ * A new campus channel's "Professors to contact" sheet: the Apps Script (discord/faculty-sheets.gs) makes the
+ * university's folder and sheet, and the link is posted and pinned in the channel. If that fails the campus
+ * channel is unaffected and #mod-log is told.
+ */
+async function facultySheet(channel: string, uni: string, log?: string): Promise<void> {
+	if (!SHEETS_URL || !SHEETS_KEY) return;
+	try {
+		const response = await fetch(SHEETS_URL, {
+			method: 'POST', headers: { 'content-type': 'application/json' },
+			body: JSON.stringify({ key: SHEETS_KEY, uni }), signal: AbortSignal.timeout(40000)
+		});
+		const made = await response.json().catch(() => ({}));
+		const url = String(made?.url ?? '');
+		// Only ever a Google Sheets address: this goes into a channel as a link.
+		if (!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+/.test(url)) throw new Error(`faculty sheet for ${uni}: ${response.status} ${String(made?.error ?? 'no link').slice(0, 200)}`);
+		const message = await discord('POST', `/channels/${channel}/messages`, { content: fill(M.facultySheet, { uni, url }).slice(0, 2000), allowed_mentions: { parse: [] } });
+		await discord('PUT', `/channels/${channel}/pins/${message.id}`).catch(error => console.error(error));
+	} catch (error) {
+		console.error(error);
+		if (log) await discord('POST', `/channels/${log}/messages`, { content: `The professor list for **${uni}** (<#${channel}>) couldn't be made. Run \`discord/faculty-sheets.mjs\` to try again.`, allowed_mentions: { parse: [] } }).catch(() => null);
+	}
+}
+
 /** The university's role and private channel, made the first time someone from it arrives. */
 async function campus(guild: string, bot: string, dom: string, uni: string, roles: Json[], channels: Json[]): Promise<{ role: string; channel: string } | null> {
 	let made = await rpc('discord_uni', { p_dom: dom, p_uni: uni });
@@ -198,6 +234,7 @@ async function campus(guild: string, bot: string, dom: string, uni: string, role
 		]
 	});
 	await rpc('discord_uni_save', { p_dom: dom, p_role_id: role.id, p_channel_id: channel.id });
+	background(facultySheet(channel.id, uni, channels.find(c => c.type === 0 && c.name === NAMES.log)?.id));
 	return { role: role.id, channel: channel.id };
 }
 
