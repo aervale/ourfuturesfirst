@@ -505,14 +505,17 @@ that makes it true.
   `discord/faculty-sheets.mjs` does the channels that already exist (lists only, unless given `go`). No database
   change: a channel "has its list" when any recent or pinned message there carries a Sheets link. Steps to switch it on
   are in `discord/README.md`, "Professor lists". Checked against a stand-in Discord and stand-in script only; the
-  Apps Script itself has never run.
-- 2026-12-13 April (same branch, NOT on main, NOT deployed): the 66 existing universities' folders and sheets were made by
+  Apps Script had never run then (it has since: next entry).
+- 2026-12-13 April (same branch): the 66 existing universities' folders and sheets were made by
   hand, so the script finds them by name; folders are now "[Our Futures First] <university>" (`PREFIX` in the script). The
   bot posts April's four messages, the link last, with "we've prefilled" only when the sheet has names in it. Under the
   link, "Get edit access" shares that university's folder with the presser's confirmed email, only after they agree:
   anyone with access to a Drive folder can see who else has it, and the privacy page promised emails stay private (a
   sentence was added there). Never share folders with members' emails without that press. Sheet links are comment-only
   for anyone who has them (April's decision, `SHARE: 'comment'`); the button is how people get to edit.
+  The Apps Script is deployed (2026-12-13) as a web app that runs as the shared Our Futures First Google account; its
+  address and key are the Supabase secrets `FACULTY_SHEETS_URL` and `FACULTY_SHEETS_KEY`. After changing the script, paste
+  it in again and use Deploy > Manage deployments > Edit > New version, which keeps the same address.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
