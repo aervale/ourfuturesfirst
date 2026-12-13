@@ -1,15 +1,14 @@
-// Gives every campus channel that already exists its "Professors to contact" sheet: asks the Apps Script
-// (discord/faculty-sheets.gs) for the university's folder and sheet, then posts the messages in the campus channel
-// and pins the link. New campus channels get theirs from the bot. Safe to run again: a channel where anyone has
-// already posted a Google Sheets link is left alone, and the Apps Script answers with the sheet a university already has.
+// Posts the "Get edit access" button (messages.json, facultyAccess) in campus channels that already exist. New campus
+// channels get it from the bot. Pressing it shares the university's Drive folder (index.ts, shareFolder). It pings
+// nobody, and a channel that already has the button is left alone, so it is safe to run again.
 //
 //   node --env-file=supabase/functions/.env discord/faculty-sheets.mjs        list what it would do, change nothing
-//   node --env-file=supabase/functions/.env discord/faculty-sheets.mjs go     make the sheets and post the links
-//   ... discord/faculty-sheets.mjs show "Example University"                     print the messages for one, send nothing
-//   ... discord/faculty-sheets.mjs go "Example University"                       only that one
+//   ... discord/faculty-sheets.mjs show "Example University"                     print the message for one, send nothing
+//   ... discord/faculty-sheets.mjs go "Example University"                       post it in that one
+//   ... discord/faculty-sheets.mjs go                                            post it in every one
 //
-// Needs DISCORD_BOT_TOKEN, FACULTY_SHEETS_URL and FACULTY_SHEETS_KEY (in supabase/functions/.env, which git
-// ignores). Optional: DISCORD_GUILD_ID when the bot is in more than one server.
+// Needs DISCORD_BOT_TOKEN (in supabase/functions/.env, which git ignores). Optional: DISCORD_GUILD_ID when the bot is
+// in more than one server.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -17,17 +16,13 @@ const M = JSON.parse(readFileSync(fileURLToPath(new URL('../supabase/functions/d
 const N = M.names;
 const API = process.env.DISCORD_API ?? 'https://discord.com/api/v10';
 const TOKEN = process.env.DISCORD_BOT_TOKEN ?? '';
-const SHEETS_URL = process.env.FACULTY_SHEETS_URL ?? '';
-const SHEETS_KEY = process.env.FACULTY_SHEETS_KEY ?? '';
 const GO = process.argv[2] === 'go';
 const SHOW = process.argv[2] === 'show';
 const ONLY = process.argv[3] ?? '';
 if (SHOW && !ONLY) throw new Error('Say which university to show.');
 const VIEW = 1n << 10n;
-const SHEET = /https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+/;
 
 if (!TOKEN) throw new Error('DISCORD_BOT_TOKEN is not set. Put it in supabase/functions/.env and run with --env-file.');
-if (GO && (!SHEETS_URL || !SHEETS_KEY)) throw new Error('FACULTY_SHEETS_URL and FACULTY_SHEETS_KEY are not set (discord/README.md, "Professor lists").');
 
 async function discord(method, path, body, tries = 4) {
 	const response = await fetch(API + path, {
@@ -56,6 +51,7 @@ const categories = new Set(channels.filter(c => c.type === 4 && c.name.toLowerCa
 const team = roles.find(r => r.name === N.team)?.id;
 const campuses = channels.filter(c => c.type === 0 && categories.has(c.parent_id)).sort((a, b) => a.name.localeCompare(b.name));
 
+if (ONLY && !roles.some(r => r.name === ONLY)) throw new Error(`No role called ${ONLY}.`);
 let made = 0, had = 0, skipped = 0, failed = 0;
 for (const channel of campuses) {
 	const seen = (channel.permission_overwrites ?? []).filter(o => o.type === 0 && o.id !== guildId && o.id !== team && (BigInt(o.allow) & VIEW));
@@ -67,46 +63,28 @@ for (const channel of campuses) {
 	}
 	if (ONLY && uni !== ONLY) continue;
 	try {
-		const role = seen[0].id;
-		const write = (url, names) => M.facultySheet.map(text => fill(text, { role: `<@&${role}>`, uni, url, prefilled: names > 0 ? M.facultyPrefilled : '' }).slice(0, 2000));
+		const message = {
+			content: fill(M.facultyAccess.post, { uni }).slice(0, 2000), allowed_mentions: { parse: [] },
+			components: [{ type: 1, components: [{ type: 2, style: 2, custom_id: 'folder', label: M.facultyAccess.button }] }]
+		};
 		if (SHOW) {
 			made++;
-			console.log(`#${channel.name}, @${uni} (the sheet's address is filled in when it is sent):`);
-			write('SHEET LINK', 1).forEach((text, i) => console.log(`\n[${i + 1}] ${text}`));
-			console.log(`    ( ${M.facultyAccess.button} )`);
+			console.log(`#${channel.name}:\n\n${message.content}\n( ${M.facultyAccess.button} )`);
 			continue;
 		}
 		const posted = [...await discord('GET', `/channels/${channel.id}/pins`), ...await discord('GET', `/channels/${channel.id}/messages?limit=100`)];
-		if (posted.some(message => SHEET.test(message.content ?? ''))) {
+		if (posted.some(old => (old.components ?? []).some(row => (row.components ?? []).some(button => button.custom_id === 'folder')))) {
 			had++;
-			console.log(`  #${channel.name}: already has its list`);
+			console.log(`  #${channel.name}: already has the button`);
 			continue;
 		}
-		if (!GO) {
-			made++;
-			console.log(`  #${channel.name}: would make a list for ${uni}`);
-			continue;
-		}
-		const response = await fetch(SHEETS_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: SHEETS_KEY, uni }) });
-		const answer = await response.json().catch(() => ({}));
-		const url = String(answer?.url ?? '');
-		if (!SHEET.test(url) || !url.startsWith('https://docs.google.com/spreadsheets/d/')) throw new Error(`the sheet was not made: ${response.status} ${String(answer?.error ?? 'no link').slice(0, 200)}`);
-		let message;
-		const words = write(url, Number(answer.names));
-		for (const [i, content] of words.entries()) {
-			message = await discord('POST', `/channels/${channel.id}/messages`, {
-				content, flags: 4, allowed_mentions: { roles: [role] },
-				...(i === words.length - 1 ? { components: [{ type: 1, components: [{ type: 2, style: 2, custom_id: 'folder', label: M.facultyAccess.button }] }] } : {})
-			});
-		}
-		// Pinning needs the bot's Pin Messages permission; the messages are there either way.
-		const pinned = await discord('PUT', `/channels/${channel.id}/pins/${message.id}`).then(() => true, () => false);
+		if (GO) await discord('POST', `/channels/${channel.id}/messages`, message);
 		made++;
-		console.log(`  #${channel.name}: ${answer.made ? 'made' : 'found'} the list for ${uni}, posted${pinned ? ' and pinned' : ', but the bot may not pin here'}`);
+		console.log(`  #${channel.name}: ${GO ? 'posted the button' : `would post the button for ${uni}`}`);
 	} catch (error) {
 		failed++;
 		console.log(`  #${channel.name}: FAILED, ${error.message}`);
 	}
 }
-console.log(`\n${campuses.length} campus channels: ${made} ${GO ? 'done' : 'to do'}, ${had} already had one, ${skipped} skipped, ${failed} failed.${GO ? '' : '\nNothing was changed. Add "go" to make the sheets and post the links.'}`);
+console.log(`\n${campuses.length} campus channels: ${made} ${GO ? 'done' : 'to do'}, ${had} already had it, ${skipped} skipped, ${failed} failed.${GO ? '' : '\nNothing was sent. Add "go" to post it.'}`);
 if (failed) process.exitCode = 1;

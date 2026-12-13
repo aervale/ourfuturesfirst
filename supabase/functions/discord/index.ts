@@ -30,8 +30,9 @@
 // Both intro posts carry an "Edit my intro" button that only the intro's author can use (editIntro); the old and
 // new text go to #mod-log.
 //
-// A new campus channel also gets its own faculty outreach Google Sheet, pinned there (facultySheet). The
-// sheet is made by a Google Apps Script (discord/faculty-sheets.gs); without its two secrets this step is skipped.
+// A new campus channel also gets its own faculty outreach folder and Google Sheet, and one message with a "Get edit
+// access" button that shares the folder (facultySheet, shareFolder). April writes the messages about it herself. The
+// folder is made by a Google Apps Script (discord/faculty-sheets.gs); without its two secrets this step is skipped.
 //
 // Secrets (supabase secrets set): DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN. Optional: FACULTY_SHEETS_URL,
 // FACULTY_SHEETS_KEY.
@@ -46,7 +47,6 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const SHEETS_URL = Deno.env.get('FACULTY_SHEETS_URL') ?? '';
 const SHEETS_KEY = Deno.env.get('FACULTY_SHEETS_KEY') ?? '';
-const NO_PREVIEW = 4; // message flag: no link previews
 
 // Names the setup script gives things; the bot finds them by these.
 const NAMES = M.names;
@@ -199,35 +199,33 @@ const background = (work: Promise<unknown>) => {
 	(globalThis as Json).EdgeRuntime?.waitUntil?.(quiet);
 };
 
+/** Calls the Apps Script (discord/faculty-sheets.gs). Its answer, or {error}. */
+async function sheets(ask: Json): Promise<Json> {
+	const response = await fetch(SHEETS_URL, {
+		method: 'POST', headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ key: SHEETS_KEY, ...ask }), signal: AbortSignal.timeout(40000)
+	});
+	return response.json().catch(() => ({ error: `status ${response.status}` }));
+}
+
 /**
- * A new campus channel's faculty outreach sheet: the Apps Script (discord/faculty-sheets.gs) makes the
- * university's folder and sheet, and the messages that go with it are posted in the channel, the link last and pinned. If that fails the campus
- * channel is unaffected and #mod-log is told.
+ * A new campus channel's faculty outreach: the Apps Script makes the university's folder and sheet, the channel gets
+ * the "Get edit access" button, and #mod-log gets the sheet's link for the messages the organizers write themselves.
+ * If the sheet can't be made now, the button is posted all the same: pressing it tries again (shareFolder).
  */
-async function facultySheet(channel: string, role: string, uni: string, log?: string): Promise<void> {
+async function facultySheet(channel: string, uni: string, log?: string): Promise<void> {
 	if (!SHEETS_URL || !SHEETS_KEY) return;
-	try {
-		const response = await fetch(SHEETS_URL, {
-			method: 'POST', headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ key: SHEETS_KEY, uni }), signal: AbortSignal.timeout(40000)
-		});
-		const made = await response.json().catch(() => ({}));
-		const url = String(made?.url ?? '');
-		// Only ever a Google Sheets address: this goes into a channel as a link.
-		if (!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+/.test(url)) throw new Error(`faculty sheet for ${uni}: ${response.status} ${String(made?.error ?? 'no link').slice(0, 200)}`);
-		const words = { role: `<@&${role}>`, uni, url, prefilled: Number(made?.names) > 0 ? M.facultyPrefilled : '' };
-		let message: Json = null;
-		for (const [i, text] of M.facultySheet.entries()) {
-			message = await discord('POST', `/channels/${channel}/messages`, {
-				content: fill(text, words).slice(0, 2000), flags: NO_PREVIEW, allowed_mentions: { roles: [role] },
-				...(i === M.facultySheet.length - 1 ? { components: buttons(['folder', M.facultyAccess.button]) } : {})
-			});
-		}
-		await discord('PUT', `/channels/${channel}/pins/${message.id}`).catch(error => console.error(error));
-	} catch (error) {
-		console.error(error);
-		if (log) await discord('POST', `/channels/${log}/messages`, { content: `The professor list for **${uni}** (<#${channel}>) couldn't be made. Run \`discord/faculty-sheets.mjs\` to try again.`, allowed_mentions: { parse: [] } }).catch(() => null);
-	}
+	const made = await sheets({ uni }).catch(error => ({ error: String(error) }) as Json);
+	const url = String(made?.url ?? '');
+	// Only ever a Google Sheets address: this goes into a channel as a link.
+	const good = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+/.test(url);
+	if (!good) console.error(`faculty sheet for ${uni}: ${String(made?.error ?? 'no link').slice(0, 200)}`);
+	await discord('POST', `/channels/${channel}/messages`, {
+		content: fill(M.facultyAccess.post, { uni }).slice(0, 2000), allowed_mentions: { parse: [] }, components: buttons(['folder', M.facultyAccess.button])
+	}).catch(error => console.error(error));
+	if (log) await discord('POST', `/channels/${log}/messages`, {
+		content: fill(good ? M.facultyAccess.made : M.facultyAccess.notMade, { uni, url, channel: `<#${channel}>` }), allowed_mentions: { parse: [] }
+	}).catch(error => console.error(error));
 }
 
 /** The university's role and private channel, made the first time someone from it arrives. */
@@ -264,7 +262,7 @@ async function campus(guild: string, bot: string, dom: string, uni: string, role
 		]
 	});
 	await rpc('discord_uni_save', { p_dom: dom, p_role_id: role.id, p_channel_id: channel.id });
-	background(facultySheet(channel.id, role.id, uni, channels.find(c => c.type === 0 && c.name === NAMES.log)?.id));
+	background(facultySheet(channel.id, uni, channels.find(c => c.type === 0 && c.name === NAMES.log)?.id));
 	return { role: role.id, channel: channel.id };
 }
 
@@ -553,10 +551,10 @@ async function shareFolder(interaction: Json): Promise<Json> {
 	if ('problem' in found) return { content: found.problem, components: [] };
 	const again = { content: M.facultyAccess.failed, components: buttons(['folder:yes', M.facultyAccess.yes, 1]) };
 	if (!SHEETS_URL || !SHEETS_KEY) return again;
-	const answer = await fetch(SHEETS_URL, {
-		method: 'POST', headers: { 'content-type': 'application/json' },
-		body: JSON.stringify({ key: SHEETS_KEY, uni: found.uni, email: found.email }), signal: AbortSignal.timeout(40000)
-	}).then(response => response.json()).catch(error => (console.error(error), null));
+	const share = { uni: found.uni, email: found.email };
+	let answer = await sheets(share).catch(error => (console.error(error), null));
+	// No folder yet (it couldn't be made when the channel was): make it, then share it.
+	if (answer?.error === 'folder') answer = await sheets({ uni: found.uni }).then(() => sheets(share)).catch(error => (console.error(error), null));
 	const folder = String(answer?.folder ?? '');
 	if (answer?.shared !== true || !/^https:\/\/drive\.google\.com\//.test(folder)) {
 		console.error(`folder for ${found.uni}: ${String(answer?.error ?? 'no answer').slice(0, 200)}`); // never the address

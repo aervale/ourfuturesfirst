@@ -496,28 +496,21 @@ that makes it true.
   opens per day, the Sources 14-day columns and the CSV file name. Before, anything after 7pm Eastern was filed under
   the next day. Wording that said "Dec 6" for when sign-ups began recording their source now says "late on Dec 5".
   The sign-ups chart still uses the viewer's own time zone, and the visits list is rolling 24-hour windows.
-- 2026-12-12 April (branch `april/faculty-sheets`, NOT on main, NOT deployed): each campus channel gets its own
-  faculty outreach Google Sheet, in a folder per university inside the shared Drive folder, with the link
-  posted and pinned only in that campus channel. A Google Apps Script (`discord/faculty-sheets.gs`, pasted into
-  script.google.com, not run from the repo) copies David's template in the Drive folder's `_Templates` folder
-  ("[Our Futures First] Template Organizing": Faculty Name, Email, Student); the bot calls it from `campus()` when it makes a
-  channel (`facultySheet`, skipped unless the secrets `FACULTY_SHEETS_URL` and `FACULTY_SHEETS_KEY` are set) and
-  `discord/faculty-sheets.mjs` does the channels that already exist (lists only, unless given `go`). No database
-  change: a channel "has its list" when any recent or pinned message there carries a Sheets link. Steps to switch it on
-  are in `discord/README.md`, "Professor lists". Checked against a stand-in Discord and stand-in script only; the
-  Apps Script had never run then (it has since: next entry).
-- 2026-12-13 April (same branch): the 66 existing universities' folders and sheets were made by
-  hand, so the script finds them by name; folders are now "[Our Futures First] <university>" (`PREFIX` in the script). The
-  bot posts April's four messages, the link last, with "we've prefilled" only when the sheet has names in it. Under the
-  link, "Get edit access" shares that university's folder with the presser's confirmed email, only after they agree:
-  anyone with access to a Drive folder can see who else has it, and the privacy page promised emails stay private (a
-  sentence was added there). Never share folders with members' emails without that press. Sheet links are comment-only
-  for anyone who has them (April's decision, `SHARE: 'comment'`); the button is how people get to edit.
-  The Apps Script is deployed (2026-12-13) as a web app that runs as the shared Our Futures First Google account; its
-  address and key are the Supabase secrets `FACULTY_SHEETS_URL` and `FACULTY_SHEETS_KEY`. After changing the script, paste
-  it in again and use Deploy > Manage deployments > Edit > New version, which keeps the same address.
+- 2026-12-12 April: each campus channel gets its own
+  faculty outreach Google Sheet, in a folder per university ("[Our Futures First] <university>") inside the shared
+  Drive folder. A Google Apps Script (`discord/faculty-sheets.gs`, pasted into script.google.com, not run from the repo)
+  copies David's template in `_Templates`; the bot calls it from `campus()` when it makes a channel (`facultySheet`).
+  It is deployed (2026-12-13) as a web app that runs as the shared Our Futures First Google account; its address and key
+  are the Supabase secrets `FACULTY_SHEETS_URL` and `FACULTY_SHEETS_KEY`. The 66 universities that existed then had
+  theirs made by hand. Setup and how to change it: `discord/README.md`, "Professor lists".
+- 2026-12-13 April: April writes the messages about professors herself, from her own account. The bot posts only one
+  message with a "Get edit access" button, pinging nobody, and puts a new sheet's link in #mod-log for her. The button
+  shares that university's folder with the presser's confirmed email, only after they agree: anyone with access to a
+  Drive folder can see who else has it, and the privacy page promised emails stay private (a sentence was added there).
+  Never share folders with members' emails without that press. Sheet links are comment-only for anyone who has them
+  (`SHARE: 'comment'` in the script); the button is how people get to edit.
 - 2026-12-13 pitfall: the live `discord` function (v27) had code that was never on main: the buttons under the nudge DM
-  (`join:skip`, "Add an intro", `homeGuild`). It is merged into this branch from the live source. The `discord-nudge`
+  (`join:skip`, "Add an intro", `homeGuild`). It is now on main, taken from the live source. The `discord-nudge`
   function itself is still only live, not in this repo. Before deploying any function, `supabase functions download` it
   and compare with main, or you may undo someone's work.
 

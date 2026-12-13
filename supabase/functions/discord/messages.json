@@ -48,21 +48,17 @@
   "notSigned": "\n\nOne more thing: we couldn't find a confirmed sign-up for this email. Add your voice at {site} so you're counted.",
   "campusFirst": "{user} is the first one here from **{uni}**! Everyone else who joins from {uni} will land in this channel too.",
   "campusJoined": "{user} just joined from **{uni}**.",
-  "facultySheet": [
-    "{role} hi! we’re planning to start messaging faculty to amplify our message and build credibility as we start drawing media coverage! can all of you email professors at your university who may be interested in endorsing? we have a simple messaging template [here](<https://docs.google.com/document/d/13NFWGpQ8jtSf6iGWVUpRNHM01awcvUNfCmX0dmmhB6M/edit?tab=t.7trbh28pmzlb>) that you can modify as you see fit.",
-    "you’ll be able to see faculty endorsements publicly appear at ourfuturesfirst.org in the coming days, as we process them.",
-    "thank you for your time and continued efforts!",
-    "could you each send the names of the professors you plan to contact [here](<{url}>)?{prefilled}"
-  ],
-  "facultyPrefilled": " we’ve prefilled some professors from your school that should be contacted!",
   "facultyAccess": {
+    "post": "To add professors to the {uni} sheet, press the button and we'll share the {uni} folder with your university email.",
     "button": "Get edit access",
+    "made": "The faculty sheet for **{uni}** is ready: <{url}>. Anyone with this link can comment. The **Get edit access** button is in {channel}.",
+    "notMade": "The faculty sheet for **{uni}** couldn't be made just now. The **Get edit access** button is in {channel}, and pressing it tries again.",
     "ask": "This shares your university's folder with **{email}**, the email you joined with. Google will send you an email about it, and **the others who have access to the folder will be able to see your address**.",
     "yes": "Share it with me",
     "done": "Done! The {uni} folder is shared with **{email}**: {folder}",
     "notMember": "We don't have a confirmed university email for this account yet. Press **Join** in {start} first.",
     "elsewhere": "This folder is for people from {uni}, and your confirmed email is from somewhere else.",
-    "failed": "Google wouldn't share the folder just now. Try again in a minute. If your university email isn't a Google account, you can still open the sheet link above and leave the names as a comment."
+    "failed": "Google wouldn't share the folder just now. Try again in a minute. If your university email isn't a Google account, you can still open the sheet link and leave the names as a comment."
   },
   "campusTopic": "Everyone from {uni}. Only people who've confirmed a {uni} email can see this channel.",
   "errors": {
