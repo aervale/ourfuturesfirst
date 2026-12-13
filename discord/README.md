@@ -76,7 +76,7 @@ Not switched on yet. To switch it on:
 
 1. **Apps Script.** At script.google.com make a project, paste in `discord/faculty-sheets.gs`, and fill
    in `SETTINGS` in that copy: `FOLDER_ID` (the id in the Drive folder's address), `TEMPLATE_ID` (the id in the
-   template's address) and `SHARE` (`edit`: anyone with a sheet's link can edit it). Run `setup` once from the
+   template's address) and `SHARE` (`comment`: anyone with a sheet's link can comment; editing comes from the button below). Run `setup` once from the
    editor and approve Google's permission prompt; it makes up `KEY`, found afterwards under Project Settings >
    Script properties. Then Deploy > New deployment > Web app, execute as **Me**, access **Anyone**,
    and copy the web app URL. None of these values go in this repo.

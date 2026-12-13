@@ -511,7 +511,8 @@ that makes it true.
   bot posts April's four messages, the link last, with "we've prefilled" only when the sheet has names in it. Under the
   link, "Get edit access" shares that university's folder with the presser's confirmed email, only after they agree:
   anyone with access to a Drive folder can see who else has it, and the privacy page promised emails stay private (a
-  sentence was added there). Never share folders with members' emails without that press.
+  sentence was added there). Never share folders with members' emails without that press. Sheet links are comment-only
+  for anyone who has them (April's decision, `SHARE: 'comment'`); the button is how people get to edit.
 
 ## Pitfalls
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;

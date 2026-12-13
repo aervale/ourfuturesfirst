@@ -14,7 +14,7 @@
 //   TEMPLATE_ID  the template spreadsheet that each university's sheet is a copy of (the one in the Drive
 //                folder's _Templates folder). A copy is named like the template, with the university's name
 //                in place of the word "Template".
-//   SHARE        optional. "edit": anyone with a sheet's link can edit it. "view": anyone with the link can
+//   SHARE        optional. "comment": anyone with a sheet's link can comment on it. "edit": can edit it. "view": anyone with the link can
 //                read it. Left out: a new sheet is open only to the people the main folder is shared with.
 //
 // One university's list is private from the others only because each has its own file and its link is posted
@@ -22,7 +22,7 @@
 // that folder is shared with; this script never shares it further.
 
 // Only in the copy pasted into Apps Script; left empty here.
-const SETTINGS = { FOLDER_ID: '', TEMPLATE_ID: '', SHARE: 'edit' };
+const SETTINGS = { FOLDER_ID: '', TEMPLATE_ID: '', SHARE: 'comment' };
 
 const PREFIX = '[Our Futures First] '; // every university's folder is named this and then the university
 const MASTER_NAME = 'All campuses: faculty outreach';
@@ -99,6 +99,7 @@ function share1_(props, uni, email) {
 
 function share_(file, props) {
   if (props.SHARE === 'edit') file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.EDIT);
+  else if (props.SHARE === 'comment') file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.COMMENT);
   else if (props.SHARE === 'view') file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
 }
 
@@ -126,7 +127,7 @@ function check() {
   const props = props_();
   Logger.log('Folder: ' + DriveApp.getFolderById(props.FOLDER_ID).getName());
   Logger.log('Template: ' + DriveApp.getFileById(props.TEMPLATE_ID).getName());
-  Logger.log('New sheets are shared: ' + (props.SHARE === 'edit' ? 'anyone with the link can edit' : props.SHARE === 'view' ? 'anyone with the link can read' : 'not beyond the folder'));
+  Logger.log('New sheets are shared: ' + (props.SHARE === 'edit' ? 'anyone with the link can edit' : props.SHARE === 'comment' ? 'anyone with the link can comment' : props.SHARE === 'view' ? 'anyone with the link can read' : 'not beyond the folder'));
 }
 
 /**
