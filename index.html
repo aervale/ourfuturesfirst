@@ -630,10 +630,14 @@ body.launched #countedTop{display:none!important} /* April, 2026-12-09: no "Your
 .signinline .link,.signinalt .link{margin-left:6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
 .signinline .link:hover,.signinalt .link:hover{text-decoration-color:var(--ink)}
 /* a link with ?faculty in it (the one students email to professors) opens the page already on the side-by-side view and
-   draws a plain gold line around "Faculty? Endorse us". The line is an outline, so the row keeps its place and level; it
-   does not glow or move, and the window is NOT opened for them (David, 2026-12-13) */
-.signinline.callout{outline:1.5px solid #C68A26;outline-offset:7px;color:var(--ink)}
-.signrow:has(.callout){row-gap:22px} /* only matters when the two lines wrap onto two rows on a narrow phone */
+   circles "Faculty? Endorse us" by hand: two rough gold ovals, drawn a little differently, that take turns (David,
+   2026-12-13). They are a drawing laid over the row, so the row keeps its place and level; no glow, and the window is
+   NOT opened for them */
+.signinline.callout{position:relative;color:var(--ink)}
+.signinline.callout .facring{position:absolute;overflow:visible;pointer-events:none}
+.signinline.callout .facring path{fill:none;stroke:#C68A26;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.signinline.callout .facring path.on{visibility:visible}
+.signrow:has(.callout){row-gap:26px} /* only matters when the two lines wrap onto two rows on a narrow phone */
 .signinnote{margin:14px 0 0;max-width:46ch;color:var(--mute);font-size:.9375rem;text-align:center}
 .signdlg .card{border-left:0;padding-left:0}
 .signdlg .card+.card{border-top:1px solid var(--line);padding-top:26px}
@@ -3826,7 +3830,26 @@ function facultyPlace(){var el=$("supportLine");if(FACOWN||el.hidden)return;
   var r=el.getBoundingClientRect(),low=r.bottom-(innerHeight-64);
   if(sp&&sp.offsetHeight){if(low>0)window.scrollTo({top:y+Math.ceil(low+sp.offsetHeight*.1),behavior:"instant"});}
   else if(r.bottom>innerHeight-24||r.top<60)window.scrollTo({top:Math.max(0,scrollY+r.top-innerHeight/2),behavior:"instant"});}
+/* one hand-drawn oval round a box w by h: an ellipse that wobbles, is a little tilted, and overshoots where the pen comes
+   back round instead of closing. The seed makes the two ovals differ, and the same every time. */
+function facOval(w,h,px,py,seed){var r=seed*9301+49297,rnd=function(){r=(r*9301+49297)%233280;return r/233280-.5;},
+    cx=w/2+px,cy=h/2+py,rx=w/2+px-3,ry=h/2+py-3,odd=seed%2?1:-1,a0=(odd>0?-2.3:.75)+rnd()*.5,turn=Math.PI*2*(1.08+Math.abs(rnd())*.07),tilt=odd*(.025+Math.abs(rnd())*.04),n=26,pts=[],d="",i;
+  for(i=0;i<=n;i++){var t=i/n,a=a0+turn*t,k=1+rnd()*.04+(t-.5)*.15*odd,x=Math.cos(a)*rx*k,y=Math.sin(a)*ry*k;
+    pts.push([cx+x*Math.cos(tilt)-y*Math.sin(tilt),cy+x*Math.sin(tilt)+y*Math.cos(tilt)]);}
+  for(i=0;i<pts.length;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1]||p1,p3=pts[i+2]||p2;
+    d+=i?"C"+[(p0[0]+(p1[0]-(pts[i-2]||p0)[0])/6).toFixed(1),(p0[1]+(p1[1]-(pts[i-2]||p0)[1])/6).toFixed(1),(p1[0]-(p2[0]-p0[0])/6).toFixed(1),(p1[1]-(p2[1]-p0[1])/6).toFixed(1),p1[0].toFixed(1),p1[1].toFixed(1)].join(" "):"M"+p1[0].toFixed(1)+" "+p1[1].toFixed(1);}
+  return d;}
+var FACT=0;
+function facultyRing(){var el=$("supportLine"),NS="http://www.w3.org/2000/svg",sv=el.querySelector(".facring"),w=el.offsetWidth,h=el.offsetHeight,px=Math.min(20,Math.max(8,(innerWidth-el.getBoundingClientRect().right)-4)),py=10;
+  if(!el.classList.contains("callout")||!w)return;
+  if(!sv){sv=document.createElementNS(NS,"svg");sv.setAttribute("class","facring");sv.setAttribute("aria-hidden","true");[0,1].forEach(function(){sv.appendChild(document.createElementNS(NS,"path"));});el.appendChild(sv);
+    sv.firstChild.setAttribute("class","on");
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)FACT=setInterval(function(){var a=sv.firstChild,b=sv.lastChild,on=a.getAttribute("class")==="on";a.setAttribute("class",on?"":"on");b.setAttribute("class",on?"on":"");},520);}
+  if(sv._w===w&&sv._h===h&&sv._p===px)return;sv._w=w;sv._h=h;sv._p=px;
+  sv.style.cssText="left:"+(-px)+"px;top:"+(-py)+"px;width:"+(w+2*px)+"px;height:"+(h+2*py)+"px";sv.setAttribute("viewBox","0 0 "+(w+2*px)+" "+(h+2*py));
+  sv.firstChild.setAttribute("d",facOval(w,h,px,py,3));sv.lastChild.setAttribute("d",facOval(w,h,px,py,8));}
 function facultyCallout(){var el=$("supportLine");if(!FACQ||FACSEEN||el.hidden)return;FACSEEN=true;el.classList.add("callout");
+  facultyRing();addEventListener("resize",facultyRing);[300,1200,3000].forEach(function(t){setTimeout(facultyRing,t);});
   ["wheel","touchstart","keydown","mousedown"].forEach(function(n){addEventListener(n,function(){FACOWN=true;},{passive:true});});
   facultyPlace();[60,250,600,1200,2200].forEach(function(t){setTimeout(facultyPlace,t);});}
 function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token; /* not for someone already signed up as a student */
@@ -3849,7 +3872,7 @@ function supFail(el,code){el.classList.add("bad");el.textContent=SUPERR[code]||"
 function sendSupportCode(){
   return captcha().then(function(cap){return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({token:SUP.token,captcha:cap,support:true})})
     .then(function(res){return res.json().catch(function(){return {error:"send"};});});});}
-$("btnSupport").addEventListener("click",function(){$("supportLine").classList.remove("callout");openSupport();});
+$("btnSupport").addEventListener("click",function(){var l=$("supportLine"),v=l.querySelector(".facring");l.classList.remove("callout");clearInterval(FACT);if(v)l.removeChild(v);openSupport();});
 $("supX").addEventListener("click",closeSupport);
 $("supClose").addEventListener("click",closeSupport);
 $("supDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=this.getBoundingClientRect();
