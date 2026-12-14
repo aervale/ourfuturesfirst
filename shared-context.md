@@ -46,10 +46,11 @@ that makes it true.
 
 - 2026-12-13 David: a link with `?faculty` in it (`ourfuturesfirst.org/?faculty`, for the emails students send to
   professors) opens the page straight on the side-by-side view (statement left, map right), not the opening screen
-  with the statement alone, and circles "Faculty? Endorse us" by hand until it is pressed: two rough gold ovals,
-  drawn a little differently, that take turns about twice a second (one still oval with reduced motion). No glow, and
-  the row keeps its level (the ovals are a drawing laid over it and take no room). They are switched by a timer, not
-  a CSS animation, because the "nothing moves unless it has to" rule cuts every animation short. It does NOT open
+  with the statement alone, and circles "Faculty? Endorse us" by hand until it is pressed, like a sketch tool or an
+  animated explainer: a pen draws a rough gold oval, twice over, and the line then keeps "boiling" between two
+  drawings of it about four times a second (one still oval with reduced motion). No glow, and the row keeps its
+  level (the ovals are a drawing laid over it and take no room). The pen is a transition and the boil a timer, not
+  CSS animations, because the "nothing moves unless it has to" rule cuts every animation short. It does NOT open
   the window by itself (his choice). Nothing changes without `?faculty`. Page only, no migration.
 - 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm your university address.
   We'll manually verify your details and publish your name shortly. Thank you." and ends "It works for 24 hours. If
