@@ -947,8 +947,8 @@ textarea{display:block;min-height:150px;resize:none}
 .list .lead:hover::after,.list .lead:focus::after{opacity:1}
 .list li:nth-last-child(-n+2) .lead::after{top:auto;bottom:calc(100% + 8px)}
 .list .empty,.bars .empty{color:var(--mute)}
-/* faculty who endorse the letter: a card like People and Universities, above them (shown only when there is at least one); the same rows, in two columns on computers */
-.supporters.card{border-left:0;padding-left:0;margin-bottom:24px}
+/* faculty who endorse the letter: a card like People and Universities, below them (shown only when there is at least one); the same rows, in two columns on computers */
+.supporters.card{border-left:0;padding-left:0;margin-top:24px}
 .supporters .lab{margin:14px 0 2px}
 .suplist{max-height:none;overflow:visible;columns:2;column-gap:56px}
 .suplist li{break-inside:avoid}
@@ -2012,14 +2012,6 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       </div>
     </dialog>
 
-    <!-- faculty who endorse the letter (switch "faculty"): the same rows as People, two columns on computers. Above People; hidden while nobody is approved.
-         Only entries an admin has checked and approved are here. -->
-    <section class="card who supporters" id="supporters" hidden>
-      <h3 class="colh">Faculty</h3>
-      <p class="lab" id="supCount"></p>
-      <ul class="list suplist" id="supList"></ul>
-    </section>
-
     <aside class="card who" id="widget">
       <div class="seg" role="tablist">
         <button type="button" role="tab" id="segPeople" aria-selected="true">People</button>
@@ -2034,6 +2026,14 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       </div>
       <div id="pUnis"><h3 class="colh">Universities</h3><ol class="bars" id="uniList"></ol></div>
     </aside>
+    <!-- faculty who endorse the letter (switch "faculty"): the same rows as People, two columns on computers. Below People and Universities (April, 2026-12-14); hidden while nobody is approved.
+         Only entries an admin has checked and approved are here. -->
+    <section class="card who supporters" id="supporters" hidden>
+      <h3 class="colh">Faculty</h3>
+      <p class="lab" id="supCount"></p>
+      <ul class="list suplist" id="supList"></ul>
+    </section>
+
 
 
   </div>

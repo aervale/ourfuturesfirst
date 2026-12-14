@@ -44,6 +44,7 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-14 April: the Faculty list now sits BELOW People and Universities (was above). Faculty who said yes by email (not the form) are added straight into `supporters` on live, verified and approved (Duvenaud, Krueger, Knox on Dec 14); they get the next-day thanks email like everyone else.
 - 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm your university address.
   We'll manually verify your details and publish your name shortly. Thank you." and ends "It works for 24 hours. If
   you didn't ask for this code, you can safely ignore this email." (his second wording the same afternoon; live as
