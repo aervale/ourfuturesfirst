@@ -950,7 +950,7 @@ textarea{display:block;min-height:150px;resize:none}
 /* faculty who endorse the letter: a card like People and Universities, below them (shown only when there is at least one); the same rows, in two columns on computers */
 .supporters.card{border-left:0;padding-left:0;margin-top:24px}
 .supporters .lab{margin:14px 0 2px}
-.suplist{max-height:none;overflow:visible;columns:2;column-gap:56px}
+.list.suplist{max-height:none;overflow:visible;columns:2;column-gap:56px} /* .list.suplist: beats the phone rule .list{max-height:320px}, which squeezed the columns sideways off the screen */
 .suplist li{break-inside:avoid}
 .suplist .info{white-space:normal}
 @media (max-width:760px){.suplist{columns:1}}
