@@ -1990,6 +1990,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
           <p class="hint" id="supCodeMsg" role="status"></p></div>
         <p class="resend"><button type="button" class="link" id="supResend">Send it again</button><button type="button" class="link" id="supBack">Wrong email?</button></p>
       </div>
+      <div id="supCap"></div>
       <div id="supDone" hidden><p class="hint needs" style="margin:0 0 18px">Follow our progress on X: <a href="https://x.com/ourfuturesfirst" target="_blank" rel="noopener">@ourfuturesfirst</a></p>
         <button type="button" class="btn" id="supClose">Close</button></div>
     </dialog>
@@ -2010,6 +2011,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
         <p class="hint" id="inPinMsg" role="status"></p>
         <p class="resend"><button type="button" class="link" id="inAgain">Send a new code</button><button type="button" class="link" id="inOther">Use a different email</button></p>
       </div>
+      <div id="inCap"></div>
     </dialog>
 
     <aside class="card who" id="widget">
@@ -3127,7 +3129,7 @@ $("inDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=
    (signin_with_code). The answer is the same whether or not the address has a sign-up. */
 function sendSignin(email){var m=$("inPinBox").hidden?$("inMsg"):$("inPinMsg");
   IN.busy=true;$("inSend").disabled=true;m.classList.remove("bad");m.textContent="Sending";
-  captcha().then(function(cap){
+  captcha("#inCap").then(function(cap){
     return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({signin:true,email:email,captcha:cap})})
       .then(function(res){return res.json().catch(function(){return {error:"send"};});});
   }).then(function(d){IN.busy=false;$("inSend").disabled=false;var err=(d&&d.error)||"";
@@ -3282,14 +3284,18 @@ var FIRST=null;try{FIRST=JSON.parse(localStorage.getItem("off_src")||"null");
   setTimeout(send,2500);
   fetch("/geo").then(function(r){return r.ok?r.json():null;}).then(function(g){if(g){args.p_region=g.region||"";args.p_city=g.city||"";if(g.lat!=null&&g.lon!=null){args.p_lat=g.lat;args.p_lon=g.lon;}}send();},send);})();
 /* spam check: a Cloudflare Turnstile token goes with every request for an emailed link */
-var capId=null,capWait=null;
-function captcha(){
+/* each window has its own box for the check (#cap in the sign-up window, #supCap in Endorse us, #inCap in Sign in):
+   when Cloudflare wants a tap, the box has to be inside the window that is open. With one box in the sign-up window
+   the check for the other two windows was out of sight, so a browser that needed the tap stayed on "Sending" for good
+   (a faculty endorsement on Firefox for Android, 2026-12-14: support_start ran, send-code was never called). */
+var capIds={},capWait=null;
+function captcha(sel){sel=sel||"#cap";
   if(!CFG.turnstile||!window.turnstile)return Promise.resolve();
   return new Promise(function(res){
     function done(t){if(capWait){var f=capWait;capWait=null;f(t);}}
     capWait=res;
-    if(capId===null)capId=turnstile.render("#cap",{sitekey:CFG.turnstile,theme:"dark",appearance:"interaction-only",callback:done,"error-callback":function(){done();}});
-    else turnstile.reset(capId);
+    if(capIds[sel]==null)capIds[sel]=turnstile.render(sel,{sitekey:CFG.turnstile,theme:"dark",appearance:"interaction-only",callback:done,"error-callback":function(){done();}});
+    else turnstile.reset(capIds[sel]);
   });
 }
 /* the bot check is started early, when someone reaches the last question, so it is usually done by the time they
@@ -3828,7 +3834,7 @@ var SUPERR={name:"Please enter your first and last name.",title:"Please enter yo
 function supFail(el,code){el.classList.add("bad");el.textContent=SUPERR[code]||"That didn't go through. Check your connection and try again.";}
 /* the code goes through the same bot check as sign-up codes (send-code, with support: true) */
 function sendSupportCode(){
-  return captcha().then(function(cap){return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({token:SUP.token,captcha:cap,support:true})})
+  return captcha("#supCap").then(function(cap){return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({token:SUP.token,captcha:cap,support:true})})
     .then(function(res){return res.json().catch(function(){return {error:"send"};});});});}
 $("btnSupport").addEventListener("click",openSupport);$("btnSupport2").addEventListener("click",openSupport);
 $("supX").addEventListener("click",closeSupport);

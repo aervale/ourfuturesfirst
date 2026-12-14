@@ -1339,3 +1339,9 @@ that makes it true.
   just the count ("17 endorsements"); the "from N universities (each confirmed by core team)" part is gone.
   People who endorse by replying to an outreach email are added to `supporters` by hand, only on David's or
   April's word.
+- 2026-12-14 pitfall + fix (David asked why a faculty endorser got no code): the bot check had one box, `#cap`,
+  inside the sign-up window. Endorse us and Sign in are other windows, so when Cloudflare wanted a tap there the box
+  was out of sight and the button stayed on "Sending" for good (logs: `support_start` ran from Firefox on Android,
+  `send-code` was never called, the row has no code). Now `captcha(sel)` draws the check in the open window's own box
+  (`#supCap`, `#inCap`, default `#cap`). A row in `supporters` with no `verified_at` and no row in `support_codes`
+  is this failure, not a lost email. Not testable locally (no bot check in dev mode).
