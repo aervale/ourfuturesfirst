@@ -2029,7 +2029,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
     <!-- faculty who endorse the letter (switch "faculty"): the same rows as People, two columns on computers. Below People and Universities (April, 2026-12-14); hidden while nobody is approved.
          Only entries an admin has checked and approved are here. -->
     <section class="card who supporters" id="supporters" hidden>
-      <h3 class="colh">Faculty</h3>
+      <h3 class="colh">Faculty Endorsements</h3>
       <p class="lab" id="supCount"></p>
       <ul class="list suplist" id="supList"></ul>
     </section>
@@ -3805,7 +3805,7 @@ function loadSupporters(){if(!supOn()){SUP.list=null;return;}
   sb.rpc("supporters_list").then(function(r){if(!r.error){SUP.list=r.data;drawSupporters();}},function(){});}
 function drawSupporters(){var on=supOn(),L=SUP.list,box=$("supporters"),ul=$("supList");
   box.hidden=!(on&&L&&L.total>0);if(box.hidden)return;
-  $("supCount").textContent=num(L.total)+(L.total===1?" endorsement":" endorsements")+" from "+num(L.unis)+(L.unis===1?" university":" universities")+" (each confirmed by core team)";
+  $("supCount").textContent=num(L.total)+(L.total===1?" endorsement":" endorsements"); /* just the count (David, 2026-12-14) */
   clear(ul);L.people.forEach(function(p){var li=mk("li"),who=mk("div","who1");who.appendChild(mk("span",null,p.name));
     who.appendChild(mk("span","info",[p.title,p.department].filter(Boolean).join(", ")));li.appendChild(who);li.appendChild(mk("span","u",p.uni));
     if(p.uni&&typeof lights==="function")lights(li,p.uni);ul.appendChild(li);});}

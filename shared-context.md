@@ -1334,3 +1334,7 @@ that makes it true.
   Same day: the thank-you step after the code reads "Your email is confirmed. We'll manually verify your details and
   publish your name shortly." and has a line "Follow our progress on X: @ourfuturesfirst" (https://x.com/ourfuturesfirst)
   above Close.
+- 2026-12-14 David: the faculty card on the statement page is headed "Faculty Endorsements" and the line under it is
+  just the count ("17 endorsements"); the "from N universities (each confirmed by core team)" part is gone.
+  People who endorse by replying to an outreach email are added to `supporters` by hand, only on David's or
+  April's word.
