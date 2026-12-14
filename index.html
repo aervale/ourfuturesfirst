@@ -626,8 +626,7 @@ body.launched #countedTop{display:none!important} /* April, 2026-12-09: no "Your
 .signdlg.mini #inMsg{margin-top:12px;text-align:center}
 .signdlg.mini #inMsg:empty{display:none}
 .signinline,.signinalt{margin:12px 0 0;color:var(--mute);font-size:.9375rem;text-align:center}
-.signinalt+.signinalt{margin-top:6px}
-.signrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-top:12px}.signrow .signinline{margin:0}
+.signrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-top:12px}.signrow .signinline,.signrow .signinalt{margin:0}
 .signinline .link,.signinalt .link{margin-left:6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
 .signinline .link:hover,.signinalt .link:hover{text-decoration-color:var(--ink)}
 .signinnote{margin:14px 0 0;max-width:46ch;color:var(--mute);font-size:.9375rem;text-align:center}
@@ -1831,9 +1830,9 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       <button type="button" class="dx" id="signX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="signHead">Add your voice</h2>
         <p class="muted">For students at U.S. universities.</p>
-        <p class="signinalt">Already <span class="prelaunch">signed up</span><span class="postlaunch">signed</span>? <button type="button" class="link" id="btnSignin2">Sign in</button></p>
-        <!-- the same faculty link as under the big button, for faculty who opened the students' window (David, 2026-12-14) -->
-        <p class="signinalt" id="supportLine2" hidden>Faculty? <button type="button" class="link" id="btnSupport2">Endorse us</button></p></header>
+        <!-- the same two links as under the big button, side by side; they wrap onto two lines on a narrow phone (David, 2026-12-14) -->
+        <div class="signrow"><p class="signinalt">Already <span class="prelaunch">signed up</span><span class="postlaunch">signed</span>? <button type="button" class="link" id="btnSignin2">Sign in</button></p>
+        <p class="signinalt" id="supportLine2" hidden>Faculty? <button type="button" class="link" id="btnSupport2">Endorse us</button></p></div></header>
     <div class="signin">
       <div class="pop open settled" id="formPop"><div><form id="form" class="stack" novalidate>
         <div class="card">

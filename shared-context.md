@@ -1220,7 +1220,7 @@ that makes it true.
   (`letterTab()`), so links already sent out keep working. The section's id in the page is still `letter`.
 - 2026-12-11 David: the signing window says "For students at U.S. universities." under its heading ("Sign the
   statement"), in the same grey line the faculty window has (`.signtop .muted`), above "Already signed? Sign in".
-- 2026-12-14 David: the signing window also has "Faculty? Endorse us" as its own line under "Already signed? Sign in"
+- 2026-12-14 David: the signing window also has "Faculty? Endorse us" side by side with "Already signed? Sign in" (a `.signrow`, as under the big button)
   (`#supportLine2`, `#btnSupport2`). It opens the same faculty window as the link under the big button (`openSupport`,
   which closes the signing window first) and shows on the same rule (`paintSupporters`: `supOn()` and not signed in).
 - 2026-12-11 David: endorsements are for faculty only, not staff. The line reads "Faculty? Endorse us", the window says
