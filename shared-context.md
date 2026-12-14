@@ -44,11 +44,6 @@ that makes it true.
 
 ## Decisions
 
-- 2026-12-13 David: a link with `?faculty` in it (`ourfuturesfirst.org/?faculty`, for the emails students send to
-  professors) opens the page straight on the side-by-side view (statement left, map right), not the opening screen
-  with the statement alone, and draws a plain gold line around "Faculty? Endorse us" until it is pressed. No glow, no
-  movement, and the row keeps its level (the line is an outline, so it takes no room). It does NOT open the window
-  by itself (his choice). Nothing changes without `?faculty`. Page only, no migration.
 - 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm your university address.
   We'll manually verify your details and publish your name shortly. Thank you." and ends "It works for 24 hours. If
   you didn't ask for this code, you can safely ignore this email." (his second wording the same afternoon; live as
