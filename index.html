@@ -4684,15 +4684,20 @@ function pass(w,h,r,R,j,m){var o=function(k){return((R()-.5)*2*j*(k||1)).toFixed
  return "M"+f(x0+r,y0)+"Q"+((x0+x1)/2+o(8))+" "+(y0+o(1.6))+" "+f(x1-r,y0)+"Q"+f(x1,y0)+" "+f(x1,y0+r)+"Q"+(x1+o(1.6))+" "+((y0+y1)/2+o(8))+" "+f(x1,y1-r)+"Q"+f(x1,y1)+" "+f(x1-r,y1)+"Q"+((x0+x1)/2+o(8))+" "+(y1+o(1.6))+" "+f(x0+r,y1)+"Q"+f(x0,y1)+" "+f(x0,y1-r)+"Q"+(x0+o(1.6))+" "+((y0+y1)/2+o(8))+" "+f(x0,y0+r)+"Q"+f(x0,y0)+" "+(x0+r+4+o())+" "+(y0+o());}
 function draw(el,i,o){var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;var k=w+"x"+h;if(el.__rk===k)return;el.__rk=k;var R=rng(i*977+13);
  var a=pass(w,h,o.r,R,o.j,o.m),b=pass(w,h,o.r,R,o.j,o.m);
- var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+(o.fill?'<path d="'+a+'Z" fill="'+o.fill+'"/>':'')+'<path d="'+a+'" fill="none" stroke="'+o.c+'" stroke-width="'+o.sw+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+b+'" fill="none" stroke="'+o.c+'" stroke-width="'+o.sw+'" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg>';
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+(o.fill?'<path d="'+a+'Z" fill="'+o.fill+'"/>':'')+'<path d="'+a+'" fill="none" stroke="'+o.c+'" stroke-width="'+o.sw+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+b+'" fill="none" stroke="'+o.c+'" stroke-width="'+o.sw+'" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg>';
  var s=el.style;s.setProperty("background-image",'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")',"important");s.setProperty("background-repeat","no-repeat","important");s.setProperty("background-size","100% 100%","important");s.setProperty("background-position","0 0","important");s.setProperty("background-origin","border-box","important");s.setProperty("background-clip","border-box","important");}
 function run(){var bg=(getComputedStyle(document.documentElement).getPropertyValue("--bg")||"").trim()||"#F4EFE6";
  [].forEach.call(document.querySelectorAll("dialog"),function(d,i){if(d.open)draw(d,i+1,{r:14,j:1.5,m:4,c:"#141416",sw:1.7,fill:bg});});
  [].forEach.call(document.querySelectorAll("#btnVoice,#btnSubmit"),function(e,i){var w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)return;var k=w+"x"+h;if(e.__mk===k)return;e.__mk=k;var R=rng(i*31+7),p=pass(w,h,9,R,.7,1.5);
-  var u='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><path d="'+p+'Z" fill="#000"/></svg>')+'") center/100% 100% no-repeat';
+  var u='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><path d="'+p+'Z" fill="#000"/></svg>')+'") center/100% 100% no-repeat';
   e.style.setProperty("-webkit-mask",u,"important");e.style.setProperty("mask",u,"important");});
  [].forEach.call(document.querySelectorAll('dialog input:not([type="checkbox"]):not([type="radio"]),dialog textarea,#inSearch'),function(e,i){draw(e,i+50,{r:7,j:.9,m:2.5,c:e.id==="inSearch"?"#C4BFB5":"#E8E4DA",sw:e.id==="inSearch"?1.8:2.2});});}
-setInterval(run,400);})();</script>
+/* David, 2026-12-14: the frames are redrawn the moment a window opens or changes size (before the browser paints), not on the 400 ms timer alone.
+   Until the timer came round, a window showed no frame at first, or the frame of its last size squeezed narrow into the new one (seen when "Endorse us" turned into "Thank you!"). */
+var SEL='dialog,#btnVoice,#btnSubmit,dialog input:not([type="checkbox"]):not([type="radio"]),dialog textarea,#inSearch';
+var ro=window.ResizeObserver?new ResizeObserver(run):null;
+function tick(){if(ro)[].forEach.call(document.querySelectorAll(SEL),function(e){if(!e.__ro){e.__ro=1;ro.observe(e,{box:"border-box"});}});run();}
+tick();setInterval(tick,400);})();</script>
 <script>/* the pale map skeleton: a copy of the drawn outline, placed under it */
 (function(){var n=0,iv=setInterval(function(){var g=document.getElementById("penMap");if(++n>40)clearInterval(iv);if(!g||document.getElementById("penMapSk"))return;
  if(!g.querySelector("path")&&n<12)return;var c=g.cloneNode(true);c.id="penMapSk";var m=c.querySelector("mask");if(m)m.parentNode.removeChild(m);g.parentNode.insertBefore(c,g);clearInterval(iv);},300);})();</script>

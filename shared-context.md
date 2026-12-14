@@ -678,6 +678,13 @@ that makes it true.
   reached, a returning visitor sees those, not 0, and the page keeps asking (3 s, 6 s, 12 s... up to 30 s). A
   first-time visitor still sees 0 until it answers. **If `board()`'s shape changes, change `BOARD_KEY`'s number in
   `index.html`** so an old copy is never drawn by new code.
+- 2026-12-14 David (on branch `claude/project-thread-ig4oav`, not on main yet): popup windows flashed narrow. Cause: in the pen
+  look every dialog's box and border is one drawn SVG background, redrawn only by a 400 ms timer (the script after
+  the pen styles in index.html). A window just opened had no frame until the timer came round, and when its content
+  changed height ("Endorse us" to "Thank you!", sign-up to the after-signing view, "Check your email") the frame of
+  the old size was fitted inside the new box, so it looked much narrower for up to 0.4 s. Now a ResizeObserver
+  redraws the frame before the browser paints, for dialogs, their text boxes, and the two masked buttons; the timer
+  stays as a fallback. The SVGs also carry `preserveAspectRatio="none"`. If you add a framed element, add it to `SEL`.
 
 ## Open
 
