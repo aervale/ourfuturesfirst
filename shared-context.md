@@ -1224,6 +1224,10 @@ that makes it true.
 - 2026-12-14 David: the signing window also has "Faculty? Endorse us" side by side with "Already signed? Sign in" (a `.signrow`, as under the big button)
   (`#supportLine2`, `#btnSupport2`). It opens the same faculty window as the link under the big button (`openSupport`,
   which closes the signing window first) and shows on the same rule (`paintSupporters`: `supOn()` and not signed in).
+- 2026-12-14 David: the faculty window's form has no line under "Endorse us" any more ("Add your name to the public
+  list of faculty who endorse the students' statement." removed; `#supSub` is hidden on the form step and still carries
+  the "Check your email" and "Thank you!" text), and the note above "Send me a code" reads "Your name, title, department
+  and university are shown publicly once we've manually verified your details." (was "…once we've checked.").
 - 2026-12-11 David: endorsements are for faculty only, not staff. The line reads "Faculty? Endorse us", the window says
   "Add your name to the public list of faculty who endorse the students' statement." (2026-12-13 David: the opening
   "For faculty at U.S. universities." was removed, in the page and in `supStep`; he is thinking about opening
