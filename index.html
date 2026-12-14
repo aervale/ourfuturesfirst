@@ -626,6 +626,7 @@ body.launched #countedTop{display:none!important} /* April, 2026-12-09: no "Your
 .signdlg.mini #inMsg{margin-top:12px;text-align:center}
 .signdlg.mini #inMsg:empty{display:none}
 .signinline,.signinalt{margin:12px 0 0;color:var(--mute);font-size:.9375rem;text-align:center}
+.signinalt+.signinalt{margin-top:6px}
 .signrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-top:12px}.signrow .signinline{margin:0}
 .signinline .link,.signinalt .link{margin-left:6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
 .signinline .link:hover,.signinalt .link:hover{text-decoration-color:var(--ink)}
@@ -1830,7 +1831,9 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       <button type="button" class="dx" id="signX" aria-label="Close">&times;</button>
       <header class="signtop"><p class="lab">Our Futures First</p><h2 id="signHead">Add your voice</h2>
         <p class="muted">For students at U.S. universities.</p>
-        <p class="signinalt">Already <span class="prelaunch">signed up</span><span class="postlaunch">signed</span>? <button type="button" class="link" id="btnSignin2">Sign in</button></p></header>
+        <p class="signinalt">Already <span class="prelaunch">signed up</span><span class="postlaunch">signed</span>? <button type="button" class="link" id="btnSignin2">Sign in</button></p>
+        <!-- the same faculty link as under the big button, for faculty who opened the students' window (David, 2026-12-14) -->
+        <p class="signinalt" id="supportLine2" hidden>Faculty? <button type="button" class="link" id="btnSupport2">Endorse us</button></p></header>
     <div class="signin">
       <div class="pop open settled" id="formPop"><div><form id="form" class="stack" novalidate>
         <div class="card">
@@ -3808,7 +3811,7 @@ function drawSupporters(){var on=supOn(),L=SUP.list,box=$("supporters"),ul=$("su
     who.appendChild(mk("span","info",[p.title,p.department].filter(Boolean).join(", ")));li.appendChild(who);li.appendChild(mk("span","u",p.uni));
     if(p.uni&&typeof lights==="function")lights(li,p.uni);ul.appendChild(li);});}
 var SUPWAS=null;
-function paintSupporters(){$("supportLine").hidden=!supOn()||!!S.token; /* not for someone already signed up as a student */
+function paintSupporters(){$("supportLine").hidden=$("supportLine2").hidden=!supOn()||!!S.token; /* not for someone already signed up as a student */
   if(SUPWAS!==supOn()||(supOn()&&!SUP.list)){SUPWAS=supOn();loadSupporters();}drawSupporters();}
 function supStep(step){if(step==="done")SUP.done=true;$("supForm").hidden=step!=="form";$("supCode").hidden=step!=="code";$("supDone").hidden=step!=="done";
   $("supHead").textContent=step==="code"?"Check your email":step==="done"?"Thank you!":"Endorse us";
@@ -3828,7 +3831,7 @@ function supFail(el,code){el.classList.add("bad");el.textContent=SUPERR[code]||"
 function sendSupportCode(){
   return captcha().then(function(cap){return fetch(CFG.url+"/functions/v1/send-code",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.key},body:JSON.stringify({token:SUP.token,captcha:cap,support:true})})
     .then(function(res){return res.json().catch(function(){return {error:"send"};});});});}
-$("btnSupport").addEventListener("click",openSupport);
+$("btnSupport").addEventListener("click",openSupport);$("btnSupport2").addEventListener("click",openSupport);
 $("supX").addEventListener("click",closeSupport);
 $("supClose").addEventListener("click",closeSupport);
 $("supDlg").addEventListener("click",function(e){if(e.target!==this)return;var r=this.getBoundingClientRect();
