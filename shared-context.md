@@ -44,6 +44,7 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-14 April: Faculty list is one column whenever the page is (<=920px). Order = `supporters.priority` (lower first, set by hand from the Master Faculty Outreach sheet), then newest approved. APPLIED TO LIVE `20261214201500_faculty_priority.sql`. Set `priority` when approving someone notable.
 - 2026-12-14 April: the Faculty list now sits BELOW People and Universities (was above). Faculty who said yes by email (not the form) are added straight into `supporters` on live, verified and approved (Duvenaud, Krueger, Knox on Dec 14); they get the next-day thanks email like everyone else.
 - 2026-12-13 David: the faculty code email reads "Enter this code on the site to confirm your university address.
   We'll manually verify your details and publish your name shortly. Thank you." and ends "It works for 24 hours. If
