@@ -3770,11 +3770,12 @@ function route(){
   if(typeof placeVoice==="function")placeVoice();
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#poll"]');if(a&&launched()&&location.hash==="#poll"&&!$("viewResults").hidden){e.preventDefault();$("pollHead").scrollIntoView({behavior:"instant"});}});
-window.addEventListener("hashchange",function(){route();if(location.hash==="#people"){toList();return;}var t=(launched()&&(location.hash==="#results"||location.hash==="#poll"))?$("pollHead"):(!launched()&&(location.hash==="#draft"||location.hash==="#letter"||location.hash==="#statement"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
+window.addEventListener("hashchange",function(){route();if(location.hash==="#people"||location.hash==="#endorsements"){toList();return;}var t=(launched()&&(location.hash==="#results"||location.hash==="#poll"))?$("pollHead"):(!launched()&&(location.hash==="#draft"||location.hash==="#letter"||location.hash==="#statement"))?$("letter"):(ANCH[location.hash]||location.hash==="#discord"||location.hash==="#cookies")&&$(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);});
 /* "the list" on About (#people) opens the main page at the People and Universities lists (David, 2026-12-14) */
 /* the page above the lists keeps settling for a moment after it opens (the map, the sharing band), so the scroll is repeated until it holds, unless the visitor scrolls first */
-function toList(){var stop=false,off=function(){stop=true;};["wheel","touchstart","keydown"].forEach(function(n){window.addEventListener(n,off,{once:true,passive:true});});[0,250,700,1400,2200].forEach(function(ms){setTimeout(function(){if(!stop&&location.hash==="#people")$("widget").scrollIntoView({behavior:"instant"});},ms);});}
-if(location.hash==="#people")window.addEventListener("load",toList);
+function toList(){var stop=false,off=function(){stop=true;};["wheel","touchstart","keydown"].forEach(function(n){window.addEventListener(n,off,{once:true,passive:true});});[0,250,700,1400,2200].forEach(function(ms){setTimeout(function(){if(stop)return;if(location.hash==="#people")$("widget").scrollIntoView({behavior:"instant"});else if(location.hash==="#endorsements")($("supporters").hidden?$("widget"):$("supporters")).scrollIntoView({behavior:"instant"});},ms);});}
+/* #endorsements opens the main page at the Faculty Endorsements card, the same way (David, 2026-12-15); while no one is approved the card is hidden and it lands on the lists */
+if(location.hash==="#people"||location.hash==="#endorsements")window.addEventListener("load",toList);
 /* an old link to the Letter page (#draft) opens the main page at the letter */
 if(location.hash==="#draft")window.addEventListener("load",function(){$("letter").scrollIntoView();});
 /* ---------- boot ---------- */

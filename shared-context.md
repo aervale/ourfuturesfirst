@@ -1345,3 +1345,4 @@ that makes it true.
   `send-code` was never called, the row has no code). Now `captcha(sel)` draws the check in the open window's own box
   (`#supCap`, `#inCap`, default `#cap`). A row in `supporters` with no `verified_at` and no row in `support_codes`
   is this failure, not a lost email. Not testable locally (no bot check in dev mode).
+- 2026-12-15 David: `ourfuturesfirst.org/#endorsements` opens the statement page at the Faculty Endorsements card (`#supporters`), using the same repeated scroll as `#people` (`toList()`). While no faculty is approved the card is hidden and the link lands on the People and Universities lists. The card is last on the page, so on tall screens it sits partway down rather than at the very top.
