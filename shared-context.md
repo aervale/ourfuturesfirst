@@ -44,6 +44,7 @@ that makes it true.
 
 ## Decisions
 
+- 2026-12-15 David: NO more daily "N new signatures in the last 24 hours!" recaps in Discord #signatures. APPLIED TO LIVE `20261215073500_signature_recaps_off.sql` (unschedules the `discord-recap` cron job; `queue_recap()`, `sig_recaps` and the bot's recap wording are left but nothing calls them). Milestone and first-signature posts carry on. The four recaps posted Dec 14-15 were deleted from #signatures (one-off function `discord-recap-delete`, now a 410, safe to delete).
 - 2026-12-14 April: NO automatic thank-you email to faculty after approval. APPLIED TO LIVE `20261214203000_faculty_thanks_off.sql` (unschedules the `faculty-thanks` cron job; functions kept). None had been sent.
 - 2026-12-14 April: Faculty list is one column whenever the page is (<=920px). Order = `supporters.priority` (lower first, set by hand from the Master Faculty Outreach sheet), then newest approved. APPLIED TO LIVE `20261214201500_faculty_priority.sql`. Set `priority` when approving someone notable.
 - 2026-12-14 April: the Faculty list now sits BELOW People and Universities (was above). Faculty who said yes by email (not the form) are added straight into `supporters` on live, verified and approved (Duvenaud, Krueger, Knox on Dec 14); no thank-you email goes out (see below).
