@@ -2925,7 +2925,7 @@ function fillLetter(){if(!$("sigLetter").firstChild)$("sigLetter").innerHTML=doc
 /* after launch the big button, the "Already signed up?" row and its note sit under the letter at the top; before, where they always were */
 var voiceHome=null;
 /* the Letter tab: #letter, or the bare address once the letter is out (the launch email lands there) */
-function letterTab(){var h=location.hash;return launched()&&(h===""||h==="#"||h==="#statement"||h==="#letter"||h==="#draft"||h==="#interest");} /* #statement is the address now (David, 2026-12-11); #letter and #draft still open it */ /* after launch the Interest page is gone: #interest opens the Letter tab (David, 2026-12-09) */
+function letterTab(){var h=location.hash;return launched()&&(h===""||h==="#"||h==="#statement"||h==="#letter"||h==="#draft"||h==="#interest"||h==="#people"||h==="#endorsements");} /* #people and #endorsements are spots on the statement page, so it must draw the statement too (David, 2026-12-15: #endorsements showed only the map) */ /* #statement is the address now (David, 2026-12-11); #letter and #draft still open it */ /* after launch the Interest page is gone: #interest opens the Letter tab (David, 2026-12-09) */
 function markTabs(){var v=route.at==="viewInterest"&&letterTab()?"viewLetter":route.at,bc=document.body.classList;
   if(!markTabs.intro&&v==="viewLetter"){markTabs.intro=1; /* only for a page that opens on the Letter tab, not the release moment or the email link */
     if(!CALM&&!RELPLAY&&!RELSIM&&performance.now()<6000&&!bc.contains("fromemail")&&!bc.contains("relin")&&!bc.contains("relhold")){/* entrance off (April, 2026-12-09) */}}document.body.classList.toggle("inttab",launched()&&!letterTab());

@@ -1347,3 +1347,4 @@ that makes it true.
   (`#supCap`, `#inCap`, default `#cap`). A row in `supporters` with no `verified_at` and no row in `support_codes`
   is this failure, not a lost email. Not testable locally (no bot check in dev mode).
 - 2026-12-15 David: `ourfuturesfirst.org/#endorsements` opens the statement page at the Faculty Endorsements card (`#supporters`), using the same repeated scroll as `#people` (`toList()`). While no faculty is approved the card is hidden and the link lands on the People and Universities lists. The card is last on the page, so on tall screens it sits partway down rather than at the very top.
+- 2026-12-15 Pitfall: an address ending the page doesn't list in `letterTab()` gets the old Interest-tab layout (`body.inttab`), which after launch has no statement (David saw only the map on `#endorsements`). `#people` and `#endorsements` are now in `letterTab()`. Any new spot on the statement page needs adding there too.
