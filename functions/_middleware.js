@@ -93,10 +93,53 @@ function geo(request) {
   }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
+// The link preview title ("Students at 130+ universities ...") follows the site's own university count, rounded
+// down to the ten below ("143" -> "140+"). The count is board().unis, the "U.S. universities" number on the page,
+// asked of Supabase at most once every 10 minutes per Cloudflare location. If that fails or is slow, the page keeps
+// the number written in index.html. The picture og.png is a fixed file and does not change with it.
+const SB_URL = "https://pexnchjiphwyftvhykih.supabase.co";
+const SB_KEY = "sb_publishable_i-3pCBiKdA94E52wiPQ9iA_WxLqp6y1"; // publishable, the same key config.js ships
+const COUNT_KEY = "https://ourfuturesfirst.org/__uni-count";
+const COUNT_TTL = 600;
+const HOME = new Set(["/", "/index", "/index.html"]);
+
+async function uniCount(ctx) {
+  const cache = caches.default;
+  try {
+    const hit = await cache.match(COUNT_KEY);
+    if (hit) return +(await hit.text()) || 0;
+  } catch (e) {}
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/rpc/board", {
+      method: "POST",
+      headers: { apikey: SB_KEY, "Content-Type": "application/json" },
+      body: "{}",
+      signal: AbortSignal.timeout(2000),
+    });
+    if (!r.ok) return 0;
+    const n = ((await r.json()).unis || []).length;
+    if (n > 0) ctx.waitUntil(cache.put(COUNT_KEY, new Response(String(n), { headers: { "Cache-Control": "max-age=" + COUNT_TTL } })));
+    return n;
+  } catch (e) {
+    return 0;
+  }
+}
+
+const roundDown = (n) => (n >= 20 ? Math.floor(n / 10) * 10 : n);
+
+async function withCount(ctx, res) {
+  if (!(res.headers.get("Content-Type") || "").includes("text/html")) return res;
+  const n = await uniCount(ctx);
+  if (n < 10) return res;
+  const fix = { element(el) { const c = el.getAttribute("content"); if (c) el.setAttribute("content", c.replace(/\b\d+\+ universities/, roundDown(n) + "+ universities")); } };
+  return new HTMLRewriter().on('meta[property="og:title"]', fix).on('meta[name="twitter:title"]', fix).transform(res);
+}
+
 export async function onRequest(ctx) {
   const { request } = ctx;
   if (new URL(request.url).pathname === "/geo") return geo(request);
   if (!siteFile(new URL(request.url).pathname)) return notFound();
+  if (!GATED && request.method === "GET" && HOME.has(new URL(request.url).pathname)) return withCount(ctx, await ctx.next());
   if (!GATED || OPEN.has(new URL(request.url).pathname)) return ctx.next();
   const c = cookieOf(request);
   if (c && (await sha(c)) === KEY) return ctx.next();

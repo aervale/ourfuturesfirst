@@ -533,7 +533,18 @@ that makes it true.
   function itself is still only live, not in this repo. Before deploying any function, `supabase functions download` it
   and compare with main, or you may undo someone's work.
 
+- 2026-12-16 David: the link card title follows the live university count. `functions/_middleware.js` rewrites the
+  "N+ universities" in og:title and twitter:title of `/` (HTMLRewriter) to the site's own "U.S. universities" number
+  (`board().unis`), rounded down to the ten below (143 -> "140+"), asked of Supabase at most every 10 minutes per
+  Cloudflare location. If Supabase is slow or down, the number written in `index.html` shows, so keep that one roughly
+  right. Changing the title wording: keep the "N+ universities" phrase or the swap does nothing. The picture `og.png`
+  ("and 120+ more universities") is still a fixed file. Apps keep their own copy of a preview (see Pitfalls).
+
 ## Pitfalls
+- 2026-12-16: link previews are cached by the apps, not by us. iMessage keeps a link's preview on each phone once
+  fetched; Facebook/Instagram/WhatsApp keep theirs for days (Facebook's Sharing Debugger "Scrape Again" refreshes
+  it), X and LinkedIn about a week (LinkedIn Post Inspector refreshes), Slack and Discord for hours. A new count
+  only shows in a preview an app has not already fetched; adding something like `?s=x` to the link makes it new.
 - **The bot cannot pin.** Discord now keeps "Pin Messages" apart from Manage Messages, and the bot's role lacks it;
   only the server owner (April) can tick it on that role. The two guides were pinned by hand (2026-11-28); once
   pinned, the script finds and updates them. A new guide is posted unpinned until someone pins it.
