@@ -2435,7 +2435,9 @@ function dropdown(btn,items,get,set){
   });
   return paint;
 }
-var paintRole=dropdown($("selRole"),ROLES,function(){return S.role;},function(v){S.role=v;if(v!==ROLES[0])S.year="";$("err").textContent="";paintChips();updateBtn();}),
+/* "faculty" is a menu item only, not a role: choosing it leaves the student form and opens Endorse us (supDlg). Professors asked why the list stopped at postdoc (Dec 16). */
+var FACULTY="faculty";
+var paintRole=dropdown($("selRole"),ROLES.concat([FACULTY]),function(){return S.role;},function(v){if(v===FACULTY){openSupport();return;}S.role=v;if(v!==ROLES[0])S.year="";$("err").textContent="";paintChips();updateBtn();}),
     paintYear=dropdown($("selYear"),YEARS,function(){return S.year;},function(v){S.year=v;});
 function paintChips(){var fac=S.role==="faculty"||S.role==="staff";$("inTitle").placeholder=S.role==="staff"?"Research Administrator":"Professor of Physics";$("yearField").hidden=S.role!==ROLES[0];$("titleField").hidden=!fac;$("yearField").parentNode.classList.toggle("solo",S.role!==ROLES[0]&&!fac);
   paintRole();paintYear();paintQ();paintShow();}
