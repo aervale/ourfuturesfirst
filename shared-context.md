@@ -537,8 +537,14 @@ that makes it true.
   "N+ universities" in og:title and twitter:title of `/` (HTMLRewriter) to the site's own "U.S. universities" number
   (`board().unis`), rounded down to the ten below (143 -> "140+"), asked of Supabase at most every 10 minutes per
   Cloudflare location. If Supabase is slow or down, the number written in `index.html` shows, so keep that one roughly
-  right. Changing the title wording: keep the "N+ universities" phrase or the swap does nothing. The picture `og.png`
-  ("and 120+ more universities") is still a fixed file. Apps keep their own copy of a preview (see Pitfalls).
+  right. Changing the title wording: keep the "N+ universities" phrase or the swap does nothing. Apps keep their own
+  copy of a preview (see Pitfalls).
+- 2026-12-16 David: the link card picture follows the count too. The middleware points og:image and twitter:image at
+  `assets/og/<N>.png?v=<OG_V>` (N = the count rounded down to ten, 140 to 300; above 300 it uses 300.png; if the count
+  can't be read, the old `og.png?v=10` from `index.html` stays). Each picture is the 12-11 design with the strip
+  ending "and <N-10>+ more universities" and the map's stars as of 12-16 (146 universities; star shape and map read
+  from `index.html`). Made by `tools/og-card/build.cjs` (instructions at its top). To freshen the map or add counts
+  above 300: run it again with `select board()->'unis'` from the live database, raise OG_MAX, bump OG_V.
 
 ## Pitfalls
 - 2026-12-16: link previews are cached by the apps, not by us. iMessage keeps a link's preview on each phone once

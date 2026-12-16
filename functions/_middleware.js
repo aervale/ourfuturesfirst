@@ -96,12 +96,15 @@ function geo(request) {
 // The link preview title ("Students at 130+ universities ...") follows the site's own university count, rounded
 // down to the ten below ("143" -> "140+"). The count is board().unis, the "U.S. universities" number on the page,
 // asked of Supabase at most once every 10 minutes per Cloudflare location. If that fails or is slow, the page keeps
-// the number written in index.html. The picture og.png is a fixed file and does not change with it.
+// the number written in index.html. The picture follows it too: og:image points at assets/og/<N>.png, one picture
+// per ten (made by tools/og-card/build.cjs, 140 to 300 now; above the last one the last one is used). After
+// making the pictures again (a fresher map), bump OG_V so apps fetch them anew.
 const SB_URL = "https://pexnchjiphwyftvhykih.supabase.co";
 const SB_KEY = "sb_publishable_i-3pCBiKdA94E52wiPQ9iA_WxLqp6y1"; // publishable, the same key config.js ships
 const COUNT_KEY = "https://ourfuturesfirst.org/__uni-count";
 const COUNT_TTL = 600;
 const HOME = new Set(["/", "/index", "/index.html"]);
+const OG_MIN = 140, OG_MAX = 300, OG_V = "1";
 
 async function uniCount(ctx) {
   const cache = caches.default;
@@ -132,7 +135,10 @@ async function withCount(ctx, res) {
   const n = await uniCount(ctx);
   if (n < 10) return res;
   const fix = { element(el) { const c = el.getAttribute("content"); if (c) el.setAttribute("content", c.replace(/\b\d+\+ universities/, roundDown(n) + "+ universities")); } };
-  return new HTMLRewriter().on('meta[property="og:title"]', fix).on('meta[name="twitter:title"]', fix).transform(res);
+  const r = new HTMLRewriter().on('meta[property="og:title"]', fix).on('meta[name="twitter:title"]', fix);
+  if (n < OG_MIN) return r.transform(res);
+  const pic = { element(el) { el.setAttribute("content", `https://ourfuturesfirst.org/assets/og/${Math.min(roundDown(n), OG_MAX)}.png?v=${OG_V}`); } };
+  return r.on('meta[property="og:image"]', pic).on('meta[name="twitter:image"]', pic).transform(res);
 }
 
 export async function onRequest(ctx) {
