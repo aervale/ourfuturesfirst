@@ -1366,10 +1366,9 @@ that makes it true.
 - 2026-12-15 David: `ourfuturesfirst.org/#endorsements` opens the statement page at the Faculty Endorsements card (`#supporters`), using the same repeated scroll as `#people` (`toList()`). While no faculty is approved the card is hidden and the link lands on the People and Universities lists. The card is last on the page, so on tall screens it sits partway down rather than at the very top.
 - 2026-12-15 Pitfall: an address ending the page doesn't list in `letterTab()` gets the old Interest-tab layout (`body.inttab`), which after launch has no statement (David saw only the map on `#endorsements`). `#people` and `#endorsements` are now in `letterTab()`. Any new spot on the statement page needs adding there too.
 - 2026-12-16 April: the sign-up "I am" menu ends with "faculty" (professors said the list stopped at postdoc). It is a menu item only, not a role in `ROLES`: picking it opens Endorse us (`openSupport()`) and leaves `S.role` unset. Staff is deliberately not listed.
-- 2026-12-17 David ("not clear that people should scroll on the statement page"; picked the quiet label from three mockups,
-  `previews/statement-scroll-cue/` in the project files): on computers a fixed "See the N who signed" (small capitals, gold
-  bobbing arrow, `#scrollCue`) sits at the bottom of the first screen. N is the same total as the big Signatures number
-  (`B.total`, set in `renderWidget`). It hides once you scroll (`body.attop`), off the statement tab, under 761px wide
-  (phones already see the map), and when it would touch the statement, the sign button or the "Already signed?" row;
-  with little room (visitors, under 80px) it drops to one line (`.tight`). Clicking glides (smooth scroll, instant
-  with reduced motion) to the People list and sets `#people` with `pushState`, so the hashchange jump (`toList()`) does not run.
+- 2026-12-17 David ("get rid of the loading into the letter page entirely... just load into side by side view with the map"):
+  on computers the statement page opens straight in the side-by-side layout (statement left, navy map right). April's
+  scroll-in (`slideIn1211` script: navy/centred statement on load, map sliding in over a 30vh scroll run) is switched off by
+  holding its progress `p` at 1 and never adding the `.slin` spacer; the rest of that script still runs (map clipping,
+  vertical centring). The "See the N who signed" scroll label added earlier the same day is removed again (no longer needed).
+  Phones are unchanged. To bring the scroll-in back, restore the two lines marked "David, 2026-12-17" in that script.
