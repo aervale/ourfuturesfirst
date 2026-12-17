@@ -625,7 +625,7 @@ body.launched #countedTop{display:none!important} /* April, 2026-12-09: no "Your
 .signdlg.mini #inSend{width:100%;justify-content:center;margin-top:14px}
 .signdlg.mini #inMsg{margin-top:12px;text-align:center}
 .signdlg.mini #inMsg:empty{display:none}
-.signinline,.signinalt{margin:12px 0 0;color:var(--mute);font-size:.9375rem;text-align:center}
+.signinline,.signinalt{margin:12px 0 0;color:var(--mute);font-size:1.0625rem;text-align:center}
 .signrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-top:12px}.signrow .signinline,.signrow .signinalt{margin:0}
 .signinline .link,.signinalt .link{margin-left:6px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
 .signinline .link:hover,.signinalt .link:hover{text-decoration-color:var(--ink)}
@@ -1267,6 +1267,10 @@ html #letter .draft::before{margin-left:calc(-1 * var(--gut))}html #letter .draf
 .draft{margin:0 0 28px;padding:6px 0 6px 24px;border-left:3px solid var(--accent);font-family:var(--head);font-weight:var(--hw);font-size:clamp(1.0625rem,.7rem + 1.5vw,1.7rem);line-height:1.3;color:var(--ink)}
 /* the letter sits between large quotation marks: the opening one on its own line above the text, the closing one below
    on the right, so neither ever covers a word. More space between lines than the rest of the page. */
+/* (1) after the demand: links to the About answer on why the statement centres on AI automating its own development (April, 2026-12-14) */
+.draft sup.fn,#sigLetter sup.fn{font-size:.68em;line-height:0;vertical-align:super;margin-left:3px;font-weight:600}
+.draft sup.fn a,#sigLetter sup.fn a{color:var(--accent);text-decoration:none}
+.draft sup.fn a:hover,#sigLetter sup.fn a:hover{text-decoration:underline}
 .draft{quotes:"\201C" "\201D";border-left:0;padding:0 var(--lin);line-height:1.6;margin-bottom:0;font-family:inherit;font-weight:400;font-size:clamp(1.0625rem,.9rem + .6vw,1.35rem)} /* in the text font, edge to edge with the page */
 .draft::before,.draft::after{display:block;font-family:var(--head);font-size:4.2em;line-height:1;height:.5em;color:var(--star);pointer-events:none}
 .draft::before{content:open-quote;margin:0 0 .12em calc(-1 * var(--lin))}
@@ -1474,6 +1478,18 @@ footer{padding:22px 0 36px}
 .signcue{gap:10px;padding:11px 20px 12px;border:1px solid var(--star);border-radius:2px;background:var(--pop);color:var(--ink);font-size:1.15rem;
   box-shadow:0 0 0 3px var(--pop),0 0 0 4px var(--star)}
 .signcue svg{color:var(--star)}
+/* David, 2026-12-17: on a computer the first screen is only the statement, so nothing said there is more below. A quiet
+   "See the N who signed" with a gold arrow sits at the bottom while you are at the top; it goes once you scroll, when it
+   would touch the statement or the sign button (short screens), and on phones (the map already shows under the statement) */
+.scrollcue{position:fixed;left:50%;bottom:22px;z-index:18;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;transition:opacity .4s}
+.scrollcue svg{width:22px;height:22px;color:#C68A26;animation:scrollbob 2.2s ease-in-out infinite}
+@keyframes scrollbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.scrollcue svg{animation:none}}
+.scrollcue.gone{opacity:0;pointer-events:none}
+.scrollcue.tight{flex-direction:row;gap:8px;bottom:14px}.scrollcue.tight svg{width:16px;height:16px}
+@media (max-width:760px){.scrollcue{display:none}}
+@media (min-width:900px){.scrollcue{left:25%}} /* under the paper half only, clear of the navy map side (April, 2026-12-17) */
 /* try (April, 2026-12-09): other looks for the pill, chosen from the small panel on your own machine (html[data-cuelook]);
    these add to whichever look the "Pill" menu (html[data-pill]) has; with none set nothing changes */
 html[data-cuelook="dcapsule"] .signcue{border-radius:999px;padding:11px 24px 12px}
@@ -1779,6 +1795,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       </div>
       <p class="sub sub2 formnote-m prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the statement releases!</p>
     </div>
+    <a href="#people" class="scrollcue gone" id="scrollCue"><span>See the <span id="scrollN"></span> who signed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Express your interest</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
@@ -1792,7 +1809,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
   </div>
   <!-- the letter as it stands and suggestions on its wording, between the countdown and the button / sharing (this was the Letter page; #draft and #letter still lead here) -->
   <section class="wrap about" id="letter">
-    <blockquote class="draft">As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening <b>catastrophe</b> and the <b>disempowerment of humanity</b>.<span class="lp"></span>We demand the U.S. government lead a global agreement <b>preventing AI from automating its own development.</b> We will not gamble our lives on an unsafe technological race. We must put our futures first.</blockquote>
+    <blockquote class="draft">As students, we’ve spent years planning for the future ahead. Unconstrained powerful AI casts a shadow over this future by threatening <b>catastrophe</b> and the <b>disempowerment of humanity</b>.<span class="lp"></span>We demand the U.S. government lead a global agreement <b>preventing AI from automating its own development.</b><sup class="fn"><a href="#pacing" aria-label="Why this demand? Read more in About">1</a></sup> We will not gamble our lives on an unsafe technological race. We must put our futures first.</blockquote>
     <p class="lintro postlaunch">This is the final statement, released on December 9, 2026.</p>
     <p class="lintro prelaunch">This is the latest version of the statement. We will continue updating the wording as we receive input from everyone.</p>
     <p class="lupd prelaunch"><span class="lab">Last updated December 8, 2026.</span> <a href="#why-wait">Why can't I sign the statement now?</a> <button type="button" class="link" id="btnSugOpen" aria-expanded="false" aria-controls="suggest">Suggest a change</button></p>
@@ -2577,7 +2594,7 @@ function paintRecent(B){/* April, 2026-12-12: the "+N in the last X hours" lines
     el.innerHTML="<span><strong>+"+num(n)+"</strong> in the last "+(r.hours===1?"hour":num(r.hours)+" hours")+"</span>";});}
 function renderWidget(){
   var B=board();
-  tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);
+  tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);$("scrollN").textContent=num(B.total);if(window.paintScrollCue)paintScrollCue(); /* the cue is back (April, 2026-12-17) */
   var people=S.panel==="people";
   $("segPeople").setAttribute("aria-selected",String(people));$("segUnis").setAttribute("aria-selected",String(!people));
   /* both lists show side by side (the People/Universities switch is no longer used) */
@@ -3173,6 +3190,23 @@ function paintAtTop(){var c=$("countdown"),on=!$("viewInterest").hidden&&!c.hidd
   /* the Sign pill sits just above the band while the band is held at the bottom */
   document.documentElement.style.setProperty("--pillup",seen&&r.bottom>innerHeight-40?Math.round(innerHeight-r.top+10)+"px":"0px");}
 addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",paintAtTop);addEventListener("hashchange",function(){setTimeout(paintAtTop,0);});paintAtTop();
+/* the "See the N who signed" cue (David, 2026-12-17): only on the statement at the top of the page, once the count is in,
+   and only where it has room below the statement, the sign button and the "Already signed?" row */
+(function(){var c=$("scrollCue");document.body.appendChild(c);
+  /* a click glides down to the People list (David, 2026-12-17: "make it a scrolling transition"); the address becomes
+     #people without the jump that a hash change makes, and a second glide corrects for the sections that slide in */
+  /* April, 2026-12-17: no glide; the click jumps straight to the People list so the signatories show at once */
+  c.addEventListener("click",function(e){e.preventDefault();var w=$("widget"),how="auto";
+    if(location.hash!=="#people")history.pushState(null,"","#people");w.scrollIntoView({behavior:how});
+    var stop=false,off=function(){stop=true;};["wheel","touchstart","keydown"].forEach(function(n){addEventListener(n,off,{once:true,passive:true});});
+    [50,150,300,600,1100].forEach(function(ms){setTimeout(function(){if(!stop&&Math.abs(w.getBoundingClientRect().top)>4)w.scrollIntoView({behavior:how});},ms);});});
+  function check(){var on=launched()&&letterTab()&&document.body.classList.contains("attop")&&+($("scrollN").textContent.replace(/,/g,""))>0;
+    if(on){var low=0;["sigLetter","btnVoice","signinLine","supportLine","signinNote"].forEach(function(id){var e=$(id);if(e&&e.offsetParent&&!e.hidden)low=Math.max(low,e.getBoundingClientRect().bottom);});
+      var room=innerHeight-low;c.classList.toggle("tight",room<80); /* not enough room for two lines: one line, nearer the edge */
+      on=room>=(room<80?44:80);}
+    c.classList.toggle("gone",!on);}
+  window.paintScrollCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);addEventListener("hashchange",function(){setTimeout(check,0);});
+  new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:["class"]});check();})();
 
 if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
@@ -4482,7 +4516,7 @@ html body .banner .sigtitle,html body .banner .sigview>.sigdesc{transform:transl
 html body .banner #sigLetter{transform:translateX(var(--lx,0px)) scale(var(--ls,1))!important;transform-origin:50% 0!important}
 html body .banner #voiceSlot{transform:translate(var(--lx,0px),var(--vy,0px))!important}
 html body .banner .hero{opacity:var(--ho,1)!important;transform:translateX(var(--hx,0px))!important}
-html body .banner>.slin{display:block!important;height:30vh;pointer-events:none}
+html body .banner>.slin{display:none!important} /* the scroll-in's run is gone (April, 2026-12-17) */
 }
 </style>
 <script>/* the scroll-in for the split layout: sets a few numbers from the scroll position, nothing else; the page is never moved */
@@ -4729,5 +4763,7 @@ place();watch();setInterval(function(){place();watch();},700);})();</script>
  if(was===false&&on){setTimeout(function(){h.scrollIntoView({block:"center",behavior:"smooth"})},900);}
  was=on;},500);})();</script>
 
+<style>/* April, 2026-12-17: on phones the Signatures and U.S. universities counts sit above the map, not under it */
+@media (max-width:760px){html body .banner .hero #tally{order:-1;position:static;margin:0 0 14px}}</style>
 </body>
 </html>
