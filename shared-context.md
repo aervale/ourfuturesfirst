@@ -1371,4 +1371,5 @@ that makes it true.
   bobbing arrow, `#scrollCue`) sits at the bottom of the first screen. N is the same total as the big Signatures number
   (`B.total`, set in `renderWidget`). It hides once you scroll (`body.attop`), off the statement tab, under 761px wide
   (phones already see the map), and when it would touch the statement, the sign button or the "Already signed?" row;
-  with little room (visitors, under 80px) it drops to one line (`.tight`). Clicking goes to `#people`.
+  with little room (visitors, under 80px) it drops to one line (`.tight`). Clicking glides (smooth scroll, instant
+  with reduced motion) to the People list and sets `#people` with `pushState`, so the hashchange jump (`toList()`) does not run.

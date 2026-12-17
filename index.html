@@ -3185,7 +3185,12 @@ addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",p
 /* the "See the N who signed" cue (David, 2026-12-17): only on the statement at the top of the page, once the count is in,
    and only where it has room below the statement, the sign button and the "Already signed?" row */
 (function(){var c=$("scrollCue");document.body.appendChild(c);
-  c.addEventListener("click",function(e){if(location.hash==="#people"){e.preventDefault();toList();}});
+  /* a click glides down to the People list (David, 2026-12-17: "make it a scrolling transition"); the address becomes
+     #people without the jump that a hash change makes, and a second glide corrects for the sections that slide in */
+  c.addEventListener("click",function(e){e.preventDefault();var w=$("widget"),how=CALM?"auto":"smooth";
+    if(location.hash!=="#people")history.pushState(null,"","#people");w.scrollIntoView({behavior:how});
+    var stop=false,off=function(){stop=true;};["wheel","touchstart","keydown"].forEach(function(n){addEventListener(n,off,{once:true,passive:true});});
+    setTimeout(function(){if(!stop&&Math.abs(w.getBoundingClientRect().top)>4)w.scrollIntoView({behavior:how});},1100);});
   function check(){var on=launched()&&letterTab()&&document.body.classList.contains("attop")&&+($("scrollN").textContent.replace(/,/g,""))>0;
     if(on){var low=0;["sigLetter","btnVoice","signinLine","supportLine","signinNote"].forEach(function(id){var e=$(id);if(e&&e.offsetParent&&!e.hidden)low=Math.max(low,e.getBoundingClientRect().bottom);});
       var room=innerHeight-low;c.classList.toggle("tight",room<80); /* not enough room for two lines: one line, nearer the edge */
