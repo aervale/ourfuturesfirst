@@ -2219,6 +2219,7 @@ window.supabase.createClient=function(a,b,c){var cl=orig(a,b,c),r=cl.rpc.bind(cl
 <script src="assets/story-set.js?v=23"></script>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/poster.js?v=9"></script>
+<script src="assets/pen/map_shift.js?v=1"></script>
 <script>/* design panel (palettes and fonts): only with ?design in the address, so your own machine looks exactly like the live site */
 try{if(/[?&]design=reset\b/.test(location.search))localStorage.removeItem("ofp-design-v3");}catch(x){} /* ?design=reset: back to the site's own fonts and colours */
 /* countdown tuner: only with ?cdtune in the address */
@@ -2696,8 +2697,10 @@ function renderDemo(B){
         if(last){holdPeople=false;var to=+cp.dataset.v||people;cp.dataset.v=people;tween(cp,to);}},Math.round(500+k*gap));});}
   /* one star per university, largest first so smaller ones stay on top and can be pointed at */
   var live=[];
-  B.unis.filter(function(u){return u.x!=null;}).forEach(function(u,i){var el=svg("g"),rad=(5+17*Math.sqrt(u.n/top)).toFixed(1);
-    el.setAttribute("class",play?"u pop":"u");if(play)el.style.setProperty("--d",Math.round(500+rank[B.unis.indexOf(u)]*gap)+"ms");
+  B.unis.filter(function(u){return u.x!=null;}).forEach(function(u0,i){var el=svg("g"),rad=(5+17*Math.sqrt(u0.n/top)).toFixed(1);
+    /* the stars sit on the hand-drawn map, which is not to scale: move each to the same place on the drawing (assets/pen/map_shift.js) */
+    var u=u0;if(window.penXY){var q=window.penXY(u0.x,u0.y);u=Object.assign({},u0,{x:q[0],y:q[1]});}
+    el.setAttribute("class",play?"u pop":"u");if(play)el.style.setProperty("--d",Math.round(500+rank[B.unis.indexOf(u0)]*gap)+"ms");
     DOTS[u.name]=function(lit){show(lit?u:null,el);if(lit){g.appendChild(el);ripple(u,rad);}};DOTEL[u.name]=el;
     el.appendChild(star(u,rad));if(u.day>0)live.push([u,rad]);
     el.addEventListener("mouseenter",function(){show(u,el);});el.addEventListener("mouseleave",function(){show(null);});
