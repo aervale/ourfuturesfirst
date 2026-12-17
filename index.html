@@ -950,10 +950,10 @@ textarea{display:block;min-height:150px;resize:none}
 /* faculty who endorse the letter: a card like People and Universities, below them (shown only when there is at least one); the same rows, in two columns on computers */
 .supporters.card{border-left:0;padding-left:0;margin-top:24px}
 .supporters .lab{margin:14px 0 2px}
-.list.suplist{max-height:none;overflow:visible;columns:2;column-gap:56px} /* .list.suplist: beats the phone rule .list{max-height:320px}, which squeezed the columns sideways off the screen */
+.list.suplist{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-content:start} /* row by row in priority order: 1 left, 2 right, 3 left... (April, 2026-12-17); was columns:2, which filled the left column first */ /* .list.suplist: beats the phone rule .list{max-height:320px}, which squeezed the columns sideways off the screen */
 .suplist li{break-inside:avoid}
 .suplist .info{white-space:normal}
-@media (max-width:920px){.suplist{columns:1}} /* one list once the page itself is one column (April, 2026-12-14) */
+@media (max-width:920px){.list.suplist{grid-template-columns:minmax(0,1fr)}} /* one list once the page itself is one column (April, 2026-12-14) */
 .nolist .supporters{display:none}
 #supDlg .codein{display:block;margin:0 auto;width:100%;max-width:280px;font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:.42em;text-align:center;padding:14px 10px 14px 22px}
 #supDlg #supSend,#supDlg #supClose{width:100%;justify-content:center;margin-top:6px}
