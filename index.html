@@ -1478,18 +1478,6 @@ footer{padding:22px 0 36px}
 .signcue{gap:10px;padding:11px 20px 12px;border:1px solid var(--star);border-radius:2px;background:var(--pop);color:var(--ink);font-size:1.15rem;
   box-shadow:0 0 0 3px var(--pop),0 0 0 4px var(--star)}
 .signcue svg{color:var(--star)}
-/* David, 2026-12-17: on a computer the first screen is only the statement, so nothing said there is more below. A quiet
-   "See the N who signed" with a gold arrow sits at the bottom while you are at the top; it goes once you scroll, when it
-   would touch the statement or the sign button (short screens), and on phones (the map already shows under the statement) */
-.scrollcue{position:fixed;left:50%;bottom:22px;z-index:18;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;transition:opacity .4s}
-.scrollcue svg{width:22px;height:22px;color:#C68A26;animation:scrollbob 2.2s ease-in-out infinite}
-@keyframes scrollbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@media (prefers-reduced-motion:reduce){.scrollcue svg{animation:none}}
-.scrollcue.gone{opacity:0;pointer-events:none}
-.scrollcue.tight{flex-direction:row;gap:8px;bottom:14px}.scrollcue.tight svg{width:16px;height:16px}
-@media (max-width:760px){.scrollcue{display:none}}
-@media (min-width:900px){.scrollcue{left:25%}} /* under the paper half only, clear of the navy map side (April, 2026-12-17) */
 /* try (April, 2026-12-09): other looks for the pill, chosen from the small panel on your own machine (html[data-cuelook]);
    these add to whichever look the "Pill" menu (html[data-pill]) has; with none set nothing changes */
 html[data-cuelook="dcapsule"] .signcue{border-radius:999px;padding:11px 24px 12px}
@@ -1795,7 +1783,6 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       </div>
       <p class="sub sub2 formnote-m prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the statement releases!</p>
     </div>
-    <a href="#people" class="scrollcue gone" id="scrollCue"><span>See the <span id="scrollN"></span> who signed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Express your interest</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
@@ -2594,7 +2581,7 @@ function paintRecent(B){/* April, 2026-12-12: the "+N in the last X hours" lines
     el.innerHTML="<span><strong>+"+num(n)+"</strong> in the last "+(r.hours===1?"hour":num(r.hours)+" hours")+"</span>";});}
 function renderWidget(){
   var B=board();
-  tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);$("scrollN").textContent=num(B.total);if(window.paintScrollCue)paintScrollCue(); /* the cue is back (April, 2026-12-17) */
+  tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);
   var people=S.panel==="people";
   $("segPeople").setAttribute("aria-selected",String(people));$("segUnis").setAttribute("aria-selected",String(!people));
   /* both lists show side by side (the People/Universities switch is no longer used) */
@@ -3190,23 +3177,6 @@ function paintAtTop(){var c=$("countdown"),on=!$("viewInterest").hidden&&!c.hidd
   /* the Sign pill sits just above the band while the band is held at the bottom */
   document.documentElement.style.setProperty("--pillup",seen&&r.bottom>innerHeight-40?Math.round(innerHeight-r.top+10)+"px":"0px");}
 addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",paintAtTop);addEventListener("hashchange",function(){setTimeout(paintAtTop,0);});paintAtTop();
-/* the "See the N who signed" cue (David, 2026-12-17): only on the statement at the top of the page, once the count is in,
-   and only where it has room below the statement, the sign button and the "Already signed?" row */
-(function(){var c=$("scrollCue");document.body.appendChild(c);
-  /* a click glides down to the People list (David, 2026-12-17: "make it a scrolling transition"); the address becomes
-     #people without the jump that a hash change makes, and a second glide corrects for the sections that slide in */
-  /* April, 2026-12-17: no glide; the click jumps straight to the People list so the signatories show at once */
-  c.addEventListener("click",function(e){e.preventDefault();var w=$("widget"),how="auto";
-    if(location.hash!=="#people")history.pushState(null,"","#people");w.scrollIntoView({behavior:how});
-    var stop=false,off=function(){stop=true;};["wheel","touchstart","keydown"].forEach(function(n){addEventListener(n,off,{once:true,passive:true});});
-    [50,150,300,600,1100].forEach(function(ms){setTimeout(function(){if(!stop&&Math.abs(w.getBoundingClientRect().top)>4)w.scrollIntoView({behavior:how});},ms);});});
-  function check(){var on=launched()&&letterTab()&&document.body.classList.contains("attop")&&+($("scrollN").textContent.replace(/,/g,""))>0;
-    if(on){var low=0;["sigLetter","btnVoice","signinLine","supportLine","signinNote"].forEach(function(id){var e=$(id);if(e&&e.offsetParent&&!e.hidden)low=Math.max(low,e.getBoundingClientRect().bottom);});
-      var room=innerHeight-low;c.classList.toggle("tight",room<80); /* not enough room for two lines: one line, nearer the edge */
-      on=room>=(room<80?44:80);}
-    c.classList.toggle("gone",!on);}
-  window.paintScrollCue=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);addEventListener("hashchange",function(){setTimeout(check,0);});
-  new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:["class"]});check();})();
 
 if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
