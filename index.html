@@ -1478,6 +1478,18 @@ footer{padding:22px 0 36px}
 .signcue{gap:10px;padding:11px 20px 12px;border:1px solid var(--star);border-radius:2px;background:var(--pop);color:var(--ink);font-size:1.15rem;
   box-shadow:0 0 0 3px var(--pop),0 0 0 4px var(--star)}
 .signcue svg{color:var(--star)}
+/* David, 2026-12-20: on a computer the first screen shows only the statement and the map, so a row along the bottom of the
+   map half names what is further down (Signatures, Universities, Faculty endorsements), each with a gold arrow and a jump
+   to that spot. Only on the statement at the top of the page; it goes once you scroll, on phones, and when it would touch
+   the map's counts (short screens). */
+.jumprow{position:fixed;left:50%;right:0;bottom:0;z-index:18;display:none;justify-content:center;align-items:center;gap:clamp(18px,2.4vw,34px);padding:20px 16px 24px;
+  border-top:1px solid rgba(246,241,231,.14);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:opacity .4s}
+.jumprow a{display:flex;align-items:center;gap:7px;color:#F6F1E7;text-decoration:none;white-space:nowrap}
+.jumprow a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#C68A26}
+.jumprow svg{width:13px;height:13px;color:#C68A26;flex:none}
+.jumprow a[hidden]{display:none}
+@media (min-width:921px){.jumprow{display:flex}}
+.jumprow.gone{opacity:0;pointer-events:none}
 /* try (April, 2026-12-09): other looks for the pill, chosen from the small panel on your own machine (html[data-cuelook]);
    these add to whichever look the "Pill" menu (html[data-pill]) has; with none set nothing changes */
 html[data-cuelook="dcapsule"] .signcue{border-radius:999px;padding:11px 24px 12px}
@@ -1783,6 +1795,7 @@ html:root #btnVoice,html:root #btnSubmit,html:root #signCue{--accent:#4A72C8!imp
       </div>
       <p class="sub sub2 formnote-m prelaunch">Sign up to join our network, and we&rsquo;ll notify you once the statement releases!</p>
     </div>
+    <nav class="jumprow gone" id="jumpRow" aria-label="Jump to"><a href="#people" data-to="pPeople">Signatures<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><a href="#people" data-to="pUnis">Universities<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a><a href="#endorsements" data-to="supporters" id="jumpSup">Faculty endorsements<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a></nav>
     <button type="button" class="signcue" id="signCue"><span id="signCueText">Express your interest</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ticker" id="ticker" aria-hidden="true" hidden><div id="tickerRow"></div></div>
   </section>
@@ -2581,7 +2594,7 @@ function paintRecent(B){/* April, 2026-12-12: the "+N in the last X hours" lines
     el.innerHTML="<span><strong>+"+num(n)+"</strong> in the last "+(r.hours===1?"hour":num(r.hours)+" hours")+"</span>";});}
 function renderWidget(){
   var B=board();
-  tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);
+  tween($("cPeople"),B.total);renderTicker(B);paintRecent(B);if(window.paintJumpRow)paintJumpRow();
   var people=S.panel==="people";
   $("segPeople").setAttribute("aria-selected",String(people));$("segUnis").setAttribute("aria-selected",String(!people));
   /* both lists show side by side (the People/Universities switch is no longer used) */
@@ -3178,6 +3191,20 @@ function paintAtTop(){var c=$("countdown"),on=!$("viewInterest").hidden&&!c.hidd
   document.documentElement.style.setProperty("--pillup",seen&&r.bottom>innerHeight-40?Math.round(innerHeight-r.top+10)+"px":"0px");}
 addEventListener("scroll",paintAtTop,{passive:true});addEventListener("resize",paintAtTop);addEventListener("hashchange",function(){setTimeout(paintAtTop,0);});paintAtTop();
 
+/* the "Signatures / Universities / Faculty endorsements" row (David, 2026-12-20): only on the statement at the top of the page,
+   and only where it clears the map's counts; a click jumps straight to that spot (no glide, as April chose for the old cue),
+   repeated for a moment because the page above the lists keeps settling */
+(function(){var c=$("jumpRow");document.body.appendChild(c);
+  c.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var w=$(a.getAttribute("data-to"));if(!w||w.hidden)w=$("widget");
+    var h=a.getAttribute("href");if(location.hash!==h)history.pushState(null,"",h);w.scrollIntoView({behavior:"auto"});
+    var stop=false,off=function(){stop=true;};["wheel","touchstart","keydown"].forEach(function(n){addEventListener(n,off,{once:true,passive:true});});
+    [50,150,300,600,1100].forEach(function(ms){setTimeout(function(){if(!stop&&Math.abs(w.getBoundingClientRect().top)>4)w.scrollIntoView({behavior:"auto"});},ms);});});
+  function check(){$("jumpSup").hidden=$("supporters").hidden;
+    var on=launched()&&letterTab()&&document.body.classList.contains("attop");
+    if(on){var t=$("tally");if(t&&t.offsetParent)on=t.getBoundingClientRect().bottom<innerHeight-c.offsetHeight-12;}
+    c.classList.toggle("gone",!on);}
+  window.paintJumpRow=check;addEventListener("scroll",check,{passive:true});addEventListener("resize",check);addEventListener("hashchange",function(){setTimeout(check,0);});
+  new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:["class"]});new MutationObserver(check).observe($("supporters"),{attributes:true,attributeFilter:["hidden"]});check();})();
 if(CFG.dev)window.devThankYou=thankYou; /* local test mode: replay the thank-you from the console */
 $("btnMine").addEventListener("click",openVoice);
 $("btnVoice").addEventListener("click",function(){if(needSign())signNow();else openVoice();});
